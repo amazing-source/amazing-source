@@ -1,0 +1,142 @@
+# Asymmetry in strongly regular graphs
+
+A small computational lab around one question:
+
+> A strongly regular graph (SRG) with a big automorphism group comes with obvious structure
+> (orbits, cosets, a geometry). What structure is left when the automorphism group is trivial?
+
+Everything here is computed from Ted Spence's catalogues of strongly regular graphs
+(<https://www.maths.gla.ac.uk/~es/srgraphs.php>) with nauty/Traces and a short C program.
+Tables are in [`results/summary.md`](results/summary.md).
+
+## What came out
+
+**1. Asymmetry is the normal case, not the exception.**
+The smallest asymmetric SRGs have 25 vertices (two graphs, complements of each other, among the
+15 graphs with parameters (25,12,5,6)). In the large families almost everything is asymmetric:
+25,634 of the 32,548 graphs with parameters (36,15,6,6), and 6,726 of the 6,760 known (37,18,8,9).
+
+**2. Most asymmetric SRGs are views of a more canonical object, and that object is often symmetric.**
+Every graph in the families on 25, 26, 29, 35, 36, 37 and 50 vertices lives inside a *regular
+two-graph* (a switching class; equivalently a set of equiangular lines), either as a
+*descendant* (delete a point) or as a *section* (a regular member of the class).
+The automorphism group of the SRG is the stabiliser of that point or section, so a symmetric
+parent can have asymmetric children.
+
+| family | asymmetric SRGs | parent two-graph has symmetry | parent is asymmetric too |
+|---|---|---|---|
+| (25,12,5,6) | 2 | 2 | 0 |
+| (26,10,3,4) | 1 | 1 | 0 |
+| (29,14,6,7) | 18 | 18 | 0 |
+| (35,18,9,9) | 2,240 | 584 | 1,656 |
+| (36,14,4,6) | 28 | 28 | 0 |
+| (36,15,6,6) | 25,634 | 11,572 | 14,062 |
+| (37,18,8,9) | 6,726 | 152 | 6,574 |
+
+The three smallest asymmetric SRGs (two on 25 vertices, one on 26) all come from the *same*
+two-graph on 26 points, whose automorphism group is S3. The pipeline reproduces the known
+classification: 4, 6, 227 and 191 two-graphs on 26, 30, 36 and 38 points; 46 of the 227 and 173 of
+the 191 have trivial group.
+
+**3. Vertices of an asymmetric SRG can look identical locally.**
+All vertices agree on every count involving up to three vertices. In the 25-vertex asymmetric
+graphs the 25 vertices see only 15 or 16 different neighbourhood graphs, and some pairs of vertices
+have isomorphic neighbourhoods *and* isomorphic non-neighbourhoods although no automorphism
+relates them. In larger families the neighbourhood graph usually separates all vertices
+(68% of asymmetric (36,15,6,6), 97% of asymmetric (37,18,8,9)).
+
+**4. The smallest asymmetric SRGs are as asymmetric as a graph can be.**
+Erdős and Rényi (1963) defined the degree of asymmetry A(G): the least number of edges to delete
+or add so that the graph acquires a non-trivial automorphism. They proved
+
+    A(G) <= (n-1)/2  (n odd),      A(G) <= n/2 - 1  (n even),
+
+and wrote (p. 297): *"we do not know whether there exist graphs G_n of even resp. odd order n for
+which A[G_n] = n/2 - 1 resp. A[G_n] = (n-1)/2; we can prove that this is impossible if n ≡ 3 mod 4
+and we guess that this is impossible for all n."* For odd n, equality forces a conference graph
+srg(n,(n-1)/2,(n-5)/4,(n-1)/4).
+
+Computed here, by exhaustive search:
+
+| graph | n | A(G) | bound |
+|---|---|---|---|
+| asymmetric srg(25,12,5,6), both graphs | 25 | **12** | 12 |
+| asymmetric srg(26,10,3,4) | 26 | **12** | 12 |
+
+So both bounds are attained. See the next section for how this was checked and how far to trust it.
+
+## The asymmetry computation
+
+For a permutation π put mism(π) = |E(G) Δ π(E(G))|, the number of vertex pairs {i,j} with
+A(i,j) ≠ A(πi,πj).
+
+* If flipping a set F of pairs produces a graph with automorphism π, then E Δ πE ⊆ F ∪ πF, so
+  |F| ≥ mism(π)/2. Hence A(G) ≥ min over π ≠ id of mism(π)/2.
+* The exact cost of making π an automorphism is c(π) = Σ over orbits O of ⟨π⟩ on pairs of
+  min(#edges in O, #non-edges in O), and A(G) = min over π ≠ id of c(π).
+* A transposition (u v) has c = mism/2 = number of vertices adjacent to exactly one of u, v.
+  In both parameter sets above this number is 12 for every pair u, v.
+
+`scripts/nearsym.c` enumerates **all** permutations with mism(π) ≤ T and at most MAXFIX fixed
+points by branch and bound (lower bound: mismatches already forced, plus row/column minima of the
+mismatch each remaining assignment would add, plus a degree term for unassigned pairs).
+
+Results (4 cores, 40 s to 5 min per run):
+
+| graph | run | outcome |
+|---|---|---|
+| srg25 A | T=22, all π ≠ id | none |
+| srg25 A | T=24, all π ≠ id | exactly 300 = the transpositions |
+| srg25 B (complement of A) | T=22, π with ≤ 12 fixed points | none |
+| srg26 | T=22, all π ≠ id | exactly 2 (mutually inverse, order 6, mism 16, c = 24) |
+| srg26 | T=24, all π ≠ id | 377 = 325 transpositions + 2 + 50 with mism 24 and c ≥ 36 |
+
+For srg25: every π ≠ id has mism ≥ 24, so A ≥ 12, and a transposition gives 12.
+For srg26: apart from two permutations whose exact cost is 24, every π ≠ id has mism ≥ 24;
+so again A = 12.
+
+A lemma that makes the "≤ 12 fixed points" run sufficient: if every pair u ≠ v is distinguished
+by exactly d other vertices and π moves m ≥ 2 points, then counting pairs (moved, fixed) gives
+mism(π) ≥ m(d + 2 − m). With d = 12 this is ≥ 24 for 2 ≤ m ≤ 12.
+
+The two special permutations of srg26 are a hidden near-symmetry: applying one of them changes
+the graph only on the 16 pairs between two 4-sets (a K4,4 is complemented). The graph is
+isomorphic to itself after that local switch.
+
+**Checks on the search.** `scripts/validate_nearsym.py`:
+counts agree with brute-force enumeration over all permutations for the Petersen graph and
+random 9-vertex graphs (32 parameter settings); with T = 0 the search reproduces |Aut| for all 15
+srg(25,12,5,6); after 3 random edge flips in each symmetric one it still finds every surviving
+automorphism as a near-symmetry.
+
+**Status.** I did not find this result in the literature. A 2016 survey (Satake, Sawa, Jimbo,
+RIMS Kôkyûroku 1986, pp. 130–137) says no graph attaining the bound is known and names Paulus's
+asymmetric conference graphs as the open candidates. It is a computer result from one program,
+so it should be replicated independently before being relied on.
+
+The 18 asymmetric srg(29,14,6,7) are being checked with `scripts/run_er29.sh` (bound 14).
+
+## Reproduce
+
+    apt-get install nauty        # dreadnaut, nauty-labelg, nauty-countg
+    pip install numpy networkx
+    scripts/fetch.sh             # downloads ~60 MB of catalogues into data/, writes g6/
+    gcc -O3 -march=native -fopenmp -o scripts/nearsym scripts/nearsym.c
+    python3 scripts/twograph.py  # results/twograph_parents.csv, results/twographs.csv  (~3 min)
+    python3 scripts/local.py     # results/local_types.csv                              (~5 min)
+    python3 scripts/summarize.py # the tables in results/summary.md
+    python3 scripts/validate_nearsym.py
+    scripts/nearsym 22 23 3 < graphs/srg25_asymmetric_A.txt   # T, MAXFIX, split depth
+
+Files: `graphs/` holds the three graphs as 0/1 adjacency matrices; `results/aut_group_sizes.txt`
+the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;
+`results/srg26_near_symmetries_T24.txt` the 377 permutations.
+
+## Sources
+
+* E. Spence, strongly regular graphs on at most 64 vertices: <https://www.maths.gla.ac.uk/~es/srgraphs.php>
+* P. Erdős, A. Rényi, Asymmetric graphs, Acta Math. Acad. Sci. Hungar. 14 (1963) 295–315: <https://users.renyi.hu/~p_erdos/1963-04.pdf>
+* S. Satake, M. Sawa, M. Jimbo, survey in RIMS Kôkyûroku 1986 (2016) 130–137: <https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1986-13.pdf>
+* G. A. Jones, Paley and the Paley graphs, arXiv:1702.00285: <https://arxiv.org/abs/1702.00285>
+* L. Babai, On the automorphism groups of strongly regular graphs I (ITCS 2014) and II (J. Algebra 421 (2015)): <https://real.mtak.hu/33570/>
+* A. E. Brouwer, Paulus–Rozenfeld graphs: <https://aeb.win.tue.nl/graphs/Paulus.html>

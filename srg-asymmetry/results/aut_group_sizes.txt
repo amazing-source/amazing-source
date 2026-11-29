@@ -1,0 +1,241 @@
+== 5-2-0-1.g6
+          1 graphs : groupsize=10
+ 1 graphs altogether; cpu=0.00 sec
+== 9-4-1-2.g6
+          1 graphs : groupsize=72
+ 1 graphs altogether; cpu=0.00 sec
+== 10-3-0-1.g6
+          1 graphs : groupsize=120
+ 1 graphs altogether; cpu=0.00 sec
+== 13-6-2-3.g6
+          1 graphs : groupsize=78
+ 1 graphs altogether; cpu=0.00 sec
+== 15-6-1-3.g6
+          1 graphs : groupsize=720
+ 1 graphs altogether; cpu=0.00 sec
+== 16-5-0-2.g6
+          1 graphs : groupsize=1920
+ 1 graphs altogether; cpu=0.00 sec
+== 16-6-2-2.g6
+          1 graphs : groupsize=192
+          1 graphs : groupsize=1152
+ 2 graphs altogether; cpu=0.00 sec
+== 17-8-3-4.g6
+          1 graphs : groupsize=136
+ 1 graphs altogether; cpu=0.00 sec
+== 21-10-3-6.g6
+          1 graphs : groupsize=5040
+ 1 graphs altogether; cpu=0.00 sec
+== 25-8-3-2.g6
+          1 graphs : groupsize=28800
+ 1 graphs altogether; cpu=0.00 sec
+== 25-12-5-6.g6
+          2 graphs : groupsize=1
+          4 graphs : groupsize=2
+          2 graphs : groupsize=3
+          4 graphs : groupsize=6
+          2 graphs : groupsize=72
+          1 graphs : groupsize=600
+ 15 graphs altogether; cpu=0.01 sec
+== 26-10-3-4.g6
+          1 graphs : groupsize=1
+          2 graphs : groupsize=2
+          1 graphs : groupsize=3
+          1 graphs : groupsize=4
+          3 graphs : groupsize=6
+          1 graphs : groupsize=39
+          1 graphs : groupsize=120
+ 10 graphs altogether; cpu=0.00 sec
+== 27-10-1-5.g6
+          1 graphs : groupsize=51840
+ 1 graphs altogether; cpu=0.00 sec
+== 28-12-6-4.g6
+          1 graphs : groupsize=96
+          1 graphs : groupsize=360
+          1 graphs : groupsize=384
+          1 graphs : groupsize=40320
+ 4 graphs altogether; cpu=0.00 sec
+== 29-14-6-7.g6
+         18 graphs : groupsize=1
+         10 graphs : groupsize=2
+         10 graphs : groupsize=3
+          2 graphs : groupsize=6
+          1 graphs : groupsize=406
+ 41 graphs altogether; cpu=0.03 sec
+== 35-18-9-9.g6
+       2240 graphs : groupsize=1
+        899 graphs : groupsize=2
+         61 graphs : groupsize=3
+        404 graphs : groupsize=4
+          1 graphs : groupsize=5
+         22 graphs : groupsize=6
+         70 graphs : groupsize=8
+          2 graphs : groupsize=10
+         25 graphs : groupsize=12
+         72 graphs : groupsize=16
+          2 graphs : groupsize=18
+          1 graphs : groupsize=21
+         10 graphs : groupsize=24
+         19 graphs : groupsize=32
+          3 graphs : groupsize=36
+          1 graphs : groupsize=40
+          3 graphs : groupsize=48
+          1 graphs : groupsize=60
+          5 graphs : groupsize=64
+          5 graphs : groupsize=96
+          1 graphs : groupsize=128
+          1 graphs : groupsize=168
+          1 graphs : groupsize=192
+          1 graphs : groupsize=288
+          1 graphs : groupsize=384
+          1 graphs : groupsize=1152
+          1 graphs : groupsize=1440
+          1 graphs : groupsize=40320
+ 3854 graphs altogether; cpu=6.85 sec
+== 36-10-4-2.g6
+          1 graphs : groupsize=1036800
+ 1 graphs altogether; cpu=0.00 sec
+== 36-14-4-6.g6
+         28 graphs : groupsize=1
+         37 graphs : groupsize=2
+         14 graphs : groupsize=3
+         51 graphs : groupsize=4
+         16 graphs : groupsize=8
+          5 graphs : groupsize=12
+          5 graphs : groupsize=16
+          2 graphs : groupsize=21
+          9 graphs : groupsize=24
+          1 graphs : groupsize=32
+          1 graphs : groupsize=36
+          5 graphs : groupsize=48
+          1 graphs : groupsize=64
+          1 graphs : groupsize=72
+          1 graphs : groupsize=144
+          1 graphs : groupsize=216
+          1 graphs : groupsize=432
+          1 graphs : groupsize=12096
+ 180 graphs altogether; cpu=0.14 sec
+== 36-14-7-4.g6
+          1 graphs : groupsize=362880
+ 1 graphs altogether; cpu=0.00 sec
+== 36-15-6-6.g6
+      25634 graphs : groupsize=1
+       4817 graphs : groupsize=2
+        165 graphs : groupsize=3
+       1333 graphs : groupsize=4
+          5 graphs : groupsize=5
+         98 graphs : groupsize=6
+        104 graphs : groupsize=8
+          8 graphs : groupsize=10
+         33 graphs : groupsize=12
+        260 graphs : groupsize=16
+          3 graphs : groupsize=18
+         12 graphs : groupsize=24
+          1 graphs : groupsize=30
+         33 graphs : groupsize=32
+          3 graphs : groupsize=36
+          9 graphs : groupsize=48
+          7 graphs : groupsize=64
+          1 graphs : groupsize=72
+          2 graphs : groupsize=80
+          5 graphs : groupsize=96
+          1 graphs : groupsize=120
+          3 graphs : groupsize=144
+          1 graphs : groupsize=240
+          1 graphs : groupsize=320
+          1 graphs : groupsize=360
+          2 graphs : groupsize=384
+          1 graphs : groupsize=432
+          1 graphs : groupsize=648
+          1 graphs : groupsize=1152
+          1 graphs : groupsize=1296
+          1 graphs : groupsize=1440
+          1 graphs : groupsize=51840
+ 32548 graphs altogether; cpu=48.93 sec
+== 37-18-8-9.g6
+       6726 graphs : groupsize=1
+          3 graphs : groupsize=2
+         24 graphs : groupsize=3
+          4 graphs : groupsize=9
+          2 graphs : groupsize=18
+          1 graphs : groupsize=666
+ 6760 graphs altogether; cpu=13.36 sec
+== 40-12-2-4.g6
+          1 graphs : groupsize=1
+          1 graphs : groupsize=2
+          1 graphs : groupsize=3
+          2 graphs : groupsize=4
+          3 graphs : groupsize=6
+          2 graphs : groupsize=8
+          2 graphs : groupsize=9
+          1 graphs : groupsize=12
+          1 graphs : groupsize=16
+          1 graphs : groupsize=18
+          1 graphs : groupsize=27
+          3 graphs : groupsize=48
+          1 graphs : groupsize=64
+          1 graphs : groupsize=72
+          1 graphs : groupsize=144
+          1 graphs : groupsize=192
+          1 graphs : groupsize=384
+          1 graphs : groupsize=432
+          1 graphs : groupsize=648
+          2 graphs : groupsize=51840
+ 28 graphs altogether; cpu=0.03 sec
+== 45-12-3-3.g6
+          8 graphs : groupsize=1
+         17 graphs : groupsize=2
+          7 graphs : groupsize=3
+          5 graphs : groupsize=4
+         16 graphs : groupsize=6
+          3 graphs : groupsize=8
+          1 graphs : groupsize=9
+          1 graphs : groupsize=10
+          3 graphs : groupsize=12
+          6 graphs : groupsize=18
+          1 graphs : groupsize=36
+          3 graphs : groupsize=48
+          1 graphs : groupsize=54
+          2 graphs : groupsize=72
+          1 graphs : groupsize=162
+          1 graphs : groupsize=216
+          1 graphs : groupsize=1152
+          1 graphs : groupsize=51840
+ 78 graphs altogether; cpu=0.08 sec
+== 49-12-5-2.g6
+          1 graphs : groupsize=50803200
+ 1 graphs altogether; cpu=0.00 sec
+== 50-21-8-9.g6
+          2 graphs : groupsize=1
+          8 graphs : groupsize=3
+          1 graphs : groupsize=6
+          3 graphs : groupsize=9
+          1 graphs : groupsize=21
+          1 graphs : groupsize=63
+          1 graphs : groupsize=150
+          1 graphs : groupsize=504
+ 18 graphs altogether; cpu=0.03 sec
+== 64-18-2-6.g6
+          1 graphs : groupsize=1
+         21 graphs : groupsize=2
+         16 graphs : groupsize=4
+          5 graphs : groupsize=6
+         38 graphs : groupsize=8
+          6 graphs : groupsize=12
+         21 graphs : groupsize=16
+          9 graphs : groupsize=24
+         12 graphs : groupsize=32
+          2 graphs : groupsize=48
+          9 graphs : groupsize=64
+          4 graphs : groupsize=96
+          3 graphs : groupsize=128
+          4 graphs : groupsize=192
+          4 graphs : groupsize=256
+          1 graphs : groupsize=288
+          2 graphs : groupsize=384
+          2 graphs : groupsize=576
+          3 graphs : groupsize=1536
+          2 graphs : groupsize=3072
+          1 graphs : groupsize=9216
+          1 graphs : groupsize=138240
+ 167 graphs altogether; cpu=2.13 sec
