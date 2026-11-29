@@ -83,10 +83,36 @@ prediction (for example 0.588 against 0.659 for 16 fixed points at 28 vertices);
 
 **Reading (heuristic).** The law is what one gets if the equations of strong regularity are spread
 uniformly over the pair orbits of every σ: a σ-invariant graph has o(σ) free bits and has to satisfy
-the equations of o(σ) orbits, so the proportion of solutions is the same as for all graphs. It is
-the exact analogue of the Riemann–Hurwitz count in the moduli of curves, where curves with an
-automorphism of order q form a locus of about 1/q of the dimension, and of the mass formulas for
-lattices and codes, where the weighted count Σ 1/|Aut| is dominated by objects without symmetry.
+the equations of o(σ) orbits, so the proportion of solutions is the same as for all graphs. It is the
+analogue of the dimension count for curves. By Cornalba's parameter count the curves with an
+automorphism of prime order q, quotient genus h and b branch points form a locus of dimension
+3h − 3 + b, and Riemann–Hurwitz turns this into about 1/q of 3g − 3 when b is small. It is also the
+analogue of the mass formulas for lattices and codes, where the weighted count Σ 1/|Aut| is dominated
+by objects without symmetry.
+
+**Prior work and a second family.** The closest argument in the literature is Cameron's: he counted
+the Latin squares and Steiner triple systems fixed by a permutation through its orbits, deduced that
+almost all strongly regular graphs with least eigenvalue ≥ −3 are asymmetric, and asked whether this
+holds without the restriction on the eigenvalue (manuscript of about 1980, arXiv 1507.02190; see also
+"Random strongly regular graphs?", Discrete Math. 273 (2003)). The dimension law is an empirical,
+quantitative answer for the catalogue families. A test outside strongly regular graphs uses the
+published counts of Steiner triple systems of order 19 by automorphism type (Colbourn et al. 2010),
+with the 3-subsets as coordinates:
+
+| type | observed log₂F/log₂N | orbit prediction |
+|---|---|---|
+| order 3, one fixed point | 0.356 | 0.337 |
+| order 3, seven fixed points | 0.328 | 0.360 |
+| involution, one fixed point | 0.377 | 0.505 |
+| involution, three fixed points | 0.457 | 0.513 |
+| involution, seven fixed points | 0.476 | 0.540 |
+
+(F is estimated assuming each listed class has a group of order 2 or 3; on a log scale larger groups
+change little.) Elements of order 3 follow the law; involutions fall far below it, much further than
+in strongly regular graphs. The reason is the one given below. A fixed point of an involution of a
+Steiner triple system forces every block through it to be {f, x, σx}, a large forced structure that the
+orbit count does not see. So the law is not universal. What holds in both settings is that symmetric
+loci shrink below the orbit count by the structure their fixed points force.
 
 **Why fixed points cost more (proved).** If σ fixes x, then N(x) is a union of σ-orbits, so
 |N(x) ∩ Fix σ| ≡ k (mod q); if σ fixes x and y, then |N(x) ∩ N(y) ∩ Fix σ| ≡ λ or μ (mod q). The
@@ -203,7 +229,11 @@ E_r ∩ Z^n, equivalently about how far the lattice spanned by the projected ver
 integral. Low p-rank means a large p-part of that lattice's determinant. After scaling by 1/√p a
 large part of the lattice becomes integral, so the graph lives in a finer arithmetic structure:
 root lattices and finite classical geometries for the most symmetric graphs. At the bottom this is
-Peeters' theorem (1995): minimal p-rank characterises the classical graphs. Max rank is the
+Peeters' theorem (1995): minimal p-rank characterises the classical graphs. It covers the symplectic
+and orthogonal graphs over GF(2), the G₂(2) graph (36,14,4,6) by 2-rank 8 (in our table: the single
+rank-8 graph, |Aut| = 12,096), and the two GQ(3,3) graphs on 40 vertices (our rank-10 graph has
+|Aut| = 51,840). Hamada's conjecture is the analogue for designs; its "only if" part fails
+(Jungnickel and Tonchev 2009). Max rank is the
 generic case, and that is where almost all asymmetric graphs sit.
 
 **T16 (symmetry forces rank loss). Proved.** Let H ≤ Aut(G) have order prime to p, where p | r − s.
@@ -217,7 +247,8 @@ a = #{x : h(x) ~ x}, tr(h|E_r) = (a − k − s(f − 1))/(r − s) and tr(h|E_s
 
 *Proof.* A − rI ≡ A − sI (mod p) kills the reductions L_r, L_s of the lattices E_r ∩ Z^n and
 E_s ∩ Z^n, which have dimensions m_r and m_s. Hence rank_p(A − rI) ≤ n − dim(L_r + L_s) =
-1 + dim(L_r ∩ L_s). Since p ∤ |H|, L_r ⊗ F̄_p and L_s ⊗ F̄_p are semisimple F̄_pH-modules whose
+1 + dim(L_r ∩ L_s). (The weaker bound 1 + min(m_r, m_s) is Brouwer and van Eijl's, 1992; the
+isotypic refinement is the new part.) Since p ∤ |H|, L_r ⊗ F̄_p and L_s ⊗ F̄_p are semisimple F̄_pH-modules whose
 Brauer characters are the ordinary characters of E_r and E_s, so the χ-isotypic parts have
 dimensions χ(1)m_χ. An intersection of two modules lies isotypic part by isotypic part in both. ∎
 
@@ -361,13 +392,13 @@ transferred here and what remains analogy.
 
 | field | rigid objects, generically asymmetric | how asymmetry is quantified or controlled | transferred here |
 |---|---|---|---|
-| algebraic curves | curves of genus g ≥ 3 have trivial automorphism group generically; every genus-2 curve has the hyperelliptic involution | Riemann–Hurwitz: curves with an automorphism of prime order, quotient genus h and b branch points form a locus of dimension 3h − 3 + b, about 1/q of 3g − 3 | the dimension law of section 2 is the same count, with orbits on pairs in place of the quotient curve; small families play the role of genus 2 |
-| lattices | almost all unimodular lattices of large rank have automorphism group {±1} (Bannai) | Smith–Minkowski–Siegel mass Σ 1/\|Aut L\| over a genus | Burnside's Σ 1/\|Aut G\| is the mass of a parameter family; T15 makes the rank law a statement about the genus (discriminant) of the eigenlattice; T17 is a product-formula coupling between primes |
-| self-dual codes | most self-dual codes of large length have trivial permutation group (mass formulas) | Huffman–Yorgov decomposition: an automorphism of prime order splits a code into fixed and isotypic parts with self-duality conditions on each | T16 is the same decomposition applied to the two eigenspace codes |
-| designs and Latin squares | almost all Steiner triple systems are asymmetric (Babai 1980); almost all Latin squares have trivial autotopism group | counting arguments; trades between designs with the same parameters | trades (T2, T3) are the strongly regular analogue of design trades; the anti-Pasch systems are trade-free in the smallest size |
+| algebraic curves | curves of genus g ≥ 3 have trivial automorphism group generically (Baily 1961); every genus-2 curve has the hyperelliptic involution | curves with an automorphism of prime order, quotient genus h and b branch points form a locus of dimension 3h − 3 + b (Cornalba 1987); with Riemann–Hurwitz this is about 1/q of 3g − 3 for small b, and the hyperelliptic locus (codimension g − 2) is the largest | the dimension law of section 2 is the same count, with orbits on pairs in place of the quotient curve; small families play the role of genus 2 |
+| lattices | weighted by mass, almost all unimodular lattices of large rank have automorphism group {±1} (Etsuko Bannai 1990); one with trivial group exists exactly in dimensions above 28 | Smith–Minkowski–Siegel mass Σ 1/\|Aut L\| over a genus | Burnside's Σ 1/\|Aut G\| is the mass of a parameter family; T15 makes the rank law a statement about the genus (discriminant) of the eigenlattice; T17 is a product-formula coupling between primes |
+| self-dual codes | almost all self-dual codes are rigid (Oral and Phelps 1992); mass formula of Pless and MacWilliams–Sloane–Thompson | Huffman–Yorgov decomposition: an automorphism of prime order splits a code into fixed and isotypic parts with self-duality conditions on each | T16 is the same decomposition applied to the two eigenspace codes |
+| designs and Latin squares | almost all Steiner triple systems are asymmetric (Babai 1980); the proportion of Latin squares with a non-trivial autoparatopism is at most n^(−3n²/8+o(n²)) (McKay and Wanless 2005) | counting arguments; trades between designs with the same parameters | trades (T2, T3) are the strongly regular analogue of design trades; the anti-Pasch systems are trade-free in the smallest size |
 | spherical codes and designs | tight spherical designs are unique and highly symmetric (Delsarte, Goethals, Seidel; Bannai, Damerell) | design strength: vanishing moments | q^r_rr = (n/m_r)‖M₃‖² (section 3): Krein tightness is design strength 3, an extra conservation law that forces regularity |
 | dynamics | a C¹-generic diffeomorphism has trivial centraliser (Bonatti, Crovisier, Wilkinson 2009) | Baire genericity; symmetry is a closed condition of positive codimension | analogy only: genericity as the source of rigidity |
-| random integer matrices | cokernels of random matrices follow Cohen–Lenstra-type laws weighted by 1/\|Aut\| of the group (Wood 2017 for sandpile groups) | probability of a given group | analogy: T15 shows the Smith group of A − sI is the arithmetic invariant behind the p-ranks; its distribution over a parameter family is untested |
+| random integer matrices | cokernels of random matrices follow Cohen–Lenstra-type laws in which a group occurs roughly inversely to its number of automorphisms (Wood 2017 for sandpile groups, with a weight that also counts pairings) | probability of a given group | analogy: T15 shows the Smith group of A − sI is the arithmetic invariant behind the p-ranks; its distribution over a parameter family is untested |
 
 What does not transfer: those fields work with continuous moduli or with probability on infinite
 families, and a single parameter family of strongly regular graphs is finite. The dimension law is
@@ -407,3 +438,22 @@ transfer exactly is the algebra: isotypic decomposition (T16), the arithmetic of
 Helpers: `scripts/autgroup.py` (generators and elements of Aut(G) via dreadnaut),
 `scripts/chartable.py` (character tables of small permutation groups, Burnside–Dixon).
 Results: `results/theory/fixedlocus_*.csv`, `results/theory/rankchar_*.csv`.
+
+## Sources
+
+* W. L. Baily, On the automorphism group of a generic curve of genus > 2, J. Math. Kyoto Univ. 1 (1961/62) 101–108.
+* M. Cornalba, On the locus of curves with automorphisms, Ann. Mat. Pura Appl. 149 (1987) 135–151.
+* E. Bannai, Positive definite unimodular lattices with trivial automorphism groups, Mem. Amer. Math. Soc. 85 (1990), no. 429.
+* H. Oral, K. T. Phelps, Almost all self-dual codes are rigid, J. Combin. Theory Ser. A 60 (1992) 264–276.
+* L. Babai, Almost all Steiner triple systems are asymmetric, Ann. Discrete Math. 7 (1980) 37–39.
+* B. D. McKay, I. M. Wanless, On the number of Latin squares, Ann. Comb. 9 (2005) 335–344.
+* P. J. Cameron, Asymmetric Latin squares, Steiner triple systems, and edge-parallelisms, arXiv:1507.02190; Random strongly regular graphs?, Discrete Math. 273 (2003) 103–114.
+* C. J. Colbourn et al., Properties of the Steiner triple systems of order 19, Electron. J. Combin. 17 (2010) R98.
+* C. Bonatti, S. Crovisier, A. Wilkinson, The C¹ generic diffeomorphism has trivial centralizer, Publ. Math. IHÉS 109 (2009) 185–244.
+* M. M. Wood, The distribution of sandpile groups of random graphs, J. Amer. Math. Soc. 30 (2017) 915–958.
+* A. E. Brouwer, C. A. van Eijl, On the p-rank of the adjacency matrices of strongly regular graphs, J. Algebraic Combin. 1 (1992) 329–346.
+* R. Peeters, Uniqueness of strongly regular graphs having minimal p-rank, Linear Algebra Appl. 226–228 (1995) 9–31.
+* D. Jungnickel, V. D. Tonchev, Polarities, quasi-symmetric designs, and Hamada's conjecture, Des. Codes Cryptogr. 51 (2009) 131–140.
+* P. J. Cameron, J. M. Goethals, J. J. Seidel, Strongly regular graphs having strongly regular subconstituents, J. Algebra 55 (1978) 257–280.
+* P. Delsarte, J. M. Goethals, J. J. Seidel, Spherical codes and designs, Geom. Dedicata 6 (1977) 363–388.
+* W. C. Huffman, Automorphisms of codes with applications to extremal doubly even codes of length 48, IEEE Trans. Inform. Theory 28 (1982) 511–521; V. Y. Yorgov, A method for constructing inequivalent self-dual codes with applications to length 56, IEEE Trans. Inform. Theory 33 (1987) 77–82.
