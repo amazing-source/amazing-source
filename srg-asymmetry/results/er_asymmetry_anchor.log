@@ -1,0 +1,22 @@
+# Independent check with scripts/anchor3.c (anchor method). 'distinct' = distinct non-identity permutations with mism <= T.
+25-12-5-6#2 T=22 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=25 T=22 anchor_triples=2300 image_triples_passing=1846584 dfs_nodes=897593041 solutions_with_repeats=0
+25-12-5-6#4 T=22 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=25 T=22 anchor_triples=2300 image_triples_passing=1846584 dfs_nodes=896384253 solutions_with_repeats=0
+26-10-3-4#10 T=22 | at least 4 exact anchors -> enumeration is COMPLETE | distinct=2 | n=26 T=22 anchor_triples=2600 image_triples_passing=2666016 dfs_nodes=1566062537 solutions_with_repeats=1632
+29-14-6-7#4 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4295200 dfs_nodes=7206992282 solutions_with_repeats=0
+29-14-6-7#6 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4325044 dfs_nodes=7339978408 solutions_with_repeats=0
+29-14-6-7#7 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4277956 dfs_nodes=7174438690 solutions_with_repeats=0
+29-14-6-7#8 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4310004 dfs_nodes=7294329086 solutions_with_repeats=0
+29-14-6-7#9 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4310004 dfs_nodes=7299278660 solutions_with_repeats=0
+29-14-6-7#10 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4330568 dfs_nodes=7376927175 solutions_with_repeats=0
+29-14-6-7#11 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4350228 dfs_nodes=7407476408 solutions_with_repeats=0
+29-14-6-7#13 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4295200 dfs_nodes=7204347303 solutions_with_repeats=0
+29-14-6-7#15 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4350228 dfs_nodes=7425824620 solutions_with_repeats=0
+29-14-6-7#16 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4325044 dfs_nodes=7350880107 solutions_with_repeats=0
+29-14-6-7#21 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4330568 dfs_nodes=7387527855 solutions_with_repeats=0
+29-14-6-7#22 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4311504 dfs_nodes=7270525401 solutions_with_repeats=0
+29-14-6-7#25 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4331612 dfs_nodes=7322442104 solutions_with_repeats=0
+29-14-6-7#33 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4248332 dfs_nodes=7162099794 solutions_with_repeats=0
+29-14-6-7#34 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4331612 dfs_nodes=7321953923 solutions_with_repeats=0
+29-14-6-7#35 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4311504 dfs_nodes=7264558233 solutions_with_repeats=0
+29-14-6-7#39 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4277956 dfs_nodes=7185330031 solutions_with_repeats=0
+29-14-6-7#40 T=26 | at least 3 exact anchors -> enumeration is COMPLETE | distinct=0 | n=29 T=26 anchor_triples=3654 image_triples_passing=4248332 dfs_nodes=7168806015 solutions_with_repeats=0

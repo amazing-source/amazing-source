@@ -62,6 +62,7 @@ Computed here, by exhaustive search:
 |---|---|---|---|
 | asymmetric srg(25,12,5,6), both graphs | 25 | **12** | 12 |
 | asymmetric srg(26,10,3,4) | 26 | **12** | 12 |
+| asymmetric srg(29,14,6,7), all 18 graphs | 29 | **14** | 14 |
 
 So both bounds are attained. See the next section for how this was checked and how far to trust it.
 
@@ -109,11 +110,27 @@ random 9-vertex graphs (32 parameter settings); with T = 0 the search reproduces
 srg(25,12,5,6); after 3 random edge flips in each symmetric one it still finds every surviving
 automorphism as a near-symmetry.
 
-**Status.** It is a computer result from one program, so it should be replicated independently
-before being relied on.
+**Second, independent method.** `scripts/anchor3.c` shares no code or bounds with `nearsym.c`.
+It rests on a parity observation. For a permutation π let δ(v) be the number of w with
+A(v,w) ≠ A(πv,πw); then Σ δ(v) = 2·mism(π), and in a regular graph every δ(v) is even. So a
+permutation with mism ≤ T is *exact* (δ = 0) at no fewer than n − T vertices. For T ≤ n − 3 the
+program enumerates every triple of exact "anchor" vertices and every image triple; exactness
+forces each other vertex into one of eight adjacency classes, and a plain depth-first search with
+the single rule "mismatches so far ≤ T" finishes the job. Results
+(`results/er_asymmetry_anchor.log`):
 
-The 18 asymmetric srg(29,14,6,7) are being checked with `scripts/run_er29.sh` (bound 14).
-The first 8 (four complementary pairs) all give A(G) = 14.
+| graph | T | permutations π ≠ id with mism ≤ T |
+|---|---|---|
+| srg25 A and B | 22 | none |
+| srg26 | 22 | the same two as found by `nearsym` |
+| all 18 asymmetric srg(29,14,6,7) | 26 | none |
+
+It also reproduces |Aut| for all 15 srg(25,12,5,6). For n = 29 every π ≠ id therefore has
+mism ≥ 28, so A(G) = 14 for all 18 graphs. `nearsym` (via `scripts/run_er29.sh`) agrees on every
+graph it has finished.
+
+**Status.** Two independent programs agree, but both were written here. The result should still
+be replicated by someone else before being relied on.
 
 ## Literature check (29 November 2026)
 
@@ -148,11 +165,13 @@ What exists and is close:
     pip install numpy networkx
     scripts/fetch.sh             # downloads ~60 MB of catalogues into data/, writes g6/
     gcc -O3 -march=native -fopenmp -o scripts/nearsym scripts/nearsym.c
+    gcc -O3 -march=native -fopenmp -o scripts/anchor3 scripts/anchor3.c
     python3 scripts/twograph.py  # results/twograph_parents.csv, results/twographs.csv  (~3 min)
     python3 scripts/local.py     # results/local_types.csv                              (~5 min)
     python3 scripts/summarize.py # the tables in results/summary.md
     python3 scripts/validate_nearsym.py
     scripts/nearsym 22 23 3 < graphs/srg25_asymmetric_A.txt   # T, MAXFIX, split depth
+    scripts/anchor3 22 < graphs/srg25_asymmetric_A.txt | sort -u   # independent check
 
 Files: `graphs/` holds the three graphs as 0/1 adjacency matrices; `results/aut_group_sizes.txt`
 the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;

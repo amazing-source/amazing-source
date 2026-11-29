@@ -4,3 +4,7 @@
 29-14-6-7 #6 T=26 MAXFIX=14 time=371s RESULT n=29 T=26 MAXFIX=14 solutions=0 min_mism=-1 nodes=725841704 sols=0
 29-14-6-7 #7 T=26 MAXFIX=14 time=368s RESULT n=29 T=26 MAXFIX=14 solutions=0 min_mism=-1 nodes=724704834 sols=0
 29-14-6-7 #8 T=26 MAXFIX=14 time=370s RESULT n=29 T=26 MAXFIX=14 solutions=0 min_mism=-1 nodes=724267261 sols=0
+29-14-6-7 #10 T=26 MAXFIX=14 time=364s RESULT n=29 T=26 MAXFIX=14 solutions=0 min_mism=-1 nodes=714888488 sols=0
+29-14-6-7 #11 T=26 MAXFIX=14 time=692s RESULT n=29 T=26 MAXFIX=14 solutions=0 min_mism=-1 nodes=717536013 sols=0
+29-14-6-7 #22 T=26 MAXFIX=14 time=653s RESULT n=29 T=26 MAXFIX=14 solutions=0 min_mism=-1 nodes=658594897 sols=0
+29-14-6-7 #25 T=26 MAXFIX=14 time=525s RESULT n=29 T=26 MAXFIX=14 solutions=0 min_mism=-1 nodes=655818114 sols=0
