@@ -10,7 +10,10 @@ Most of it is computed from Ted Spence's catalogues of strongly regular graphs
 parts add all Latin squares of order 7 and 8 (B. D. McKay's lists) and Steiner triple systems of
 order 19 generated here. Tables are in [`results/summary.md`](results/summary.md).
 
-**[LAWS.md](LAWS.md) is the main text now.** It asks what makes asymmetry possible, what governs
+**[THEORY.md](THEORY.md) is the synthesis**: it argues that the separate findings are one
+phenomenon (generic behaviour of the solution set of the SRG equations under the symmetric group),
+proves the identities that connect them, and lists what every asymmetric SRG must have.
+**[LAWS.md](LAWS.md) holds the findings themselves.** It asks what makes asymmetry possible, what governs
 it and what prevents it, without assuming a symmetric parent or a parameter-determined size, and
 answers with proved statements about *trades* (rewirings that keep a graph strongly regular),
 laws observed on all 43,718 graphs, and the exceptions. Part II of that file takes a reported

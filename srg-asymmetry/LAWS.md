@@ -1,5 +1,7 @@
 # What governs asymmetry in strongly regular graphs
 
+The synthesis of these findings, with the new results T13 to T17, is in [THEORY.md](THEORY.md).
+
 Working notes, 29 November 2026. Part I (sections 0 to 6) is computed from Spence's catalogues
 (43,718 strongly regular graphs, 34,661 of them asymmetric) with the scripts in this folder.
 Part II (sections 7 to 11) delimits the four-vertex law after a counterexample to its first

@@ -1,0 +1,409 @@
+# Asymmetry in strongly regular graphs: one principle, five coordinates
+
+Notes of 29 November 2026. LAWS.md (Parts I and II) collects the findings of the census; this file
+asks whether they are separate phenomena or faces of one thing, and proves what can be proved.
+Every statement is labelled **proved**, **observed** (true in every case computed, with counts) or
+**heuristic** (an argument, not a proof). Scripts and tables are listed in section 10.
+
+## 0. Question and answer
+
+Five phenomena were found:
+
+1. asymmetry does not need a symmetric parent;
+2. counts at pairs of vertices detect asymmetry, counts at single vertices may not;
+3. the p-rank and the automorphism group are correlated;
+4. near-symmetries are rare and expensive (the Erdős–Rényi asymmetry equals the vertex-swap cost);
+5. some structures seem to prevent asymmetry.
+
+**Answer.** They are one phenomenon seen in five coordinate systems. Strong regularity is a system of
+local equations on the C(n,2) adjacency bits, and its set of solutions behaves *generically* with
+respect to the action of the symmetric group: the solutions fixed by a permutation σ form a set of
+the size one would predict from the number of free bits σ leaves (section 2); the local quantities
+that the equations do not fix vary freely, while a precise list of quantities is conserved
+(section 3); and the arithmetic of the eigenspaces is generic unless something forces it not to be
+(section 4). An automorphism is a coincidence between a solution and its image. Asymmetry is the
+absence of coincidences, which is the generic state. Each phenomenon measures genericity in one
+coordinate, and the exact relations between the coordinates are identities, proved below:
+
+| phenomenon | coordinate | exact statement behind it | status |
+|---|---|---|---|
+| 1. no parent needed | moduli: the set of labelled graphs with given parameters | fixed loci have the expected size (dimension law) | observed in 10 complete families |
+| 2. pairs beat vertices | local statistics | conservation laws fix the amount of irregularity; vertex counts are a low-entropy projection | proved (T13, T14) |
+| 3. rank versus symmetry | arithmetic of the eigenlattices | p-ranks = discriminant group of the eigenlattice; symmetry forces discriminant loss on isotypic grounds | proved (T15–T17) |
+| 4. rigidity | metric: trades | trade sizes are quantised; a returning trade is a coincidence of probability about 1/(number of classes) | proved (T2, T3) and heuristic |
+| 5. obstructions | each of the above | symmetry is forced exactly where genericity fails in one coordinate | proved in the listed cases |
+
+So asymmetry is not the consequence of a particular structural arrangement, and not of an
+incompatibility between structures. It is what remains when no mechanism forces a coincidence. But
+"absence of a mechanism" has positive content, made precise in section 7: an asymmetric strongly
+regular graph spreads a fixed amount of local irregularity with no invariant arrangement, has (in
+almost all cases) the generic arithmetic of its eigenlattices, and is not a cover of any smaller
+structure.
+
+## 1. Setting
+
+Fix feasible parameters (n,k,λ,μ) with eigenvalues k > r > s and multiplicities m_r, m_s. Let 𝓕 be
+the set of *labelled* strongly regular graphs on {1,…,n} with these parameters, N = |𝓕|. The
+symmetric group S_n acts on 𝓕; orbits are isomorphism classes, the stabiliser of G is Aut(G), and
+G is asymmetric exactly when its orbit is regular. Burnside's lemma gives, for a complete
+catalogue, N = n!·Σ_G 1/|Aut G| and, for any permutation σ,
+
+    F(σ) := #{G ∈ 𝓕 : σ ∈ Aut G} = Σ_G a_G(σ)/|Aut G| · |C_S_n(σ)|,
+
+where a_G(σ) counts elements of Aut G conjugate to σ in S_n. Both are exact.
+
+## 2. Moduli coordinate: the equivariant dimension law
+
+For σ of prime order q with c cycles of length q and f fixed points, let
+o(σ) = f(f−1)/2 + fc + q·c(c−1)/2 + c(q−1)/2 be the number of orbits of σ on vertex pairs: the
+number of free bits of an arbitrary σ-invariant graph. For arbitrary graphs log₂F(σ)/log₂N equals
+o(σ)/C(n,2) trivially. For strongly regular graphs there is no reason for this, yet:
+
+**Observation (dimension law).** In all ten complete families of the catalogue (25 to 64 vertices),
+for every prime order type σ that occurs,
+
+    log₂ F(σ) ≈ (o(σ)/C(n,2)) · log₂ N.
+
+| family | log₂N | q = 3, few fixed points | q = 5 | q = 7 | fixed-point-free involutions |
+|---|---|---|---|---|---|
+| (25,12,5,6) | 86.1 | 0.339 / 0.333 | 0.161 / 0.200 | | |
+| (26,10,3,4) | 90.0 | 0.334 / 0.335 | 0.180 / 0.200 | | |
+| (28,12,6,4) | 92.0 | 0.340 / 0.333 | 0.193 / 0.206 | 0.141 / 0.143 | |
+| (29,14,6,7) | 107.5 | 0.351 / 0.350 | | 0.136 / 0.143 | |
+| (35,18,9,9) | 144.4 | 0.343 / 0.335 | 0.204 / 0.200 | 0.142 / 0.143 | |
+| (36,14,4,6) | 144.2 | 0.336 / 0.333 | | 0.142 / 0.143 | 0.515 / 0.500 |
+| (36,15,6,6) | 152.9 | 0.327 / 0.333 | 0.208 / 0.200 | | 0.493 / 0.500 |
+| (40,12,2,4) | 161.0 | 0.338 / 0.333 | 0.196 / 0.200 | | 0.489 / 0.500 |
+| (45,12,3,3) | 190.9 | 0.332 / 0.333 | 0.201 / 0.200 | | |
+| (64,18,2,6) | 300.6 | 0.336 / 0.333 | 0.184 / 0.202 | | 0.514 / 0.500 |
+
+Each cell is log₂F/log₂N against o/C(n,2). Involutions with many fixed points fall below the
+prediction (for example 0.588 against 0.659 for 16 fixed points at 28 vertices); every row is in
+`results/theory/fixedlocus_FAMILY.csv`.
+
+**Reading (heuristic).** The law is what one gets if the equations of strong regularity are spread
+uniformly over the pair orbits of every σ: a σ-invariant graph has o(σ) free bits and has to satisfy
+the equations of o(σ) orbits, so the proportion of solutions is the same as for all graphs. It is
+the exact analogue of the Riemann–Hurwitz count in the moduli of curves, where curves with an
+automorphism of order q form a locus of about 1/q of the dimension, and of the mass formulas for
+lattices and codes, where the weighted count Σ 1/|Aut| is dominated by objects without symmetry.
+
+**Why fixed points cost more (proved).** If σ fixes x, then N(x) is a union of σ-orbits, so
+|N(x) ∩ Fix σ| ≡ k (mod q); if σ fixes x and y, then |N(x) ∩ N(y) ∩ Fix σ| ≡ λ or μ (mod q). The
+graph induced on the fixed points is therefore subject to congruences that the orbit count does not
+see, one per fixed vertex and one per pair of fixed vertices. Together with Spencer's small-support
+bound (T5: a permutation moving at most D points mismatches at least 2D pairs), this is why the
+law fails near the identity, where F(σ) = 0.
+
+**Consequences.**
+
+* *Phenomenon 1 explained.* Symmetric graphs form a thin locus of predictable size inside 𝓕, and
+  asymmetric graphs are the bulk. Nothing in the law refers to how a graph was constructed, so no
+  parent is needed; a symmetric parent is one of several ways of landing on the thin locus or near
+  it, and T6 says exactly when its descendants leave it.
+* *A threshold for asymmetry (heuristic).* The expected number of automorphisms of type σ of a random
+  member of 𝓕 is |σ^{S_n}|·F(σ)/N ≈ |σ^{S_n}|·N^{o(σ)/C(n,2) − 1}. Asymmetric members dominate when
+  log₂N exceeds max_σ log₂|σ^{S_n}|/(1 − o(σ)/C(n,2)) over the types that can occur. For
+  involutions this threshold is about 2·log₂|σ^{S_n}|. At (25,12,5,6) it is 77 to 86 bits against
+  log₂N = 86.1: the family sits on the threshold, and 2 of its 15 graphs are asymmetric. At
+  (36,15,6,6) the threshold is 135 bits for fixed-point-free involutions but 146 to 152 bits for
+  involutions with 2 or 4 fixed points, right at log₂N = 152.9; accordingly 21% of the graphs have a
+  non-trivial group, almost always of order 2, and 79% are asymmetric.
+  The spectral window (T11, section 7) also opens at 25: both conditions first hold at the same
+  order.
+
+## 3. Local coordinate: conserved irregularity
+
+Write N(x₁,…,x_t) for the number of common neighbours of the vertices x₁,…,x_t.
+
+**T13 (conservation laws). Proved.** For every strongly regular graph and all m, t ≥ 1,
+
+    Σ over t-tuples (x₁,…,x_t) of N(x₁,…,x_t)^m  =  Σ over m-tuples (w₁,…,w_m) of N(w₁,…,w_m)^t ,
+
+and both sides depend only on the parameters as soon as min(m,t) ≤ 2. In particular
+
+    Σ_{x,y,z} N(x,y,z)²  =  Σ_{w,w′} (A²)_{ww′}³  =  n(k³ + kλ³ + (n−k−1)μ³).
+
+*Proof.* N(x₁,…,x_t) = Σ_w Π_i A_{x_i w}. Raise to the m-th power, expand the m sums over w and
+exchange the order of summation. For m ≤ 2 the right-hand side involves only N(w) = k and
+N(w,w′) ∈ {k, λ, μ}, whose frequencies are fixed. ∎
+
+**T14 (the amount of irregularity is a function of one integer). Proved.** Classify ordered triples
+of distinct vertices by the number e ∈ {0,1,2,3} of edges among them, and let V(G) be the sum over
+the four classes of the squared deviations of N(x,y,z) from the class mean. Then
+
+    V(G) = C − Σ_e (α_e + β_e·K₄(G))² / n_e ,
+
+a concave quadratic in the number K₄(G) of 4-cliques, with constants depending only on the
+parameters (n_e is the number of triples in class e).
+
+*Proof.* By T13 the sum of N² over all ordered triples is fixed, and degenerate triples contribute
+fixed amounts. The class sums S_e = Σ N(x,y,z) count induced 4-vertex configurations, and in a
+strongly regular graph every such count is affine in K₄. Finally V = Σ_e Σ N² − Σ_e S_e²/n_e. ∎
+
+Checked exactly (residual below 10⁻¹⁰) on all graphs of (25,12,5,6), (26,10,3,4), (29,14,6,7),
+(36,14,4,6) and (40,12,2,4).
+
+Consequences.
+
+* **Symmetry is not regularity.** Graphs with the same K₄ count have exactly the same triple
+  irregularity, whatever their groups. In (36,14,4,6) all K₄-free graphs have V = 20,160, with groups
+  of order 4, 16, 24, 32, 48, 64 and 12,096. In (25,12,5,6) the asymmetric graphs (K₄ = 89) have
+  V = 5,156 and Paley(25), with 600 automorphisms, has V = 5,280, near the maximum of the quadratic.
+  A symmetric graph arranges a conserved amount of irregularity invariantly; an asymmetric one
+  arranges the same amount without invariance. This is why the size of the 4-vertex defect does not
+  correlate with |Aut| (LAWS.md section 9).
+* **Krein parameters measure the same irregularity in spectral form.** With x̂ = E_r e_x and
+  M₃ = Σ_x x̂⊗x̂⊗x̂, tr((E_r∘E_r)E_r) = Σ_{x,y} ⟨x̂,ŷ⟩³ gives q^r_rr = (n/m_r)·‖M₃‖². Each triple
+  count N(x,y,z) is an affine function of M₃(x̂,ŷ,ẑ) within a class. So q^r_rr = 0 forces V = 0,
+  hence the 4-vertex condition (Cameron, Goethals and Seidel), and the vertices then form a spherical
+  3-design. The design strength of the eigenspace configuration is the local coordinate's notion of
+  extra regularity.
+* **Phenomenon 2 explained: detection is entropy.** By T7 every vertex-rooted 4-vertex count is
+  affine in κ(x), the number of K₄ at x, and κ takes few values: at most 12 distinct values in
+  any catalogue graph (median 3 to 9 per family) against 25 to 64 vertices. By pigeonhole, vertex counts at level 4 cannot individualise the vertices of
+  *any* graph with more vertices than κ has values. Their failure in 2,537 asymmetric graphs says
+  nothing about asymmetry. Pair counts give each vertex the multiset of n − 1 values ε(x,·), a
+  statistic with enough room to fingerprint the arrangement. It does so in all 310,852 asymmetric
+  graphs examined. A low-entropy projection can collapse by arithmetic accident (no Pasch
+  configurations, no K₄) without the arrangement becoming invariant.
+
+## 4. Arithmetic coordinate: the rank law is the arithmetic of the eigenlattice
+
+**T15 (Smith group). Proved.** Let X = A − sI and Λ′ = Z^n ∩ 1^⊥. Then X maps Λ′ to itself,
+X² = (r − s)X on Λ′, and the torsion subgroup of Λ′/XΛ′ is annihilated by r − s. If r − s is
+squarefree,
+
+    torsion(Λ′/XΛ′)  ≅  ⊕_{p | r−s} (Z/p)^{e_p},     e_p = m_r − ρ_p,
+
+where ρ_p is the rank of X on Λ′ over GF(p). So for squarefree r − s the p-ranks for p | r − s are a
+complete invariant of the Smith group, and p^{e_p} is the p-part of the determinant of the lattice
+spanned by the vertex vectors of the r-eigenspace (scaled to be integral).
+
+*Proof.* X is symmetric and X1 = (k − s)1, so X preserves 1^⊥. From A² = (k−μ)I + (λ−μ)A + μJ and
+rs = μ − k one gets X² = (r − s)X + μJ, and J vanishes on 1^⊥. For y ∈ Λ′ put z = (r − s)y − Xy; then
+Xz = 0. If Xw ∈ ker X then (r − s)Xw = X²w = 0, so XΛ′ ∩ ker X = 0. Now let my ∈ XΛ′. Then
+mz = (r − s)my − X(my) lies in XΛ′ (because X(XΛ′) = (r − s)XΛ′) and in ker X, so mz = 0, z = 0 and
+(r − s)y = Xy ∈ XΛ′. If r − s is squarefree, a finite Z/(r−s)-module is a sum of elementary abelian
+p-groups. The number of invariant factors of X|Λ′ divisible by p is its rational rank minus its
+p-rank, and the rational rank is m_r because X = (r − s)E_r on 1^⊥. ∎
+
+The graph's p-rank, as used in LAWS.md, is ρ_p or ρ_p + 1 (the all-ones direction). The Smith normal
+forms confirm T15 on all 25 graphs of (25,12,5,6) and (26,10,3,4): apart from the factor from the
+all-ones direction, every nontrivial invariant factor is 5, and their number is the 5-rank
+deficiency. The determinant of the eigenlattice is 3·5^(1+d) on 25 vertices and 5^(1+d) on
+26 vertices, with d the deficiency and the 5-free part constant. With r − s = 6 the same holds at
+both primes. In (36,15,6,6) the only invariant factors above 1 are 2, 6 and one factor from the
+all-ones direction, and their numbers reproduce the 2-rank and 3-rank exactly. The graph with 51,840
+automorphisms (2-rank 7) has nine factors divisible by 2, one with 32 automorphisms (2-rank 10) has
+six, and an asymmetric graph of 2-rank 16 has none.
+
+So the rank law of LAWS.md (O5) is a statement about the discriminant group of the eigenlattice
+E_r ∩ Z^n, equivalently about how far the lattice spanned by the projected vertices is from being
+integral. Low p-rank means a large p-part of that lattice's determinant. After scaling by 1/√p a
+large part of the lattice becomes integral, so the graph lives in a finer arithmetic structure:
+root lattices and finite classical geometries for the most symmetric graphs. At the bottom this is
+Peeters' theorem (1995): minimal p-rank characterises the classical graphs. Max rank is the
+generic case, and that is where almost all asymmetric graphs sit.
+
+**T16 (symmetry forces rank loss). Proved.** Let H ≤ Aut(G) have order prime to p, where p | r − s.
+For each complex irreducible character χ of H let m_χ(E_θ) be its multiplicity in the eigenspace E_θ.
+Then
+
+    rank_p(A − rI)  ≤  1 + Σ_χ χ(1) · min( m_χ(E_r), m_χ(E_s) ).
+
+The multiplicities are computable from fixed points alone: for h ∈ H with f fixed points and
+a = #{x : h(x) ~ x}, tr(h|E_r) = (a − k − s(f − 1))/(r − s) and tr(h|E_s) = f − 1 − tr(h|E_r).
+
+*Proof.* A − rI ≡ A − sI (mod p) kills the reductions L_r, L_s of the lattices E_r ∩ Z^n and
+E_s ∩ Z^n, which have dimensions m_r and m_s. Hence rank_p(A − rI) ≤ n − dim(L_r + L_s) =
+1 + dim(L_r ∩ L_s). Since p ∤ |H|, L_r ⊗ F̄_p and L_s ⊗ F̄_p are semisimple F̄_pH-modules whose
+Brauer characters are the ordinary characters of E_r and E_s, so the χ-isotypic parts have
+dimensions χ(1)m_χ. An intersection of two modules lies isotypic part by isotypic part in both. ∎
+
+Tested against the actual rank of every symmetric graph in the families with integral eigenvalues,
+using all cyclic p′-subgroups and, where the group is small enough to list, the full group and its
+vertex stabilisers (`scripts/rankchar.py`, `results/theory/rankchar_*.csv`):
+
+* the bound is never violated;
+* it is exact for the four rank-11 graphs of (25,12,5,6), whose loss of one is forced by an
+  automorphism of order 3; for graph 2 of (26,10,3,4); and for half of the graphs below maximal rank
+  in (50,21,8,9), where it forces 62 to 80% of their deficiency;
+* it is silent for most graphs when p = 2 or 3: their groups are 2-groups or 3-groups (T16 needs
+  p ∤ |H|), or the multiplicities happen to be ordered. Most rank loss at p = 2 is therefore arithmetic
+  in the sense of T15, not representation-theoretic. A modular version of T16 for p | |H| is open.
+
+The mechanism is the same as in the decomposition theory of self-dual codes with an automorphism
+(Huffman, Yorgov). A symmetry splits each eigenspace into isotypic pieces, and pieces of different
+type cannot coincide modulo p. Maximal rank needs the two eigenspaces to coincide mod p as much as
+their dimensions allow, which a group with unevenly distributed characters forbids.
+
+**T17 (a local–global coupling). Observed on all 25 graphs; mechanism identified.** For
+(25,12,5,6) and (26,10,3,4), A² ≡ A (mod 2), so GF(2)^n = ker A ⊕ W with W = im A of dimension 12,
+and the edge-count form q(x) = Σ_{i<j} A_ij x_i x_j restricts to a nondegenerate quadratic form on W.
+Its Arf invariant satisfies
+
+    Arf(q|W) ≡ d + c (mod 2),     d = 5-rank deficiency,  c = 0 for n = 25,  c = 1 for n = 26.
+
+On 25 vertices: deficiency 0, 1, 3 give Arf 0, 1, 1. On 26: deficiency 0, 1, 3 give 1, 0, 0. The
+mechanism is the determinant. By T15 the eigenlattice has determinant c′·5^(1+d) with c′ fixed. Since
+5 ≡ 5 (mod 8) is not a square in Z₂, the 2-adic square class of the determinant flips with the
+parity of d, and for an even 2-adic form that class is the Arf invariant. So two invariants at
+different primes are locked together by one global integer, as in the product formula for
+quadratic forms. Making the identification of q|W with the 2-adic part of the lattice explicit
+would turn T17 into a theorem.
+
+The Arf invariant is constant on each parent two-graph (0 on T26.1 and T26.2, 1 on T26.3 and T26.4)
+and is preserved by all 82 sixteen-pair trades on 25 vertices. On 26 vertices it is again constant
+on parent two-graphs, with the values exchanged, and every sixteen-pair trade there preserves it.
+This explains why the trade graph on 25 vertices falls into components. It does not explain the bipartition inside a component, which
+complementation reverses. That second Z/2 is invisible to every subgraph count on at most five
+vertices: the edge histograms of all 5-sets are identical for the two sides and palindromic. It
+remains unexplained.
+
+## 5. Metric coordinate: trades and rigidity
+
+The proved part is in LAWS.md: a near-symmetry is a trade that returns a graph to a copy of itself
+(T2). Trades exchange the two eigenvalue types and have size (r − s)²Σ sin²θ_i. Rank-2 trades are
+set swaps of quantised size (r − s)² − (2α − λ + μ)² (T3), and in 8 of 11 catalogue parameter sets,
+and in (57,24,11,9) and (64,21,8,6), none is smaller than a vertex swap (T3′).
+
+What remains is to explain why returning trades of higher rank are rare. Genericity gives a
+quantitative answer (heuristic). If the target of a small trade from G is a random member of 𝓕,
+weighted by labelled mass n!/|Aut H|, the expected number of small trades that return to G's own
+class is about (number of small trades from G) × (mass fraction of G's class). Using the complete
+trade spectra:
+
+| family | classes | class pairs joined by a trade below the vertex swap | returning, expected | returning, observed |
+|---|---|---|---|---|
+| (25,12,5,6) | 15 | 14 | 1.5 | 0 |
+| (26,10,3,4) | 10 | 7 | 1.2 | 1 (the asymmetric graph) |
+| (29,14,6,7) | 41 | 5 | 0.1 | 2 (graphs 28 and 29, both with an automorphism of order 3) |
+
+* On 26 vertices the hidden near-symmetry of the asymmetric graph is the coincidence one should
+  expect in a family of only 10 classes.
+* On 29 vertices the two returning trades are far more than chance allows, and both have a reason.
+  They occur in graphs with an automorphism of order 3, and each trade is invariant under it.
+  Symmetry produces near-symmetries; genericity does not.
+* On 25 vertices none is observed against 1.5 expected. Returns are forbidden by the bipartition of
+  section 4.
+* In a family with thousands of classes the expected number is far below 1. That is the regime of
+  the census: every asymmetric graph checked so far is swap-tight. This covers all of
+  (35,18,9,9) (2,240), about 16,300 of (36,15,6,6), the asymmetric (64,18,2,6) graph, 400 random
+  anti-Pasch Steiner triple graphs of order 19 and one Latin square graph of order 8. A(G) equals
+  the vertex-swap cost D in all of them.
+
+So rigidity is generic too: an asymmetric graph is as far from symmetric as its parameters allow
+because nothing brings a copy of itself close.
+
+## 6. What forces symmetry
+
+Each obstruction found is a failure of genericity in one coordinate:
+
+| coordinate | obstruction | status |
+|---|---|---|
+| spectral | s = −2 or r = 1: Seidel's classification, all graphs known and symmetric (T11 below) | proved |
+| moduli | the family is too small: log₂N below the threshold of section 2 (all parameter sets below 25 vertices, (28,12,6,4)) | observed |
+| local | extra conserved quantities: λ ≤ 1 fixes every ε; q^r_rr = 0 makes the eigenspace configuration a 3-design and fixes all triple counts; the 4-vertex condition | proved: these imply δ = 0. Symmetry is proved for least eigenvalue −3 up to finitely many parameter sets (LAWS.md section 8) and observed in the catalogue |
+| arithmetic | minimal p-rank: the graph is a configuration in a small finite geometry or lattice (Peeters 1995); a large p′-group forces rank loss (T16) | proved in the cited cases |
+| inheritance | a parent two-graph whose group has no regular orbit on points (T6) | proved |
+
+The list explains the earlier observation that "certain structural properties prevent asymmetry".
+Each property is extra regularity or smallness in one coordinate, and each removes the room in which
+generic arrangements live.
+
+## 7. What an asymmetric strongly regular graph has, and what it lacks
+
+**T11 (spectral window). Proved.** An asymmetric strongly regular graph has r ≥ 2 and s ≤ −3, hence
+
+    n ≥ (√(−rs) + √((r+1)(−s−1)))² + 1 ≥ 25.
+
+(LAWS.md section 10.) Asymmetric graphs exist at the first two parameter sets the window allows,
+(25,12,5,6) and (26,10,3,4). These are also the first parameter sets that clear the moduli
+threshold of section 2.
+
+**It has:**
+
+* eigenvalues in the window (proved);
+* pair counts that vary, δ ≠ 0. This is proved for least eigenvalue −3 and its complements, up to
+  finitely many parameter sets, and observed in all 310,852 asymmetric graphs examined. In the
+  language of section 3, the conserved irregularity cannot be concentrated in the class means;
+* a non-invariant arrangement of that irregularity: the refinement of pair counts separates every
+  vertex, at the first level where the data can do so (observed, all 310,852);
+* outside small families, the generic arithmetic of its eigenlattices: no asymmetric graph occurs at
+  the lowest p-ranks of its family (observed in every family; the largest gap is 4 below the
+  maximum).
+
+**It lacks a quotient.** A symmetric graph with an automorphism σ is a cover of its orbit matrix: an
+equitable partition into σ-orbits whose quotient matrix has spectrum inside {k, r, s}. The
+character constraints of T16 and the congruences of section 2 apply to it. An asymmetric graph is
+not a cover of anything. This is the honest positive answer to "what is asymmetry". It is the
+absence of every quotient structure, the combinatorial analogue of a curve that is not a Galois
+cover of another curve, or a lattice whose only automorphisms are ±1. As in those settings, the
+absence is the generic state, and its measurable shadows are the coordinates above.
+
+**Necessary conditions, independent of construction, parameters and history:**
+
+1. the spectral window, T11 (proved);
+2. a family large enough to hold generic members (heuristic threshold, section 2);
+3. non-vanishing pair irregularity (proved for least eigenvalue −3; observed generally);
+4. no parent with too much symmetry, if the graph is a descendant or section of a two-graph (T6,
+   proved).
+
+Nothing else found is necessary. A symmetric parent is not needed, varying vertex counts are not
+needed, and maximal p-rank is not needed: asymmetric graphs occur up to 4 below the maximum.
+
+## 8. The same mechanisms elsewhere, and what transfers
+
+In several fields an object with rigid internal structure is still, generically, without symmetry.
+Each field has a way of measuring this and a way of controlling it. The table records what was
+transferred here and what remains analogy.
+
+| field | rigid objects, generically asymmetric | how asymmetry is quantified or controlled | transferred here |
+|---|---|---|---|
+| algebraic curves | curves of genus g ≥ 3 have trivial automorphism group generically; every genus-2 curve has the hyperelliptic involution | Riemann–Hurwitz: curves with an automorphism of prime order, quotient genus h and b branch points form a locus of dimension 3h − 3 + b, about 1/q of 3g − 3 | the dimension law of section 2 is the same count, with orbits on pairs in place of the quotient curve; small families play the role of genus 2 |
+| lattices | almost all unimodular lattices of large rank have automorphism group {±1} (Bannai) | Smith–Minkowski–Siegel mass Σ 1/\|Aut L\| over a genus | Burnside's Σ 1/\|Aut G\| is the mass of a parameter family; T15 makes the rank law a statement about the genus (discriminant) of the eigenlattice; T17 is a product-formula coupling between primes |
+| self-dual codes | most self-dual codes of large length have trivial permutation group (mass formulas) | Huffman–Yorgov decomposition: an automorphism of prime order splits a code into fixed and isotypic parts with self-duality conditions on each | T16 is the same decomposition applied to the two eigenspace codes |
+| designs and Latin squares | almost all Steiner triple systems are asymmetric (Babai 1980); almost all Latin squares have trivial autotopism group | counting arguments; trades between designs with the same parameters | trades (T2, T3) are the strongly regular analogue of design trades; the anti-Pasch systems are trade-free in the smallest size |
+| spherical codes and designs | tight spherical designs are unique and highly symmetric (Delsarte, Goethals, Seidel; Bannai, Damerell) | design strength: vanishing moments | q^r_rr = (n/m_r)‖M₃‖² (section 3): Krein tightness is design strength 3, an extra conservation law that forces regularity |
+| dynamics | a C¹-generic diffeomorphism has trivial centraliser (Bonatti, Crovisier, Wilkinson 2009) | Baire genericity; symmetry is a closed condition of positive codimension | analogy only: genericity as the source of rigidity |
+| random integer matrices | cokernels of random matrices follow Cohen–Lenstra-type laws weighted by 1/\|Aut\| of the group (Wood 2017 for sandpile groups) | probability of a given group | analogy: T15 shows the Smith group of A − sI is the arithmetic invariant behind the p-ranks; its distribution over a parameter family is untested |
+
+What does not transfer: those fields work with continuous moduli or with probability on infinite
+families, and a single parameter family of strongly regular graphs is finite. The dimension law is
+therefore an observation, not a theorem, and the threshold of section 2 is a heuristic. What does
+transfer exactly is the algebra: isotypic decomposition (T16), the arithmetic of the discriminant
+(T15, T17) and conservation laws for moments (T13, T14).
+
+
+## 9. Open problems, stated precisely
+
+1. **Prove a one-sided dimension law.** Show log₂F(σ) ≤ (o(σ)/C(n,2) + ε)·log₂N for prime-order σ
+   with few fixed points, for some class of parameter sets; or find the structure (orbit matrices)
+   that makes the law hold.
+2. **Modular T16.** Bound the p-rank when p divides the order of the symmetry, above all for
+   involutions at p = 2, where most of the observed rank loss lies.
+3. **Make T17 a theorem.** Identify the Arf invariant of q on im A with the 2-adic invariant of the
+   eigenlattice, then derive the coupling from the oddity formula for all parameter sets with A²
+   idempotent mod 2. Find the second Z/2 that makes the trade graph on 25 vertices bipartite. It is
+   invisible to all subgraph counts on at most five vertices.
+4. **An asymmetric graph with δ = 0?** A strongly regular graph satisfying the 4-vertex condition
+   with trivial group would break the pair-rooted law in general. The smallest known group among
+   such graphs is 4. The candidates of T12 (λ ≤ 1, Krein-tight) are the Moore graph of valency 57 and
+   the (99,14,1,2) graph.
+5. **Predict the asymmetric fraction.** Turn the threshold of section 2 into a formula for the
+   proportion of asymmetric graphs in terms of log₂N and the conjugacy class sizes, and test it on
+   (37,18,8,9) once that family is complete.
+
+## 10. Reproduce
+
+    python3 scripts/fixedlocus.py 36-15-6-6        # dimension law: F(sigma) for every prime type
+    python3 scripts/rankchar.py 25-12-5-6          # T16 bound against the actual p-rank
+    python3 scripts/arf.py 25-12-5-6               # T17: Arf invariant of q on im A (mod 2)
+    python3 -c "import sys; sys.path.insert(0,'scripts'); import snf; print(snf.smith([[2,1],[1,2]]))"
+                                                   # Smith normal form helper used for T15
+    python3 scripts/levels_tables.py               # data behind T14 and section 3
+
+Helpers: `scripts/autgroup.py` (generators and elements of Aut(G) via dreadnaut),
+`scripts/chartable.py` (character tables of small permutation groups, Burnside–Dixon).
+Results: `results/theory/fixedlocus_*.csv`, `results/theory/rankchar_*.csv`.
