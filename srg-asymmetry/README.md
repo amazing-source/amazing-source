@@ -109,12 +109,38 @@ random 9-vertex graphs (32 parameter settings); with T = 0 the search reproduces
 srg(25,12,5,6); after 3 random edge flips in each symmetric one it still finds every surviving
 automorphism as a near-symmetry.
 
-**Status.** I did not find this result in the literature. A 2016 survey (Satake, Sawa, Jimbo,
-RIMS Kôkyûroku 1986, pp. 130–137) says no graph attaining the bound is known and names Paulus's
-asymmetric conference graphs as the open candidates. It is a computer result from one program,
-so it should be replicated independently before being relied on.
+**Status.** It is a computer result from one program, so it should be replicated independently
+before being relied on.
 
 The 18 asymmetric srg(29,14,6,7) are being checked with `scripts/run_er29.sh` (bound 14).
+The first 8 (four complementary pairs) all give A(G) = 14.
+
+## Literature check (29 November 2026)
+
+I found no proof and no disproof of the Erdős–Rényi guess for A(G) itself. Searched: the works
+citing the 1963 paper in OpenAlex (485), OpenCitations (261), Semantic Scholar (59) and zbMATH
+(174); arXiv abstracts; MathOverflow and Math StackExchange; the Erdős Problems database
+(the problem is not listed there); Wikipedia. Not searchable from here: Google Scholar,
+MathSciNet, paywalled full texts, unpublished theses.
+
+What exists and is close:
+
+* **Spencer 1976**, Maximal asymmetry of graphs. Works with B(G) = min over π ≠ id of |E Δ πE|
+  (called mism above) and v(G) = min over pairs of the number of distinguishing vertices.
+  Proves 2v(n) − O(1) ≤ B(n) ≤ 2v(n), with constant 400, for large n. Asymptotic, not exact.
+  His Case II is the small-support counting used in the lemma above. Only the first two pages
+  were readable here.
+* **Satake, Sawa, Jimbo 2016**: no graph attaining the bound is known; Paulus's asymmetric
+  conference graphs leave the possibility open.
+* **Jajcayová and Pastorek 2025** (talk abstracts; manuscript "Maximal asymmetric depth of
+  graphs" listed as under review, not public). A vertex analogue: asymmetric depth
+  d(G) = n − (largest rank of a nontrivial partial automorphism). Same bound ⌊(n−1)/2⌋, equality
+  again forces a conference graph, and they report an asymmetric conference graph on 37 vertices
+  attaining it, with 37 the smallest such order. That is a different measure: for the edge
+  measure A(G) the bound is already attained at 25 vertices. The two are consistent, since a
+  large partial automorphism does not give a cheap symmetrization.
+* **MathOverflow 488771** (March 2025) asks for lists of asymmetric conference graphs; the
+  answer points to Spence's catalogue.
 
 ## Reproduce
 
@@ -140,3 +166,10 @@ the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;
 * G. A. Jones, Paley and the Paley graphs, arXiv:1702.00285: <https://arxiv.org/abs/1702.00285>
 * L. Babai, On the automorphism groups of strongly regular graphs I (ITCS 2014) and II (J. Algebra 421 (2015)): <https://real.mtak.hu/33570/>
 * A. E. Brouwer, Paulus–Rozenfeld graphs: <https://aeb.win.tue.nl/graphs/Paulus.html>
+* J. Spencer, Maximal asymmetry of graphs, Acta Math. Acad. Sci. Hungar. 27 (1976) 47–53: <https://link.springer.com/article/10.1007/bf01896755>
+* T. Jajcayová, Asymmetric depth of graphs (abstract, 10th Cracow Conference on Graph Theory): <https://www.10ccgt.agh.edu.pl/wp-content/uploads/abstract/Jajcayova.pdf>
+* J. Pastorek, Maximal Asymmetric Depth and Conference Graphs (seminar abstract, 23 Oct 2025): <https://janpastorek.com/output>
+* V. Cingel, T. Jajcayová, J. Pastorek, Partial automorphisms and level of symmetry of asymmetric graphs, ITAT 2024: <https://ceur-ws.org/Vol-3792/paper20.pdf>
+* J. Pastorek, Extremal asymmetric depth of planar graphs, arXiv:2609.02585: <https://arxiv.org/abs/2609.02585>
+* MathOverflow question 488771: <https://mathoverflow.net/questions/488771/asymmetric-strongly-regular-graphs-with-parameters-n-1-2-n-5-4-n-1-4>
+* Erdős Problems database: <https://www.erdosproblems.com/>
