@@ -18,7 +18,7 @@ word.
 | Theorem B: at n = 2^d large, one switching gives A(G) ≥ n/2 − 2 and b(T) = 3n/4 − 3 | **ACCEPTED** (proof rederived); qualifications: graph bound is one below the maximum; tournament part exact |
 | deterministic n^{O(log n)} construction (conditional expectations) | **ACCEPTED** as a quasi-polynomial algorithm; whether it counts as "explicit" is a matter of convention |
 | Theorem C: generic swap-tightness in projectively separated switching classes | **ACCEPTED**; it is a statement about generic members of a switching class, not about individual strongly regular graphs (see section 4) |
-| Satake 2025 Problem 2 answered | see section 5 |
+| Satake 2025 Problem 2 answered | **ACCEPTED WITH QUALIFICATION**: both parts along n = 2^d (d ≥ 20), quasi-polynomial deterministic, in reversal units (which Satake's numbers use); Spencer 1976 must be cited for the graph half |
 
 ## 1. Finite refutation (section A of the brief)
 
@@ -183,7 +183,55 @@ convention is meant.
 is weaker than a polynomial or strongly explicit construction for every n. Whether it answers
 "explicit construction" is for the poser to say.
 
-*Pending: the printed text of Satake's problem and a literature search for priority are being checked against primary sources; this paragraph will be replaced with the result.*
+**The printed problem.** Problem 13B-4, printed p. 11 of the pamphlet for the December 2025 Shanghai
+meeting, checked against the page. It reads: "Problem 2. Provide explicit constructions for an
+n-vertex graph G and an n-vertex tournament T such that A(G) = n/2 − O(1), B(T) = 3n/4 − O(1)."
+
+The pamphlet defines B(T) through inverse-closed subsets of V × V, which literally counts two per
+reversal. The stated bound is B(n) ≤ (3n − 2)/4 + o(1). Satake's thesis (Kobe 2020, Chapter 3, based on
+the 2017 Graphs and Combinatorics paper) uses the same definition, and every number in it counts one
+per reversal:
+* its Example 3.1.4 gives the value 1 for a 3-vertex tournament;
+* its Theorem 3.1.6 gives A(T) ≤ (3n − 2)/4 − o(1);
+* a brute force for n ≤ 6 gives maxima of 1, 1, 1, 2 reversals, and the doubled count 4 at n = 6
+  would exceed the stated bound 3.75.
+
+So the intended unit is the reversal, and Theorem B answers the problem as posed, with the
+truncation workaround unnecessary. The pamphlet does not define "explicit". Elsewhere in it the
+word is contrasted with "randomized construction", and a derandomised quasi-polynomial algorithm
+meets that contrast in a weak sense. It does not give a polynomial-time or strongly explicit family,
+or every order n.
+
+**Verdict on Problem 2.** ACCEPTED WITH QUALIFICATION. Both parts are achieved along n = 2^d with
+d ≥ 20, with b(T) = 3n/4 − 3 and A(G) ≥ n/2 − 2, by a deterministic n^{O(log n)} algorithm, in reversal
+units. The qualifications are the infinite subsequence of orders and the meaning of "explicit".
+
+**Priority (search of the web, the arXiv API, OpenAlex citations since 2022, Semantic Scholar).**
+* **Spencer 1976 must be cited.** Spencer, "Maximal asymmetry of graphs", Acta Math. Hungar. 27
+  (1976) 47–53, proves 2v(n) − O(1) ≤ B(n) ≤ 2v(n), and 2v(n) − 400 ≤ B(n) when v(n) ≥ 0.49n. His
+  Theorem 2 uses a random perturbation of a Paley-type graph by 100 random perfect matchings, and he
+  notes A(G) ≥ B(G)/2. Combined, this gives graphs with A ≥ (n − 1)/2 − O(1) (about 200 below the
+  maximum) for large prime powers n ≡ 1 (mod 4). That is a non-explicit answer to the graph half of
+  Problem 2 for infinitely many n, which neither the pamphlet nor the package mentions.
+  Theorem A is stronger in two ways: it gives exact attainment, n/2 − 1, and it is derandomised.
+* **The stronger conjecture fell earlier.** Erdős and Rényi (p. 302) also guessed that all
+  "Δ graphs", those in which every pair is distinguished by exactly (n−1)/2 vertices, are symmetric.
+  Paulus's asymmetric conference graphs of 1973 already refute that. The p. 297 guess, that A(G)
+  never attains the bound, is the one refuted by the 25- and 26-vertex computations. No earlier
+  attainment of the bound for any n was found.
+* **Random diagonal sign switching** as a route to extremal asymmetry was not found anywhere. Nor was
+  the elementary remark that every graph in a conference switching class has all pair distances
+  n/2 − 1. The nearest items are Spencer's matchings and Babai–Cameron on automorphism groups of
+  switching classes of tournaments (Electron. J. Combin. 7 (2000) R38).
+* **Related but different measures.**
+  - Goldreich and Wigderson's robust self-ordering (CCC 2021; TheoretiCS 2022) measures mismatches
+    per moved vertex. Their explicit graphs give A = Ω(n) with an unspecified constant, not
+    n/2 − O(1).
+  - Kim, Sudakov and Vu (RSA 2002) give first-order defect results for random graphs.
+
+  Neither settles Problem 1.
+
+This is a search result, not a proof of priority.
 
 ## 6. What was run
 

@@ -565,6 +565,23 @@ table of marks). Asymmetry is unavoidable exactly when this sum vanishes. In a s
 E_ρ ∩ Fix(H). For a whole parameter family, the dimension law of Part I is an empirical estimate of
 the |X^H| for cyclic H.
 
+**The principle across the catalogue.** For every regular two-graph with strongly regular members in
+the catalogue, R was computed from the members' group orders, |R| = Σ |Γ|/|Aut G| over the members of
+one role:
+
+| points | role | two-graphs | \|R\| < \|Γ\| (symmetry forced) | \|R\| ≥ \|Γ\| | of these, with an asymmetric member | Γ = 1 (all members asymmetric) |
+|---|---|---|---|---|---|---|
+| 30 | descendants (29,14,6,7) | 6 | 1 | 5 | 3 | 0 |
+| 36 | descendants (35,18,9,9) | 227 | 35 | 192 | 114 | 46 |
+| 36 | sections (36,15,6,6) | 227 | 5 | 222 | 205 | 46 |
+| 38 | descendants (37,18,8,9) | 191 | 2 | 189 | 189 | 173 |
+| 50 | sections (50,21,8,9) | 18 | 16 | 2 | 2 | 2 |
+
+There are no violations, as there cannot be. The necessary condition |R| ≥ |Γ| is close to sufficient
+for sections (207 of 224 two-graphs) and for 38-point descendants (all 189). It is weaker for
+36-point descendants (114 of 192), where groups of order up to 36 often have no regular orbit on the
+36 points.
+
 ## What the combination makes accessible
 
 1. **A setting where the principle is a theorem.** Two of the coordinates of Part I become rigorous
