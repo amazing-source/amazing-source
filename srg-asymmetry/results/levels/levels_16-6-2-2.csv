@@ -1,0 +1,3 @@
+idx,n,kap_vals,kap_min,kap_max,a_vals,b_vals,cl_kappa,cl_kappa_ref,cl_edge,cl_non,cl_full,rounds
+1,16,1,2,2,1,1,1,1,1,1,1,1
+2,16,1,0,0,1,2,1,1,1,1,1,1

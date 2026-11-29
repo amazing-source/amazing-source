@@ -5,14 +5,17 @@ A small computational lab around one question:
 > A strongly regular graph (SRG) with a big automorphism group comes with obvious structure
 > (orbits, cosets, a geometry). What structure is left when the automorphism group is trivial?
 
-Everything here is computed from Ted Spence's catalogues of strongly regular graphs
-(<https://www.maths.gla.ac.uk/~es/srgraphs.php>) with nauty/Traces and a short C program.
-Tables are in [`results/summary.md`](results/summary.md).
+Most of it is computed from Ted Spence's catalogues of strongly regular graphs
+(<https://www.maths.gla.ac.uk/~es/srgraphs.php>) with nauty/Traces and short C programs. Later
+parts add all Latin squares of order 7 and 8 (B. D. McKay's lists) and Steiner triple systems of
+order 19 generated here. Tables are in [`results/summary.md`](results/summary.md).
 
 **[LAWS.md](LAWS.md) is the main text now.** It asks what makes asymmetry possible, what governs
 it and what prevents it, without assuming a symmetric parent or a parameter-determined size, and
 answers with proved statements about *trades* (rewirings that keep a graph strongly regular),
-laws observed on all 43,718 graphs, and the exceptions.
+laws observed on all 43,718 graphs, and the exceptions. Part II of that file takes a reported
+counterexample to the "four-vertex law", shows which statement it refutes and which one survives
+as a theorem, and states the conditions that every asymmetric strongly regular graph must meet.
 
 ## What came out
 
@@ -70,6 +73,38 @@ Computed here, by exhaustive search:
 | asymmetric srg(29,14,6,7), all 18 graphs | 29 | **14** | 14 |
 
 So both bounds are attained. See the next section for how this was checked and how far to trust it.
+
+**5. Asymmetry is visible at pairs of vertices, not at single vertices.**
+In a strongly regular graph every count of 4-vertex subgraphs through a *vertex* follows from the
+number of K4s on that vertex, and every such count through a *pair* follows from the number of
+edges among the pair's common neighbours (LAWS.md, T7). The vertex number can be the same
+everywhere in an asymmetric graph. The pair number never is, in anything examined:
+
+| source | asymmetric graphs | identical rooted 4-vertex counts at all vertices | all vertices separated by pair counts |
+|---|---|---|---|
+| Spence catalogue, 25 to 64 vertices | 34,661 | 1 | 34,661 |
+| Latin squares of order 7 | 44 | 0 | 44 |
+| Latin squares of order 8, all 283,657 main classes | 270,611 | 0 | 270,611 |
+| random Steiner triple systems of order 19 | 3,000 | 0 | 3,000 |
+| anti-Pasch Steiner triple systems of order 19 | 2,536 | 2,536 | 2,536 |
+| total | 310,852 | 2,537 | 310,852 |
+
+The one catalogue graph in the third column is the asymmetric graph on 26 vertices: it contains no
+K4. The anti-Pasch systems are the counterexample that prompted this part: in the block graph of a
+Steiner triple system the K4s not forced by the parameters are exactly the Pasch configurations,
+so without them every vertex lies in the same number of K4s (232 at order 19). For two disjoint
+blocks, though, the number of edges among their common neighbours has mean 19½, so it cannot be
+constant. In general the pair counts of a Steiner triple block graph are constant only for
+PG(m,2) and AG(2,3) (Higman 1971; Kaski, Khatirinejad and Östergård 2012), and those of a Latin
+square graph of order at least 6 only for the group tables of Z₂^m (LAWS.md, T10). By Neumaier's
+theorem that covers all strongly regular graphs with least eigenvalue −3 apart from finitely many
+parameter sets.
+
+Two further facts from the same computations. Pair counts on 5 vertices recover the full orbit
+partition of every one of 333,111 graphs, symmetric ones included. And every asymmetric strongly
+regular graph has eigenvalues r ≥ 2 and s ≤ −3, which forces
+n ≥ (√(−rs) + √((r+1)(−s−1)))² + 1 ≥ 25; asymmetric graphs exist at the first two orders this
+allows, 25 and 26.
 
 ## The asymmetry computation
 
@@ -181,7 +216,8 @@ Both use the anchor method of `anchor3.c` plus a lower bound from class degree v
 checked against `anchor3` and `nearsym` on graphs with and without symmetry. One row per graph is
 written to `results/census_FAMILY.csv`; hidden near-symmetries go to `results/census_near_FAMILY.txt`.
 
-State on 29 November 2026 ((36,15,6,6) and (37,18,8,9) are still running):
+State on 29 November 2026, late evening ((36,15,6,6) is still running, (37,18,8,9) and (64,18,2,6)
+follow; the last two rows are outside Spence's catalogue, see LAWS.md section 9):
 
 | family | asymmetric graphs | checked | swap-tight | with hidden near-symmetries | swap cost D | A(G) | Erdős–Rényi bound | attains it |
 |---|---|---|---|---|---|---|---|---|
@@ -190,14 +226,18 @@ State on 29 November 2026 ((36,15,6,6) and (37,18,8,9) are still running):
 | (29,14,6,7) | 18 | 18 | 18 | 0 | 14 | 14 | 14 | yes |
 | (35,18,9,9) | 2,240 | 2,240 | 2,240 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
 | (36,14,4,6) | 28 | 28 | 28 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
-| (36,15,6,6) | 25,634 | 2,682 | 2,682 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
+| (36,15,6,6) | 25,634 | 11,302 | 11,302 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
 | (37,18,8,9) | 6,726 | 0 | | | 18 | | 18 | |
 | (40,12,2,4) | 1 | 1 | 1 | 0 | 16 | 16 | 19 | no, parameters cap it at 16 |
 | (45,12,3,3) | 8 | 8 | 8 | 0 | 16 | 16 | 22 | no, parameters cap it at 16 |
 | (50,21,8,9) | 2 | 2 | 2 | 0 | 24 | 24 | 24 | yes |
 | (64,18,2,6) | 1 | 0 | | | 24 | | 31 | |
+| (57,24,11,9), anti-Pasch Steiner triple systems | 2,536 | 52 | 52 | 0 | 24 | 24 | 28 | no, parameters cap it at 24 |
+| (64,21,8,6), Latin squares of order 8 | 270,611 | 1 | 1 | 0 | 24 | 24 | 31 | no, parameters cap it at 24 |
 
-Checked 4,982 of 34,661 asymmetric graphs; 4,981 are swap-tight.
+Checked 13,602 of 34,661 asymmetric catalogue graphs; 13,601 are swap-tight. Outside the catalogue
+52 anti-Pasch block graphs (a random sample of 400 is running) and one Latin square graph of order 8
+were checked; all are swap-tight.
 
 So far the only asymmetric graph with a hidden near-symmetry is the one on 26 vertices, and even
 there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bound for even n
@@ -221,12 +261,32 @@ there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bou
     scripts/nearsym 22 23 3 < graphs/srg25_asymmetric_A.txt   # T, MAXFIX, split depth
     scripts/anchor3 22 < graphs/srg25_asymmetric_A.txt | sort -u   # independent check
 
+    # Part II of LAWS.md: 4-vertex counts at vertices and at pairs
+    for p in levels rooted pairlevel defect; do gcc -O2 -march=native -o scripts/$p scripts/$p.c; done
+    gcc -O2 -march=native -o scripts/sts_anneal scripts/sts_anneal.c -lm
+    scripts/levels < g6/26-10-3-4.g6                    # graph 10: one K4 count, 26 classes from pairs
+    scripts/levels < g6/ls8.g6 > levels_ls8.csv         # all Latin squares of order 8 (10 min)
+    scripts/sts_anneal 19 2000 1 0 > raw.txt            # 2000 anti-Pasch Steiner triple systems (2 min)
+    python3 scripts/sts_canon.py raw.txt                # classes.g6: block graphs up to isomorphism
+    scripts/levels < classes.g6                         # kap_vals = 1 (232 everywhere), cl_full = 57
+    scripts/rooted 5 < classes.g6                       # vertex-rooted 5-vertex counts
+    scripts/pairlevel 5 < g6/36-14-4-6.g6               # pair-rooted 5-vertex counts with refinement
+    python3 scripts/fourvc_walk.py 4000 both            # 4-vertex-condition graphs on 63 vertices
+    python3 scripts/levels_tables.py                    # the tables of LAWS.md section 9
+
 Files: `graphs/` holds the three graphs as 0/1 adjacency matrices; `results/aut_group_sizes.txt`
 the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;
 `results/srg26_near_symmetries_T24.txt` the 377 permutations; `results/laws_*.csv` the group-free
 invariants of every graph (ranks over GF(p), 4-vertex counts, even 4-sets); `results/pairswaps_*.csv`
 the set swaps; `results/trades_*.csv` the complete trade spectra of the families on 25, 26 and 29
 vertices; `results/census_sym_*.csv` the same search run on symmetric graphs.
+For Part II: `results/levels/` (K4 counts, pair counts and refinements for every catalogue graph),
+`results/rooted/` (vertex-rooted counts on 5 and 6 vertices), `results/defect/` (size of the
+4-vertex defect, 2-ranks), `results/latin/` (the same for Latin squares of order 7 and 8, with
+group orders), `results/sts19/` (the 2,582 anti-Pasch and 3,000 random Steiner triple systems of
+order 19 with their invariants; the systems themselves as lists of triples),
+`results/level5_unresolved.csv` (the symmetric graphs that need 5-vertex pair counts) and
+`results/fourvc63.csv` (22 graphs on 63 vertices with constant pair counts).
 
 ## Sources
 
@@ -243,3 +303,11 @@ vertices; `results/census_sym_*.csv` the same search run on symmetric graphs.
 * J. Pastorek, Extremal asymmetric depth of planar graphs, arXiv:2609.02585: <https://arxiv.org/abs/2609.02585>
 * MathOverflow question 488771: <https://mathoverflow.net/questions/488771/asymmetric-strongly-regular-graphs-with-parameters-n-1-2-n-5-4-n-1-4>
 * Erdős Problems database: <https://www.erdosproblems.com/>
+* A. E. Brouwer, F. Ihringer, W. M. Kantor, Strongly regular graphs satisfying the 4-vertex condition, arXiv:2107.00076: <https://arxiv.org/abs/2107.00076>
+* P. Kaski, M. Khatirinejad, P. R. J. Östergård, Steiner triple systems satisfying the 4-vertex condition, Des. Codes Cryptogr. 62 (2012) 323–330: <https://link.springer.com/article/10.1007/s10623-011-9520-2>
+* C. J. Colbourn et al., Properties of the Steiner triple systems of order 19, Electron. J. Combin. 17 (2010) R98: <https://doi.org/10.37236/370>
+* P. Kaski, P. R. J. Östergård, The Steiner triple systems of order 19, Math. Comp. 73 (2004) 2075–2092: <https://www.ams.org/journals/mcom/2004-73-248/S0025-5718-04-01626-6>
+* B. D. McKay, Latin squares (main class representatives of order 7 and 8): <https://users.cecs.anu.edu.au/~bdm/data/latin.html>
+* F. Ihringer, Switching for small strongly regular graphs, arXiv:2012.08390: <https://arxiv.org/abs/2012.08390>
+* M. Mačaj, J. Širáň, Search for properties of the missing Moore graph, Linear Algebra Appl. 432 (2010); cited via <https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p373.pdf>
+* M. Behbahani, C. Lam, Strongly regular graphs with non-trivial automorphisms, Discrete Math. 311 (2011) 132–144; cited via <https://arxiv.org/abs/2308.02978>

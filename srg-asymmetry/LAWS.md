@@ -1,9 +1,11 @@
 # What governs asymmetry in strongly regular graphs
 
-Working notes, 29 November 2026. Everything here is computed from Spence's catalogues
+Working notes, 29 November 2026. Part I (sections 0 to 6) is computed from Spence's catalogues
 (43,718 strongly regular graphs, 34,661 of them asymmetric) with the scripts in this folder.
-Statements are sorted by status: **proved** (short proofs below), **observed** (true for every
-graph checked, with counts) and **open**.
+Part II (sections 7 to 11) delimits the four-vertex law after a counterexample to its first
+wording, and adds Latin squares of order 7 and 8 and Steiner triple systems of order 19
+(333,111 graphs in all). Statements are sorted by status: **proved** (short proofs below),
+**observed** (true for every graph checked, with counts) and **open**.
 
 Nothing is assumed about parents, about broken symmetry, or about the size of the asymmetry
 being fixed by the parameters. Those three ideas are tested in sections 3 and 4.
@@ -102,6 +104,8 @@ in [−q/2, q/2 − 1], and p, q are even. Enumerating the solutions of pq = (r�
 | (45,12,3,3) | 32 | 32, 36 | impossible |
 | (50,21,8,9) | 48 | 40, 48 | 40 (p = 4, q = 10) |
 | (64,18,2,6) | 48 | 48, 60, 64 | impossible |
+| (57,24,11,9) Steiner triple graphs of order 19 | 48 | 48, 60, 64 | impossible |
+| (64,21,8,6) Latin square graphs of order 8 | 48 | 48, 60, 64 | impossible |
 
 For (29,14,6,7) and (37,18,8,9) the vertex swap is the *only* set swap that exists at all.
 For conference graphs in general a cheaper set swap needs (n − (2j+1)²)/4 = u·v with u, v ≥ j+1 for
@@ -124,8 +128,8 @@ asymmetric descendant exists exactly when Aut(Ω) has a regular orbit on points.
 
 **O1. Nothing beats the vertex swap.** For every asymmetric graph checked, every permutation
 other than the identity mismatches at least 2D pairs, with one exception (26 vertices), and
-A(G) = D with no exception. So far 4,982 asymmetric graphs are done: all of the families on 25,
-26, 29, 35, 40, 45 and 50 vertices and (36,14,4,6), and the first 2,682 of (36,15,6,6); see
+A(G) = D with no exception. So far 13,602 asymmetric graphs are done: all of the families on 25,
+26, 29, 35, 40, 45 and 50 vertices and (36,14,4,6), and the first 11,302 of (36,15,6,6); see
 `results/census_summary.md`. The rest of (36,15,6,6) and the 37-vertex family are still running.
 
 The same holds for most symmetric graphs, with "automorphism" in place of "identity": for all
@@ -155,15 +159,24 @@ T3′) or an existing symmetry of order 3 (hexagon trades). And a cheap trade th
 its own isomorphism class is rare: one asymmetric graph (26 vertices) and two symmetric ones
 (29 vertices) in the three families.
 
-**O3. Asymmetry is always visible in 4-vertex counts.** Colour each pair (u,v) by adjacency and by
-the number of edges inside N(u) ∩ N(v), then run colour refinement on the vertices. In all 34,661
-asymmetric graphs of the catalogue this separates every vertex from every other. It fails to
-recover the orbit partition for 103 graphs, all of them symmetric. Put the other way round: a
-strongly regular graph in which 4-vertex counting cannot tell two vertices apart always has a
+**O3. Asymmetry is always visible in pair-rooted 4-vertex counts.** Colour each pair (u,v) by
+adjacency and by the number of edges inside N(u) ∩ N(v), then run colour refinement on the
+vertices. In all 34,661 asymmetric graphs of the catalogue this separates every vertex from every
+other. It fails to recover the orbit partition for 98 graphs, all of them symmetric (an earlier
+version of these notes said 103; that was a miscount). Put the other way round: in the catalogue, a
+strongly regular graph in which this refinement cannot tell two vertices apart always has a
 non-trivial automorphism.
 
-**O4. The 4-vertex condition forces symmetry.** Every graph in the catalogue for which both
-4-vertex counts are constant has a non-trivial group (smallest: 24).
+The statement is about *pairs*. Read as a statement about *vertices* (rooted 4-vertex counts at
+each vertex tell the vertices apart) it is false, already for the asymmetric graph on 26 vertices
+and for every asymmetric anti-Pasch Steiner triple system of order 19. Part II separates the two
+readings, proves the pair-rooted one in the family of the counterexample, and extends the test to
+310,852 asymmetric graphs.
+
+**O4. The 4-vertex condition forces symmetry, in the catalogue.** Every graph in the catalogue for
+which both pair-rooted 4-vertex counts are constant has a non-trivial group (smallest: 24). This is
+a theorem for Steiner triple and Latin square graphs (section 8). In general it is open; the
+smallest group known among such graphs elsewhere has order 4 (section 11).
 
 **O5. The rank law.** For each prime p dividing (r − s)², the rank over GF(p) of 2A − (λ−μ)I
 (for p = 2: A + rI) is not fixed by the parameters. In every family and for every such prime the
@@ -199,8 +212,13 @@ None has been found.
 **Hexagon trades** in general show that not every cheap trade is a set swap.
 
 **Symmetric graphs that fool 4-vertex counting.** In the families on 35, 36, 40, 45, 50 and 64
-vertices 103 symmetric graphs have inequivalent vertices that 4-vertex refinement cannot separate
-(the smallest group among them has order 2). None of them is asymmetric.
+vertices 98 symmetric graphs have inequivalent vertices that 4-vertex refinement cannot separate
+(the smallest group among them has order 2). None of them is asymmetric, and the same refinement
+on pair-rooted 5-vertex counts recovers the orbits of all 98 (section 9).
+
+**Asymmetric graphs whose vertices have identical rooted 4-vertex counts.** The asymmetric graph on
+26 vertices has no K4, and the 2,536 asymmetric anti-Pasch Steiner triple systems of order 19 have
+exactly 232 K4s on every vertex of their block graphs. Section 8 explains both.
 
 ## 4. What this says
 
@@ -227,7 +245,8 @@ ways it could fail.
 **What prevents it.** (a) Arithmetic: asymmetric graphs need r ≥ 2 and s ≤ −3 (Seidel's
 classification of smallest eigenvalue −2), which first happens at 25 vertices. (b) Too much
 symmetry upstream: a parent with more automorphisms than points (T6). (c) Regularity one level up:
-constant 4-vertex counts (O4). (d) Rank deficiency: low rank over GF(p) (O5). (e) Absence of
+constant pair-rooted 4-vertex counts (O4; proved for least eigenvalue −3, section 8, and forced by
+the parameters when λ ≤ 1 or a Krein condition is tight, T12). (d) Rank deficiency: low rank over GF(p) (O5). (e) Absence of
 trades: Paley(25) and the most symmetric graph on 26 vertices admit no trade below a vertex swap.
 
 ## 5. Tables
@@ -299,3 +318,331 @@ Each cell: rank: graphs / asymmetric graphs / geometric mean of |Aut|.
    That would give A(G) < D. Two symmetric graphs on 29 vertices have one.
 6. Is every trade below a vertex swap either a set swap or invariant under a non-trivial
    automorphism? True in the three complete families.
+
+---
+
+# Part II. The four-vertex law, delimited
+
+Added 29 November 2026 after a counterexample to O3 as it was first worded ("asymmetry is always
+visible in 4-vertex counts"): *the block graphs of the asymmetric anti-Pasch Steiner triple
+systems of order 19 are strongly regular (57,24,11,9), and all 57 vertices have identical rooted
+4-vertex counts.* The counterexample is correct; it is reproduced below on 2,536 such systems.
+This part works out exactly what it breaks, what it leaves standing, and what that says about the
+conditions under which asymmetry can exist. New data: all Latin squares of order 7 and 8, random
+and anti-Pasch Steiner triple systems of order 19, and switched symplectic graphs on 63 vertices.
+
+## 7. Two statements that were being confused
+
+For a vertex x and t ≥ 3 let **V_t(x)** be the vector of *vertex-rooted* counts: for every t-vertex
+graph with one marked vertex, the number of t-sets containing x that induce it with x marked. For
+x ≠ y let **P_t(x,y)** be the vector of *pair-rooted* counts, with x and y marked. The t-vertex
+condition of Hestenes and Higman says that P_t(x,y) depends only on whether x ~ y. It holds for
+t = 3 exactly in strongly regular graphs and for t = n exactly in rank 3 graphs.
+
+Two integers carry everything at level 4:
+
+    ε(x,y) = number of edges inside N(x) ∩ N(y),        κ(x) = number of K4 containing x.
+
+**T7. Level-4 reduction.** In a strongly regular graph
+
+1. every entry of P_4(x,y) is an affine function of ε(x,y), with coefficients that depend only on
+   the parameters and on whether x ~ y;
+2. every entry of V_4(x) is an affine function of κ(x);
+3. Σ_{y~x} ε(x,y) = 3κ(x) and Σ_{y≁x} ε(x,y) = k·C(λ,2) − 3κ(x);
+4. in the complement, ε̄(x,y) = c − ε(x,y) with c depending only on the parameters and on x ~ y.
+
+*Proof.* Split the vertices other than x, y into four zones by adjacency to x and to y (11, 10, 01,
+00); their sizes are fixed. A 4-set {x,y,z,w} is determined up to isomorphism by the zones of z, w
+and by whether z ~ w, so P_4(x,y) is determined by the ten numbers e(Z,Z′) of edges between zones.
+e(11,11) = ε. A vertex z of zone 11 has λ common neighbours with x; they are y (if x ~ y), its
+neighbours in zone 11 and its neighbours in zone 10; so e(11,10) = |11|(λ − [x~y]) − 2ε. The same
+count for z in zone 10 gives 2e(10,10) = |10|λ − e(11,10), and counting the μ common neighbours of
+z ∈ 10 and y gives e(10,01) = |10|(μ − [x~y]) − e(11,10). The remaining numbers follow from the
+degrees: e(11,00), e(10,00), e(01,00), and finally e(00,00) = const + ε. This proves 1, and 4
+because ε̄ counts the non-edges inside zone 00. For 3: Σ_{y~x} ε(x,y) counts each triangle of the
+local graph Γ(x) three times; and Σ_{y≁x} ε(x,y) = Σ over edges zw of Γ(x) of (λ − 1 − t(zw)),
+where t(zw) is the number of triangles of Γ(x) on zw. For 2: Γ(x) is λ-regular on k vertices, so its
+numbers of 3-sets with 0, 1, 2, 3 edges are affine in κ(x); the mixed counts follow from 3 and from
+the same zone argument with one root. ∎
+
+Both statements were checked by machine: on every graph tested, the number of distinct vectors P_4
+equals the number of distinct values of ε, and the number of distinct vectors V_4 equals the number
+of distinct values of κ (`scripts/pairlevel.c`, `scripts/rooted.c`, `scripts/levels.c`).
+
+**The defect.** Let δ(x,y) = ε(x,y) − (mean of ε over pairs of the same kind, adjacent or not).
+The 4-vertex condition is δ = 0. By T7.3,
+
+    Σ_{y~x} δ(x,y) = 3(κ(x) − κ̄) = − Σ_{y≁x} δ(x,y),      so every row of δ sums to zero.
+
+So there are two different "four-vertex laws":
+
+* **(V) vertex-rooted:** the vectors V_4(x) tell the vertices apart, or at least are not all
+  equal. V_4 sees only the *row sums of δ over neighbours*.
+* **(P) pair-rooted:** δ ≠ 0, and in the strong form (P+): colouring the pairs by ε and refining
+  the vertex colours separates all vertices. This is what O3 measured (`wl4` in `laws.py`).
+
+The counterexample is a matrix δ ≠ 0 whose rows sum to zero over neighbours. It refutes (V). It
+does not touch (P).
+
+## 8. Why (V) fails and (P) cannot, in the family of the counterexample
+
+**T8. Steiner triple graphs.** Let G be the block graph of a Steiner triple system of order v,
+r = (v−1)/2 blocks on a point. For blocks B, B′ let P(B,B′) ∈ {0,1,2} be the number of Pasch
+configurations containing both, P(B) the number containing B, and for disjoint B, B′ let Q(B,B′) be
+the number of pairs of blocks meeting both B and B′ that meet each other in a point outside B ∪ B′.
+Then
+
+    ε(B,B′) = C(r−2,2) + 8 + P(B,B′)        if B, B′ meet,
+    ε(B,B′) = 18 + Q(B,B′)                  if B, B′ are disjoint,
+    κ(B)    = (r−1)(C(r−2,2) + 8) + P(B),
+    mean of Q = 9(2 − P̄) / (2(r − 3)),      P̄ = mean of P(B,B′) over meeting pairs.
+
+*Proof.* If B = {p,a₁,a₂} and B′ = {p,b₁,b₂}, the common neighbours are the r − 2 other blocks on
+p (a clique) and the four blocks C_ij through a_i, b_j. Each C_ij meets exactly one of the other
+blocks on p; C_ij and C_i′j′ meet when i = i′ or j = j′ (4 pairs), and C₁₁, C₂₂ (or C₁₂, C₂₁) meet
+exactly when they close a Pasch configuration with B, B′. If B, B′ are disjoint, the common
+neighbours are the nine blocks C_ab, a ∈ B, b ∈ B′; two of them meet on B or B′ in 18 cases, and
+otherwise only in a common third point. κ follows from T7.3, and the mean of Q from T7.3 with
+k = 3(r−1), λ = r+2, n−k−1 = 2(r−1)(r−3)/3. ∎
+
+Consequences.
+
+* **(V) fails exactly on Pasch-regular systems.** V_4 is constant if and only if every block lies
+  in the same number of Pasch configurations. Every anti-Pasch system qualifies, symmetric or not.
+  That is the whole mechanism of the counterexample: in a Steiner graph the only K4s not forced by
+  the parameters are the Pasch configurations, and an anti-Pasch system has none.
+* **(P) cannot fail.** In an anti-Pasch system the edge values are constant, but the non-edge
+  values have mean 18 + 9/(r−3). For v = 19 that is 19½: not an integer, so ε takes at least two
+  values on non-edges of every anti-Pasch STS(19). In general (Higman 1971; Kaski, Khatirinejad
+  and Östergård 2012) the block graph of a Steiner triple system satisfies the 4-vertex condition
+  only for the projective spaces PG(m,2) and for AG(2,3), which are rank 3.
+
+**T9. Latin square graphs.** Let G be the graph of a Latin square L of order N (cells adjacent in
+the same row, column or symbol). For cells x, y on a common line let I(x,y) ∈ {0,1} say whether
+they lie in an intercalate (2×2 subsquare), and I(x) be the number of intercalates through x. For
+x = (r₁,c₁,s₁), y = (r₂,c₂,s₂) in general position let J(x,y) ∈ {0,1,2,3} count the coincidences
+L(r₁,c₂) = L(r₂,c₁); (s₂ in row r₁ and s₁ in row r₂ in the same column); (s₂ in column c₁ and s₁ in
+column c₂ in the same row). Then
+
+    ε(x,y) = C(N−2,2) + I(x,y) on a line,     ε(x,y) = 6 + J(x,y) otherwise,
+    κ(x) = 3·C(N−1,3) + I(x),                 mean of J = 3(1 − Ī)/(N − 2).
+
+So (V) fails exactly when every cell lies in the same number of intercalates, and:
+
+**T10. The 4-vertex condition in the two geometric families.** If the graph of a Latin square of
+order N ≥ 6 satisfies the 4-vertex condition, the square is isotopic to the Cayley table of an
+elementary abelian 2-group.
+
+*Proof.* I is constant. If I ≡ 0, J is constant and equal to 3/(N−2), which is not an integer for
+N ≥ 6. If I ≡ 1, any two rows differ by a fixed-point-free involution of the symbols. Normalise one
+row to the identity: every row is then an involution σ_r, and σ_rσ_r′ is an involution, so the σ_r
+commute. They generate an elementary abelian 2-group that is transitive, hence regular, hence
+equal to {σ_r}: L is its Cayley table. ∎
+
+By Neumaier's theorem (1979) all strongly regular graphs with least eigenvalue −3, apart from
+finitely many parameter sets, are Latin square graphs or Steiner triple graphs. So:
+
+> **Theorem (pair-rooted four-vertex law, least eigenvalue −3).** Apart from finitely many
+> parameter sets, a strongly regular graph with least eigenvalue −3 that satisfies the 4-vertex
+> condition is complete multipartite, the block graph of PG(m,2) or the Latin square graph of
+> Z₂^m, and has a vertex-transitive group. In particular every asymmetric one has δ ≠ 0. By T7.4
+> the same holds for the complements (second eigenvalue 2).
+
+This is the correctly delimited theorem: the *pair-rooted* law is provable in the very family that
+supplies the counterexample to the *vertex-rooted* one.
+
+## 9. What the instruments show
+
+`scripts/levels.c` computes κ, ε and four refinements for every graph; `scripts/rooted.c` the
+vectors V_5, V_6; `scripts/pairlevel.c` the vectors P_5, P_6 with refinement.
+
+### Asymmetric graphs
+
+| source | asymmetric graphs | (V) fails: K4 count per vertex constant | edge values of ε constant | non-edge values constant | (P+): all vertices separated at level 4 | from edge values only | from non-edge values only | from κ and the graph |
+|---|---|---|---|---|---|---|---|---|
+| Spence catalogue, 12 parameter sets, 25 to 64 vertices | 34,661 | 1 | 1 | 0 | 34,661 | 34,659 | 34,661 | 34,595 |
+| Latin squares of order 7, (49,18,7,6) | 44 | 0 | 0 | 0 | 44 | 44 | 44 | 44 |
+| Latin squares of order 8, (64,21,8,6), all 283,657 main classes | 270,611 | 0 | 0 | 0 | 270,611 | 270,555 | 270,611 | 270,555 |
+| random Steiner triple systems of order 19, (57,24,11,9) | 3,000 | 0 | 0 | 0 | 3,000 | 3,000 | 3,000 | 3,000 |
+| anti-Pasch Steiner triple systems of order 19 | 2,536 | 2,536 | 2,536 | 0 | 2,536 | 0 | 2,536 | 0 |
+| total | 310,852 | 2,537 | 2,537 | 0 | 310,852 | 308,258 | 310,852 | 308,194 |
+
+The anti-Pasch systems were generated here (`scripts/sts_anneal.c`: hill climbing, then simulated
+annealing on the number of Pasch configurations with cycle switches). 62,000 systems fall into
+2,582 isomorphism classes; 2,591 exist (Colbourn et al. 2010), so the collection is 99.7% complete.
+2,536 classes are asymmetric and 46 have groups of order 2, 3, 6, 9 or 171.
+
+* **(V) fails 2,537 times.** Once inside the catalogue: the asymmetric graph on 26 vertices has
+  *no K4 at all*, so its vertices have identical rooted 4-vertex counts. It is the smallest
+  instance of the phenomenon, and the census had it all along. And 2,536 times among the
+  anti-Pasch systems: κ = 232 for every block of every one of them, as T8 predicts. No asymmetric
+  Latin square of order 7 or 8 has the same number of intercalates through every cell.
+* **(P+) never fails**, on 310,852 asymmetric graphs from five unrelated sources. For the
+  anti-Pasch graphs the refinement runs on the non-edge values alone and finishes in three rounds.
+* One-sided versions (last three columns). Refinement from the non-edge values alone separates
+  every asymmetric graph in the table. Refinement from the edge values alone fails for 2 catalogue
+  graphs, 56 Latin squares and all anti-Pasch systems; refinement of the graph started from κ fails
+  for 66 catalogue graphs, 56 Latin squares and all anti-Pasch systems. (By T7.4 "edge" and
+  "non-edge" change places under complementation; the table uses the member with k < n/2 of each
+  complementary pair, except for (35,18,9,9).)
+* V_4 alone never separates the vertices of any asymmetric graph (too few values).
+
+### Vertex-rooted counts recover only slowly
+
+| source | asymmetric | V_5 separates all vertices | V_6 | still not separated at level 6 |
+|---|---|---|---|---|
+| Spence catalogue | 34,661 | 32,644 | 34,187 | 474 |
+| anti-Pasch STS(19) | 2,536 | 0 (38 to 56 classes of 57; never constant) | 240 of 240 tested | 0 of 240 tested |
+
+In 474 asymmetric catalogue graphs two vertices still have identical rooted counts on all 6-vertex
+subgraphs. Vertex-rooted counting of small subgraphs is a weak instrument, and the counterexample
+is a counterexample to the weak instrument. For the graphs where (V) fails the information is not
+lost, only delayed by a level or two: the asymmetric 26-vertex graph has 1, 14 and 26 classes at
+levels 4, 5 and 6, and the anti-Pasch graphs have 1 class at level 4, 38 to 56 at level 5 and 57 at
+level 6. Level 5 cannot be switched off at this order: the only Steiner triple system of order 19
+without Pasch and mitre configurations is cyclic (Colbourn et al. 2010).
+
+### Symmetric graphs, and the next level
+
+| source | symmetric graphs | orbit partition recovered at level 4 | at level 5 |
+|---|---|---|---|
+| Spence catalogue | 9,042 | 8,944 | 9,042 |
+| Latin squares of order 7 | 103 | 103 | 103 |
+| Latin squares of order 8 | 13,046 | 13,034 | 13,046 |
+| anti-Pasch STS(19) | 46 | 46 | 46 |
+| 4-vertex-condition graphs on 63 vertices (below) | 22 | 1 | 22 |
+
+**O7. Two levels suffice, everywhere examined.** For every one of 333,111 strongly regular graphs,
+pair-rooted counts with refinement give exactly the orbit partition at level 5, and for every
+asymmetric one already at level 4. The 131 graphs that need level 5 (98 in the catalogue, 12 Latin
+squares, 21 on 63 vertices) are all symmetric.
+
+**The graphs that are blind at level 4.** The catalogue has 14 graphs with δ = 0 (all symmetric,
+smallest group 24), order 8 has one (Z₂³) and order 7 none, as T10 says. To test the next level on
+graphs that are not rank 3, `scripts/fourvc_walk.py` starts from the symplectic graph Sp(6,2),
+(63,30,13,15), and applies every Godsil–McKay switching on a 4-set and every line swap of Brouwer,
+Ihringer and Kantor, keeping only graphs with δ = 0. The search closes after 22 graphs (ε = 30 on
+edges and 45 on non-edges throughout), with groups of order 32 to 4,608 and up to 15 orbits. Level
+4 sees nothing in them; level 5 recovers the orbit partition of all 22. Brouwer, Ihringer and
+Kantor report 280 such graphs on 63 vertices from a wider switching search, with groups down to
+order 4, none trivial.
+
+### How large is the defect
+
+Σ δ² over all pairs is 0 exactly for the 4-vertex-condition graphs. In every family the asymmetric
+graphs stay away from 0 (the smallest values are 76 to 1,416 depending on the family), and the
+graphs below the smallest asymmetric value are few: 14 of 1,614 symmetric graphs in (35,18,9,9)
+and 10 of 6,914 in (36,15,6,6). But the size of the defect does not order the graphs by symmetry
+(rank correlations with log |Aut| between −0.45 and +0.52 across families). Asymmetry needs a
+defect; a larger defect does not mean less symmetry. `results/defect/`.
+
+### The near-symmetry census in the new families
+
+The census of section 2 (O1) asks whether any permutation other than the identity mismatches fewer
+pairs than a vertex swap. T3′ says a set swap cannot in (57,24,11,9) or (64,21,8,6). In a Steiner
+triple graph there is a second natural trade, the Pasch switch (replace the four triples of a Pasch
+configuration by the other four on the same six points). It changes 8(r − 3) pairs, exactly as
+many as swapping two triples that meet, so it is no cheaper either; and the anti-Pasch systems have
+none.
+
+State on 29 November 2026: one asymmetric Latin square graph of order 8 (main class 200,001 of
+McKay's list) and the first 52 of a random sample of 400 asymmetric anti-Pasch block graphs have
+been searched completely (every permutation within 46 mismatches). None has a near-symmetry below
+the vertex swap, so A(G) = D = 24 for each of them. The sample is still running
+(`results/census_57-24-11-9.partial.csv`). So far the equality A(G) = D holds in two families that
+have nothing to do with switching or two-graphs.
+
+## 10. Necessary conditions for asymmetry
+
+**T11. The spectral window.** An asymmetric strongly regular graph has r ≥ 2 and s ≤ −3, and
+therefore
+
+    n ≥ ( √(−rs) + √((r+1)(−s−1)) )² + 1 ≥ 25.
+
+*Proof.* If s = −2, Seidel's classification gives triangular, lattice, Chang, Shrikhande, Petersen,
+Clebsch, Schläfli or cocktail-party graphs, all with non-trivial groups; if r ≤ 1 apply this to the
+complement; conference graphs with irrational eigenvalues and r < 2 have n ≤ 17 and are unique.
+Now put R = −rs and Q = (r+1)(−s−1), l = n − k − 1. From μ = k + rs and k(k−λ−1) = lμ one gets
+(k − R)(l − Q) = RQ, so k + l ≥ R + Q + 2√(RQ). With r ≥ 2 and s ≤ −3, R ≥ 6 and Q ≥ 6. ∎
+
+Equality at n = 25 needs R = Q = 6 and k = l = 12, the parameters (25,12,5,6). The next feasible
+solution of (k−6)(l−6) = 36 is (26,10,3,4). Asymmetric graphs exist for both. *Asymmetry appears at
+the first two orders at which the eigenvalues allow it.* The window is not sufficient:
+(50,7,0,1), (56,10,0,2) and (77,16,0,4) lie inside it and their graphs are unique.
+
+**T12. Where level 4 is forced to be blind.** Every strongly regular graph with λ ≤ 1 has δ = 0
+(the common neighbourhood of an edge has at most one vertex, and two common neighbours of a
+non-edge cannot be adjacent). So does every graph whose parameters make a Krein condition tight
+(both subconstituents are then strongly regular: Cameron, Goethals and Seidel 1978), and every
+collinearity graph of a generalized quadrangle. An asymmetric graph of one of these kinds would be
+invisible at level 4 in both readings. I know of none, and the literature I checked reports none:
+the known graphs with λ ≤ 1 are all vertex-transitive. The open cases are famous ones. The Moore
+graph of valency 57, if it exists, has at most 375 automorphisms and is not vertex-transitive
+(Higman; Mačaj and Širáň 2010), and an automorphism of prime order of a (99,14,1,2) graph can only
+have order 2 or 3 (Behbahani and Lam 2011).
+
+**What every asymmetric strongly regular graph has**, sorted by status.
+
+* *Proved, for all of them:* eigenvalues inside the window of T11, hence n ≥ 25; and failure of
+  the t-vertex condition for some t ≤ n (otherwise the graph is rank 3).
+* *Proved for least eigenvalue −3 or second eigenvalue 2, up to finitely many parameter sets:*
+  δ ≠ 0, failure already at t = 4 (section 8).
+* *Observed without exception* (310,852 asymmetric graphs; switching, descendants of
+  two-graphs, Latin squares, Steiner systems): δ ≠ 0, and the refinement of ε separates all
+  vertices. In words: there are pairs of vertices of the same kind whose common neighbourhoods
+  carry different numbers of edges, and these numbers are distributed with no repetition at all.
+* *Not necessary:* a symmetric parent, a symmetric neighbour under switching, unequal K4 counts at
+  the vertices (the 26-vertex graph, the anti-Pasch systems), a varying p-rank (the conference
+  graphs on 29 and 37 vertices have no prime for which the rank varies).
+
+**What the mechanisms have in common.** Switching, descent from a two-graph, Latin squares and
+Steiner systems produce asymmetric graphs in different ways, but in every case the freedom they
+use is the same: the number of edges in a common neighbourhood is not fixed by the parameters.
+In a generic graph that freedom is the number of K4s on an edge. In a Steiner or Latin square
+graph it is the Pasch configurations or intercalates; when those are absent it moves to the
+non-edges (pairs of transversals of two disjoint blocks), where arithmetic (T8, T9) forbids it to
+vanish. Asymmetry was found wherever the parameters leave this freedom and never where they
+remove it (T12).
+
+## 11. What remains open
+
+1. **Is there an asymmetric strongly regular graph with the 4-vertex condition?** None is in the
+   complete classifications (all parameter sets up to 36 vertices, and (40,12,2,4), (45,12,3,3),
+   (64,18,2,6)); the smallest group among the known non-rank-3 examples has order 4. A positive
+   answer would refute (P) in general; the candidates in T12 would be examples.
+2. Is (P+) true for every asymmetric strongly regular graph with δ ≠ 0? Is O7 true in general, or
+   does the level needed to recover the orbits grow?
+3. For which v is there an asymmetric Steiner triple system in which every block lies in the same
+   positive number of Pasch configurations, or an asymmetric Latin square without intercalates?
+   Order 8 has three intercalate-free main classes, with groups of order 2, 3 and 4; order 7 has
+   two, with groups of order 12 and 1,764.
+4. The unique 5-sparse Steiner triple system of order 19 is cyclic. For larger orders, are there
+   asymmetric 5-sparse systems, and at which level do their vertex-rooted counts first differ?
+
+### Reproduce (Part II)
+
+    gcc -O2 -march=native -o scripts/levels scripts/levels.c        # kappa, eps, refinements
+    gcc -O2 -march=native -o scripts/rooted scripts/rooted.c        # V_4, V_5, V_6
+    gcc -O2 -march=native -o scripts/pairlevel scripts/pairlevel.c  # P_4, P_5, P_6 with refinement
+    gcc -O2 -march=native -o scripts/defect scripts/defect.c
+    gcc -O2 -march=native -o scripts/sts_anneal scripts/sts_anneal.c -lm
+    gcc -O2 -o scripts/latin2g6 scripts/latin2g6.c
+
+    scripts/levels < g6/26-10-3-4.g6                                # graph 10: kap_vals = 1, cl_full = 26
+    scripts/sts_anneal 19 2000 1 0 > raw.txt                        # 2000 anti-Pasch STS(19)
+    python3 scripts/sts_canon.py raw.txt                            # isomorphism classes, block graphs
+    scripts/levels < classes.g6                                     # kappa = 232 everywhere
+    scripts/latin2g6 < latin_mc8.txt | scripts/levels               # all Latin squares of order 8
+    python3 scripts/fourvc_walk.py 4000 both                        # 4-vertex-condition graphs on 63 vertices
+    python3 scripts/levels_tables.py                                # the tables above
+
+Sources for Part II: Hestenes and Higman, *Rank 3 groups and strongly regular graphs* (1971);
+Higman, *Partial geometries, generalized quadrangles and strongly regular graphs* (1971); Kaski,
+Khatirinejad and Östergård, *Steiner triple systems satisfying the 4-vertex condition*, Des. Codes
+Cryptogr. 62 (2012); Brouwer, Ihringer and Kantor, *Strongly regular graphs satisfying the 4-vertex
+condition*, arXiv 2107.00076; Neumaier, *Strongly regular graphs with smallest eigenvalue −m*
+(1979); Cameron, Goethals and Seidel, *Strongly regular graphs having strongly regular
+subconstituents* (1978); Colbourn, Forbes, Grannell, Griggs, Kaski, Östergård, Pike and Pottonen,
+*Properties of the Steiner triple systems of order 19*, Electron. J. Combin. 17 (2010) R98 (2,591
+anti-Pasch systems, exactly one 5-sparse); McKay's Latin square data,
+users.cecs.anu.edu.au/~bdm/data/latin.html.
