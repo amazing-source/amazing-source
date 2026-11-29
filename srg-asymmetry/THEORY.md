@@ -457,3 +457,149 @@ Results: `results/theory/fixedlocus_*.csv`, `results/theory/rankchar_*.csv`.
 * P. J. Cameron, J. M. Goethals, J. J. Seidel, Strongly regular graphs having strongly regular subconstituents, J. Algebra 55 (1978) 257–280.
 * P. Delsarte, J. M. Goethals, J. J. Seidel, Spherical codes and designs, Geom. Dedicata 6 (1977) 363–388.
 * W. C. Huffman, Automorphisms of codes with applications to extremal doubly even codes of length 48, IEEE Trans. Inform. Theory 28 (1982) 511–521; V. Y. Yorgov, A method for constructing inequivalent self-dual codes with applications to length 56, IEEE Trans. Inform. Theory 33 (1987) 77–82.
+
+---
+
+# Part III. Switching classes: where the theory becomes exact
+
+Added 29 November 2026, after refereeing an independent package (REVIEW_switching_package.md). That
+package proves extremal asymmetry for generic *switchings* of conference and Hadamard matrices. Its
+mechanism lives in switching classes, and switching classes are linear: a class is an affine space
+over F₂ on which relabelling acts through signed permutations. In that setting the principle of
+Part I becomes a set of theorems, and comparing with the strongly regular members shows exactly what
+is special about them.
+
+Notation. Ω is a two-graph on n points with Seidel matrix S (zero diagonal, ±1 off it). Its
+switching class consists of the 2^{n−1} graphs with Seidel matrices D_s S D_s, s ∈ {±1}^n modulo ±1.
+Γ = Aut(Ω) ≤ S_n is the group of permutations preserving the class. For p ∈ S_n, c(p) is its number
+of cycles on points, fixed points included.
+
+**S1 (the dimension law is exact in a switching class). Proved.** A member is fixed by p only if
+p ∈ Γ. For p ∈ Γ there is a sign vector u, unique up to ±1, with S_{p(i)p(j)}S_ij = u_i u_j. The
+members fixed by p are then exactly the s with s_{p(i)} = u_i s_i (or with −u), a solution set of
+2^{c(p)} sign vectors or none. Hence the number of members fixed by p is 0, 2^{c(p)−1} or 2^{c(p)},
+out of 2^{n−1}:
+
+    log₂(members fixed by p) / log₂(members) = (c(p) − 1)/(n − 1)   (or c(p)/(n − 1)).
+
+*Proof.* D_s S D_s is fixed by p iff s_{p(i)} s_{p(j)} S_{p(i)p(j)} = s_i s_j S_ij for all i ≠ j, that
+is, iff S_{p(i)p(j)}S_ij = u_i u_j with u_i = s_i s_{p(i)}. This makes p preserve the class, and it
+determines u up to sign. Around a cycle of p the equations s_{p(i)} = u_i s_i are consistent iff the
+product of u over the cycle is 1, and then each cycle leaves one free sign. Replacing u by −u
+multiplies the product over a cycle of length l by (−1)^l. ∎
+
+This is the empirical law of Part I, section 2, with points in place of pairs and cycles in place of
+pair orbits, and with no error term. The empirical law for whole parameter families says that those
+families behave as if they were linear. Since c(p) ≤ n − supp(p)/2, every non-trivial fixed locus has
+codimension at least supp(p)/2 − 1.
+
+**S2 (symmetry in a switching class has one source, and is rare). Proved.** For every member G,
+Aut(G) = Stab_Γ(G). The proportion of members with a non-trivial automorphism is at most
+
+    Σ_{1 ≠ p ∈ Γ of prime order} 2^{c(p)+1−n}  ≤  2|Γ| · 2^{−μ(Γ)/2},
+
+where μ(Γ) is the minimal degree of Γ. If the descendants of Ω are non-graphic strongly regular
+graphs, Babai's motion theorem (2014: a non-identity automorphism fixes at most 7/8 of the vertices,
+for large n) and the bound of Babai, Chen, Sun, Teng and Wilmes (2013) on |Aut| make the right-hand
+side tend to 0. Almost every member of such a switching class is asymmetric.
+
+*Proof.* An automorphism of G preserves G's switching class, so it lies in Γ. The bound is the union
+bound over S1. ∎
+
+Exact values on 26 points (`scripts/switchclass.py`): the proportion of symmetric members is 0.29%,
+0.02%, 1.80% and 16.04% for T26.1 to T26.4. These agree with an independent search on every sampled
+member.
+
+**S3 (near-symmetries are rare too). Proved by the package, refereed here.** If every pair of
+vertices has at least δn agreements and δn disagreements, then almost every switching has Erdős–Rényi
+asymmetry equal to its smallest vertex-swap cost (Theorem C of the package). The mechanism has two
+parts:
+* *Compression.* A permutation with fewer than 2n mismatches is determined by O(log n) anchors, their
+  images and signs, and O(log n) exceptions. The resulting list is quasi-polynomial and does not
+  depend on the switching.
+* *Elimination.* For each such permutation, the switchings that make it a near-automorphism lie in at
+  most 8n⁴ affine subspaces of codimension at least supp/2.
+
+This is the near-symmetry version of S1, and it turns the random-target heuristic of Part I,
+section 5, into a theorem for switching classes. At n = 26 the conclusion already holds for every
+asymmetric random switching tested: 137 of 160 switchings were asymmetric, and every one of them has
+A = 12 = n/2 − 1.
+
+**S4 (the downstream principle). Proved.** Let R be any Γ-invariant set of members, for instance the
+descendants or the regular members of a given degree. A member of R is asymmetric iff its Γ-orbit is
+regular. Consequently:
+
+1. asymmetric members of R exist iff Γ has a regular orbit on R; in particular this requires
+   |R| ≥ |Γ|;
+2. the descendants form a Γ-set isomorphic to the points, which recovers T6, and they need |Γ| ≤ n;
+3. the regular members of degree k are the sign vectors in the eigenspace E_ρ of S with
+   ρ = n − 1 − 2k. By Odlyzko's lemma, |R| ≤ 2^{dim E_ρ − 1}. The members of R fixed by p ∈ Γ lie in
+   E_ρ ∩ Fix(U_p P), whose dimension is the multiplicity of the trivial character of the signed
+   permutation U_p P on E_ρ, computable from traces as in T16;
+4. if Γ = 1, every member is asymmetric: asymmetry passes from a parent to all its children.
+
+On 26 points the bound in 3 is exact when the fixed space is 0, which happens for many elements of
+order 2, 3, 4, 6 and 13. Otherwise it is loose: an involution of T26.1 whose fixed space in E_ρ has
+dimension 8 fixes 4 regular sign vectors, against a bound of 256.
+
+*Proof.* By S2, Aut(G) = Stab_Γ(G). For 3: D_s S D_s has constant row sums iff S s = ρ s. ∎
+
+On 26 points the principle decides everything:
+
+| two-graph | \|Γ\| | point orbits | regular members of degree 10, by orbit size | asymmetric SRG members |
+|---|---|---|---|---|
+| T26.1 | 6 | 1, 1, 3, 3, 3, 3, 6, 6 | 14: 1, 1, 3, 3, 6 | 2 descendants, 1 section (one per regular orbit) |
+| T26.2 | 39 | 13, 13 | 14: 1, 13 | none, since 14 < 39 |
+| T26.3 | 72 | 1, 1, 12, 12 | 30: 12, 18 | none, since 30 < 72 |
+| T26.4 | 15,600 | 26 | 130: 130 | none, since 130 < 15,600 |
+
+**The general form (proved).** For any finite family X with a group G acting, a member is asymmetric
+within G iff its stabiliser is trivial. Möbius inversion on the subgroup lattice gives
+
+    #{x ∈ X : Stab_G(x) = 1}  =  Σ_{H ≤ G} μ(1, H) · |X^H| ,
+
+where X^H is the set of members fixed by H. So the asymmetric part of a family is the coefficient of
+the regular G-set in its class in the Burnside ring, computed from the fixed-point counts alone (the
+table of marks). Asymmetry is unavoidable exactly when this sum vanishes. In a switching class every
+|X^H| is 0 or a power of 2 (S1). For strongly regular members, |R^H| counts sign vectors in
+E_ρ ∩ Fix(H). For a whole parameter family, the dimension law of Part I is an empirical estimate of
+the |X^H| for cyclic H.
+
+## What the combination makes accessible
+
+1. **A setting where the principle is a theorem.** Two of the coordinates of Part I become rigorous
+   in switching classes: the moduli coordinate (S1, S2) and the rigidity coordinate (S3).
+   The obstruction coordinate becomes an exact criterion (S4). Neither investigation had this alone:
+   the census had the laws but no linear setting, and the package had the linear mechanism but no
+   comparison with the strongly regular members.
+2. **The exact location of the gap between "generic" and "strongly regular".** Strongly regular
+   members are the ±1 points of a Seidel eigenspace, a Γ-invariant set that is typically tiny (14 to
+   130 among 33 million on 26 points). Among them asymmetry is decided by orbit counting, |R| against
+   |Γ|, not by genericity. Several earlier observations follow:
+   - the first asymmetric strongly regular graphs (25 and 26 vertices) sit in the one 26-point
+     two-graph with a small group;
+   - a symmetric parent with a large group forces symmetric strongly regular children;
+   - an asymmetric parent forces asymmetric children: the 1,656 asymmetric (35,18,9,9) graphs with
+     asymmetric parents, and the majority at 36 and 37 vertices (LAWS.md O6).
+
+   Unavoidable symmetry has a necessary and sufficient form: Γ has no regular orbit on R.
+3. **A bridge to the arithmetic coordinate.** The regular members of degree k are the ±1 vectors of
+   norm n in the lattice E_ρ ∩ Z^n. Counting strongly regular members of a two-graph is therefore
+   counting special vectors of an eigenlattice, the object behind the rank law (T15). A lower bound
+   on |R| relative to |Γ|, the missing step for transferring Theorem C, is a question about vectors of
+   a lattice.
+4. **Near-symmetries in the same language.** For a member s and any permutation p, put
+   u_i = s_i s_{p(i)} and Q = U P. Then Q s = s, and (QᵀSQ)_ij differs from S_ij exactly at the pairs
+   p mismatches. When s is a regular member, QᵀSQ has s as an eigenvector too, so the trade
+   QᵀSQ − S annihilates s. This is the parity law T1 (gains equal losses at every vertex), and the
+   package's sign vector u is the same object as the trades of T2.
+
+## Open, in the light of Part III
+
+* **Transfer.** Show that the regular members of large regular two-graphs are numerous compared
+  with the group, or find a structural reason for regular orbits on them. This would turn S3 into
+  generic swap-tightness for strongly regular graphs.
+* **The dimension law beyond linear families.** Derive the pair-orbit law for parameter families from
+  S1 applied fibre by fibre: a parameter family is a union, over labelled two-graphs, of their
+  regular members.
+* **Counting R by lattice theory.** Relate |R| to the theta series of the eigenlattice E_ρ ∩ Z^n.
