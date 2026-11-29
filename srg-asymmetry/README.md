@@ -9,6 +9,11 @@ Everything here is computed from Ted Spence's catalogues of strongly regular gra
 (<https://www.maths.gla.ac.uk/~es/srgraphs.php>) with nauty/Traces and a short C program.
 Tables are in [`results/summary.md`](results/summary.md).
 
+**[LAWS.md](LAWS.md) is the main text now.** It asks what makes asymmetry possible, what governs
+it and what prevents it, without assuming a symmetric parent or a parameter-determined size, and
+answers with proved statements about *trades* (rewirings that keep a graph strongly regular),
+laws observed on all 43,718 graphs, and the exceptions.
+
 ## What came out
 
 **1. Asymmetry is the normal case, not the exception.**
@@ -176,23 +181,23 @@ Both use the anchor method of `anchor3.c` plus a lower bound from class degree v
 checked against `anchor3` and `nearsym` on graphs with and without symmetry. One row per graph is
 written to `results/census_FAMILY.csv`; hidden near-symmetries go to `results/census_near_FAMILY.txt`.
 
-State on 29 November 2026 (the families on 35, 36 and 37 vertices are still running):
+State on 29 November 2026 ((36,15,6,6) and (37,18,8,9) are still running):
 
 | family | asymmetric graphs | checked | swap-tight | with hidden near-symmetries | swap cost D | A(G) | Erdős–Rényi bound | attains it |
 |---|---|---|---|---|---|---|---|---|
 | (25,12,5,6) | 2 | 2 | 2 | 0 | 12 | 12 | 12 | yes |
 | (26,10,3,4) | 1 | 1 | 0 | 1 | 12 | 12 | 12 | yes |
 | (29,14,6,7) | 18 | 18 | 18 | 0 | 14 | 14 | 14 | yes |
-| (35,18,9,9) | 2,240 | 0 | | | 16 | | 17 | |
+| (35,18,9,9) | 2,240 | 2,240 | 2,240 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
 | (36,14,4,6) | 28 | 28 | 28 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
-| (36,15,6,6) | 25,634 | 0 | | | 16 | | 17 | |
+| (36,15,6,6) | 25,634 | 2,682 | 2,682 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
 | (37,18,8,9) | 6,726 | 0 | | | 18 | | 18 | |
 | (40,12,2,4) | 1 | 1 | 1 | 0 | 16 | 16 | 19 | no, parameters cap it at 16 |
 | (45,12,3,3) | 8 | 8 | 8 | 0 | 16 | 16 | 22 | no, parameters cap it at 16 |
 | (50,21,8,9) | 2 | 2 | 2 | 0 | 24 | 24 | 24 | yes |
 | (64,18,2,6) | 1 | 0 | | | 24 | | 31 | |
 
-Checked 60 of 34,661 asymmetric graphs; 59 are swap-tight.
+Checked 4,982 of 34,661 asymmetric graphs; 4,981 are swap-tight.
 
 So far the only asymmetric graph with a hidden near-symmetry is the one on 26 vertices, and even
 there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bound for even n
@@ -218,7 +223,10 @@ there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bou
 
 Files: `graphs/` holds the three graphs as 0/1 adjacency matrices; `results/aut_group_sizes.txt`
 the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;
-`results/srg26_near_symmetries_T24.txt` the 377 permutations.
+`results/srg26_near_symmetries_T24.txt` the 377 permutations; `results/laws_*.csv` the group-free
+invariants of every graph (ranks over GF(p), 4-vertex counts, even 4-sets); `results/pairswaps_*.csv`
+the set swaps; `results/trades_*.csv` the complete trade spectra of the families on 25, 26 and 29
+vertices; `results/census_sym_*.csv` the same search run on symmetric graphs.
 
 ## Sources
 

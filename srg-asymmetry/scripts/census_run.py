@@ -70,11 +70,15 @@ def work(args):
     stats = dict(kv.split('=') for kv in res[0].split()[1:])
     sols = sorted(set(l for l in out.split('\n') if l.startswith('SOL')))
     near = []
+    autos = 0
     for l in sols:
         mism = int(l.split('mism=')[1].split()[0])
+        if mism == 0:                      # automorphisms of a symmetric graph are not near-symmetries
+            autos += 1; continue
         perm = list(map(int, l.split('pi=')[1].split(',')))
         c, cyc = cost_and_type(A, perm)
         near.append((mism, c, cyc, perm))
+    stats['automorphisms_found'] = autos
     return fam, idx, stats, near, dt
 
 
@@ -87,6 +91,10 @@ def main():
     mats = tg.read_g6(os.path.join(tg.G6, fam + '.g6'))
     grp = tg.dreadnaut_groups(mats)
     asym = [i + 1 for i, g in enumerate(grp) if g[0] == 1]
+    tag = ''
+    if os.environ.get('CENSUS_SYM'):       # run the symmetric graphs with 1 < |Aut| <= CENSUS_SYM instead
+        cap = int(os.environ['CENSUS_SYM']); tag = 'sym_'
+        asym = [i + 1 for i, g in enumerate(grp) if 1 < g[0] <= cap]
     # self-complementary parameter sets: complements have the same near-symmetries, do one per pair
     partner = {}
     if n == 2 * k + 1:
@@ -105,8 +113,8 @@ def main():
     elif select.startswith('list:'):
         want = set(map(int, select.split(':')[1].split(','))); todo = [i for i in todo if i in want]
     os.makedirs(tg.RES, exist_ok=True)
-    path = os.path.join(tg.RES, f'census_{fam}.csv')
-    npath = os.path.join(tg.RES, f'census_near_{fam}.txt')
+    path = os.path.join(tg.RES, f'census_{tag}{fam}.csv')
+    npath = os.path.join(tg.RES, f'census_near_{tag}{fam}.txt')
     done = set()
     if os.path.exists(path):
         raw = open(path).read()
@@ -141,6 +149,8 @@ def main():
                 mm = ''; mc = ''; tight += 1
             Aval = min(D, mc) if near else D
             Bval = min(2 * D, mm) if near else 2 * D
+            if tag and stats['automorphisms_found'] != grp[idx - 1][0] - 1:
+                print(f"  #{idx}: WARNING automorphisms found {stats['automorphisms_found']} != |Aut|-1 = {grp[idx - 1][0] - 1}", flush=True)
             w.writerow([fam, idx, n, D, T, len(near), mm, mc, Aval, Bval, stats['roots'], stats['root_pass'], stats['nodes'], f"{dt:.2f}"])
             f.flush()
             if cnt % 50 == 0 or cnt == len(jobs):
