@@ -159,6 +159,45 @@ What exists and is close:
 * **MathOverflow 488771** (March 2025) asks for lists of asymmetric conference graphs; the
   answer points to Spence's catalogue.
 
+## The asymmetry census (in progress)
+
+Question: is every asymmetric strongly regular graph as asymmetric as its parameters allow?
+
+Swapping two vertices u, v costs one edge change for each vertex adjacent to exactly one of them:
+2(k−λ−1) changes if u ~ v and 2(k−μ) if not. So A(G) ≤ D := min(2(k−λ−1), 2(k−μ)) for every SRG;
+the Erdős–Rényi bound is the case where D is as large as possible. Call G **swap-tight** when no
+permutation other than the identity mismatches fewer pairs than a swap does (fewer than 2D); then
+A(G) = D exactly. A graph that is not swap-tight has a *hidden near-symmetry*, and its A(G) is
+computed from the exact cost of each one.
+
+`scripts/census_run.py FAMILY` runs this for every asymmetric graph of a family, using
+`scripts/census.c` (reference engine) or `scripts/census2.c` (optimised; set `CENSUS_BIN=census2`).
+Both use the anchor method of `anchor3.c` plus a lower bound from class degree vectors, and were
+checked against `anchor3` and `nearsym` on graphs with and without symmetry. One row per graph is
+written to `results/census_FAMILY.csv`; hidden near-symmetries go to `results/census_near_FAMILY.txt`.
+
+State on 29 November 2026 (the families on 35, 36 and 37 vertices are still running):
+
+| family | asymmetric graphs | checked | swap-tight | with hidden near-symmetries | swap cost D | A(G) | Erdős–Rényi bound | attains it |
+|---|---|---|---|---|---|---|---|---|
+| (25,12,5,6) | 2 | 2 | 2 | 0 | 12 | 12 | 12 | yes |
+| (26,10,3,4) | 1 | 1 | 0 | 1 | 12 | 12 | 12 | yes |
+| (29,14,6,7) | 18 | 18 | 18 | 0 | 14 | 14 | 14 | yes |
+| (35,18,9,9) | 2,240 | 0 | | | 16 | | 17 | |
+| (36,14,4,6) | 28 | 28 | 28 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
+| (36,15,6,6) | 25,634 | 0 | | | 16 | | 17 | |
+| (37,18,8,9) | 6,726 | 0 | | | 18 | | 18 | |
+| (40,12,2,4) | 1 | 1 | 1 | 0 | 16 | 16 | 19 | no, parameters cap it at 16 |
+| (45,12,3,3) | 8 | 8 | 8 | 0 | 16 | 16 | 22 | no, parameters cap it at 16 |
+| (50,21,8,9) | 2 | 2 | 2 | 0 | 24 | 24 | 24 | yes |
+| (64,18,2,6) | 1 | 0 | | | 24 | | 31 | |
+
+Checked 60 of 34,661 asymmetric graphs; 59 are swap-tight.
+
+So far the only asymmetric graph with a hidden near-symmetry is the one on 26 vertices, and even
+there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bound for even n
+(A = 24 = n/2 − 1), as the graph on 26 vertices does.
+
 ## Reproduce
 
     apt-get install nauty        # dreadnaut, nauty-labelg, nauty-countg
@@ -170,6 +209,10 @@ What exists and is close:
     python3 scripts/local.py     # results/local_types.csv                              (~5 min)
     python3 scripts/summarize.py # the tables in results/summary.md
     python3 scripts/validate_nearsym.py
+    gcc -O3 -march=native -fopenmp -o scripts/census scripts/census.c
+    gcc -O3 -march=native -fopenmp -o scripts/census2 scripts/census2.c
+    python3 scripts/census_run.py 29-14-6-7 4 all        # asymmetry census of one family
+    python3 scripts/census_summary.py
     scripts/nearsym 22 23 3 < graphs/srg25_asymmetric_A.txt   # T, MAXFIX, split depth
     scripts/anchor3 22 < graphs/srg25_asymmetric_A.txt | sort -u   # independent check
 
