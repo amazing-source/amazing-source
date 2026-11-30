@@ -1,0 +1,10 @@
+h6_1: n=6, bent True, eps edges [60], non-edges [64], |Aut| = 1451520, orbits 1 (0s)
+h8_1: n=8, bent True, eps edges [1008], non-edges [1024], |Aut| = 7168, orbits 4 (0s)
+h8_2: n=8, bent True, eps edges [1008], non-edges [1024], |Aut| = 3072, orbits 8 (0s)
+h10_1: n=10, bent True, eps edges [16320], non-edges [16384], |Aut| = 192, orbits 47 (36s)
+h10_2: n=10, bent True, eps edges [16320], non-edges [16384], |Aut| = 192, orbits 47 (19s)
+h10_3: n=10, bent True, eps edges [16320], non-edges [16384], |Aut| = 48, orbits 83 (151s)
+h10_4: n=10, bent True, eps edges [16320], non-edges [16384], |Aut| = 9, orbits 119 (11s)
+
+h12_1: n=12, bent True, eps edges [261888], non-edges [262144], |Aut| = 245760, orbits 10 (24s)
+h12_2: n=12, bent True, eps edges [261888], non-edges [262144], |Aut| = 245760, orbits 10 (28s)

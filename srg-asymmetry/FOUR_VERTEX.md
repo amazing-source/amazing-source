@@ -1014,6 +1014,47 @@ f(x+y) + f(x) + f(y) by ℓ(x+y) + ℓ(x) + ℓ(y) = 0. This proves (iii). ∎
 
 h₄¹⁰ lies outside the completed Maiorana–McFarland class, which is why its group can be as small as 9.
 
+**Lemma F** (proved; fast points give involutions). Let f be bent with f(0) = 0, and suppose a ≠ 0 is
+a *fast point*, meaning that D_a f(x) = f(x+a) + f(x) is affine: D_a f = φ + c with φ linear. Then
+t_a(x) = x + φ(x)·a is an involution in GL(n,2) and an automorphism of Γ_f.
+
+*Proof.*
+- φ ≠ 0, because a bent function has no linear structure.
+- c = D_a f(0) = f(a) = D_a f(a) = φ(a) + c, so φ(a) = 0. Hence t_a² = 1.
+- f(t_a x) + f(x) equals 0 when φ(x) = 0 and equals 1 + c when φ(x) = 1, so it is (1 + c)φ(x), which is
+  linear. By Theorem B(iii), t_a is an automorphism. ∎
+
+**The known cubic bent functions** (all homogeneous; from Polujan–Pott's appendix, arXiv 1908.11271;
+`scripts/pp_groups.py`, `results/fourvc/polujan_pott_groups.log`):
+
+| function | n | fast-point dimension (paper) | \|Aut(Γ_f)\| | involution |
+|---|---|---|---|---|
+| h₁⁶ | 6 | 3 | 1,451,520 (the symplectic graph) | yes |
+| h₁⁸, h₂⁸ | 8 | — | 7168, 3072 | yes |
+| h₁¹⁰, h₂¹⁰ | 10 | 1 | 192, 192 | yes (Lemma F) |
+| h₃¹⁰ | 10 | 1 | 48 | yes (Lemma F) |
+| h₄¹⁰ | 10 | 0 | 9 | no |
+| h₁¹², h₂¹² | 12 | — | 245,760, 245,760 | yes |
+
+Every function with a fast point has an involution, as Lemma F says. The only function without one,
+h₄¹⁰, has odd order. None has a trivial group. All of these functions come from constructions with
+built-in symmetry: the invariant theory of Charnes, Rötteler and Beth, and the examples of Meng et al.
+
+*Maiorana–McFarland, beyond the dimension count.* Corollary B1 forces involutions only for m ≤ 6, but
+every quadratic permutation tested has R-space of dimension at least m:
+- Gold maps: m or 2m;
+- random "triangular" quadratic permutations (coordinate i shifted by a quadratic form in earlier
+  coordinates, then conjugated by random linear maps), for m = 5, …, 8: dimensions 8 to 12
+  (`scripts/rspace_random.py`).
+
+So every Maiorana–McFarland cubic bent graph tested has involutions, in every dimension tested.
+Whether every quadratic permutation of F₂ᵐ has non-zero R-space is a clean open question. A yes would
+prove the conjecture for the whole Maiorana–McFarland part of the family.
+
+*Search without imposed symmetry.* Simulated annealing over the 165 quadratic and cubic monomials in
+10 variables found no bent function in 4 runs of 20,000 steps. Cubic bent functions are too rare for
+an unstructured search (`scripts/anneal_cubic_bent.py`).
+
 **What this does to the conjecture.** On this family the four-vertex conjecture becomes a statement
 about bent functions: *every bent function of degree ≤ 3 has a non-trivial linear self-equivalence
 modulo linear functions, or its graph Γ_f has a non-linear automorphism.*
