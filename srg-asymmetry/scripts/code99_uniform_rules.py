@@ -244,13 +244,15 @@ def part3(nrules=400, seed=1):
     return sample
 
 
-def part4(rule_lists, k=12, seed=5):
+def part4(rule_lists, k=60, seed=5):
+    """Independent group orders with sympy's coset enumeration (index of the trivial subgroup)."""
     try:
         from sympy.combinatorics.free_groups import free_group
-        from sympy.combinatorics.fp_groups import FpGroup
+        from sympy.combinatorics.fp_groups import FpGroup, coset_enumeration_r
     except ImportError:
         print('part 4: sympy not installed, skipped')
         return
+    sys.setrecursionlimit(100000)
     rng = random.Random(seed)
     F, *g = free_group('g0 g1 g2 g3 g4 g5 g6')
     def word(R):
@@ -258,15 +260,19 @@ def part4(rule_lists, k=12, seed=5):
         for c, a in R:
             w = w * g[c] ** a
         return w
-    agree = 0
     picks = rng.sample(rule_lists, min(k, len(rule_lists)))
+    picks += [r for r in rule_lists if group_order(r) == 147 and r not in picks]
+    agree, seen = 0, Counter()
     for rels in picks:
         G = FpGroup(F, [x ** 3 for x in g] + [word(R) for R in rels])
-        n_sym = G.order()
+        C = coset_enumeration_r(G, [], max_cosets=200000)
+        C.compress()
+        n_sym = len(C.table)
         n_tc = group_order(rels)
         agree += (n_sym == n_tc)
-        print(f'   sympy {n_sym}  todd_coxeter {n_tc}')
-    print(f'part 4: sympy agrees with todd_coxeter on {agree}/{len(picks)} sampled rules', flush=True)
+        seen[n_tc] += 1
+    print(f'part 4: sympy coset enumeration agrees with todd_coxeter on {agree}/{len(picks)} rules '
+          f'(orders in the sample: {dict(seen)})', flush=True)
 
 
 if __name__ == '__main__':
