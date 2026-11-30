@@ -167,7 +167,8 @@ invariant.
     only a symplectic form on top of it.
   - When A² ≡ A (mod 2), that is k even, λ odd and μ even, the code determines the graph and
     Aut(Γ) = PAut(C). Every rank-two move is then a Siegel transformation of the code.
-  - The question stays open there, and that regime contains the 99-graph.
+  - The question stays open there. Its famous open cases (the 99-graph) are partial quadrangles,
+    where the condition is automatic, so the real question excludes them.
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
   generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
   rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a

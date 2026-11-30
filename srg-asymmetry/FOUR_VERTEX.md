@@ -17,7 +17,9 @@ non-trivial automorphism? A stronger version asks for an involution.
    - When A² ≡ A (mod 2), that is k even, λ odd and μ even, the code determines the graph and
      Aut(Γ) = PAut(C). Then this mechanism is impossible (Theorem 9.3), and every rank-two move
      between graphs with the same parameters is a Siegel transformation of the code (Theorem 9.5).
-   - The question stays open in that regime, which contains Conway's 99-graph.
+   - The question stays open in that regime. Its famous open cases, such as Conway's 99-graph, are
+     partial quadrangles, where the condition is automatic and says nothing. Excluding them leaves a
+     question about the condition itself (§9.5).
 1. **On one class the condition is automatic.** It holds for every partial quadrangle, including all
    generalized quadrangles, all triangle-free graphs and all graphs with λ = 1 or μ = 1. So a "yes"
    on this class would imply open rigidity statements (the last two survive in the idempotent
@@ -1378,6 +1380,20 @@ rank. Put U = im D.
   - The complement of a Moore graph of valency 57 is idempotent and satisfies the condition, since
     the condition passes to complements. So the idempotent version would still imply that such a
     Moore graph has a non-trivial automorphism.
+
+Both open cases are partial quadrangles (for the Moore graph, up to complement). There the
+condition is automatic and carries no information (Theorem 1), so they are rigidity problems about
+partial quadrangles, not about the 4-vertex condition. The same holds for the third consequence in
+the short answer, about generalized quadrangles. Their local structure is fixed by the parameters,
+which is also why local counting arguments get no grip on them. The question that is genuinely
+about the condition is:
+
+> **Must an idempotent strongly regular graph with the 4-vertex condition and β > 0 (equivalently,
+> by Theorem 1, one that is not a partial quadrangle) have a non-trivial automorphism?**
+
+Every known example is symmetric: rank 3 graphs (for instance the Paley graphs P(q) with
+q ≡ 1 mod 8, and the bilinear forms graphs H_q(2,h) with q odd) and the geometric graphs of
+Theorems 2–4. The bent family, which produced the counterexample, never enters this class.
 
 So the contrast does not prove the idempotent version. It proves where an asymmetric example would
 have to come from:
