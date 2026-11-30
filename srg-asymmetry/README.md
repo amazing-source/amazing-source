@@ -77,6 +77,19 @@ Computed here, by exhaustive search:
 
 So both bounds are attained. See the next section for how this was checked and how far to trust it.
 
+**Update (30 November 2026): the exact maximum on a whole interval.** Erdős and Rényi's own parity
+remark lowers their bound by one when n ≡ 3 (mod 4). With that correction, the largest possible
+asymmetry is now known exactly at every order from 23 to 31, and at 37, 38 and 50 (THEORY.md
+Part IV):
+
+| n | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 37 | 38 | 50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| max A(G) | 10 | 11 | 12 | 12 | 12 | 13 | 14 | 14 | 14 | 18 | 18 | 24 |
+
+The graphs are conference graphs with one or two vertices deleted, or switched conference graphs with
+one vertex added or none. Every one was certified by exhaustive search. The bound is attained in
+every residue class mod 4, and the exclusion of n ≡ 3 (mod 4) is sharp.
+
 **5. Asymmetry is visible at pairs of vertices, not at single vertices.**
 In a strongly regular graph every count of 4-vertex subgraphs through a *vertex* follows from the
 number of K4s on that vertex, and every such count through a *pair* follows from the number of

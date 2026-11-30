@@ -620,3 +620,147 @@ for sections (207 of 224 two-graphs) and for 38-point descendants (all 189). It 
   S1 applied fibre by fibre: a parameter family is a union, over labelled two-graphs, of their
   regular members.
 * **Counting R by lattice theory.** Relate |R| to the theta series of the eigenlattice E_ρ ∩ Z^n.
+
+---
+
+# Part IV. Strengthened results
+
+Added 30 November 2026. Each item below replaces a weaker statement made earlier, either in this
+file or in the refereed package. Status labels are as before.
+
+## IV.1 The exact maximum of A on an interval of orders
+
+Let A(n) = max A(G) over graphs on n vertices. Erdős and Rényi proved A(n) ≤ ⌊(n−1)/2⌋, and stated
+without proof that equality is impossible for n ≡ 3 (mod 4). Their claim has a two-line proof.
+Equality for odd n forces every degree to be (n−1)/2 and every pair to be separated by exactly
+(n−1)/2 vertices. In a regular graph |N(i) Δ N(j) ∖ {i,j}| is even, so (n−1)/2 must be even. Hence:
+
+    A(n) ≤ U(n) := ⌊(n−1)/2⌋ − [n ≡ 3 (mod 4)].
+
+**Theorem IV.1 (proved: upper bound by the argument above, lower bound by certified examples).**
+A(n) = U(n) for every n with 23 ≤ n ≤ 31, and for n = 37, 38 and 50.
+
+| n | n mod 4 | U(n) | construction of a graph with A(G) = U(n) |
+|---|---|---|---|
+| 23 | 3 | 10 | an asymmetric (25,12,5,6) graph minus two vertices |
+| 24 | 0 | 11 | an asymmetric (25,12,5,6) graph minus one vertex |
+| 25 | 1 | 12 | the asymmetric (25,12,5,6) graphs |
+| 26 | 2 | 12 | the asymmetric (26,10,3,4) graph; or random switchings of any conference matrix of order 26 |
+| 27 | 3 | 12 | a switched conference graph on 26 vertices plus one vertex (construction below) |
+| 28 | 0 | 13 | an asymmetric (29,14,6,7) graph minus one vertex |
+| 29 | 1 | 14 | all 18 asymmetric (29,14,6,7) graphs |
+| 30 | 2 | 14 | a random switching of the Paley conference matrix of order 30 |
+| 31 | 3 | 14 | a switched Paley conference graph on 30 vertices plus one vertex |
+| 37 | 1 | 18 | every asymmetric (37,18,8,9) graph checked so far (hundreds; census running) |
+| 38 | 2 | 18 | a random switching of the Paley conference matrix of order 38 |
+| 50 | 2 | 24 | both known asymmetric (50,21,8,9) graphs |
+
+The upper bound U(n) is attained in every residue class mod 4, including n ≡ 0 (mod 4), where no
+conference matrix exists. Erdős and Rényi's exclusion of n ≡ 3 (mod 4) is sharp: the bound one below
+is attained.
+
+Certificates for the new orders: `scripts/extremal_interval.py n` builds the graph, computes the
+smallest separation t (which bounds A from above), and runs `nearsym` to list every permutation with
+at most 2t − 2 mismatches. None was found in any case, so every permutation costs at least t and
+A = t = U(n). For the non-regular graphs `nearsym` is the only engine available; it was validated
+against brute force on random non-regular graphs, and it gives the exact automorphism counts on the
+164 control switchings of section S3.
+
+**Lemma IV.2 (separations under deletion and extension). Proved.**
+1. If G is a conference graph on N vertices, every pair of G − y is separated by at least
+   (N−1)/2 − 1, and every pair of G − {y,z} by at least (N−1)/2 − 2.
+2. Let C be a symmetric conference matrix of order N, let z ∈ {±1}^N be arbitrary, and put
+   s_i = −sign((Cz)_i), which is never 0 since (Cz)_i is odd. Switch C by s and add a vertex v whose
+   Seidel row is y_w = s_w z_w. Then every old pair is separated by at least (N−2)/2, and v is separated
+   from every old vertex by at least N/2.
+
+*Proof.* 1. Deleting a vertex lowers a separation by at most one. 2. Old pairs: switching preserves
+the conference property, and adding a vertex never lowers a separation. For v and an old vertex i,
+the separation is (N − 1 − (S′y)_i)/2 with S′ the switched matrix. And (S′y)_i = s_i (Cz)_i =
+−|(Cz)_i| ≤ −1. ∎
+
+So every order adjacent to a conference order has graphs whose separations already meet U(n). What
+remains in each case is to rule out a hidden near-symmetry, and that is the certified search.
+
+**Where the interval stops.** No construction of this kind reaches U(n) at n = 22, 32, 33 or 34:
+* there are no conference matrices of orders 22 and 34, since 21 and 33 are not sums of two squares;
+* there is no conference graph of order 33.
+
+So A(n) = U(n) there is open. At n = 33 the bound U(33) = 16 is certainly not attained, because
+equality would need a conference graph, so A(33) ≤ 15. At odd orders 41 to 61, new conference graphs
+would be needed. The Paley graphs there have no 4-vertex switching sets at all, which rules out the
+easy route; other constructions, such as Mathon's, are needed.
+
+## IV.2 Theorem B, sharpened: A = n/2 − 2 exactly, and why −2 cannot be improved
+
+**Proposition IV.3. Proved.** Let H be a symmetric Hadamard matrix of order n ≥ 10. For every diagonal
+switching D, the graph read off the off-diagonal entries of DHD has a pair separated by exactly
+n/2 − 2, so A ≤ n/2 − 2. The same holds for the Sylvester matrices of order n ≥ 8.
+
+*Proof.* The rows of H′ = DHD are orthogonal and diag H′ = diag H. Counting agreements outside {i,j}
+gives
+
+    sep(i,j) = n/2 − 2 + [H_ii = H′_ij] + [H′_ij = H_jj].
+
+So sep(i,j) = n/2 − 2 iff H_ii = H_jj = −H′_ij. Take a class C = {i : H_ii = ε} of size ≥ n/2, and
+suppose no such pair lies in C. Then H′_ij = ε for all i, j ∈ C, and since H′_ij = s_i s_j H_ij this
+means H_ij = ε s_i s_j on C. Two rows of C with s_i = s_j then agree on all of C:
+* if |C| > n/2 this contradicts orthogonality;
+* if |C| = n/2 they must disagree everywhere off C, and three rows of C with equal sign (which exist
+  once |C| ≥ 5) give H_{iC′} = −H_{jC′} = H_{lC′} = −H_{iC′}, a contradiction.
+
+For Sylvester matrices with d ≥ 3, the even-weight indices form one class. On it H_ij = (−1)^⟨i,j⟩
+would have to equal ε s_i s_j; setting j = 0 forces ⟨i,j⟩ ≡ 0 on that class, which is impossible for a
+subspace of dimension d − 1 > d/2. ∎
+
+**Corollary.** In Theorem B the graph satisfies A(G) = n/2 − 2 exactly. No switching of any Hadamard
+matrix can reach n/2 − 1. The bound n/2 − 1 is reached at orders divisible by 4 by other means
+(n = 24 and 28 in IV.1).
+
+## IV.3 Theorems A and B, extended to all admissible orders, with a smaller threshold
+
+* **All orders.** The proofs use only the conference or Hadamard identities and the size of n. So:
+  - Theorem A holds for every order of a symmetric conference matrix: q + 1 for prime powers
+    q ≡ 1 (mod 4), and others such as Mathon's order 46;
+  - the tournament half of Theorem B, b(T) = 3n/4 − 3, holds for every order of a skew Hadamard
+    matrix: all n = q + 1 with q ≡ 3 (mod 4) a prime power, all 2^d, and their products;
+  - the graph half holds for every order of a symmetric Hadamard matrix.
+
+  All of these require n above the threshold below.
+* **Small supports need no randomness.** In a conference switching class every pair is separated by
+  n/2 − 1. Then m(p) ≥ t(n/2 + 1 − t) ≥ n − 2 for 2 ≤ t ≤ n/2 − 1, by concavity and the two endpoint
+  values. So for *every* switching, every permutation that moves fewer than half the vertices costs at
+  least n/2 − 1. Only permutations moving at least n/2 vertices need the random switching, and for
+  them it suffices to force m ≥ n − 2, not 2n.
+* **Smaller threshold.** Re-running the package's argument with the target m ≤ n − 3:
+  - good vertices have mismatch degree ≤ 7, and there are fewer than n/4 bad ones;
+  - k = ⌈2 log n / log(4/3)⌉ anchors suffice;
+  - one vertex of degree ≤ 1 fixes the sign vector up to 2n² choices;
+  - the rank is ≥ n/4.
+
+  This gives Theorem A for all conference orders n ≥ 2¹⁷ (the package had about 2²⁰ to 2²⁴). The
+  certified computations in IV.1 cover n = 26, 30, 38 and 50. Order 42 is running.
+
+## IV.4 Generic asymmetry of switching classes, made elementary
+
+S2 used the deep bounds of Babai (2014) and Babai, Chen, Sun, Teng and Wilmes. An elementary version
+with explicit constants:
+
+**Proposition IV.4. Proved.** Let Ω be a regular two-graph on n points whose descendants have
+separation D (every pair distinguished by at least D vertices). Then the proportion of members of the
+switching class with a non-trivial automorphism is at most
+
+    2·n^{k+1}·2^{−(D+2)/2},     k = ⌈(n/D)·ln(n²)⌉.
+
+*Proof.* By S1 the proportion is at most Σ_{1≠p∈Γ} 2^{c(p)+1−n} ≤ 2|Γ|·2^{−μ(Γ)/2}, where μ(Γ) is
+the minimal degree.
+* *Minimal degree.* An element fixing a point x is an automorphism of the descendant at x. An
+  automorphism moving t points has 0 mismatches, while m ≥ t(D − t + 2) > 0 for 2 ≤ t ≤ D + 1. So it
+  moves at least D + 2 points, and elements fixing no point move all n. Hence μ(Γ) ≥ D + 2.
+* *Group order.* A random set of k vertices distinguishes every pair of vertices of a descendant with
+  positive probability (Babai's argument), so |Aut(descendant)| ≤ n^k and |Γ| ≤ n·n^k. ∎
+
+For conference classes (D = n/2 − 1) the bound is below 1 for n ≥ about 1,300, and it tends to 0
+exponentially. For the Paley two-graph of prime order q, the group PSL(2,q) has order q(q²−1)/2, and
+its non-identity elements fix at most two points, so c(p) ≤ (n+2)/2. Then the proportion is at most
+q³·2^{1−(q+1)/2}, which is below 1 from q = 37 on.
