@@ -451,7 +451,9 @@ type except 2³, and q ≤ 2 for 2³.
   - independently, with a SAT encoding (CaDiCaL) that recomputes c from the equations inside
     N[v] ∪ X_x instead of using the closed form.
 - For 2³:
-  - 192 single relations are locally possible;
+  - 192 single relations are locally possible. The two encodings agree: CP-SAT finds 192 among the
+    1146 projective vectors passing the multiset test, and the SAT check, run on all 19608,
+    finds the same 192;
   - no 3-dimensional space is: 32 candidate annihilators, all infeasible;
   - no 4-dimensional space is: no candidate at all.
 
@@ -609,6 +611,7 @@ turn it into an srg(99,14,1,2)?
     python3 scripts/bvls_code.py                    # BvLS graph and its code at 3
     python3 scripts/code99_star_relations.py        # §7: star ranks, mu-skeleton, Theorems 7.3-7.4
     python3 scripts/code99_star_relations_sat.py    # §7: independent SAT check of Theorem 7.3 (--all adds 2^3)
+                                                    #     (results/code99/star_relations_sat_222.log)
     python3 scripts/code99_two_star_rank.py         # §7: joint rank of two stars on a line (observation)
     python3 scripts/todd_coxeter.py                 # coset enumeration, self-test
     python3 scripts/code99_uniform_rules.py         # §8: Theorem 8.1 (F21, Z7 and random rules)
