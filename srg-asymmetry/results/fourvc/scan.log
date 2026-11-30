@@ -1,0 +1,21 @@
+35-18-9-9: 3854 graphs, 1 satisfy the 4-vertex condition
+  #3854: |Aut|=40320 vertex orbits=1 rank=3 alpha=20 beta=18 automatic: no
+36-14-4-6: 180 graphs, 4 satisfy the 4-vertex condition
+  #177: |Aut|=32 vertex orbits=4 rank=60 alpha=0 beta=4 automatic: no
+  #178: |Aut|=24 vertex orbits=5 rank=78 alpha=0 beta=4 automatic: no
+  #179: |Aut|=64 vertex orbits=4 rank=44 alpha=0 beta=4 automatic: no
+  #180: |Aut|=12096 vertex orbits=1 rank=3 alpha=0 beta=4 automatic: no
+36-15-6-6: 32548 graphs, 1 satisfy the 4-vertex condition
+  #1: |Aut|=51840 vertex orbits=1 rank=3 alpha=3 beta=9 automatic: no
+37-18-8-9: 6760 graphs, 1 satisfy the 4-vertex condition
+  #1: |Aut|=666 vertex orbits=1 rank=3 alpha=10 beta=18 automatic: no
+50-21-8-9: 18 graphs, 0 satisfy the 4-vertex condition
+64-18-2-6: 167 graphs, 1 satisfy the 4-vertex condition
+  #1: |Aut|=138240 vertex orbits=1 rank=3 alpha=1 beta=0 automatic: partial quadrangle
+conf41: 18440 graphs, 1 satisfy the 4-vertex condition
+  #3276: |Aut|=820 vertex orbits=1 rank=3 alpha=15 beta=21 automatic: no
+conf45: 5122 graphs, 0 satisfy the 4-vertex condition
+conf49: 1233 graphs, 2 satisfy the 4-vertex condition
+  #411: |Aut|=3528 vertex orbits=1 rank=3 alpha=22 beta=33 automatic: no
+  #1212: |Aut|=2352 vertex orbits=1 rank=3 alpha=25 beta=30 automatic: no
+conf65: 32 graphs, 0 satisfy the 4-vertex condition

@@ -157,6 +157,21 @@ For the 25- and 26-vertex families, the mod-2 quadratic form of the graph has Ar
 5^(rank) times a fixed factor, and the 2-adic square class of that determinant is the Arf
 invariant.
 
+**8. Does the 4-vertex condition force symmetry? ([FOUR_VERTEX.md](FOUR_VERTEX.md))**
+- *Where it is blind.* On partial quadrangles the condition holds automatically. These include
+  generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
+  rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a
+  99-graph would have a group of order 2 or 3, and a Moore graph of valency 57 would have a
+  non-trivial automorphism.
+- *Where it sees.* An integrality identity forces the Veblen–Pasch closure:
+  - for Steiner systems of any block size, the design is then PG(n,q), outside finitely many
+    parameter sets for each block size;
+  - for nets of any degree, the net is then covered by subplanes.
+
+  Combined with Neumaier's theorem, an asymmetric example would need both eigenvalues large.
+- *In between.* Switching keeps the pointwise stabiliser of the switched set. On 255 vertices, all
+  531 graphs with the condition that we reached by iterated switching have groups of order ≥ 32.
+
 ## The asymmetry computation
 
 For a permutation π put mism(π) = |E(G) Δ π(E(G))|, the number of vertex pairs {i,j} with

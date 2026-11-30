@@ -1,0 +1,9 @@
+# python3 scripts/fourvc_switch.py g6/36-14-4-6.g6 180 3
+# closure of the rank 3 graph (36,14,4,6) #180 (G2(2), |Aut| = 12096) under Godsil-McKay switchings on 4-sets
+# that keep the 4-vertex condition
+level 1: 1 new 4VC classes, |Aut| = [64]
+level 2: 2 new 4VC classes, |Aut| = [24, 32]
+level 3: no new 4VC classes
+total 4VC classes reachable: 4
+# the four classes are Spence's #177 (|Aut| 32), #178 (24), #179 (64), #180 (12096): exactly the graphs
+# with the 4-vertex condition in the complete classification of (36,14,4,6)

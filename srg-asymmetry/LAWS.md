@@ -441,6 +441,10 @@ row to the identity: every row is then an involution σ_r, and σ_rσ_r′ is an
 commute. They generate an elementary abelian 2-group that is transitive, hence regular, hence
 equal to {σ_r}: L is its Cayley table. ∎
 
+*Credit (added 30 November).* The case I ≡ 1 is Bailey's Lemma 6 (J. Austral. Math. Soc. A 33
+(1982)), proved by Heinrich and Wallis (1981). FOUR_VERTEX.md extends T10 to nets of every degree
+and to Steiner systems of every block size.
+
 By Neumaier's theorem (1979) all strongly regular graphs with least eigenvalue −3, apart from
 finitely many parameter sets, are Latin square graphs or Steiner triple graphs. So:
 
@@ -576,8 +580,13 @@ the first two orders at which the eigenvalues allow it.* The window is not suffi
 non-edge cannot be adjacent). So does every graph whose parameters make a Krein condition tight
 (both subconstituents are then strongly regular: Cameron, Goethals and Seidel 1978), and every
 collinearity graph of a generalized quadrangle. An asymmetric graph of one of these kinds would be
-invisible at level 4 in both readings. I know of none, and the literature I checked reports none:
-the known graphs with λ ≤ 1 are all vertex-transitive. The open cases are famous ones. The Moore
+invisible at level 4 in both readings. I know of none, and the literature I checked reports none.
+(Correction, 30 November: "the known graphs with λ ≤ 1 are all vertex-transitive" is no longer
+safe. A 2026 preprint reports new (243,22,1,2) graphs, and Brouwer's table now lists that parameter
+set as "not unique". According to the preprint their groups have orders 4320, 3888 and 864, the
+first with vertex orbits of sizes 3, 60 and 180, and none is asymmetric. FOUR_VERTEX.md §2 shows
+that the whole blind class is the class of partial quadrangles.) The open
+cases are famous ones. The Moore
 graph of valency 57, if it exists, has at most 375 automorphisms and is not vertex-transitive
 (Higman; Mačaj and Širáň 2010), and an automorphism of prime order of a (99,14,1,2) graph can only
 have order 2 or 3 (Behbahani and Lam 2011).

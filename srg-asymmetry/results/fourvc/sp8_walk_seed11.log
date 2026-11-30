@@ -1,0 +1,8 @@
+Sp(8,2): n=255, 2295 generators
+step 0: tries 1, |Aut|=196608, orbits=6, alpha,beta=(870, 945), new (1 classes), 5.6s
+step 1: tries 19, |Aut|=2048, orbits=12, alpha,beta=(870, 945), new (2 classes), 0.4s
+step 2: tries 9, |Aut|=32, orbits=51, alpha,beta=(870, 945), new (3 classes), 1.2s
+step 3: tries 56, |Aut|=32, orbits=51, alpha,beta=(870, 945), new (4 classes), 1.8s
+step 4: tries 50, |Aut|=64, orbits=30, alpha,beta=(870, 945), new (5 classes), 1.1s
+step 5: no 4VC move found in 162 tries; stopping
+smallest group seen: (32, 51)

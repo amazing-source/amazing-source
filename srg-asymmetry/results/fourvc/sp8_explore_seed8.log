@@ -1,0 +1,14 @@
+expansion 1: |Aut|=47377612800 depth 0: 150 moves (cliques 2s), 150 keep 4VC, 1 new [196608]; 2 classes, smallest group 196608, 42s
+expansion 2: |Aut|=196608 depth 1: 150 moves (cliques 1s), 9 keep 4VC, 4 new [256, 256, 512, 1024]; 6 classes, smallest group 256, 62s
+expansion 3: |Aut|=256 depth 2: 150 moves (cliques 1s), 0 keep 4VC, 0 new []; 6 classes, smallest group 256, 1s
+expansion 4: |Aut|=256 depth 2: 150 moves (cliques 1s), 3 keep 4VC, 3 new [64, 128, 256]; 9 classes, smallest group 64, 21s
+expansion 5: |Aut|=64 depth 3: 150 moves (cliques 1s), 7 keep 4VC, 7 new [32, 32, 32, 32, 32, 32, 128]; 16 classes, smallest group 32, 26s
+expansion 6: |Aut|=32 depth 4: 150 moves (cliques 0s), 11 keep 4VC, 11 new [32, 32, 32, 32, 32, 32, 32, 32]; 27 classes, smallest group 32, 20s
+expansion 7: |Aut|=32 depth 5: 105 moves (cliques 0s), 36 keep 4VC, 33 new [32, 32, 32, 32, 32, 32, 32, 32]; 60 classes, smallest group 32, 31s
+expansion 8: |Aut|=32 depth 6: 105 moves (cliques 0s), 36 keep 4VC, 32 new [32, 32, 32, 32, 32, 32, 32, 32]; 92 classes, smallest group 32, 32s
+expansion 9: |Aut|=32 depth 7: 105 moves (cliques 0s), 36 keep 4VC, 31 new [32, 32, 32, 32, 32, 32, 32, 32]; 123 classes, smallest group 32, 41s
+expansion 10: |Aut|=32 depth 6: 105 moves (cliques 0s), 36 keep 4VC, 32 new [32, 32, 32, 32, 32, 32, 32, 32]; 155 classes, smallest group 32, 29s
+expansion 11: |Aut|=32 depth 6: 105 moves (cliques 0s), 36 keep 4VC, 29 new [32, 32, 32, 32, 32, 32, 32, 32]; 184 classes, smallest group 32, 29s
+expansion 12: |Aut|=32 depth 7: 105 moves (cliques 0s), 36 keep 4VC, 34 new [32, 32, 32, 32, 32, 32, 32, 32]; 218 classes, smallest group 32, 29s
+expansion 13: |Aut|=32 depth 8: 105 moves (cliques 0s), 36 keep 4VC, 33 new [32, 32, 32, 32, 32, 32, 32, 32]; 251 classes, smallest group 32, 29s
+expansion 14: |Aut|=32 depth 8: 105 moves (cliques 0s), 36 keep 4VC, 31 new [32, 32, 32, 32, 32, 32, 32, 32]; 282 classes, smallest group 32, 28s
