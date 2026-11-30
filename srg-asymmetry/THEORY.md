@@ -638,7 +638,7 @@ Equality for odd n forces every degree to be (n−1)/2 and every pair to be sepa
     A(n) ≤ U(n) := ⌊(n−1)/2⌋ − [n ≡ 3 (mod 4)].
 
 **Theorem IV.1 (proved: upper bound by the argument above, lower bound by certified examples).**
-A(n) = U(n) for every n with 23 ≤ n ≤ 31, and for n = 37, 38 and 50.
+A(n) = U(n) for every n with 23 ≤ n ≤ 31, and for n = 37, 38, 39, 42 and 50.
 
 | n | n mod 4 | U(n) | construction of a graph with A(G) = U(n) |
 |---|---|---|---|
@@ -653,6 +653,8 @@ A(n) = U(n) for every n with 23 ≤ n ≤ 31, and for n = 37, 38 and 50.
 | 31 | 3 | 14 | a switched Paley conference graph on 30 vertices plus one vertex |
 | 37 | 1 | 18 | every asymmetric (37,18,8,9) graph checked so far (hundreds; census running) |
 | 38 | 2 | 18 | a random switching of the Paley conference matrix of order 38 |
+| 39 | 3 | 18 | a switched Paley conference graph on 38 vertices plus one vertex |
+| 42 | 2 | 20 | a random switching of the Paley conference matrix of order 42 |
 | 50 | 2 | 24 | both known asymmetric (50,21,8,9) graphs |
 
 The upper bound U(n) is attained in every residue class mod 4, including n ≡ 0 (mod 4), where no

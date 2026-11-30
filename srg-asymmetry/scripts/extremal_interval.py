@@ -28,7 +28,7 @@ def certify(A, label):
     aut = tg.dreadnaut_groups([A])[0][0]
     if aut != 1: return None
     txt = f"{n}\n" + "\n".join(''.join(map(str, r)) for r in A) + "\n"
-    out = subprocess.run([os.path.join(ROOT, 'scripts', 'nearsym'), str(2 * t - 2), str(n - 1), '3'], input=txt.encode(),
+    out = subprocess.run([os.path.join(ROOT, 'scripts', 'nearsym' if n <= 40 else 'nearsym64'), str(2 * t - 2), str(n - 1), '3'], input=txt.encode(),
                          capture_output=True, env=dict(os.environ, OMP_NUM_THREADS='1')).stdout.decode()
     perms = [list(map(int, l.split('pi=')[1].split(','))) for l in out.split('\n') if 'pi=' in l]
     res = [l for l in out.split('\n') if l.startswith('RESULT')][0]
@@ -48,7 +48,7 @@ def main():
         for y, z in itertools.combinations(range(len(base)), 2):
             cands.append((np.delete(np.delete(base, [y, z], 0), [y, z], 1), f'delete vertices {y},{z}'))
             if len(cands) > 40: break
-    if n in (27, 31, 39):
+    if n in (27, 31, 39, 43, 51, 55, 63):
         q = n - 2; N = q + 1
         if q == 25:                                      # 26-point conference matrix from a (25,12,5,6) descendant
             A25 = tg.read_g6(os.path.join(tg.G6, '25-12-5-6.g6'))[1].astype(int)
