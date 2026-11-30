@@ -1,0 +1,12 @@
+(1) forced block S[:, N[v]] (99 x 15): rank mod 7 = 14 ; principal 15x15 block rank mod 7 = 14
+(2) Petersen p=3: {'rankLs': 4, 'rankLr': 5, 'detLs': 405, 'detLr': 162, 'g': 4, 'vp_detLs': 4, 'vp_detLr': 4, 'dim_intersection': 4, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #1 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 634765625, 'detLr': 97656250, 'g': 11, 'vp_detLs': 11, 'vp_detLr': 11, 'dim_intersection': 11, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #2 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 634765625, 'detLr': 97656250, 'g': 11, 'vp_detLs': 11, 'vp_detLr': 11, 'dim_intersection': 11, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #3 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 3173828125, 'detLr': 488281250, 'g': 12, 'vp_detLs': 12, 'vp_detLr': 12, 'dim_intersection': 12, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #4 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 3173828125, 'detLr': 488281250, 'g': 12, 'vp_detLs': 12, 'vp_detLr': 12, 'dim_intersection': 12, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #5 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 3173828125, 'detLr': 488281250, 'g': 12, 'vp_detLs': 12, 'vp_detLr': 12, 'dim_intersection': 12, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #6 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 3173828125, 'detLr': 488281250, 'g': 12, 'vp_detLs': 12, 'vp_detLr': 12, 'dim_intersection': 12, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #7 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 3173828125, 'detLr': 488281250, 'g': 12, 'vp_detLs': 12, 'vp_detLr': 12, 'dim_intersection': 12, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #8 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 25390625, 'detLr': 3906250, 'g': 9, 'vp_detLs': 9, 'vp_detLr': 9, 'dim_intersection': 9, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #9 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 3173828125, 'detLr': 488281250, 'g': 12, 'vp_detLs': 12, 'vp_detLr': 12, 'dim_intersection': 12, 'C_in_both': True, 'self_orth': True}
+    srg(26,10,3,4) #10 p=5: {'rankLs': 12, 'rankLr': 13, 'detLs': 3173828125, 'detLr': 488281250, 'g': 12, 'vp_detLs': 12, 'vp_detLr': 12, 'dim_intersection': 12, 'C_in_both': True, 'self_orth': True}

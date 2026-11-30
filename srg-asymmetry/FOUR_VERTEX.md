@@ -1817,6 +1817,17 @@ What the 99-graph and the Moore graphs share with the other rigid families is a 
   p-part of the glue between the eigenlattices L_r and L_s is trivial. Rigidity at p means that no
   column-difference vector has trivial p-glue. Conjecture R asks for this whenever λ − μ is odd.
 
+### 9.14 The GF(7) code of a putative 99-graph
+
+The reconstruction direction is continued in [CODE99.md](CODE99.md). It covers:
+- the code as the Seidel code modulo 7;
+- uniqueness and symmetry from the fractional theorem (convexity);
+- the code as the 7-glue of the eigenlattices, of even dimension, carried by an elliptic quadratic
+  space;
+- an equivalent partial-ovoid problem over GF(7);
+- the lower bound on the code dimension (Theorem 4.3), and a comparison with the Golay and
+  Berlekamp–van Lint–Seidel constructions.
+
 ## 10. Reproduce
 
     python3 scripts/fourvc_params.py 200 > results/fourvc/params200.txt

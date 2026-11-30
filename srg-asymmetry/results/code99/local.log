@@ -1,0 +1,5 @@
+local Gram: rank 14 ; kernel vector [4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+second-layer vertices with lambda.t_w != 0 (would make the 15 local vectors independent): 0
+norms w0.w0 (mod 7) over the 84 second-layer vertices: {2: 84}
+forced products w0.w0' by number of shared first-layer points: {1: {5: 84, 3: 840}, 0: {1: 42, 6: 840, 4: 1680}}
+neighbour Gram determinant: 8019 = mod 7 4 (square)
