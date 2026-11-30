@@ -572,7 +572,8 @@ vertices and exactly the local structure of a 99-graph at its centre. Can extra 
 turn it into an srg(99,14,1,2)?
 - Keeping all of its edges: no (CP-SAT, infeasible at presolve).
 - Keeping only the centre's neighbourhood and the star edges, so that all 420 far edges are free:
-  undecided so far (a CP-SAT run of 2000 s is in progress; to be recorded here).
+  undecided. CP-SAT (4 workers) neither finds a completion nor proves infeasibility in 2000 s. With
+  only one vertex's local data prescribed, this is essentially the full problem.
 
 **What this says about a generating rule.**
 - Uniform rules, the direct generalisation of the Golay/BvLS construction, do one of three things:
