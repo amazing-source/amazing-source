@@ -30,15 +30,13 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
    space over GF(7), with pairwise products ±1 and vanishing frame operator. Every closed
    neighbourhood spans a non-degenerate 14-space, and every vertex at distance 2 projects onto it with
    norm 2.
-6. **The dimension of the code** (§4, Theorem 4.3): **g ≥ 22**. No 99-graph has a code of dimension
-   20 or less. The proof combines:
-   - a forced rank of 14;
-   - the norm-2 obstruction at g = 14;
-   - parity;
-   - exact finite searches that exclude g = 16, 18 and 20 in both form types.
+6. **The dimension of the code** (§4, §7): **g ≥ 26**. Exact searches first excluded g ≤ 20
+   (Theorem 4.3). The structural argument of §7 supersedes them (Theorem 7.4):
+   - the twelve residuals of every star need at least 11 dimensions;
+   - parity then gives g ≥ 26;
+   - if g = 26, every line-to-line transport in the graph is odd.
 
-   The search solver was validated on graphs where the answer is known. g ≤ 44 is the opposite
-   bound.
+   g ≤ 44 is the opposite bound.
 7. **Golay and Berlekamp–van Lint–Seidel** (§5). The λ = 1, μ = 2 family has n = 1 + 2N², with N the
    number of lines per point.
    - The two members that exist (N = 2 and N = 11) are coset graphs of perfect ternary codes, because
@@ -47,6 +45,26 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
      coset graph exists.
    - The 99-graph is the only member whose free prime equals N.
    - Its code would be of a new kind: not an ideal of any group algebra, and not duadic.
+8. **Why the constructions failed** (§7). Each edge ux carries a *transport*: a correspondence between
+   the lines at u and the lines at x, with a cycle type.
+   - A star's residual rank is 11 − 2e, where e counts the even cycles of the transport.
+   - In isolation a star fits in small dimension only as a minimum-rank star (line pairings, rank 5)
+     whose residuals are equal in pairs. That needs exact linear relations among the residuals.
+   - The μ = 2 structure around every star forbids those relations: none exist for any transport type
+     except line pairings, and at most two there.
+   - So low rank is debt, not economy: every even cycle costs an isotropic plane. One star needs 11
+     dimensions, and the ladder m ≤ 8 never had a chance.
+9. **A twisted Golay mechanism, and a near miss** (§8).
+   - The Golay construction is "flat universal cover plus perfect code". A 99-graph cannot be flat.
+   - The direct twisted generalisation is a uniform rule: one labelled 4-cycle pattern at every vertex,
+     that is, a group W = ⟨g₀, …, g₆ | g_i³, 21 four-cycle relators⟩.
+   - Every such rule with cyclic symmetry either stays flat or collapses (|W| = 1 or 3), with one
+     exception: |W| = 147.
+   - The exception is a twisted geometry G₁₄₇ = Cay(F₇² ⋊ C₃, parabola · s), found here. It has 147
+     vertices, λ = 1 and μ = 2, and up to radius 2 it is indistinguishable from a 99-graph, but it
+     closes at diameter 3.
+   - So twisting shrinks the closed geometry (2187 → 147 → 99), and a 99-graph would need an
+     inhomogeneous twist: its labelled local pattern must vary from vertex to vertex.
 
 Status labels as in FOUR_VERTEX.md: **proved**, **observed** (computation), **cited**.
 
@@ -253,7 +271,10 @@ rank₇(A + 4I) ≥ 23.
   - m = 6: 1029 and 1117 nodes.
 
   (An earlier, weaker reduction gave the same answers with larger trees.)
-- m = 8 (g = 22) is beyond what was completed here.
+- m = 8 (g = 22) is beyond what was completed here. (A later complete run excluded m = 8 in the non-square
+  form type, 863874 nodes.)
+- §7 explains these failures and supersedes the ladder: every star needs m ≥ 11, so g ≥ 26
+  (Theorem 7.4).
 - A leaf of this search satisfies every λ, μ condition, so it would be a 99-graph. The ladder is
   therefore a complete search for 99-graphs ordered by the dimension of their code.
 - The solver (`scripts/witt_solver.py`, `scripts/code99_validate.py`) was validated on eight
@@ -310,9 +331,11 @@ The existing members are exactly those where the sphere-packing identity holds. 
 does not divide 3^N, so no perfect code exists, linear or not, and there is no coset-graph
 construction.
 
-Locally, a 99-graph is exactly the radius-2 ball of H(7,3). The vertices at distance 2 correspond to
-pairs of points on distinct lines (4·C(7,2) = 84, as for weight-2 vectors). What is missing is the
-global quotient. The graph would have to be a "perfect code without a group".
+Locally, a 99-graph has the vertices of the radius-2 ball of H(7,3): the vertices at distance 2
+correspond to pairs of points on distinct lines (4·C(7,2) = 84, as for weight-2 vectors). What is
+missing is the global quotient. The graph would have to be a "perfect code without a group". The edges
+among the distance-2 vertices need not be those of H(7,3); §7 measures the difference (transport), and
+§8 shows that it must be there.
 
 **What transfers, and what does not.**
 - *Arithmetic first.* The arithmetic that made the Golay codes possible fails for 99. The 99-graph is
@@ -343,13 +366,237 @@ global quotient. The graph would have to be a "perfect code without a group".
 - "Every such code has a non-trivial automorphism" is therefore equivalent to "every 99-graph has an
   automorphism of order 2 or 3". Nothing in §1–§5 forces such a stabiliser.
 
-## 7. What would resolve the problem along these lines
+## 7. Why the residual constructions fail: transport, and eleven dimensions per star
 
-- *Non-existence:* push the ladder of Theorem 4.3 to g = 46. Alternatively, find a structural reason
-  why the residual 84-point configuration (norm 5, forced products, the counting constraints) cannot
-  exist in dimension g − 14 ≤ 30.
-- *Existence:* produce 99 points as in Theorem 4.1, in an elliptic space of even dimension between 22
-  and 44. By Corollary 2.3, imposing a group of order 2 or 3 on the code loses nothing.
+The solver of Theorem 4.3 places the 84 residuals z_w one at a time. It fails at every dimension tried,
+and early. This section finds the reason. Understanding it proves more than the searches did.
+
+**Transport.** Let ux be an edge on the line L = {u, x, x′}.
+- Every other line M through u has two points y besides u. Each such y has exactly one common
+  neighbour with x other than u, and that vertex lies on a line N through x.
+- The *transport graph* B_ux is bipartite, between the six lines M ≠ L at u and the six lines N ≠ L at
+  x. It has one edge for each edge of Γ between M ∖ {u} and N ∖ {x}.
+- Both sides have degree 2, so B_ux is a disjoint union of even cycles. The numbers of u-lines in its
+  cycles form a partition of 6: the *transport type* of ux. B_ux = B_xu.
+- Equivalently, identify the x-lines with the u-lines through one of the two perfect matchings of
+  B_ux. The type is then the cycle type of the other matching, a permutation of six lines.
+- In H(7,3) and in the BvLS graph every transport has type 1⁶ ("flat"): for every line N through x,
+  its two points other than x are adjacent to the two points of a single line M through u.
+- In the notation of §4, B_vx lives on the star X_x (the twelve distance-2 vertices adjacent to x). It
+  is the union of two perfect matchings: pairs with the same line through v, and pairs on a line
+  through x.
+
+**Proposition 7.1** (proved; flat transport cannot close). If every transport is flat, then any two
+intersecting lines lie in a 3 × 3 grid. The graph is then covered by H(7,3), so 99 would divide 3⁷.
+Hence every 99-graph has non-flat transports.
+
+*Proof sketch.*
+- Let y, y′ be the other points of M. Flatness at ux, ux′, uy and uy′ closes L and M into a grid.
+- With grids everywhere, the transports identify the lines at every vertex with seven global
+  directions.
+- Paths from a fixed vertex then develop H(7,3) onto Γ as a local isomorphism.
+- A local isomorphism of connected graphs is a covering with fibres of constant size. ∎
+
+**Lemma 7.2** (proved; star rank). The residual Gram matrix of a star is G_x = 5J − 2(B + M) modulo 7,
+where B + M is the adjacency matrix of B_vx on the twelve star vertices. Its rank is 11 − 2e, where e is
+the number of cycles of B_vx through an even number of lines at v.
+
+*Proof.*
+- G_x j = 56j ≡ 0.
+- On vectors that are constant on each cycle and have zero sum, G_x acts as −4.
+- A cycle through k lines is a 2k-cycle (a double edge if k = 1). Its adjacency eigenvalues are
+  ζ + ζ⁻¹ with ζ^{2k} = 1, and these vanish only for ζ = ±i. So it is singular modulo 7 exactly when
+  4 | 2k, with a 2-dimensional kernel. ∎
+
+| transport type | rank of G_x |
+|---|---|
+| odd: 1⁶, 31³, 3², 51 | 11 |
+| 21⁴, 321, 41², 6 | 9 |
+| 2²1², 42 | 7 |
+| 2³ (the line pairings) | 5 |
+
+The rank-5 type is the minimum. In isolation it is the only way a star fits in fewer than 7
+dimensions, so it is where searches in small dimension are pushed.
+
+**The μ-skeleton of a star** (proved). Let x′ be the third point of the line vx, and let O be the 72
+vertices at distance 2 from v that are not adjacent to x. μ = 2 forces the following.
+- (a) Every u ∈ O has 2 − [u ~ x′] neighbours in X_x.
+- (b) Two non-adjacent star vertices have exactly one common neighbour in O. Adjacent ones have none.
+- (c) So u ↦ N(u) ∩ X_x is a bijection from the 60 vertices of O not adjacent to x′ onto the 60
+  non-adjacent pairs of the star. The 12 vertices adjacent to x′ are matched one-to-one with X_x.
+- (d) A star vertex with label {x, P} has exactly one neighbour among the vertices of O whose label
+  contains P.
+- (e) Let y ≠ x, x′ be a point of N(v), y′ its line-mate, and w_xy the star vertex labelled {x, y}.
+  A star vertex s not adjacent to y has exactly 2 − [y′ ∈ label(s)] − [s ~ w_xy] neighbours among
+  the vertices of O whose label contains y.
+
+**Exact relations** (proved). Every linear relation among the twelve residuals of X_x is a combination
+of Σ z_w = 0 and of relations Σ γ_w z_w = 0 with Σ γ_w = 0. Such a relation holds if and only if the
+vector
+
+    c = Σ_w γ_w (e_w + 3e_{P(w)} + e_{P(w)′})        (P(w) is the label point of w other than x)
+
+lies in C_Γ^⊥. That happens if and only if γ lies in the kernel of G_x and, at every u ∈ O with label
+{P, Q},
+
+    γ(N(u) ∩ X_x) = −h(P) − h(Q),    h(P) = 3γ_{(x;P)} + γ_{(x;P′)},   h(x′) = 0.
+
+Let q be the dimension of the largest space of such γ that a single μ-skeleton (a)–(e) supports.
+
+**Theorem 7.3** (observed: exact computation, two independent encodings). q = 0 for every transport
+type except 2³, and q ≤ 2 for 2³.
+- For each even type other than 2³, every projective sum-zero kernel vector is infeasible. That is 8
+  or 400 vectors per type, checked:
+  - with CP-SAT on (a)–(e);
+  - independently, with a SAT encoding (CaDiCaL) that recomputes c from the equations inside
+    N[v] ∪ X_x instead of using the closed form.
+- For 2³:
+  - 192 single relations are locally possible;
+  - no 3-dimensional space is: 32 candidate annihilators, all infeasible;
+  - no 4-dimensional space is: no candidate at all.
+
+**Theorem 7.4** (proved from Lemma 7.2 and Theorem 7.3). For every edge vx, the residual dimension
+m = g − 14 satisfies
+
+    m ≥ 11 + 2e − 2q.
+
+So m ≥ 11 for odd transport types and m ≥ 13 for every even type. Hence **g ≥ 26**. If g = 26, then every
+transport of Γ is odd (type 1⁶, 31³, 3² or 51).
+
+*Proof.*
+- The residuals of X_x span a subspace Z of dimension 11 − q. Its Gram matrix has rank 11 − 2e, so its
+  radical has dimension 2e − q.
+- A subspace with an r-dimensional radical, inside a non-degenerate m-space, has dimension at most
+  m − r. So 11 − q ≤ m − (2e − q).
+- So g = 14 + m ≥ 25, and g is even (Theorem 3.2). ∎
+
+| type | e | rank of G_x | q | m ≥ |
+|---|---|---|---|---|
+| 1⁶, 31³, 3², 51 | 0 | 11 | 0 | 11 |
+| 21⁴, 321, 41², 6 | 1 | 9 | 0 | 13 |
+| 2²1², 42 | 2 | 7 | 0 | 15 |
+| 2³ | 3 | 5 | ≤ 2 | 13 |
+
+**What the searches were missing.**
+- A star with nothing around it fits in five dimensions (non-square form). It does so as a *doubled*
+  configuration of type 2³: z_w = z_w̃ for the six pairs of anti-partners (w, w̃ on paired lines and
+  not adjacent).
+- Those identifications are exactly the forbidden relations. Take z_w = z_w̃ with w = (x; P) and
+  w̃ = (x; Q). Then γ = e_w − e_w̃ and h(P) = 3. At a vertex u ∈ O whose label contains P and avoids
+  Q's line, the condition asks for γ(N(u) ∩ X_x) = 4, but that sum lies in {−1, 0, 1}.
+- The missing ingredient was therefore the μ-skeleton. Every star is pinned by its 72 outside
+  vertices, and they forbid every saving among its residuals.
+- Low Gram rank is debt, not economy. Each even transport cycle lowers the rank by 2 but creates a
+  2-dimensional isotropic radical, which costs 4 ambient dimensions. The cheapest stars are the odd
+  ones: rank 11 and no radical.
+- The ladder m = 2, 4, 6, 8 never had a chance: one star needs 11.
+
+*Two stars* (observed, not exhaustive; `scripts/code99_two_star_rank.py`). Take the two stars on one
+line, X_x ∪ X_x′: 24 residuals, joined by the matching of (c).
+- Their joint Gram rank is 22 for most structures.
+- The H(7,3) ball gives 17, and the lowest rank found by annealing is 16.
+
+Pairs of stars therefore force more than single stars. That is the next rung of a ladder, and it is not
+pursued here.
+
+## 8. Twisted closure: a collective mechanism and a near miss
+
+**Universal covers** (proved).
+- Let K(Γ) be the 2-complex whose cells are the triangles (lines) and the 4-cycles of Γ. In a λ = 1,
+  μ = 2 graph, every vertex link of K(Γ) is complete.
+- Its universal cover Γ̃ is a simply connected *(1,2)-geometry*: every edge lies in one triangle, two
+  vertices at distance 2 have exactly two common neighbours, and every point lies on seven lines.
+- Γ = Γ̃/π₁(K(Γ)), with π₁ acting freely.
+- For BvLS, Γ̃ = H(11,3) and π₁ is the ternary Golay code. The Golay construction is "flat universal
+  cover plus perfect code".
+- By Proposition 7.1, a 99-graph has no flat cover. The rule must be twisted.
+
+**Uniform rules.** The most direct generalisation of the coset construction is a twisted group.
+- Suppose the 231 lines of Γ fall into seven parallel classes of 33 (a resolution), each line is
+  cyclically oriented, and every vertex sees the same labelled pattern of 4-cycles.
+- Each of the 84 vertices at distance 2 from a vertex is reached by exactly two words g_i^a g_j^b. So
+  the pattern is a pairing of the 168 words into the readings of 21 relators x₁x₂x₃x₄ = 1.
+- Γ is then the Schreier graph of W_R = ⟨g₀, …, g₆ | g_i³, 21 relators⟩ on the cosets of a subgroup
+  π. The 99-word ball is a transversal of every conjugate of π: a "non-abelian perfect code".
+- The commutator rule gives W = F₃⁷: flat, which is the Golay mechanism.
+
+**Theorem 8.1** (observed: exhaustive over the stated families; group orders by coset enumeration,
+`scripts/code99_uniform_rules.py`).
+- *Rules generated by one relator under the Frobenius group c ↦ 2^k c + t of the classes:* 47, of which
+  11 are flat. Every twisted one has |W_R| ∈ {1, 3}, except two rules of type 3², for which
+  |W_R| = 147.
+- *Rules invariant under c ↦ c + 1:* 4139, of which 371 are flat. Among the twisted ones:
+  - 3698 have |W_R| = 1;
+  - 68 have |W_R| = 3;
+  - the same two have |W_R| = 147.
+- *400 random rules with no symmetry* (randomised exact-cover search): all have |W_R| = 1.
+- The coset enumerator passes standard tests (`scripts/todd_coxeter.py`). The order 147 is confirmed
+  independently by the explicit group below.
+
+**Corollary 8.2** (proved from the computation). No 99-graph carries a uniform labelled structure whose
+rule is invariant under a cyclic relabelling of the classes. The seven class permutations would
+generate a transitive group on 99 points, of order dividing |W_R| ∈ {1, 3, 147}, and 99 divides none of
+these.
+
+Homogeneous twisting either collapses or overshoots.
+
+**The twisted geometry G₁₄₇** (proved by direct computation, `scripts/code99_twisted147.py`). Let s act
+on F₇² as multiplication by 4, which has order 3, and let W = F₇² ⋊ ⟨s⟩. Put g_i = n_i s, where
+n₀, …, n₆ are the seven affine points of the parabola
+
+    6x² + 3xy + 3y² + 6y + 1 = 0   in AG(2,7)   (no three collinear).
+
+Then:
+- g_t g_{t+m} = g_{t+3m} g_{t+2m} for t ∈ Z/7 and m ∈ {1, 2, 4};
+- |W| = 147;
+- the Cayley graph G₁₄₇ has valency 14, λ = 1, μ = 2 for every pair at distance 2, and layers 1, 14,
+  84, 48;
+- every transport has type 3².
+
+Up to radius 2, G₁₄₇ is indistinguishable from a 99-graph. It closes at diameter 3. Its 4-cycles are
+exactly the relator squares, so K(G₁₄₇) is the Cayley complex of the presentation: G₁₄₇ is simply
+connected, its own universal cover.
+- *Same mechanism as Golay, twisted.* BvLS is Cay(F₃⁵, ±K) for an 11-cap K in PG(4,3). G₁₄₇ is
+  Cay(F₇² ⋊ C₃, (Ps)^{±1}) for an oval P in AG(2,7): again a cap, now twisted by a scalar of order 3.
+  That twist exists because 3 | 7 − 1, and 7 is the free prime of the 99-graph.
+- *Twisting shrinks.* Flat: H(7,3), with 2187 vertices and diameter 7. Twisted: G₁₄₇, with 147 vertices
+  and diameter 3. A 99-graph would be the extreme, with diameter 2. Neither 2187 nor 147 is a multiple
+  of 99, so neither is the universal cover of a 99-graph.
+- *Cheap twists.* The twists of G₁₄₇ are odd, the kind Theorem 7.4 marks as cheap. A 99-graph with
+  transports of type 3² pays no isotropic penalty, so single stars impose only g ≥ 26 on it.
+
+**Closing the ball** (observed, `scripts/code99_twisted147.py`). The radius-2 ball of G₁₄₇ has 99
+vertices and exactly the local structure of a 99-graph at its centre. Can extra edges at distance 2
+turn it into an srg(99,14,1,2)?
+- Keeping all of its edges: no (CP-SAT, infeasible at presolve).
+- Keeping only the centre's neighbourhood and the star edges, so that all 420 far edges are free:
+  undecided so far (a CP-SAT run of 2000 s is in progress; to be recorded here).
+
+**What this says about a generating rule.**
+- Uniform rules, the direct generalisation of the Golay/BvLS construction, do one of three things:
+  - they stay flat, and cannot close at 99;
+  - they collapse;
+  - they produce G₁₄₇.
+- So a 99-graph, if it exists, comes from an *inhomogeneous* twist: its labelled transport pattern
+  varies from vertex to vertex.
+- This is in the spirit of |Aut Γ| ≤ 3 (§6) but is a different statement: a uniform rule would not
+  by itself force automorphisms, since π need not be normal.
+- Theorem 7.4 says which inhomogeneity is affordable: odd transports cost nothing extra, and even ones
+  cost isotropic dimensions.
+
+## 9. What would resolve the problem along these lines
+
+- *Non-existence:*
+  - The 84 residuals need 98 − g ≥ 54 linear relations, and §7 shows that none of them can live on a
+    single star (beyond the star sums, and at most two on a line-pairing star). Find the smallest
+    configurations that can carry relations, and show there cannot be enough of them.
+  - Alternatively, classify the simply connected (1,2)-geometries with seven lines per point whose
+    order is divisible by 99 (§8).
+- *Existence:*
+  - Produce 99 points as in Theorem 4.1, in an elliptic space of even dimension between 26 and 44. If
+    g = 26, every transport is odd.
+  - The construction needs an inhomogeneous twist (§8). Closing balls of twisted geometries is one
+    template. By Corollary 2.3, imposing a group of order 2 or 3 on the code loses nothing.
 - *Symmetry:* show that the stabiliser of such a partial ovoid cannot be trivial.
 
 ## Reproduce
@@ -360,6 +607,12 @@ global quotient. The graph would have to be a "perfect code without a group".
     python3 scripts/code99_residual.py 2 sq 1000000 # and 2 nonsq, 4 sq, 4 nonsq, 6 sq, 6 nonsq
     python3 scripts/code99_pair_rank.py             # Gram rank of N[v] u N[u] over all matchings
     python3 scripts/bvls_code.py                    # BvLS graph and its code at 3
+    python3 scripts/code99_star_relations.py        # §7: star ranks, mu-skeleton, Theorems 7.3-7.4
+    python3 scripts/code99_star_relations_sat.py    # §7: independent SAT check of Theorem 7.3 (--all adds 2^3)
+    python3 scripts/code99_two_star_rank.py         # §7: joint rank of two stars on a line (observation)
+    python3 scripts/todd_coxeter.py                 # coset enumeration, self-test
+    python3 scripts/code99_uniform_rules.py         # §8: Theorem 8.1 (F21, Z7 and random rules)
+    python3 scripts/code99_twisted147.py 2000       # §8: G_147 and closing its ball (strong; weak 2000 s)
 
 ## Sources
 

@@ -1,0 +1,6 @@
+type (6,): projective sum-zero relations tested 8, locally feasible 0
+type (4, 2): projective sum-zero relations tested 400, locally feasible 0
+type (4, 1, 1): projective sum-zero relations tested 8, locally feasible 0
+type (3, 2, 1): projective sum-zero relations tested 8, locally feasible 0
+type (2, 2, 1, 1): projective sum-zero relations tested 400, locally feasible 0
+type (2, 1, 1, 1, 1): projective sum-zero relations tested 8, locally feasible 0

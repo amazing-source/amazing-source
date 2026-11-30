@@ -180,7 +180,14 @@ invariant.
   - [CODE99.md](CODE99.md): the GF(7) code of a putative 99-graph. A self-orthogonal code contains the
     codewords of at most one 99-graph, and its symmetries are graph symmetries. The code is the
     7-glue of the eigenlattices and has even dimension. There is an equivalent partial-ovoid
-    problem over GF(7), and the code of any 99-graph has dimension at least 22 (Theorem 4.3).
+    problem over GF(7).
+    - The code of any 99-graph has dimension at least 26 (Theorem 7.4). The reason: around every
+      vertex, the μ = 2 structure forbids exact linear relations among a star's residuals, so each
+      star needs 11 dimensions. Twisted ("low-rank") stars cost more, not less.
+    - The Golay/BvLS mechanism (flat cover plus perfect code) cannot produce a 99-graph. Its twisted
+      generalisation, a uniform group rule, collapses except for one geometry found here: G₁₄₇, a
+      Cayley graph of F₇² ⋊ C₃ on a parabola. G₁₄₇ looks exactly like a 99-graph up to radius 2 but closes at
+      147 vertices. A 99-graph would need an inhomogeneous twist (§7–§8).
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
   generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
   rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a
