@@ -1,0 +1,6 @@
+m=2 sq split=None: no solution nodes 2 0s
+m=2 nonsq split=None: no solution nodes 2 0s
+m=4 sq split=None: no solution nodes 10 0s
+m=4 nonsq split=None: no solution nodes 18 0s
+m=6 sq split=None: no solution nodes 1029 1s
+m=6 nonsq split=None: no solution nodes 1117 1s

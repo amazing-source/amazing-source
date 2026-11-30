@@ -30,11 +30,15 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
    space over GF(7), with pairwise products ±1 and vanishing frame operator. Every closed
    neighbourhood spans a non-degenerate 14-space, and every vertex at distance 2 projects onto it with
    norm 2.
-6. **The dimension of the code** (§4, Theorem 4.3): **g ≥ 20**. The proof combines a forced rank of
-   14, the norm-2 obstruction at g = 14, parity, and exact finite searches that exclude g = 16 and 18
-   in every form type. The search solver was validated on graphs where the answer is known. g = 20 is
-   excluded for one of the two form types; the forced type is still being searched. g ≤ 44 is the
-   opposite bound.
+6. **The dimension of the code** (§4, Theorem 4.3): **g ≥ 22**. No 99-graph has a code of dimension
+   20 or less. The proof combines:
+   - a forced rank of 14;
+   - the norm-2 obstruction at g = 14;
+   - parity;
+   - exact finite searches that exclude g = 16, 18 and 20 in both form types.
+
+   The search solver was validated on graphs where the answer is known. g ≤ 44 is the opposite
+   bound.
 7. **Golay and Berlekamp–van Lint–Seidel** (§5). The λ = 1, μ = 2 family has n = 1 + 2N², with N the
    number of lines per point.
    - The two members that exist (N = 2 and N = 11) are coset graphs of perfect ternary codes, because
@@ -221,8 +225,8 @@ points on distinct lines through v (one common neighbour on each), as λ = 1 and
 follows: a codeword y·z vanishes on N[v] exactly when z ∈ W_v^⊥. ∎
 
 **Theorem 4.3** (g ≥ 14, g ≠ 14 and parity proved; the exclusion of 16, 18 and 20 is an exact
-computation, observed). **g ≥ 20.** That is, the code of a 99-graph has dimension at least 20, and
-rank₇(A + 4I) ≥ 21.
+computation, observed). **g ≥ 22.** That is, the code of a 99-graph has dimension at least 22, and
+rank₇(A + 4I) ≥ 23.
 
 *Proof.*
 - The 99 × 15 block S[:, N[v]] is forced and has rank 14 modulo 7, so g ≥ 14. If g = 14, then
@@ -235,14 +239,23 @@ rank₇(A + 4I) ≥ 21.
   - each w has twelve neighbours at distance 2 from v;
   - each w′ has exactly 1 (if w′ ~ x) or 2 − [x′ ~ w′] neighbours among the twelve distance-2
     neighbours of each neighbour x of v, where x′ is the third point of the line vx.
-- An exact search, reduced at each step by Witt's theorem to one candidate per orbit of the stabiliser
-  of the vectors already placed, finds no such configuration (`scripts/code99_residual.py`):
-  - m = 2: both form types, 2 nodes;
-  - m = 4: both form types, 22 and 18 nodes;
-  - m = 6: the square type has no configuration (7602 nodes, or 4678 with the λ/μ pair constraint).
-    The non-square type, which is the forced type for g = 20 by the determinant argument, is still
-    running.
-  - m = 8 (g = 22): both types still running.
+- Two distance-2 vertices also need exactly λ = 1 or μ = 2 common neighbours, counting shared
+  neighbours of v and common distance-2 neighbours.
+- An exact search finds no such configuration (`scripts/code99_residual.py`). At each branching step
+  it keeps one candidate per orbit of the stabiliser of the vectors already placed. This is valid by
+  Witt's extension theorem even when their span is degenerate:
+  - candidates outside the span are classified by their products with the placed vectors;
+  - candidates inside the span are kept individually.
+
+  Results:
+  - m = 2: both form types, 2 nodes each;
+  - m = 4: 10 and 18 nodes;
+  - m = 6: 1029 and 1117 nodes.
+
+  (An earlier, weaker reduction gave the same answers with larger trees.)
+- m = 8 (g = 22) is beyond what was completed here.
+- A leaf of this search satisfies every λ, μ condition, so it would be a 99-graph. The ladder is
+  therefore a complete search for 99-graphs ordered by the dimension of their code.
 - The solver (`scripts/witt_solver.py`, `scripts/code99_validate.py`) was validated on eight
   srg(26,10,3,4) at p = 5. It recovers the true residual configuration in the true dimension and form
   type, and finds none one dimension lower, in all 16 test cases. ∎
@@ -335,7 +348,7 @@ global quotient. The graph would have to be a "perfect code without a group".
 - *Non-existence:* push the ladder of Theorem 4.3 to g = 46. Alternatively, find a structural reason
   why the residual 84-point configuration (norm 5, forced products, the counting constraints) cannot
   exist in dimension g − 14 ≤ 30.
-- *Existence:* produce 99 points as in Theorem 4.1, in an elliptic space of even dimension between 20
+- *Existence:* produce 99 points as in Theorem 4.1, in an elliptic space of even dimension between 22
   and 44. By Corollary 2.3, imposing a group of order 2 or 3 on the code loses nothing.
 - *Symmetry:* show that the stabiliser of such a partial ovoid cannot be trivial.
 
@@ -345,7 +358,6 @@ global quotient. The graph would have to be a "perfect code without a group".
     python3 scripts/code99_lattice_check.py         # Theorem 3.1 on Petersen and srg(26,10,3,4)
     python3 scripts/code99_validate.py              # solver validation (16 cases)
     python3 scripts/code99_residual.py 2 sq 1000000 # and 2 nonsq, 4 sq, 4 nonsq, 6 sq, 6 nonsq
-    python3 scripts/code99_residual_sparse.py 8 sq 5000000   # sparse domains, for larger m
     python3 scripts/code99_pair_rank.py             # Gram rank of N[v] u N[u] over all matchings
     python3 scripts/bvls_code.py                    # BvLS graph and its code at 3
 

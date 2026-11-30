@@ -180,7 +180,7 @@ invariant.
   - [CODE99.md](CODE99.md): the GF(7) code of a putative 99-graph. A self-orthogonal code contains the
     codewords of at most one 99-graph, and its symmetries are graph symmetries. The code is the
     7-glue of the eigenlattices and has even dimension. There is an equivalent partial-ovoid
-    problem over GF(7), and the code dimension is bounded below (Theorem 4.3).
+    problem over GF(7), and the code of any 99-graph has dimension at least 22 (Theorem 4.3).
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
   generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
   rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a

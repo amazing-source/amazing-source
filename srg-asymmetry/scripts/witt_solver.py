@@ -13,6 +13,24 @@ def rank_mod(M, p):
                 f = M[i][c]; M[i] = [(a - f * b) % p for a, b in zip(M[i], M[rk])]
         rk += 1
     return rk
+def kernel_basis(B, p, m):
+    """Basis of {y : B y = 0} (standard dot product); z is in span(B) iff z.y = 0 for all of them."""
+    M = [list(map(int, r)) for r in (np.array(B) % p)]; rows = len(M); piv = []; r = 0
+    for c in range(m):
+        pv = next((i for i in range(r, rows) if M[i][c]), None)
+        if pv is None: continue
+        M[r], M[pv] = M[pv], M[r]; inv = pow(M[r][c], -1, p); M[r] = [(v * inv) % p for v in M[r]]
+        for i in range(rows):
+            if i != r and M[i][c]:
+                f = M[i][c]; M[i] = [(a - f * b) % p for a, b in zip(M[i], M[r])]
+        piv.append(c); r += 1
+        if r == rows: break
+    out = []
+    for fcol in [c for c in range(m) if c not in piv]:
+        y = [0] * m; y[fcol] = 1
+        for i, c in enumerate(piv): y[c] = (-M[i][fcol]) % p
+        out.append(y)
+    return np.array(out, dtype=np.int64).reshape(-1, m)
 def solve(P, norms, deg, m, p, D, limit=10**6, extra_upper=None):
     n2 = len(P); allv = np.array(list(itertools.product(range(p), repeat=m)), dtype=np.int64)
     nr = ((allv @ D) * allv).sum(axis=1) % p
@@ -25,12 +43,13 @@ def solve(P, norms, deg, m, p, D, limit=10**6, extra_upper=None):
             out = {}
             for c in cands: out.setdefault((int(nV[c]), bool(V[c].any())), c)
             return list(out.values())
-        B = V[placed]; Gm = (B @ D @ B.T) % p; r = rank_mod(B, p)
-        if rank_mod(Gm, p) != r: return cands
-        pr = (V[cands] @ D @ B.T) % p; out = {}
+        B = V[placed]; r = rank_mod(B, p)
+        pr = (V[cands] @ D @ B.T) % p; Kb = kernel_basis(B, p, m)
+        ins = np.ones(len(cands), dtype=bool) if len(Kb) == 0 else ~((V[cands] @ Kb.T) % p).any(axis=1)
+        out = {}
         for t, c in enumerate(cands):
-            ins = r == m or rank_mod(np.vstack([B, V[c]]), p) == r
-            out.setdefault((pr[t].tobytes(), ins), c)
+            key = (pr[t].tobytes(), True, V[c].tobytes()) if ins[t] else (pr[t].tobytes(), False)
+            out.setdefault(key, c)
         return list(out.values())
     def rec(dom):
         nodes[0] += 1
