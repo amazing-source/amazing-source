@@ -1,0 +1,12 @@
+N = 7 (n = 99, k = 14), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (0s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+  max round 0: n3 bound 4158.0000, worst eigenvalue -6.21e-16, cuts 0 (0s)
+  min round 0: n3 bound 0.0000, worst eigenvalue -4.31e-06, cuts 2 (0s)
+  min round 10: n3 bound 906.2835, worst eigenvalue -1.81e-09, cuts 41 (0s)
+  min round 11: n3 bound 907.0566, worst eigenvalue -5.07e-10, cuts 41 (0s)
+{'max': ('converged', np.float64(4158.0)), 'min': ('converged', np.float64(907.0565821960099))}
+N = 11 (n = 243, k = 22), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (0s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+  max round 0: n3 bound 26730.0000, worst eigenvalue -1.07e-15, cuts 0 (0s)
+  min round 0: n3 bound 0.0000, worst eigenvalue -2.54e-16, cuts 0 (0s)
+{'max': ('converged', np.float64(26730.0)), 'min': ('converged', np.float64(0.0))}

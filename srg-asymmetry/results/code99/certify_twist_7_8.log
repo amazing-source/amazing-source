@@ -1,0 +1,10 @@
+N = 7 (n = 99, k = 14), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (0s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+floating bound n3 >= 908.0528 with 47 cuts (100s)
+exact cut functions built (155s)
+floating LP on exact cuts: n3 >= 908.0528
+basis candidates: 20 tight constraints, basis size 9
+CERTIFIED: n3 >= 908.052825 for every srg(99,14,1,2)  [exact rational bound; identity exact: True; multipliers >= 0; basis: 7 density constraints, 2 PSD cuts]
+  PSD cut in the certificate: root graph on 4 vertices with edges [(1, 3), (2, 3)], s = 2, multiplier 2.157e-03
+  PSD cut in the certificate: root graph on 4 vertices with edges [(1, 3), (2, 3)], s = 2, multiplier 2.294e-04
+certificate written to /home/user/amazing-source/srg-asymmetry/results/code99/twist_certificate_7_8.json

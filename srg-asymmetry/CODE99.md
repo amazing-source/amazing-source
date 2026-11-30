@@ -386,16 +386,13 @@ and early. This section finds the reason. Understanding it proves more than the 
   is the union of two perfect matchings: pairs with the same line through v, and pairs on a line
   through x.
 
-**Proposition 7.1** (proved; flat transport cannot close). If every transport is flat, then any two
-intersecting lines lie in a 3 × 3 grid. The graph is then covered by H(7,3), so 99 would divide 3⁷.
-Hence every 99-graph has non-flat transports.
-
-*Proof sketch.*
-- Let y, y′ be the other points of M. Flatness at ux, ux′, uy and uy′ closes L and M into a grid.
-- With grids everywhere, the transports identify the lines at every vertex with seven global
-  directions.
-- Paths from a fixed vertex then develop H(7,3) onto Γ as a local isomorphism.
-- A local isomorphism of connected graphs is a covering with fibres of constant size. ∎
+**Proposition 7.1** (proved, TWIST99.md Theorem 1; flat transport cannot close). If every transport is flat,
+then any two intersecting lines lie in a 3 × 3 grid. In a 99-graph every grid is a perfect dominating set
+(9 + 9·10 = 99), and two grids through one point that meet only there contradict this. Hence every 99-graph
+has non-flat transports.
+- TWIST99.md Theorem 2 strengthens this: at least 909 of the 4158 transport slots are twisted.
+- An earlier sketch here developed H(7,3) onto Γ along paths. That needs one more assumption: any three
+  lines through a point close into a 3 × 3 × 3 cube. The sketch did not prove it.
 
 **Lemma 7.2** (proved; star rank). The residual Gram matrix of a star is G_x = 5J − 2(B + M) modulo 7,
 where B + M is the adjacency matrix of B_vx on the twelve star vertices. Its rank is 11 − 2e, where e is

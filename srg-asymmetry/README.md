@@ -188,6 +188,13 @@ invariant.
       generalisation, a uniform group rule, collapses except for one geometry found here: G₁₄₇, a
       Cayley graph of F₇² ⋊ C₃ on a parabola. G₁₄₇ looks exactly like a 99-graph up to radius 2 but closes at
       147 vertices. A 99-graph would need an inhomogeneous twist (§7–§8).
+  - [TWIST99.md](TWIST99.md): how twisted a 99-graph must be.
+    - Every 3×3 grid in a 99-graph is a perfect dominating set, so no 99-graph is flat (elementary proof;
+      it repairs a gap in CODE99.md Proposition 7.1).
+    - Linear counting of induced subgraphs up to order 8 cannot bound the twist. A finite-n flag-algebra SDP
+      at order 8 can: every srg(99,14,1,2) has at least 909 twisted quadrilaterals (21.9% of the transport
+      slots). The bound has an exact certificate with seven density terms and two semidefinite cuts. The
+      same computation allows zero twist for the existing 243-vertex graph.
   - [SYMMETRY99.md](SYMMETRY99.md): where the symmetry of (1,2)-geometries comes from.
     - G₁₄₇ is the q = 7 member of a family T(q), one for every odd prime power q. Every twist gives the
       same graph, and the transport at every edge is multiplication by 4 on the parabola parameter.

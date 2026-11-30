@@ -1,0 +1,4 @@
+N = 7 (n = 99, k = 14), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (0s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+certificate ../results/code99/twist_certificate_7_8.json: N = 7, order 8, 9 terms; identity holds exactly: True
+  => n3 >= 10318522010806729859367302412709342031816146586613405471065358799495980478917/11363349933248604482001946555966246123716526995446870813679977381067555650 = 908.052825 in every srg(99,14,1,2); since n3 is an integer, n3 >= 909
