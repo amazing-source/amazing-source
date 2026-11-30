@@ -77,18 +77,36 @@ Computed here, by exhaustive search:
 
 So both bounds are attained. See the next section for how this was checked and how far to trust it.
 
-**Update (30 November 2026): the exact maximum on a whole interval.** Erdős and Rényi's own parity
-remark lowers their bound by one when n ≡ 3 (mod 4). With that correction, the largest possible
-asymmetry is now known exactly at every order from 23 to 31, and at 37, 38, 39, 42 and 50 (THEORY.md
-Part IV):
+**Update (30 November 2026): the exact maximum.** Erdős and Rényi's own parity remark lowers their
+bound by one when n ≡ 3 (mod 4); call the corrected bound U(n). The largest possible asymmetry
+A(n) is now known at every order from 1 to 21, from 23 to 32, and at 37–39, 41–43, 45, 49 and 50
+(THEORY.md Parts IV and V):
 
-| n | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 37 | 38 | 39 | 42 | 50 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| max A(G) | 10 | 11 | 12 | 12 | 12 | 13 | 14 | 14 | 14 | 18 | 18 | 18 | 20 | 24 |
+| n | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A(n) | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 | 6 | 7 | 8 | 8 | 8 | 9 |
+| U(n) | 2 | 2 | 3 | 4 | 4 | 4 | 5 | 6 | 6 | 6 | 7 | 8 | 8 | 8 | 9 | 10 |
 
-The graphs are conference graphs with one or two vertices deleted, or switched conference graphs with
-one vertex added or none. Every one was certified by exhaustive search. The bound is attained in
-every residue class mod 4, and the exclusion of n ≡ 3 (mod 4) is sharp.
+| n | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 37 | 38 | 39 | 41 | 42 | 43 | 45 | 49 | 50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A(n) = | 10 | 11 | 12 | 12 | 12 | 13 | 14 | 14 | 14 | 14 | 18 | 18 | 18 | 20 | 20 | 20 | 22 | 24 | 24 |
+
+At 22, 33 and 34 the value is one of two numbers: 9–10, 14–15 and 15–16.
+
+New theorems behind the table:
+- **Divisible by 4.** A graph on n ≡ 0 (mod 4) vertices reaches the separation bound only if it is
+  a conference graph on n + 1 vertices with one vertex removed. So the maximum is one lower whenever
+  n + 1 is not a sum of two squares (20, 32, 56, …), and also at 12 and 16, where the Paley graph
+  is the only candidate.
+- **Doubling.** For n ≡ 2 (mod 4) the bound can also be reached by doubling a conference graph on
+  n/2 vertices, even where no conference matrix of order n exists (n = 34, 58, …).
+- **Small orders.** For n ≤ 14 an exhaustive extension method lists every graph at the bound, and
+  the values above follow.
+
+For n ≡ 1 (mod 4) the bound needs an asymmetric conference graph. On 41, 45 and 49 vertices
+thousands are known (Maksimović–Rukavina, Spence, Mathon), and every one tested attains the bound.
+On 53 and 61 vertices only the Paley graph is known. The exact value there is equivalent to an open
+existence question about strongly regular graphs.
 
 **5. Asymmetry is visible at pairs of vertices, not at single vertices.**
 In a strongly regular graph every count of 4-vertex subgraphs through a *vertex* follows from the
@@ -121,6 +139,23 @@ partition of every one of 333,111 graphs, symmetric ones included. And every asy
 regular graph has eigenvalues r ≥ 2 and s ≤ −3, which forces
 n ≥ (√(−rs) + √((r+1)(−s−1)))² + 1 ≥ 25; asymmetric graphs exist at the first two orders this
 allows, 25 and 26.
+
+**6. Designs cannot be nearly symmetric (THEORY.md V.4).**
+Take two different Latin square graphs on the same cells, or two different block graphs of Steiner
+triple systems on the same blocks. They differ in at least twice the cost of the cheapest vertex
+swap (8(n−2) and 4(v−7) pairs). The intercalate switch, the Pasch switch and the swap itself attain
+this. So every asymmetric Latin square graph of order n ≥ 7, and every asymmetric Steiner triple
+block graph with v ≥ 19, has A(G) equal to the vertex-swap cost. The same holds for Latin square
+graphs from any number of MOLS once the order is large. By Neumaier's theorem this covers all but
+finitely many strongly regular graphs with smallest eigenvalue −3.
+
+The 37-vertex census is now complete: all 3,363 asymmetric complementary pairs are swap-tight.
+
+**7. The Arf invariant and the 5-rank are one number (THEORY.md V.3).**
+For the 25- and 26-vertex families, the mod-2 quadratic form of the graph has Arf invariant
+≡ (5-rank of A + 3I) + 1 (mod 2). The proof goes through the eigenlattice: its determinant is
+5^(rank) times a fixed factor, and the 2-adic square class of that determinant is the Arf
+invariant.
 
 ## The asymmetry computation
 

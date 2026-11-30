@@ -789,3 +789,339 @@ permutations have exact cost 24 > D = 12. ∎
 So O1 is no longer an observation for small graphs. Whether it holds for all strongly regular graphs
 is the transfer question of Part III. The 37-vertex family (incomplete catalogue) is being checked;
 every one of the asymmetric graphs done so far is swap-tight.
+
+---
+
+# Part V. Closing the open items
+
+Added 30 November 2026. Part IV ended with four open items: the exact maximum at 32, 33 and 34
+vertices; odd orders 41 to 61; the Arf coupling T17, which was only observed; and the transfer of
+swap-tightness from random switchings to strongly regular graphs. Each is settled below as far as
+it can be settled. Where something cannot be settled, the reason is stated: it is equivalent to a
+problem outside this subject, such as the existence of conference matrices.
+
+Notation as before: S = J − I − 2A is the Seidel matrix, and sep(i,j) = |N(i) Δ N(j) ∖ {i,j}| =
+(n − 2 − (S²)_ij)/2. Also v(n) = max over n-vertex graphs of the minimum separation. Erdős and Rényi
+showed A(G) ≤ min sep, so A(n) ≤ v(n) ≤ U(n).
+
+## V.1 Divisible by 4: the ceiling forces a conference graph
+
+**Theorem V.1. Proved.** Let n ≡ 0 (mod 4). A graph on n vertices has every pair separated by at
+least n/2 − 1 if and only if it is a conference graph on n + 1 vertices with one vertex deleted.
+
+*Proof.* "If" is Lemma IV.2(1). For "only if", the hypothesis says (S²)_ij ≤ 0 for all i ≠ j.
+
+1. *Parity classes.* In any graph sep(i,j) ≡ d_i + d_j (mod 2). Since n − 2 ≡ 2 (mod 4), this gives
+   (S²)_ij ≡ 2 − 2(d_i + d_j) (mod 4). Let V₀ and V₁ be the vertices of even and odd degree, with
+   sizes a and b. Two distinct vertices in the same class have (S²)_ij ≡ 2 (mod 4) and (S²)_ij ≤ 0,
+   so (S²)_ij ≤ −2.
+2. *The classes have size n/2.* With s_i the rows of S, 0 ≤ ‖Σ_{i∈V₀} s_i‖² = a(n−1) +
+   Σ_{i≠j∈V₀}(S²)_ij ≤ a(n−1) − 2a(a−1). So a ≤ (n+1)/2, hence a ≤ n/2. Likewise b ≤ n/2, so
+   a = b = n/2.
+3. *Equality.* Put x = S·1_{V₀}. For i ∈ V₀, x_i is a sum of n/2 − 1 terms ±1. That number is odd, so
+   |x_i| ≥ 1 and ‖x‖² ≥ n/2. By step 2, ‖x‖² ≤ n/2. So equality holds everywhere:
+   - x = ±1 on V₀ and x = 0 on V₁;
+   - (S²)_ij = −2 for all distinct i, j ∈ V₀.
+
+   The same holds for y = S·1_{V₁}. The cross sum Σ_{i∈V₀, j∈V₁}(S²)_ij equals ⟨x, y⟩ = 0. Every
+   term is ≤ 0, so all cross terms vanish. Hence
+
+       S² = (n+1)I − J − vvᵀ,      v = 1_{V₀} − 1_{V₁}.
+
+4. *A two-dimensional invariant plane.* S² is the identity on U = span(1, v) and is n + 1 on U^⊥. So
+   S maps U to itself and S|_U is an involution. In the basis (1, v), write S1 = γ1 + αv and
+   Sv = α1 + βv; the off-diagonal coefficients agree because S is symmetric and ‖1‖ = ‖v‖.
+   - If S|_U = ±I, then S1 = ±1. All degrees would then be equal, contradicting a = b.
+   - So S|_U is a reflection: γ = −β and α² + β² = 1.
+   - Sv = x − y has entries ±1, so α ± β = ±1. Hence (α, β) is (±1, 0) or (0, ±1).
+   - (0, ±1) gives S1 = ∓1, again regular.
+   - So β = γ = 0 and α = ±1, that is, S1 = αv and Sv = α1.
+5. *Bordering.* Put c = −αv and S̃ = [[0, cᵀ],[c, S]]. Then S̃² = [[n, (Sc)ᵀ],[Sc, ccᵀ + S²]] =
+   (n+1)I − J and S̃1 = 0. A Seidel matrix with these two properties belongs to a regular graph whose
+   Seidel spectrum on 1^⊥ is ±√(n+1), that is, a conference graph on n + 1 vertices. Deleting the
+   bordering vertex gives back G. ∎
+
+Greaves and Suda (J. Combin. Des. 25 (2017), Thm 4.5) characterise the Seidel matrices with
+S² = (n+1)I − 2(J ⊕ J) by their characteristic polynomial. The new step here is that the separation
+condition alone forces this square (steps 1–3).
+
+**Corollary V.1.**
+1. For n ≡ 0 (mod 4), A(n) = n/2 − 1 holds exactly when some conference graph Γ of order n + 1 has
+   a vertex y with A(Γ − y) = n/2 − 1. Otherwise A(n) ≤ n/2 − 2.
+2. This happens whenever n + 1 is not a sum of two squares: n = 20, 32, 56, 68, 76, 92, … So A(20) ≤ 8
+   and A(32) ≤ 14.
+3. It also happens at n = 12 and 16. The only conference graphs on 13 and 17 vertices are the Paley
+   graphs, and every vertex of a Paley graph has a non-trivial stabiliser. So A(12) ≤ 4 and
+   A(16) ≤ 6.
+4. Equality for odd n already needs a conference graph of order n (Part IV). So the Erdős–Rényi bound
+   ⌊(n−1)/2⌋ can be attained:
+   - only when n or n + 1 is a sum of two squares, for n ≡ 0, 1 (mod 4);
+   - never, for n ≡ 3 (mod 4).
+
+   Sums of two squares have density zero (Landau), so the bound is attained on a set of density at
+   most 1/4. Only n ≡ 2 (mod 4) can contribute positive density.
+
+## V.2 Two modulo 4: doubling
+
+**Proposition V.2 (doubling). Proved.** Let X be a symmetric ±1 matrix of odd order q with zero
+diagonal and (X² + X)_ij ≤ 0 for all i ≠ j. Then
+
+    S = [[X, X + I],[X + I, −X]],     S² = diag(2X² + 2X + I, 2X² + 2X + I),
+
+is the Seidel matrix of a graph on n = 2q vertices in which every pair is separated by at least
+n/2 − 1. In graph terms, the condition on X says: in the graph P of X, adjacent pairs are separated
+by at least (q − 3)/2 and non-adjacent pairs by at least (q − 1)/2. Every conference graph satisfies
+it, since X² = qI − J.
+
+*Proof.* X and I commute, so the off-diagonal blocks of S² are X(X + I) − (X + I)X = 0. The diagonal
+blocks are X² + (X + I)² = 2X² + 2X + I. Their diagonal is 2(q − 1) + 1 = n − 1, and their
+off-diagonal entries are 2(X² + X)_ij ≤ 0. ∎
+
+Consequences:
+- The ceiling U(2q) is reached whenever a conference graph of order q exists, even with no
+  conference matrix of order 2q. New orders of this kind include n = 34 (33 is not a sum of two
+  squares), 58, 106 and 130. The doubled Paley graph on 34 vertices has 136 automorphisms.
+- So the n ≡ 2 (mod 4) analogue of Theorem V.1 is false: the ceiling does not force a conference
+  matrix. The family of extremal graphs is genuinely richer. Exhaustive data:
+  - at n = 6, the 6-cycle;
+  - at n = 10, 18 graphs, 9 of them outside the conference switching class;
+  - at n = 14, a twisted doubling with S² = 13I − 4(C₇ ⊕ C₇);
+  - at q = 9, besides the Paley graph there are exactly two non-conference halves (graph6
+    `HEhuTxm`, `HEhutxm`), and their doublings have the same automorphism groups as the halves.
+
+**Odd orders without a conference graph.** For n ≡ 1 (mod 4) with n not a sum of two squares,
+A(n) ≤ (n − 3)/2. Deleting one vertex from any n + 1 vertex graph at its ceiling reaches separation
+(n − 3)/2. For example, n = 57 comes from a doubled conference graph on 58 vertices.
+
+## V.3 The Arf coupling is a theorem
+
+**Theorem V.3. Proved.** Let G be a strongly regular graph with A² ≡ A (mod 2) (equivalently k and μ
+even, λ odd) and integral eigenvalues r > s with p = r − s an odd prime. Exactly one of r, s is odd;
+call it θ and let m = m_θ. Put M_ρ = Zⁿ ∩ ker(A − ρI) (primitive eigenlattices, standard inner
+product), and let ρ_p be the rank of A − sI on Λ′ = Zⁿ ∩ 1^⊥ over GF(p). Then:
+
+1. W = im(A mod 2) equals M_θ/2M_θ. The form q(x) = Σ_{i<j} A_ij x_i x_j on W is the reduction of
+   the even unimodular 2-adic lattice M_θ ⊗ Z₂.
+2. Arf(q|W) = 0 if and only if (−1)^{m/2} det M_θ is a square in Z₂, that is, ≡ 1 (mod 8).
+3. det M_r = p^{ρ_p} · i_r and det M_s = p^{ρ_p} · i_s, where i_r divides gcd(n, k − r), i_s
+   divides gcd(n, k − s), and i_r i_s = n p^{2(j − ρ_p)} with p^j = [Λ′ : M_r ⊕ M_s].
+
+*Proof.*
+1. *2-adic splitting.* r − s is odd, so E_r = (A − sI)/(r − s) and E_s = (rI − A)/(r − s) are
+   2-integral on Λ′ ⊗ Z₂. Hence Λ′ ⊗ Z₂ = L_r ⊥ L_s with L_ρ = M_ρ ⊗ Z₂.
+2. *The image of A mod 2.* On Λ′ ⊗ Z₂, A acts as r on L_r and s on L_s, so modulo 2 it is the
+   projection onto L_θ/2. Reduction maps Λ′/2Λ′ isomorphically onto the even-weight vectors. Since k
+   is even, every column of A lies there, so W = im A = M_θ/2M_θ.
+3. *The form on W.* For x ∈ L_θ, xᵀAx = θ‖x‖² is even, because A has zero diagonal; so L_θ is an
+   even lattice. Then q(x mod 2) = θ‖x‖²/2 ≡ ‖x‖²/2 (mod 2).
+4. *Unimodularity.* The polar form of q on W is xᵀAy. It is non-degenerate because A is idempotent
+   mod 2, so L_θ is unimodular.
+5. *Arf from the determinant.* An even unimodular Z₂-lattice is an orthogonal sum of hyperbolic
+   planes H (det −1, Arf 0) and anisotropic planes E (det 3, Arf 1). Since −3 ≡ 5 (mod 8),
+   (−1)^{m/2} det ≡ 5^{#E} modulo squares. This gives part 2.
+6. *Part 3.* By T15, [M_r : XΛ′] = p^{m_r − ρ_p}, where X = A − sI = pE_r on 1^⊥.
+   - The projection E_rΛ′ lies in the dual M_r^* with index i_r. Indeed, E_r maps Λ′^* onto M_r^*,
+     because M_r is primitive, so M_r^*/E_rΛ′ is a quotient of Λ′^*/Λ′ ≅ Z/n.
+   - Comparing determinants, p^{2(m_r − ρ)} det M_r = det XΛ′ = p^{2m_r} i_r² / det M_r, so
+     det M_r = p^ρ i_r.
+   - The same argument with Y = rI − A ≡ −X (mod p) gives det M_s = p^ρ i_s.
+   - The generator u = e₁ − 1/n of Λ′^*/Λ′ satisfies Yu ∈ V_s and Yu ≡ (r − k)u (mod Λ′). So
+     (k − r)u lies in the kernel of Λ′^*/Λ′ → M_r^*/E_rΛ′, which gives i_r | gcd(n, k − r). The
+     same argument gives i_s | gcd(n, k − s). ∎
+
+**Corollary (T17).** For every graph in (25,12,5,6) and (26,10,3,4) (r = 2, s = −3, p = 5, θ = s,
+m = 12):
+- the divisibility bounds force i_s = 5 (n = 25) and i_s = 13 (n = 26);
+- 5 ≡ 13 ≡ 5 (mod 8);
+- hence **Arf(q|W) ≡ ρ₅ + 1 (mod 2)** in both families.
+
+The observed form "Arf ≡ d + c" is this identity rewritten with the deficiency d = ρ_max − ρ₅. Checked
+on all 25 graphs by `scripts/eiglat.py`:
+- the determinants are 5^{ρ+1} on 25 vertices, and 2·5^ρ and 13·5^ρ on 26 vertices;
+- the two prime factors 2 and 13 of 26 go to different eigenlattices, as the bounds predict.
+
+So the Arf invariant at 2 and the 5-rank are two readings of one integer, det M_s. This is the
+product formula at work: an odd prime decides the 2-adic class.
+
+## V.4 Robust asymmetry of designs: swap-tightness for smallest eigenvalue −3
+
+The transfer problem asks why an asymmetric strongly regular graph has no near-symmetry cheaper than
+a vertex swap. A permutation σ with mism(σ) < 2D would make G and σG two strongly regular graphs on
+the same vertex set that differ in fewer than 2D pairs. So swap-tightness follows from a *minimum
+trade* bound. In the geometric families the bound holds, with the vertex swap and the smallest
+design trade as the extremal cases.
+
+Setting: a partial linear space on the vertex set with lines of size L, each point on m lines, and
+two points on at most one line. Two kinds occur:
+- *nets* (Latin square type, L = n): the lines fall into m parallel classes, and lines of different
+  classes meet in exactly one point;
+- *dual Steiner systems* (block graphs of 2-(v,m,1) designs, vertices = blocks, lines = point
+  pencils, L = r): any two lines meet in exactly one point.
+
+The graph is the collinearity graph. For two such structures Π ≠ Π′ on one vertex set, let K be the
+common lines, M the number of non-common lines (the same in both), and X_ij = |ℓ_i ∩ ℓ′_j| for the
+non-common lines. Counting collinear pairs gives the exact formulas
+
+    nets:            |E Δ E′| = M n² − Σ X_ij² + Σ_κ M_κ (M − M_κ)     (M_κ = non-common lines in class κ)
+    dual Steiner:    |E Δ E′| = M r² + M(M − 1) − Σ X_ij²,
+
+together with the per-line bound g(ℓ) ≥ e(L − e − α) on the pairs of a line ℓ that stop being
+collinear. Here e is the distance from ℓ to the nearest line of Π′, α = m − 1 for nets and α = m for
+dual Steiner systems, and |E Δ E′| = 2 Σ_ℓ g(ℓ).
+
+**Lemma V.4 (minimum trade). Proved.**
+1. For n ≥ 7, two distinct Latin square graphs LS₃(n) on one vertex set differ in at least 8(n − 2)
+   pairs. Equality holds for an intercalate switch and for a transposition of two collinear cells.
+2. For v ≥ 19, two distinct block graphs of Steiner triple systems on one vertex set differ in at
+   least 4(v − 7) pairs. Equality holds for a Pasch switch and for a transposition of two blocks that
+   meet.
+3. For m ≥ 3 and n ≥ 6m³, two distinct LS_m(n) graphs differ in at least 4(m − 1)(n − m + 1) pairs.
+
+In every case the bound is 2D, where D = 2(k − λ − 1) is the vertex-swap cost.
+
+*Proof outline (full case analysis in the notes).*
+1. A class of a net cannot have exactly one non-common line: the other lines of the class are
+   pairwise disjoint in Π′, hence parallel there, which forces the last line too. So M = 1 is
+   impossible in both settings.
+2. *Large M.* g(ℓ) ≥ L − α − 1 for every non-common line, since a point off a line ℓ′ is collinear
+   with exactly α of its points. This settles M ≥ 5 (m = 3) and M ≥ 2m − 1 (nets).
+3. *Small M, one class changes (nets).* For each unchanged class λ, the points that ℓ_i loses and
+   those its best match ℓ′_i gains lie on the same λ-lines. This gives m − t injections, pairwise
+   disagreeing everywhere, from the lost points to the gained points, where t is the number of
+   changed classes. So every changed line moves at least m − t points, and Σ d_i ≥ 2t(m − t) ≥
+   2(m − 1).
+   - With t = 1, the exact formula gives 4j(n − j) with j ≥ m − 1, which is at least 2D.
+   - With t = m − 1 and all d_i = 1, it gives exactly 2D: this is the vertex swap.
+   - Otherwise Σ d_i ≥ 2m − 1, which beats 2D for n ≥ 6m³.
+4. *Small M, Steiner triple systems.*
+   - M = 2 is a switch along a cycle of the two pencils' 2-factor, of size 4j(r − j − 1) with
+     j ≥ 2 (j = 1 would put two blocks on one pair). The minimum, at j = 2, is the Pasch trade.
+   - For M = 3, pair-coverage consistency rules out e = 1 in both the triangle and the concurrent
+     configuration. So every e_i ≥ 2, and |E Δ E′| ≥ Σ e_i(2r − 2e_i − 3) ≥ 12r − 42.
+   - For M = 4, the same bound with e_i ≥ 1 gives ≥ 8(r − 3), with equality only for the
+     transposition. ∎
+
+**Theorem V.4. Proved.** Every asymmetric Latin square graph of order n ≥ 7, every asymmetric block
+graph of a Steiner triple system of order v ≥ 19, and every asymmetric LS_m(n) with n ≥ 6m³
+satisfies A(G) = D(G).
+
+*Proof.* For σ ∉ Aut(G), σG is the collinearity graph of the structure σΠ ≠ Π. So
+mism(σ) = |E Δ σE| ≥ 2D by Lemma V.4, and cost(σ) ≥ mism(σ)/2 ≥ D. The cheapest vertex swap costs
+exactly D. ∎
+
+**Corollary V.4 (transfer for smallest eigenvalue −3). Proved, modulo the classification theorems
+cited.**
+1. By Bruck, Bose and Neumaier's claw bound (Brouwer and Van Maldeghem 2022, Thm 8.6.3), every
+   strongly regular graph with smallest eigenvalue −3 is one of:
+   - a Latin square graph (for LS₃ parameters with n > 23);
+   - a Steiner triple block graph (for STS parameters with v > 67);
+   - complete multipartite;
+   - one of finitely many others.
+2. Hence **all but finitely many asymmetric strongly regular graphs with smallest eigenvalue −3 are
+   swap-tight.**
+3. This includes every asymmetric STS(19) block graph: all of the 11 billion Steiner triple systems
+   of order 19, not just the 400 anti-Pasch ones sampled in Part II.
+
+The theorem replaces the probabilistic picture of Part III by a deterministic one. A near-symmetry
+would be a trade between two designs, and the smallest design trade costs exactly as much as a
+vertex swap. Equality occurs: Cavenagh and Stones (2011) build Latin squares L with an isomorphism α
+such that αL differs from L in one intercalate. Even then the cost equals D and does not fall below
+it.
+
+**What is not covered, and why.**
+- *Block size m ≥ 4 Steiner systems.* The lemma's M = 2 case and its large-M case hold for every m:
+  a two-pencil switch needs j ≥ m − 1 by the same orthogonality argument. The intermediate range
+  3 ≤ M ≤ 2m − 2 needs the displacement inequality Σ e_i ≥ 2(m − 1). It is proved above for m = 3;
+  for general m it is a finite combinatorial statement not settled here.
+- *Conference graphs (s → −∞).* Here D = (n − 1)/2 = U(n). So **an asymmetric conference graph is
+  swap-tight if and only if it attains the Erdős–Rényi bound.** The transfer question and the odd-order
+  question of Part IV are the same question for this family.
+  - Trade bounds cannot decide it. Set-swap trades of size n − 9 < 2D exist in this family (Part I,
+    T3). Graph 10 on 26 vertices has near-symmetries below 2D; their exact cost is 24 > D.
+  - Swap-tightness must therefore be checked graph by graph. It holds in every case checked: all of
+    25 and 29 vertices, all 3,363 complementary pairs of asymmetric graphs on 37 vertices, and every
+    graph run on 41, 45 and 49 vertices.
+
+## V.5 The exact maximum A(n): what is now known
+
+Every entry below is certified. The upper bound comes from U(n) (Part IV), Theorem V.1, or the
+non-existence of a suitable conference graph. The lower bound comes from an explicit graph whose
+certificate is a complete `nearsym` (or `census2`) enumeration showing that no permutation costs
+less. Graphs are in `graphs/extremal/`. The exhaustive lists for n ≤ 14 are in `results/exhaustive/`.
+
+| n | U(n) | A(n) | upper bound from | lower bound from |
+|---|---|---|---|---|
+| 1–5 | — | 0 | no asymmetric graphs | — |
+| 6, 7 | 2 | 1 | exhaustive: every graph at separation 2 is symmetric | Erdős–Rényi |
+| 8 | 3 | 2 | the unique graph at separation 3 is Paley(9) minus a vertex (Thm V.1) | 12 graphs |
+| 9 | 4 | 2 | exhaustive: 43 graphs at separation ≥ 3, the 2 asymmetric ones have A ≤ 2 | 5,504 graphs |
+| 10 | 4 | 3 | exhaustive: all 18 graphs at separation 4 are symmetric | 82 graphs |
+| 11 | 4 | 3 | exhaustive (all 10⁹ graphs): 986 at separation 4, none with A = 4 | 158 graphs |
+| 12 | 5 | 4 | Thm V.1 (Paley(13) is unique; exhaustive check confirms) | certified |
+| 13 | 6 | 4 | exhaustive: all 272 graphs at separation ≥ 5 have A ≤ 4 | certified |
+| 14 | 6 | 5 | exhaustive: all 46 graphs at separation 6 are symmetric | certified |
+| 15 | 6 | **6** | — | certified |
+| 16 | 7 | 6 | Thm V.1 (Paley(17) is unique) | certified |
+| 17 | 8 | 7 | only conference graph is Paley(17) | certified |
+| 18, 19 | 8 | **8** | — | certified |
+| 20 | 9 | 8 | Thm V.1 (21 is not a sum of two squares) | conference(18) + 2 vertices |
+| 21 | 10 | 9 | no conference graph of order 21 | search, certified |
+| 22 | 10 | 9 or 10 | — | Paulus graph minus 3 vertices (A = 9) |
+| 23–31 | | **=U(n)** | Part IV | Part IV |
+| 32 | 15 | 14 | Thm V.1 (33 is not a sum of two squares) | conference(30) + 2 vertices |
+| 33 | 16 | 14 or 15 | no conference graph of order 33 | 37-vertex conference graph minus 4 (certification running) |
+| 34 | 16 | 15 or 16 | — | 37-vertex conference graph minus 3 (A = 15) |
+| 37, 38, 39 | | **=U(n)** | Part IV | Part IV |
+| 41 | 20 | **20** | — | asymmetric conference graphs (Maksimović–Rukavina data), census |
+| 42, 43 | | **=U(n)** | — | switched Paley conference matrix (plus a vertex) |
+| 45 | 22 | **22** | — | asymmetric conference graphs (Mathon type), census |
+| 49 | 24 | **24** | — | asymmetric conference graphs, census |
+| 50 | 24 | **24** | — | Part IV |
+
+Bold entries attain the Erdős–Rényi bound as corrected by their parity remark. From 1 to 21 every
+value is now known. Most small orders fall one short of U(n) for a structural reason: the only
+conference objects there are Paley graphs, whose vertex stabilisers are non-trivial.
+
+Census data behind the 37–49 rows:
+- (37,18,8,9) is now complete: all 3,363 complementary pairs of asymmetric graphs in Spence's list
+  are swap-tight, A = 18.
+- On 41, 45 and 49 vertices, every asymmetric conference graph run so far (4 of each) is swap-tight,
+  A = (n − 1)/2.
+
+## V.6 The four items, closed or reduced
+
+1. **Orders 32, 33, 34.**
+   - A(32) = 14, closed: Theorem V.1 gives the upper bound and the certificate gives the lower
+     bound.
+   - At 34 the ceiling 16 *is* reached by separation, by the doubled Paley graph (Proposition V.2).
+     That graph has 136 automorphisms. So A(34) = 16 holds exactly when some 34-vertex graph at
+     the ceiling is asymmetric without a near-symmetry.
+   - At 33, a graph at separation 15 exists: delete a vertex from the doubled Paley graph. It has 8
+     automorphisms.
+   - The extremal graphs at these orders are not conference objects. The same is true at 22: the 3
+     graphs at separation 10 found by search have block-diagonal S² on a 10 + 12 split, and each is
+     symmetric or has an involutive near-symmetry of cost 8.
+   - Deciding the last unit at 22, 33 and 34 is a finite search over unstructured graphs. The
+     exhaustive method used for n ≤ 14 does not scale that far, and local search has not produced
+     a certificate.
+2. **Odd orders 41 to 61.**
+   - Closed at 41, 43, 45 and 49, using the asymmetric conference graphs that exist in the
+     literature data (18,440 known on 41 vertices, 11,288 of them asymmetric; ≥ 5,276 on 45;
+     ≥ 1,233 on 49).
+   - At 53 and 61 the only known conference graph is the Paley graph. By the equality case of
+     Part IV, A(n) = (n − 1)/2 there holds *exactly when* an asymmetric conference graph of that
+     order exists that attains the bound. So these two values are equivalent to an open existence
+     question about strongly regular graphs (are there non-Paley SRG(53,26,12,13) or
+     SRG(61,30,14,15)?), not to a gap in this analysis.
+   - A(57) ≤ 27, since 57 is not a sum of two squares. Separation 27 is reached by deleting a vertex
+     from a doubled conference graph on 58 vertices.
+   - The orders ≡ 3 (mod 4), namely 47, 51, 55 and 59, have graphs at the ceiling separation
+     (conference matrix of order n − 1 plus a vertex; Paley(61) minus two vertices for 59). Their
+     certification is computational. Order 47 is running.
+3. **The Arf coupling.** A theorem (V.3), with the 2-adic/5-adic mechanism made explicit.
+4. **Transfer.**
+   - A theorem for every Latin square type graph and every Steiner triple block graph, and hence for
+     all but finitely many strongly regular graphs with smallest eigenvalue −3 (V.4).
+   - For conference graphs it is the same question as item 2, settled for every graph computed.
+   - For Steiner systems with blocks of size ≥ 4, one finite combinatorial inequality remains, the
+     displacement bound.
