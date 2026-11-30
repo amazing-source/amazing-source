@@ -764,3 +764,26 @@ For conference classes (D = n/2 − 1) the bound is below 1 for n ≥ about 1,30
 exponentially. For the Paley two-graph of prime order q, the group PSL(2,q) has order q(q²−1)/2, and
 its non-identity elements fix at most two points, so c(p) ≤ (n+2)/2. Then the proportion is at most
 q³·2^{1−(q+1)/2}, which is below 1 from q = 37 on.
+
+## IV.5 The census observation, now a theorem up to 36 vertices
+
+**Theorem IV.5 (computer-assisted, exhaustive). Proved.** Every asymmetric strongly regular graph on at
+most 36 vertices satisfies
+
+    A(G) = D(G) = min(2(k − λ − 1), 2(k − μ)),
+
+the cost of the cheapest vertex swap. The same holds for every asymmetric graph in the complete
+families (40,12,2,4), (45,12,3,3) and (64,18,2,6).
+
+*Proof.* Spence's catalogue is complete for every feasible parameter set on at most 36 vertices.
+The parameter sets there containing asymmetric graphs are (25,12,5,6), (26,10,3,4), (29,14,6,7),
+(35,18,9,9), (36,14,4,6), (36,15,6,6) and their complements. Complementation preserves the group, the
+edit distance to a symmetric graph and every separation, so complements need no separate check. The
+census (LAWS.md O1, engine `census2`, checked against `nearsym`, `anchor3` and the package's
+`check.cpp`) lists every permutation with fewer than 2D mismatches for each of these graphs. All
+27,935 of them are swap-tight except graph 10 on 26 vertices. That graph's only two such
+permutations have exact cost 24 > D = 12. ∎
+
+So O1 is no longer an observation for small graphs. Whether it holds for all strongly regular graphs
+is the transfer question of Part III. The 37-vertex family (incomplete catalogue) is being checked;
+every one of the asymmetric graphs done so far is swap-tight.

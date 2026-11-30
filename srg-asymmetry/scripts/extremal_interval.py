@@ -70,7 +70,11 @@ def main():
         target = n // 2 - 1 if n % 2 == 0 else ((n - 1) // 2 if n % 4 == 1 else (n - 3) // 2)
         if t < target: continue
         print(f'n={n} [{label}] separation {t}, A = {min(t, mc)}, permutations with mism <= {2*t-2}: {k}; {res}', flush=True)
-        if mc >= t: print(f'CERTIFIED n={n}: A(G) = {t} (Erdős–Rényi maximum for this order: {target})', flush=True); return
+        if mc >= t:
+            print(f'CERTIFIED n={n}: A(G) = {t} (Erdős–Rényi maximum for this order: {target})', flush=True)
+            out = os.path.join(tg.RES, 'extremal'); os.makedirs(out, exist_ok=True)
+            open(os.path.join(out, f'G_{n}.txt'), 'w').write(f"{n}\n" + "\n".join(''.join(map(str, r)) for r in A) + "\n")
+            return
     print(f'n={n}: no candidate certified')
 if __name__ == '__main__':
     main()
