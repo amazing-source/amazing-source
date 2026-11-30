@@ -320,7 +320,7 @@ trade spectra:
   section 4.
 * In a family with thousands of classes the expected number is far below 1. That is the regime of
   the census: every asymmetric graph checked so far is swap-tight. This covers all of
-  (35,18,9,9) (2,240), about 16,300 of (36,15,6,6), the asymmetric (64,18,2,6) graph, 400 random
+  (35,18,9,9) (2,240) and (36,15,6,6) (25,634), the asymmetric (64,18,2,6) graph, 400 random
   anti-Pasch Steiner triple graphs of order 19 and one Latin square graph of order 8. A(G) equals
   the vertex-swap cost D in all of them.
 

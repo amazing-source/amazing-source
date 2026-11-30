@@ -219,8 +219,8 @@ Both use the anchor method of `anchor3.c` plus a lower bound from class degree v
 checked against `anchor3` and `nearsym` on graphs with and without symmetry. One row per graph is
 written to `results/census_FAMILY.csv`; hidden near-symmetries go to `results/census_near_FAMILY.txt`.
 
-State on 29 November 2026, late evening ((36,15,6,6) is still running, (37,18,8,9) and (64,18,2,6)
-follow; the last two rows are outside Spence's catalogue, see LAWS.md section 9):
+State on 30 November 2026 ((37,18,8,9) is running; the last two rows are outside Spence's catalogue,
+see LAWS.md section 9):
 
 | family | asymmetric graphs | checked | swap-tight | with hidden near-symmetries | swap cost D | A(G) | Erdős–Rényi bound | attains it |
 |---|---|---|---|---|---|---|---|---|
@@ -229,18 +229,17 @@ follow; the last two rows are outside Spence's catalogue, see LAWS.md section 9)
 | (29,14,6,7) | 18 | 18 | 18 | 0 | 14 | 14 | 14 | yes |
 | (35,18,9,9) | 2,240 | 2,240 | 2,240 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
 | (36,14,4,6) | 28 | 28 | 28 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
-| (36,15,6,6) | 25,634 | 11,302 | 11,302 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
+| (36,15,6,6) | 25,634 | 25,634 | 25,634 | 0 | 16 | 16 | 17 | no, parameters cap it at 16 |
 | (37,18,8,9) | 6,726 | 0 | | | 18 | | 18 | |
 | (40,12,2,4) | 1 | 1 | 1 | 0 | 16 | 16 | 19 | no, parameters cap it at 16 |
 | (45,12,3,3) | 8 | 8 | 8 | 0 | 16 | 16 | 22 | no, parameters cap it at 16 |
 | (50,21,8,9) | 2 | 2 | 2 | 0 | 24 | 24 | 24 | yes |
-| (64,18,2,6) | 1 | 0 | | | 24 | | 31 | |
-| (57,24,11,9), anti-Pasch Steiner triple systems | 2,536 | 52 | 52 | 0 | 24 | 24 | 28 | no, parameters cap it at 24 |
+| (64,18,2,6) | 1 | 1 | 1 | 0 | 24 | 24 | 31 | no, parameters cap it at 24 |
+| (57,24,11,9), anti-Pasch Steiner triple systems | 2,536 | 400 | 400 | 0 | 24 | 24 | 28 | no, parameters cap it at 24 |
 | (64,21,8,6), Latin squares of order 8 | 270,611 | 1 | 1 | 0 | 24 | 24 | 31 | no, parameters cap it at 24 |
 
-Checked 13,602 of 34,661 asymmetric catalogue graphs; 13,601 are swap-tight. Outside the catalogue
-52 anti-Pasch block graphs (a random sample of 400 is running) and one Latin square graph of order 8
-were checked; all are swap-tight.
+Checked 27,935 of 34,661 asymmetric catalogue graphs; 27,934 are swap-tight. Outside the catalogue a random sample of 400 anti-Pasch block graphs and one Latin square graph of
+order 8 were checked; all are swap-tight.
 
 So far the only asymmetric graph with a hidden near-symmetry is the one on 26 vertices, and even
 there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bound for even n

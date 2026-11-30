@@ -130,9 +130,9 @@ asymmetric descendant exists exactly when Aut(Ω) has a regular orbit on points.
 
 **O1. Nothing beats the vertex swap.** For every asymmetric graph checked, every permutation
 other than the identity mismatches at least 2D pairs, with one exception (26 vertices), and
-A(G) = D with no exception. So far 13,602 asymmetric graphs are done: all of the families on 25,
-26, 29, 35, 40, 45 and 50 vertices and (36,14,4,6), and the first 11,302 of (36,15,6,6); see
-`results/census_summary.md`. The rest of (36,15,6,6) and the 37-vertex family are still running.
+A(G) = D with no exception. So far 27,935 asymmetric graphs are done: all of the families on 25,
+26, 29, 35, 36, 40, 45, 50 and 64 vertices; see `results/census_summary.md`. Only the 37-vertex
+family is still running.
 
 The same holds for most symmetric graphs, with "automorphism" in place of "identity": for all
 graphs on 25 and 26 vertices, for 39 of the 41 on 29 vertices, and for the 147 symmetric graphs
@@ -547,11 +547,10 @@ configuration by the other four on the same six points). It changes 8(r − 3) p
 many as swapping two triples that meet, so it is no cheaper either; and the anti-Pasch systems have
 none.
 
-State on 29 November 2026: one asymmetric Latin square graph of order 8 (main class 200,001 of
-McKay's list) and the first 52 of a random sample of 400 asymmetric anti-Pasch block graphs have
+State on 30 November 2026: one asymmetric Latin square graph of order 8 (main class 200,001 of
+McKay's list) and a random sample of 400 asymmetric anti-Pasch block graphs have
 been searched completely (every permutation within 46 mismatches). None has a near-symmetry below
-the vertex swap, so A(G) = D = 24 for each of them. The sample is still running
-(`results/census_57-24-11-9.partial.csv`). So far the equality A(G) = D holds in two families that
+the vertex swap, so A(G) = D = 24 for each of them. (`results/census_57-24-11-9.csv`). So far the equality A(G) = D holds in two families that
 have nothing to do with switching or two-graphs.
 
 ## 10. Necessary conditions for asymmetry
