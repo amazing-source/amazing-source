@@ -1,0 +1,18 @@
+T(7), omega = 2: {'vertices': 147, 'valency': 14, 'mu at distance 2': {2: 12348}, 'diameter': 3}; transport types at a vertex {(3, 3): 14}
+T(7), omega = 4: {'vertices': 147, 'valency': 14, 'mu at distance 2': {2: 12348}, 'diameter': 3}; transport types at a vertex {(3, 3): 14}
+T(13), omega = 3: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; transport types at a vertex {(6, 6): 26}
+T(13), omega = 9: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; transport types at a vertex {(6, 6): 26}
+T(19), omega = 7: {'vertices': 1083, 'valency': 38, 'mu at distance 2': {2: 740772}, 'diameter': 3}; transport types at a vertex {(9, 9): 38}
+T(19), omega = 11: {'vertices': 1083, 'valency': 38, 'mu at distance 2': {2: 740772}, 'diameter': 3}; transport types at a vertex {(9, 9): 38}
+T(31), omega = 5: {'vertices': 2883, 'valency': 62, 'mu at distance 2': {2: 5362380}, 'diameter': 3}; transport types at a vertex {(5, 5, 5, 5, 5, 5): 62}
+T(31), omega = 25: {'vertices': 2883, 'valency': 62, 'mu at distance 2': {2: 5362380}, 'diameter': 3}; transport types at a vertex {(5, 5, 5, 5, 5, 5): 62}
+T(37), omega = 10: {'vertices': 4107, 'valency': 74, 'mu at distance 2': {2: 10941048}, 'diameter': 4}; transport types at a vertex {(18, 18): 74}
+T(37), omega = 26: {'vertices': 4107, 'valency': 74, 'mu at distance 2': {2: 10941048}, 'diameter': 4}; transport types at a vertex {(18, 18): 74}
+q = 7, twist scalar 4: 12 normalised sets P work; conics through them {1: 12}; full check {'{2: 12348}': 12}
+q = 7, twist scalar 2: 12 normalised sets P work; conics through them {1: 12}; full check {'{2: 12348}': 12}
+q = 7, twist diag(2,4): 0 normalised sets P work; conics through them {}; full check {}
+GF(4): 455 sets P containing 0 tried, (1,2)-geometries 0
+T(7) spectrum: [(14.0, 1), (4.582576, 42), (-0.0, 60), (-4.582576, 42), (-7.0, 2)]
+T(7): rank_7(S) = 147 (full: no self-orthogonal GF(7) code)
+T(7): vertex stabilizer of order 84 (|Aut| = 12348); element orders {1: 1, 2: 15, 3: 14, 6: 42, 14: 6, 7: 6} ; central inversion present: True
+  action on the 7 lines: a group of order 42 (AGL(1,7) has order 42)

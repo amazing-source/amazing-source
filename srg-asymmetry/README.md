@@ -188,6 +188,17 @@ invariant.
       generalisation, a uniform group rule, collapses except for one geometry found here: G₁₄₇, a
       Cayley graph of F₇² ⋊ C₃ on a parabola. G₁₄₇ looks exactly like a 99-graph up to radius 2 but closes at
       147 vertices. A 99-graph would need an inhomogeneous twist (§7–§8).
+  - [SYMMETRY99.md](SYMMETRY99.md): where the symmetry of (1,2)-geometries comes from.
+    - G₁₄₇ is the q = 7 member of a family T(q), one for every odd prime power q. Every twist gives the
+      same graph, and the transport at every edge is multiplication by 4 on the parabola parameter.
+    - Rigidity theorem: any third layer attached to the two-layer core of T(q) gives T(q), so a twist
+      cannot vary from point to point. The forcing step is Segre's theorem: the local axioms make each
+      neighbourhood an arc, the arc is a conic, and the conic's symmetry passes to the whole geometry.
+    - A 99-graph cannot use this mechanism: it is not 3-colourable.
+    - Every (1,2)-geometry found, including a complete census for two and three lines per point, is
+      vertex-transitive and centrally symmetric at every vertex.
+    - A 99-graph can be neither, and its code characterises automorphisms (π(C) ⊆ C^⊥) without producing
+      any.
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
   generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
   rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a

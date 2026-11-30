@@ -1,0 +1,55 @@
+q=3 s=1: {'vertices': 27, 'valency': 6, 'mu at distance 2': {2: 324}, 'diameter': 3}; |Aut| = 1296; vertex orbits 1
+q=3: 6q^3(q-1) = 324; isomorphism classes over all s: 1
+q=5 s=1: {'vertices': 75, 'valency': 10, 'mu at distance 2': {2: 3000}, 'diameter': 4}; |Aut| = 3000; vertex orbits 1
+q=5 s=2: {'vertices': 75, 'valency': 10, 'mu at distance 2': {2: 3000}, 'diameter': 4}; |Aut| = 3000; vertex orbits 1
+q=5 s=3: {'vertices': 75, 'valency': 10, 'mu at distance 2': {2: 3000}, 'diameter': 4}; |Aut| = 3000; vertex orbits 1
+q=5: 6q^3(q-1) = 3000; isomorphism classes over all s: 1
+q=7 s=1: {'vertices': 147, 'valency': 14, 'mu at distance 2': {2: 12348}, 'diameter': 3}; |Aut| = 12348; vertex orbits 1
+q=7 s=2: {'vertices': 147, 'valency': 14, 'mu at distance 2': {2: 12348}, 'diameter': 3}; |Aut| = 12348; vertex orbits 1
+q=7 s=3: {'vertices': 147, 'valency': 14, 'mu at distance 2': {2: 12348}, 'diameter': 3}; |Aut| = 12348; vertex orbits 1
+q=7 s=4: {'vertices': 147, 'valency': 14, 'mu at distance 2': {2: 12348}, 'diameter': 3}; |Aut| = 12348; vertex orbits 1
+q=7 s=5: {'vertices': 147, 'valency': 14, 'mu at distance 2': {2: 12348}, 'diameter': 3}; |Aut| = 12348; vertex orbits 1
+q=7: 6q^3(q-1) = 12348; isomorphism classes over all s: 1
+q=11 s=1: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=2: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=3: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=4: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=5: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=6: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=7: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=8: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11 s=9: {'vertices': 363, 'valency': 22, 'mu at distance 2': {2: 79860}, 'diameter': 3}; |Aut| = 79860; vertex orbits 1
+q=11: 6q^3(q-1) = 79860; isomorphism classes over all s: 1
+q=13 s=1: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=2: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=3: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=4: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=5: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=6: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=7: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=8: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=9: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=10: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13 s=11: {'vertices': 507, 'valency': 26, 'mu at distance 2': {2: 158184}, 'diameter': 4}; |Aut| = 158184; vertex orbits 1
+q=13: 6q^3(q-1) = 158184; isomorphism classes over all s: 1
+q=5: explicit central inversion is an involutory automorphism for every s: True
+q=7: explicit central inversion is an involutory automorphism for every s: True
+q=11: explicit central inversion is an involutory automorphism for every s: True
+q=13: explicit central inversion is an involutory automorphism for every s: True
+q=5: transport type (2, 2); order of 4 mod q = 2; match: True
+q=7: transport type (3, 3); order of 4 mod q = 3; match: True
+q=11: transport type (5, 5); order of 4 mod q = 5; match: True
+q=13: transport type (6, 6); order of 4 mod q = 6; match: True
+q=17: transport type (4, 4, 4, 4); order of 4 mod q = 4; match: True
+q=19: transport type (9, 9); order of 4 mod q = 9; match: True
+q=23: transport type (11, 11); order of 4 mod q = 11; match: True
+q=29: transport type (14, 14); order of 4 mod q = 14; match: True
+q=31: transport type (5, 5, 5, 5, 5, 5); order of 4 mod q = 5; match: True
+q=5: |Aut(B)| = 4000, 2q^3(q-1)^2 = 4000
+q=5: psi_c is an automorphism of B for every c (it moves class l to 1 + (l-1)/c): True
+q=7: |Aut(B)| = 24696, 2q^3(q-1)^2 = 24696
+q=7: psi_c is an automorphism of B for every c (it moves class l to 1 + (l-1)/c): True
+q=5: 100 candidate neighbourhoods; OPTIMAL; completions: 4; all uniform (one leading coefficient each): True; coefficients used: [0, 2, 3, 4] (0s)
+q=7: 294 candidate neighbourhoods; OPTIMAL; completions: 6; all uniform (one leading coefficient each): True; coefficients used: [0, 2, 3, 4, 5, 6] (1s)
+q=11: 1210 candidate neighbourhoods; OPTIMAL; completions: 10; all uniform (one leading coefficient each): True; coefficients used: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10] (19s)
+q=13: 2028 candidate neighbourhoods; OPTIMAL; completions: 12; all uniform (one leading coefficient each): True; coefficients used: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (181s)

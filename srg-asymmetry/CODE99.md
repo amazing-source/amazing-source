@@ -601,7 +601,14 @@ turn it into an srg(99,14,1,2)?
     g = 26, every transport is odd.
   - The construction needs an inhomogeneous twist (§8). Closing balls of twisted geometries is one
     template. By Corollary 2.3, imposing a group of order 2 or 3 on the code loses nothing.
-- *Symmetry:* show that the stabiliser of such a partial ovoid cannot be trivial.
+- *Symmetry:* show that the stabiliser of such a partial ovoid cannot be trivial. SYMMETRY99.md studies where
+  the symmetry of (1,2)-geometries comes from:
+  - G₁₄₇ belongs to an infinite family T(q), one for every odd prime power q. Its symmetry is forced:
+    every third layer attached to its two-layer core gives T(q), by Segre's theorem on arcs, so a twist
+    cannot vary from point to point;
+  - every known (1,2)-geometry is vertex-transitive and centrally symmetric at every vertex;
+  - a 99-graph can be neither, and it is not 3-colourable, so the forcing mechanism of T(q) is unavailable;
+  - automorphisms of a 99-graph are exactly the permutations π with π(C) ⊆ C^⊥.
 
 ## Reproduce
 
