@@ -1,0 +1,6 @@
+N = 2 (n = 9): fixed builder non-PSD blocks 0; buggy builder alarms [(((3, ((1, 2),)), 1), np.float64(-0.7019)), (((3, ((0, 2), (1, 2))), 1), np.float64(-0.7579))]
+N = 7 (n = 99): fixed builder non-PSD blocks 0; buggy builder alarms [(((3, ((1, 2),)), 1), np.float64(-0.022)), (((3, ((0, 2), (1, 2))), 1), np.float64(-0.0223))]
+N = 11 (n = 243): fixed builder non-PSD blocks 0; buggy builder alarms [(((3, ((1, 2),)), 1), np.float64(-0.008)), (((3, ((0, 2), (1, 2))), 1), np.float64(-0.0078))]
+BvLS: degrees {22} lambda {1} mu {2}
+root (3, ((1, 2),)): brute force on BvLS rel. min eigenvalue -1.2e-17; fixed formula max entry difference 4.77e-07 (rel. min eigenvalue -0.0000); buggy formula max entry difference 7.96e+08 (rel. min eigenvalue -0.0080); entries up to 34989463080
+root (3, ((0, 2), (1, 2))): brute force on BvLS rel. min eigenvalue -8.0e-18; fixed formula max entry difference 4.77e-07 (rel. min eigenvalue -0.0000); buggy formula max entry difference 1.66e+08 (rel. min eigenvalue -0.0078); entries up to 3502806120

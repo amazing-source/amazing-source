@@ -147,6 +147,16 @@ the large blocks.
   - The finer cuts of `certify_twist.py` give 908.05, which is the certified value.
   - For N = 11 the range is [0, 26730], consistent with the flat 243-vertex graph.
 
+**A false alarm, audited** (`scripts/check_block_alarm.py`, `results/code99/check_block_alarm.log`). One
+intermediate run reported two blocks that are fixed by the parameters and not PSD, which would have ruled
+out the 99-graph outright. The cause was a bug: that version read igraph's isomorphism maps (second graph
+to first) in the wrong direction, so some embeddings did not induce the root.
+- The buggy builder raises the same two alarms for the 9- and 243-vertex graphs, which exist.
+- The fixed builder raises none, for N = 2, 7 and 11.
+- On the real 243-vertex graph, brute-force moment matrices of the two roots are PSD. They agree with the
+  fixed formula entry by entry, to rounding on entries up to 3.5·10¹⁰, while the buggy formula is off by
+  about 10⁸.
+
 **Theorem 2** (computer-assisted; exact certificate). Every srg(99,14,1,2) has n₃ ≥ 909.
 
 *Certificate.* Let L = 908.0528… be the exact rational in `results/code99/twist_certificate_7_8.json`.
