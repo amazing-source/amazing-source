@@ -242,3 +242,25 @@ This is a search result, not a proof of priority.
 
 plus the Python checks quoted above: input identity with Spence's files, the two permutation costs,
 the Hadamard recursions, the tournament edit path, and anchor reconstruction.
+
+## 7. Addendum (30 November 2026): the transfer problem of section 4
+
+Section 4 showed why Theorem C cannot be transferred by counting. Strongly regular members are too
+few in their switching classes. THEORY.md Part V takes a different route for the geometric
+families. A near-symmetry of a strongly regular graph G is a pair of strongly regular graphs, G and
+σG, on one vertex set. When G is a Latin square graph or a Steiner triple block graph, both are
+collinearity graphs of designs.
+
+The minimum-trade lemma (V.4) shows that two different such designs differ in at least twice the
+vertex-swap cost. So every asymmetric graph in these families is swap-tight:
+- Latin square graphs of order ≥ 7;
+- Steiner triple block graphs on ≥ 19 points;
+- Latin square graphs from m − 2 MOLS of order ≥ 6m³.
+
+By Neumaier's theorem this covers all but finitely many strongly regular graphs with smallest
+eigenvalue −3. The proof is deterministic and uses no genericity.
+
+Conference graphs remain outside, for a structural reason: their trade spectrum contains trades
+smaller than a vertex swap (Part I, T3). For them swap-tightness is the same statement as attaining
+the Erdős–Rényi bound. It holds for every graph computed: all asymmetric ones on 25, 29 and 37
+vertices, and every graph tested on 41, 45 and 49.
