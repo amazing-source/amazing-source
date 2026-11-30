@@ -1031,8 +1031,12 @@ it.
 **What is not covered, and why.**
 - *Block size m ≥ 4 Steiner systems.* The lemma's M = 2 case and its large-M case hold for every m:
   a two-pencil switch needs j ≥ m − 1 by the same orthogonality argument. The intermediate range
-  3 ≤ M ≤ 2m − 2 needs the displacement inequality Σ e_i ≥ 2(m − 1). It is proved above for m = 3;
-  for general m it is a finite combinatorial statement not settled here.
+  3 ≤ M ≤ 2m − 2 needs the displacement inequality Σ e_i ≥ 2(m − 1). It is proved above for m = 3.
+  For general m it reduces to two facts: small-support relabellings are covered by Spencer's bound,
+  and genuine changes are Steiner trades of block size m. So the inequality holds whenever every
+  Steiner 2-(v,m,1) trade has volume ≥ 2(m − 1). For m = 3 that is the Pasch bound. For m ≥ 4 a
+  local analysis here does not exclude configurations in which only blocks meeting the moved points
+  twice change. This sub-case is not settled.
 - *Conference graphs (s → −∞).* Here D = (n − 1)/2 = U(n). So **an asymmetric conference graph is
   swap-tight if and only if it attains the Erdős–Rényi bound.** The transfer question and the odd-order
   question of Part IV are the same question for this family.
@@ -1069,7 +1073,7 @@ less. Graphs are in `graphs/extremal/`. The exhaustive lists for n ≤ 14 are in
 | 22 | 10 | 9 or 10 | — | Paulus graph minus 3 vertices (A = 9) |
 | 23–31 | | **=U(n)** | Part IV | Part IV |
 | 32 | 15 | 14 | Thm V.1 (33 is not a sum of two squares) | conference(30) + 2 vertices |
-| 33 | 16 | 14 or 15 | no conference graph of order 33 | 37-vertex conference graph minus 4 (certification running) |
+| 33 | 16 | 14 or 15 | no conference graph of order 33 | 37-vertex conference graph minus 4 (A = 14) |
 | 34 | 16 | 15 or 16 | — | 37-vertex conference graph minus 3 (A = 15) |
 | 37, 38, 39 | | **=U(n)** | Part IV | Part IV |
 | 41 | 20 | **20** | — | asymmetric conference graphs (Maksimović–Rukavina data), census |
