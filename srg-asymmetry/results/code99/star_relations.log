@@ -1,0 +1,27 @@
+type | e | star rank | Gram rank N[v]uN[x] | skeleton sat (no relation) | relations: tested/feasible
+(6,) | 1 | 9 | 23 | None | 2/0  (0s)
+(5, 1) | 0 | 11 | 25 | True | 0/0  (0s)
+(4, 2) | 2 | 7 | 21 | None | 28/0  (5s)
+(4, 1, 1) | 1 | 9 | 23 | True | 2/0  (0s)
+(3, 3) | 0 | 11 | 25 | True | 0/0  (0s)
+(3, 2, 1) | 1 | 9 | 23 | True | 2/0  (0s)
+(3, 1, 1, 1) | 0 | 11 | 25 | None | 0/0  (0s)
+(2, 2, 2) | 3 | 5 | 19 | True | 1146/192  (609s)
+(2, 2, 1, 1) | 2 | 7 | 21 | True | 48/0  (2s)
+(2, 1, 1, 1, 1) | 1 | 9 | 23 | True | 2/0  (0s)
+(1, 1, 1, 1, 1, 1) | 0 | 11 | 25 | True | 0/0  (0s)
+(2,2,2): relation spaces of dimension >= 4: candidate Lambdas 0, feasible 0 (0s)
+(2,2,2): relation spaces of dimension >= 3: candidate Lambdas 32, feasible 0 (7s)
+
+Theorem 7.4 bounds  m >= 11 + 2e - 2q:
+  (6,): e = 1, q <= 0, m >= 13
+  (5, 1): e = 0, q <= 0, m >= 11
+  (4, 2): e = 2, q <= 0, m >= 15
+  (4, 1, 1): e = 1, q <= 0, m >= 13
+  (3, 3): e = 0, q <= 0, m >= 11
+  (3, 2, 1): e = 1, q <= 0, m >= 13
+  (3, 1, 1, 1): e = 0, q <= 0, m >= 11
+  (2, 2, 2): e = 3, q <= 2, m >= 13
+  (2, 2, 1, 1): e = 2, q <= 0, m >= 15
+  (2, 1, 1, 1, 1): e = 1, q <= 0, m >= 13
+  (1, 1, 1, 1, 1, 1): e = 0, q <= 0, m >= 11

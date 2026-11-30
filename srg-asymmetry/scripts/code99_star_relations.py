@@ -166,7 +166,7 @@ if __name__ == '__main__':
             qmax[(2, 2, 2)] = q0 - 1
         else:
             break
-    print('\nTheorem 8.4 bounds  m >= 11 + 2e - 2q:')
+    print('\nTheorem 7.4 bounds  m >= 11 + 2e - 2q:')
     for part in partitions(6):
         e = even_cycles(part)
         q = qmax.get(part)
