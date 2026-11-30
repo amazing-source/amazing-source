@@ -1,0 +1,969 @@
+step 0: NEW 4VC graph, |Aut| = 1536, orbits 4, 1 found, min 1536
+step 0: defect 0, 4VC graphs found 1 (min |Aut| 1536), asymmetric graphs sampled: refinement discrete 0, not 0, 0s
+step 66: NEW 4VC graph, |Aut| = 128, orbits 9, 2 found, min 128
+step 117: NEW 4VC graph, |Aut| = 96, orbits 7, 3 found, min 96
+step 200: defect 0, 4VC graphs found 3 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 2s
+step 400: defect 160, 4VC graphs found 3 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 3s
+step 600: defect 0, 4VC graphs found 3 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 5s
+step 714: NEW 4VC graph, |Aut| = 96, orbits 7, 4 found, min 96
+step 800: defect 128, 4VC graphs found 4 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 6s
+step 1000: defect 128, 4VC graphs found 4 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 8s
+step 1188: NEW 4VC graph, |Aut| = 128, orbits 9, 5 found, min 96
+step 1200: defect 0, 4VC graphs found 5 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 9s
+step 1400: defect 0, 4VC graphs found 5 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 11s
+step 1600: defect 0, 4VC graphs found 5 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 13s
+step 1755: NEW 4VC graph, |Aut| = 1536, orbits 4, 6 found, min 96
+step 1800: defect 0, 4VC graphs found 6 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 15s
+step 2000: defect 0, 4VC graphs found 6 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 16s
+step 2162: NEW 4VC graph, |Aut| = 1344, orbits 2, 7 found, min 96
+step 2200: defect 0, 4VC graphs found 7 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 18s
+step 2215: NEW 4VC graph, |Aut| = 768, orbits 4, 8 found, min 96
+step 2400: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 20s
+step 2600: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 22s
+step 2800: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 24s
+step 3000: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 26s
+step 3200: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 29s
+step 3400: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 31s
+step 3600: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 32s
+step 3800: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 34s
+step 4000: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 36s
+step 4200: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 38s
+step 4400: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 39s
+step 4600: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 41s
+step 4800: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 42s
+step 5000: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 44s
+step 5200: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 45s
+step 5400: defect 0, 4VC graphs found 8 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 47s
+step 5439: NEW 4VC graph, |Aut| = 192, orbits 6, 9 found, min 96
+step 5600: defect 0, 4VC graphs found 9 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 49s
+step 5800: defect 0, 4VC graphs found 9 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 51s
+step 6000: defect 0, 4VC graphs found 9 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 52s
+step 6200: defect 0, 4VC graphs found 9 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 54s
+step 6307: NEW 4VC graph, |Aut| = 256, orbits 8, 10 found, min 96
+step 6400: defect 0, 4VC graphs found 10 (min |Aut| 96), asymmetric graphs sampled: refinement discrete 0, not 0, 56s
+step 6415: NEW 4VC graph, |Aut| = 32, orbits 15, 11 found, min 32
+step 6588: NEW 4VC graph, |Aut| = 64, orbits 10, 12 found, min 32
+step 6600: defect 0, 4VC graphs found 12 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 58s
+step 6800: defect 0, 4VC graphs found 12 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 59s
+step 6908: NEW 4VC graph, |Aut| = 64, orbits 10, 13 found, min 32
+step 6930: NEW 4VC graph, |Aut| = 192, orbits 6, 14 found, min 32
+step 7000: defect 0, 4VC graphs found 14 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 61s
+step 7197: NEW 4VC graph, |Aut| = 256, orbits 8, 15 found, min 32
+step 7200: defect 0, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 63s
+step 7400: defect 288, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 65s
+step 7600: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 66s
+step 7800: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 67s
+step 8000: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 69s
+step 8200: defect 384, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 70s
+step 8400: defect 384, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 72s
+step 8600: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 73s
+step 8800: defect 320, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 74s
+step 9000: defect 384, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 76s
+step 9200: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 77s
+step 9400: defect 192, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 78s
+step 9600: defect 128, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 80s
+step 9800: defect 128, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 81s
+step 10000: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 82s
+step 10200: defect 320, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 84s
+step 10400: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 85s
+step 10600: defect 192, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 87s
+step 10800: defect 320, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 88s
+step 11000: defect 384, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 89s
+step 11200: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 91s
+step 11400: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 92s
+step 11600: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 94s
+step 11800: defect 192, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 95s
+step 12000: defect 128, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 96s
+step 12200: defect 320, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 98s
+step 12400: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 99s
+step 12600: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 100s
+step 12800: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 102s
+step 13000: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 103s
+step 13200: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 105s
+step 13400: defect 128, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 106s
+step 13600: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 108s
+step 13800: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 109s
+step 14000: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 111s
+step 14200: defect 384, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 112s
+step 14400: defect 512, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 114s
+step 14600: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 115s
+step 14800: defect 192, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 117s
+step 15000: defect 320, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 118s
+step 15200: defect 320, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 119s
+step 15400: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 121s
+step 15600: defect 512, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 122s
+step 15800: defect 448, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 124s
+step 16000: defect 192, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 125s
+step 16200: defect 192, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 127s
+step 16400: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 128s
+step 16600: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 129s
+step 16800: defect 256, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 131s
+step 17000: defect 192, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 132s
+step 17200: defect 128, 4VC graphs found 15 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 134s
+step 17289: NEW 4VC graph, |Aut| = 32, orbits 17, 16 found, min 32
+step 17368: NEW 4VC graph, |Aut| = 32, orbits 17, 17 found, min 32
+step 17400: defect 0, 4VC graphs found 17 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 135s
+step 17600: defect 0, 4VC graphs found 17 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 137s
+step 17711: NEW 4VC graph, |Aut| = 64, orbits 11, 18 found, min 32
+step 17800: defect 0, 4VC graphs found 18 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 139s
+step 17921: NEW 4VC graph, |Aut| = 32, orbits 17, 19 found, min 32
+step 18000: defect 0, 4VC graphs found 19 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 141s
+step 18200: defect 0, 4VC graphs found 19 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 143s
+step 18400: defect 128, 4VC graphs found 19 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 145s
+step 18581: NEW 4VC graph, |Aut| = 32, orbits 17, 20 found, min 32
+step 18600: defect 0, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 147s
+step 18800: defect 256, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 149s
+step 19000: defect 384, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 150s
+step 19200: defect 512, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 152s
+step 19400: defect 384, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 153s
+step 19600: defect 256, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 155s
+step 19800: defect 320, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 156s
+step 20000: defect 384, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 158s
+step 20200: defect 384, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 159s
+step 20400: defect 192, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 161s
+step 20600: defect 192, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 162s
+step 20800: defect 192, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 164s
+step 21000: defect 192, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 165s
+step 21200: defect 192, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 167s
+step 21400: defect 192, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 168s
+step 21600: defect 384, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 170s
+step 21800: defect 384, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 171s
+step 22000: defect 448, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 173s
+step 22200: defect 320, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 174s
+step 22400: defect 128, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 176s
+step 22600: defect 128, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 177s
+step 22800: defect 256, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 178s
+step 23000: defect 256, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 180s
+step 23200: defect 128, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 181s
+step 23400: defect 192, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 182s
+step 23600: defect 128, 4VC graphs found 20 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 184s
+step 23742: NEW 4VC graph, |Aut| = 128, orbits 8, 21 found, min 32
+step 23789: NEW 4VC graph, |Aut| = 32, orbits 14, 22 found, min 32
+step 23800: defect 0, 4VC graphs found 22 (min |Aut| 32), asymmetric graphs sampled: refinement discrete 0, not 0, 186s
+step 23803: NEW 4VC graph, |Aut| = 16, orbits 17, 23 found, min 16
+step 23816: NEW 4VC graph, |Aut| = 16, orbits 17, 24 found, min 16
+step 23819: NEW 4VC graph, |Aut| = 64, orbits 11, 25 found, min 16
+step 23889: NEW 4VC graph, |Aut| = 64, orbits 11, 26 found, min 16
+step 24000: defect 0, 4VC graphs found 26 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 188s
+step 24200: defect 0, 4VC graphs found 26 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 190s
+step 24233: NEW 4VC graph, |Aut| = 128, orbits 8, 27 found, min 16
+step 24273: NEW 4VC graph, |Aut| = 64, orbits 11, 28 found, min 16
+step 24400: defect 0, 4VC graphs found 28 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 192s
+step 24479: NEW 4VC graph, |Aut| = 64, orbits 11, 29 found, min 16
+step 24493: NEW 4VC graph, |Aut| = 16, orbits 17, 30 found, min 16
+step 24540: NEW 4VC graph, |Aut| = 16, orbits 17, 31 found, min 16
+step 24600: defect 0, 4VC graphs found 31 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 195s
+step 24625: NEW 4VC graph, |Aut| = 16, orbits 17, 32 found, min 16
+step 24951: NEW 4VC graph, |Aut| = 32, orbits 14, 33 found, min 16
+step 25000: defect 0, 4VC graphs found 33 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 201s
+step 25178: NEW 4VC graph, |Aut| = 16, orbits 17, 34 found, min 16
+step 25192: NEW 4VC graph, |Aut| = 16, orbits 17, 35 found, min 16
+step 25200: defect 0, 4VC graphs found 35 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 203s
+step 25241: NEW 4VC graph, |Aut| = 16, orbits 17, 36 found, min 16
+step 25400: defect 0, 4VC graphs found 36 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 206s
+step 25600: defect 0, 4VC graphs found 36 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 209s
+step 25754: NEW 4VC graph, |Aut| = 96, orbits 6, 37 found, min 16
+step 25800: defect 224, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 212s
+step 26000: defect 256, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 213s
+step 26200: defect 320, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 216s
+step 26400: defect 224, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 217s
+step 26600: defect 512, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 219s
+step 26800: defect 256, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 221s
+step 27000: defect 128, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 222s
+step 27200: defect 128, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 223s
+step 27400: defect 256, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 225s
+step 27600: defect 128, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 227s
+step 27800: defect 128, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 228s
+step 28000: defect 128, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 230s
+step 28200: defect 128, 4VC graphs found 37 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 231s
+step 28347: NEW 4VC graph, |Aut| = 32, orbits 17, 38 found, min 16
+step 28400: defect 0, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 233s
+step 28600: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 234s
+step 28800: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 236s
+step 29000: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 237s
+step 29200: defect 256, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 238s
+step 29400: defect 512, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 239s
+step 29600: defect 256, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 241s
+step 29800: defect 256, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 242s
+step 30000: defect 256, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 244s
+step 30200: defect 192, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 246s
+step 30400: defect 320, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 247s
+step 30600: defect 192, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 249s
+step 30800: defect 320, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 250s
+step 31000: defect 384, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 252s
+step 31200: defect 256, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 253s
+step 31400: defect 256, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 255s
+step 31600: defect 384, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 256s
+step 31800: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 257s
+step 32000: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 259s
+step 32200: defect 192, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 260s
+step 32400: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 262s
+step 32600: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 263s
+step 32800: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 265s
+step 33000: defect 128, 4VC graphs found 38 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 266s
+step 33114: NEW 4VC graph, |Aut| = 128, orbits 8, 39 found, min 16
+step 33193: NEW 4VC graph, |Aut| = 128, orbits 8, 40 found, min 16
+step 33200: defect 0, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 268s
+step 33400: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 270s
+step 33600: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 271s
+step 33800: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 272s
+step 34000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 274s
+step 34200: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 275s
+step 34400: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 277s
+step 34600: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 278s
+step 34800: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 280s
+step 35000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 281s
+step 35200: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 283s
+step 35400: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 285s
+step 35600: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 286s
+step 35800: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 288s
+step 36000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 289s
+step 36200: defect 384, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 291s
+step 36400: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 293s
+step 36600: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 294s
+step 36800: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 296s
+step 37000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 297s
+step 37200: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 299s
+step 37400: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 300s
+step 37600: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 302s
+step 37800: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 303s
+step 38000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 305s
+step 38200: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 306s
+step 38400: defect 512, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 308s
+step 38600: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 309s
+step 38800: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 310s
+step 39000: defect 384, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 312s
+step 39200: defect 320, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 313s
+step 39400: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 315s
+step 39600: defect 320, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 316s
+step 39800: defect 400, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 318s
+step 40000: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 319s
+step 40200: defect 320, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 321s
+step 40400: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 323s
+step 40600: defect 512, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 324s
+step 40800: defect 512, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 326s
+step 41000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 327s
+step 41200: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 329s
+step 41400: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 330s
+step 41600: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 332s
+step 41800: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 334s
+step 42000: defect 384, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 335s
+step 42200: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 337s
+step 42400: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 338s
+step 42600: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 340s
+step 43000: defect 320, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 343s
+step 43200: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 344s
+step 43400: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 346s
+step 43600: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 347s
+step 43800: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 349s
+step 44000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 350s
+step 44200: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 351s
+step 44400: defect 192, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 353s
+step 44600: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 355s
+step 44800: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 356s
+step 45000: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 357s
+step 45200: defect 128, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 359s
+step 45400: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 360s
+step 45600: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 362s
+step 45800: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 363s
+step 46000: defect 256, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 364s
+step 46200: defect 384, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 366s
+step 46400: defect 512, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 367s
+step 46600: defect 320, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 369s
+step 46800: defect 384, 4VC graphs found 40 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 371s
+step 46958: NEW 4VC graph, |Aut| = 64, orbits 11, 41 found, min 16
+step 46963: NEW 4VC graph, |Aut| = 16, orbits 17, 42 found, min 16
+step 46964: NEW 4VC graph, |Aut| = 32, orbits 15, 43 found, min 16
+step 47000: defect 0, 4VC graphs found 43 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 372s
+step 47045: NEW 4VC graph, |Aut| = 32, orbits 15, 44 found, min 16
+step 47095: NEW 4VC graph, |Aut| = 128, orbits 9, 45 found, min 16
+step 47200: defect 0, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 374s
+step 47400: defect 128, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 376s
+step 48000: defect 192, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 382s
+step 48200: defect 496, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 384s
+step 48400: defect 624, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 386s
+step 48600: defect 880, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 388s
+step 48800: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 391s
+step 49200: defect 576, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 395s
+step 49400: defect 544, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 397s
+step 49600: defect 608, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 400s
+step 49800: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 402s
+step 50000: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 404s
+step 50200: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 406s
+step 50400: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 408s
+step 50600: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 410s
+step 50800: defect 256, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 412s
+step 51000: defect 256, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 414s
+step 51200: defect 256, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 416s
+step 51400: defect 192, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 418s
+step 51600: defect 192, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 420s
+step 51800: defect 288, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 423s
+step 52000: defect 672, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 425s
+step 52200: defect 816, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 428s
+step 52400: defect 624, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 430s
+step 52600: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 432s
+step 52800: defect 544, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 434s
+step 53000: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 436s
+step 53200: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 438s
+step 53400: defect 256, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 440s
+step 53600: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 442s
+step 53800: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 444s
+step 54000: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 446s
+step 54200: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 448s
+step 54400: defect 256, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 450s
+step 54600: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 452s
+step 54800: defect 512, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 454s
+step 55000: defect 512, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 456s
+step 55200: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 459s
+step 55400: defect 512, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 461s
+step 55600: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 463s
+step 55800: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 465s
+step 56000: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 467s
+step 56200: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 469s
+step 56400: defect 288, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 471s
+step 56600: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 474s
+step 56800: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 476s
+step 57000: defect 640, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 478s
+step 57200: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 480s
+step 57400: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 482s
+step 57600: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 484s
+step 57800: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 486s
+step 58000: defect 288, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 488s
+step 58200: defect 576, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 491s
+step 58400: defect 608, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 493s
+step 58600: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 496s
+step 58800: defect 576, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 498s
+step 59000: defect 576, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 500s
+step 59200: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 502s
+step 59400: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 504s
+step 59600: defect 512, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 506s
+step 59800: defect 640, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 508s
+step 60000: defect 224, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 511s
+step 60200: defect 224, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 513s
+step 60400: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 515s
+step 60600: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 517s
+step 61000: defect 288, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 521s
+step 61200: defect 192, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 523s
+step 61400: defect 192, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 525s
+step 61600: defect 192, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 527s
+step 61800: defect 192, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 529s
+step 62000: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 530s
+step 62200: defect 512, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 532s
+step 62400: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 534s
+step 62600: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 536s
+step 62800: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 538s
+step 63000: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 541s
+step 63200: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 543s
+step 63400: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 545s
+step 63600: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 547s
+step 63800: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 549s
+step 64000: defect 288, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 551s
+step 64200: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 553s
+step 64400: defect 512, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 555s
+step 64600: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 557s
+step 64800: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 559s
+step 65000: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 561s
+step 65200: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 563s
+step 65400: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 565s
+step 65600: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 567s
+step 65800: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 570s
+step 66000: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 572s
+step 66200: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 573s
+step 66400: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 575s
+step 66600: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 577s
+step 67000: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 581s
+step 67200: defect 480, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 583s
+step 67600: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 587s
+step 67800: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 589s
+step 68200: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 594s
+step 68400: defect 416, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 596s
+step 68600: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 598s
+step 68800: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 600s
+step 69000: defect 608, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 602s
+step 69200: defect 672, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 604s
+step 69400: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 606s
+step 69600: defect 320, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 608s
+step 69800: defect 448, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 611s
+step 70000: defect 352, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 612s
+step 70200: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 614s
+step 70400: defect 384, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 617s
+step 70600: defect 224, 4VC graphs found 45 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 619s
+step 70601: NEW 4VC graph, |Aut| = 32, orbits 14, 46 found, min 16
+step 70646: NEW 4VC graph, |Aut| = 16, orbits 17, 47 found, min 16
+step 70683: NEW 4VC graph, |Aut| = 16, orbits 17, 48 found, min 16
+step 70723: NEW 4VC graph, |Aut| = 16, orbits 17, 49 found, min 16
+step 70726: NEW 4VC graph, |Aut| = 16, orbits 17, 50 found, min 16
+step 70730: NEW 4VC graph, |Aut| = 16, orbits 17, 51 found, min 16
+step 70773: NEW 4VC graph, |Aut| = 16, orbits 17, 52 found, min 16
+step 70800: defect 0, 4VC graphs found 52 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 622s
+step 70998: NEW 4VC graph, |Aut| = 16, orbits 17, 53 found, min 16
+step 71000: defect 0, 4VC graphs found 53 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 625s
+step 71013: NEW 4VC graph, |Aut| = 32, orbits 12, 54 found, min 16
+step 71082: NEW 4VC graph, |Aut| = 32, orbits 14, 55 found, min 16
+step 71111: NEW 4VC graph, |Aut| = 32, orbits 14, 56 found, min 16
+step 71193: NEW 4VC graph, |Aut| = 96, orbits 6, 57 found, min 16
+step 71206: NEW 4VC graph, |Aut| = 96, orbits 6, 58 found, min 16
+step 71219: NEW 4VC graph, |Aut| = 32, orbits 12, 59 found, min 16
+step 71364: NEW 4VC graph, |Aut| = 16, orbits 17, 60 found, min 16
+step 71400: defect 0, 4VC graphs found 60 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 630s
+step 71600: defect 0, 4VC graphs found 60 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 633s
+step 71800: defect 0, 4VC graphs found 60 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 636s
+step 72000: defect 0, 4VC graphs found 60 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 639s
+step 72001: NEW 4VC graph, |Aut| = 16, orbits 17, 61 found, min 16
+step 72064: NEW 4VC graph, |Aut| = 16, orbits 17, 62 found, min 16
+step 72078: NEW 4VC graph, |Aut| = 32, orbits 14, 63 found, min 16
+step 72107: NEW 4VC graph, |Aut| = 32, orbits 14, 64 found, min 16
+step 72133: NEW 4VC graph, |Aut| = 32, orbits 14, 65 found, min 16
+step 72200: defect 0, 4VC graphs found 65 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 642s
+step 72385: NEW 4VC graph, |Aut| = 32, orbits 14, 66 found, min 16
+step 72400: defect 0, 4VC graphs found 66 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 644s
+step 72401: NEW 4VC graph, |Aut| = 16, orbits 17, 67 found, min 16
+step 72600: defect 0, 4VC graphs found 67 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 647s
+step 72648: NEW 4VC graph, |Aut| = 32, orbits 12, 68 found, min 16
+step 72666: NEW 4VC graph, |Aut| = 32, orbits 12, 69 found, min 16
+step 72800: defect 0, 4VC graphs found 69 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 649s
+step 73000: defect 0, 4VC graphs found 69 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 652s
+step 73200: defect 0, 4VC graphs found 69 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 655s
+step 73400: defect 0, 4VC graphs found 69 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 658s
+step 73600: defect 160, 4VC graphs found 69 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 660s
+step 73800: defect 160, 4VC graphs found 69 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 662s
+step 73901: NEW 4VC graph, |Aut| = 96, orbits 6, 70 found, min 16
+step 73906: NEW 4VC graph, |Aut| = 16, orbits 17, 71 found, min 16
+step 74000: defect 0, 4VC graphs found 71 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 664s
+step 74200: defect 0, 4VC graphs found 71 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 666s
+step 74304: NEW 4VC graph, |Aut| = 32, orbits 14, 72 found, min 16
+step 74400: defect 0, 4VC graphs found 72 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 669s
+step 74600: defect 0, 4VC graphs found 72 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 671s
+step 74800: defect 0, 4VC graphs found 72 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 674s
+step 75000: defect 0, 4VC graphs found 72 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 676s
+step 75200: defect 0, 4VC graphs found 72 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 679s
+step 75380: NEW 4VC graph, |Aut| = 96, orbits 6, 73 found, min 16
+step 75400: defect 0, 4VC graphs found 73 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 682s
+step 75489: NEW 4VC graph, |Aut| = 32, orbits 12, 74 found, min 16
+step 75600: defect 128, 4VC graphs found 74 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 684s
+step 75800: defect 128, 4VC graphs found 74 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 686s
+step 76000: defect 0, 4VC graphs found 74 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 688s
+step 76200: defect 0, 4VC graphs found 74 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 691s
+step 76400: defect 0, 4VC graphs found 74 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 694s
+step 76666: NEW 4VC graph, |Aut| = 32, orbits 12, 75 found, min 16
+step 76800: defect 128, 4VC graphs found 75 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 700s
+step 77000: defect 128, 4VC graphs found 75 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 701s
+step 77200: defect 128, 4VC graphs found 75 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 703s
+step 77400: defect 0, 4VC graphs found 75 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 705s
+step 77599: NEW 4VC graph, |Aut| = 96, orbits 6, 76 found, min 16
+step 77600: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 708s
+step 77800: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 710s
+step 78000: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 713s
+step 78200: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 716s
+step 78400: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 718s
+step 78600: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 721s
+step 78800: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 723s
+step 79000: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 726s
+step 79200: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 728s
+step 79400: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 730s
+step 79600: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 733s
+step 79800: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 735s
+step 80000: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 738s
+step 80200: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 741s
+step 80400: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 743s
+step 80600: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 745s
+step 80800: defect 0, 4VC graphs found 76 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 748s
+step 80929: NEW 4VC graph, |Aut| = 96, orbits 6, 77 found, min 16
+step 81000: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 750s
+step 81200: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 753s
+step 81400: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 756s
+step 81600: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 758s
+step 81800: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 760s
+step 82000: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 763s
+step 82200: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 765s
+step 82400: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 767s
+step 82600: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 769s
+step 82800: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 772s
+step 83000: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 775s
+step 83200: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 778s
+step 83400: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 780s
+step 83600: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 784s
+step 83800: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 787s
+step 84000: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 789s
+step 84200: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 791s
+step 84400: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 794s
+step 84600: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 797s
+step 84800: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 800s
+step 85000: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 802s
+step 85200: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 805s
+step 85400: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 807s
+step 85600: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 810s
+step 85800: defect 0, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 813s
+step 86000: defect 160, 4VC graphs found 77 (min |Aut| 16), asymmetric graphs sampled: refinement discrete 0, not 0, 815s
+step 86040: NEW 4VC graph, |Aut| = 8, orbits 23, 78 found, min 8
+step 86152: NEW 4VC graph, |Aut| = 8, orbits 23, 79 found, min 8
+step 86200: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 818s
+step 86400: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 820s
+step 86600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 822s
+step 86800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 825s
+step 87000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 828s
+step 87200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 831s
+step 87400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 834s
+step 87600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 837s
+step 87800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 839s
+step 88000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 842s
+step 88200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 845s
+step 88400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 848s
+step 88600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 851s
+step 89000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 857s
+step 89200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 859s
+step 89400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 862s
+step 89600: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 864s
+step 89800: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 866s
+step 90000: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 867s
+step 90200: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 869s
+step 90400: defect 320, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 871s
+step 90800: defect 352, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 875s
+step 91000: defect 288, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 877s
+step 91200: defect 288, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 879s
+step 91400: defect 288, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 881s
+step 91600: defect 256, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 882s
+step 91800: defect 320, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 884s
+step 92000: defect 480, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 887s
+step 92200: defect 352, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 889s
+step 92400: defect 320, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 891s
+step 92600: defect 384, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 893s
+step 92800: defect 256, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 895s
+step 93000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 898s
+step 93200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 900s
+step 93400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 902s
+step 93600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 905s
+step 93800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 907s
+step 94000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 909s
+step 94200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 912s
+step 94400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 915s
+step 94600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 917s
+step 94800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 919s
+step 95000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 922s
+step 95200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 924s
+step 95400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 927s
+step 95600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 929s
+step 95800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 932s
+step 96000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 934s
+step 96200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 937s
+step 96400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 939s
+step 96600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 942s
+step 96800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 944s
+step 97000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 947s
+step 97200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 950s
+step 97400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 954s
+step 97600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 957s
+step 97800: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 961s
+step 98000: defect 128, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 963s
+step 98200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 965s
+step 98600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 970s
+step 98800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 973s
+step 99000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 975s
+step 99200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 978s
+step 99400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 981s
+step 99600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 983s
+step 99800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 985s
+step 100000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 987s
+step 100200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 990s
+step 100400: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 993s
+step 100600: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 996s
+step 100800: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 998s
+step 101000: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1001s
+step 101200: defect 0, 4VC graphs found 79 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1004s
+step 101260: NEW 4VC graph, |Aut| = 16, orbits 17, 80 found, min 8
+step 101293: NEW 4VC graph, |Aut| = 64, orbits 9, 81 found, min 8
+step 101299: NEW 4VC graph, |Aut| = 64, orbits 9, 82 found, min 8
+step 101364: NEW 4VC graph, |Aut| = 64, orbits 9, 83 found, min 8
+step 101370: NEW 4VC graph, |Aut| = 128, orbits 8, 84 found, min 8
+step 101400: defect 0, 4VC graphs found 84 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1006s
+step 101446: NEW 4VC graph, |Aut| = 64, orbits 9, 85 found, min 8
+step 101514: NEW 4VC graph, |Aut| = 64, orbits 9, 86 found, min 8
+step 101593: NEW 4VC graph, |Aut| = 64, orbits 9, 87 found, min 8
+step 101600: defect 0, 4VC graphs found 87 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1008s
+step 101623: NEW 4VC graph, |Aut| = 128, orbits 8, 88 found, min 8
+step 101624: NEW 4VC graph, |Aut| = 16, orbits 19, 89 found, min 8
+step 101629: NEW 4VC graph, |Aut| = 64, orbits 9, 90 found, min 8
+step 101800: defect 0, 4VC graphs found 90 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1010s
+step 101847: NEW 4VC graph, |Aut| = 128, orbits 8, 91 found, min 8
+step 101924: NEW 4VC graph, |Aut| = 32, orbits 14, 92 found, min 8
+step 101978: NEW 4VC graph, |Aut| = 32, orbits 14, 93 found, min 8
+step 101994: NEW 4VC graph, |Aut| = 32, orbits 14, 94 found, min 8
+step 102000: defect 0, 4VC graphs found 94 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1013s
+step 102017: NEW 4VC graph, |Aut| = 16, orbits 17, 95 found, min 8
+step 102064: NEW 4VC graph, |Aut| = 16, orbits 17, 96 found, min 8
+step 102066: NEW 4VC graph, |Aut| = 16, orbits 17, 97 found, min 8
+step 102200: defect 0, 4VC graphs found 97 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1016s
+step 102378: NEW 4VC graph, |Aut| = 16, orbits 19, 98 found, min 8
+step 102400: defect 0, 4VC graphs found 98 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1018s
+step 102455: NEW 4VC graph, |Aut| = 16, orbits 19, 99 found, min 8
+step 102496: NEW 4VC graph, |Aut| = 32, orbits 13, 100 found, min 8
+step 102600: defect 0, 4VC graphs found 100 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1021s
+step 102610: NEW 4VC graph, |Aut| = 16, orbits 19, 101 found, min 8
+step 102800: defect 0, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1024s
+step 103000: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1026s
+step 103400: defect 192, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1030s
+step 103600: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1032s
+step 103800: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1034s
+step 104000: defect 192, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1036s
+step 104400: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1041s
+step 104600: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1043s
+step 104800: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1046s
+step 105000: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1049s
+step 105400: defect 192, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1055s
+step 105600: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1058s
+step 105800: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1061s
+step 106000: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1063s
+step 106200: defect 192, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1065s
+step 106400: defect 320, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1067s
+step 106600: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1069s
+step 106800: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1071s
+step 107000: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1073s
+step 107200: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1075s
+step 107400: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1078s
+step 107600: defect 448, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1080s
+step 107800: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1082s
+step 108000: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1085s
+step 108200: defect 192, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1087s
+step 108400: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1089s
+step 108600: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1090s
+step 108800: defect 320, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1092s
+step 109000: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1094s
+step 109200: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1096s
+step 109400: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1099s
+step 109600: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1101s
+step 109800: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1103s
+step 110000: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1105s
+step 110200: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1107s
+step 110400: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1110s
+step 110600: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1112s
+step 110800: defect 320, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1114s
+step 111000: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1117s
+step 111200: defect 320, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1119s
+step 111400: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1121s
+step 111600: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1123s
+step 111800: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1124s
+step 112000: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1127s
+step 112200: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1130s
+step 112400: defect 384, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1132s
+step 112600: defect 320, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1134s
+step 112800: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1137s
+step 113000: defect 128, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1139s
+step 113200: defect 224, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1141s
+step 113400: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1143s
+step 113600: defect 256, 4VC graphs found 101 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1145s
+step 113739: NEW 4VC graph, |Aut| = 16, orbits 19, 102 found, min 8
+step 113800: defect 0, 4VC graphs found 102 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1147s
+step 113935: NEW 4VC graph, |Aut| = 16, orbits 19, 103 found, min 8
+step 114000: defect 0, 4VC graphs found 103 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1149s
+step 114200: defect 0, 4VC graphs found 103 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1152s
+step 114400: defect 0, 4VC graphs found 103 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1155s
+step 114600: defect 0, 4VC graphs found 103 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1158s
+step 114800: defect 0, 4VC graphs found 103 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1160s
+step 114865: NEW 4VC graph, |Aut| = 16, orbits 19, 104 found, min 8
+step 115000: defect 0, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1163s
+step 115200: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1165s
+step 115400: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1168s
+step 115600: defect 192, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1170s
+step 115800: defect 384, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1173s
+step 116000: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1175s
+step 116200: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1177s
+step 116400: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1178s
+step 116600: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1180s
+step 116800: defect 384, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1182s
+step 117000: defect 192, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1184s
+step 117200: defect 128, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1186s
+step 117400: defect 192, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1188s
+step 117600: defect 192, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1190s
+step 117800: defect 192, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1192s
+step 118000: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1194s
+step 118200: defect 256, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1196s
+step 118400: defect 320, 4VC graphs found 104 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1199s
+step 118446: NEW 4VC graph, |Aut| = 16, orbits 19, 105 found, min 8
+step 118600: defect 256, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1201s
+step 118800: defect 256, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1203s
+step 119000: defect 384, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1205s
+step 119400: defect 128, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1209s
+step 119600: defect 128, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1211s
+step 119800: defect 128, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1213s
+step 120000: defect 128, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1215s
+step 120200: defect 256, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1217s
+step 120400: defect 256, 4VC graphs found 105 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1220s
+step 120564: NEW 4VC graph, |Aut| = 16, orbits 19, 106 found, min 8
+step 120600: defect 0, 4VC graphs found 106 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1221s
+step 120606: NEW 4VC graph, |Aut| = 16, orbits 19, 107 found, min 8
+step 120776: NEW 4VC graph, |Aut| = 16, orbits 19, 108 found, min 8
+step 120800: defect 192, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1224s
+step 121000: defect 192, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1226s
+step 121200: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1227s
+step 121400: defect 320, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1229s
+step 121800: defect 448, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1234s
+step 122000: defect 640, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1235s
+step 122200: defect 320, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1238s
+step 122400: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1240s
+step 122600: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1242s
+step 122800: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1244s
+step 123000: defect 320, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1246s
+step 123200: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1248s
+step 123400: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1250s
+step 123600: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1253s
+step 123800: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1255s
+step 124000: defect 320, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1257s
+step 124200: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1259s
+step 124400: defect 128, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1261s
+step 124600: defect 128, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1263s
+step 124800: defect 256, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1265s
+step 125000: defect 128, 4VC graphs found 108 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1267s
+step 125007: NEW 4VC graph, |Aut| = 16, orbits 19, 109 found, min 8
+step 125032: NEW 4VC graph, |Aut| = 16, orbits 19, 110 found, min 8
+step 125087: NEW 4VC graph, |Aut| = 16, orbits 19, 111 found, min 8
+step 125126: NEW 4VC graph, |Aut| = 16, orbits 19, 112 found, min 8
+step 125200: defect 0, 4VC graphs found 112 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1270s
+step 125267: NEW 4VC graph, |Aut| = 16, orbits 19, 113 found, min 8
+step 125309: NEW 4VC graph, |Aut| = 16, orbits 19, 114 found, min 8
+step 125379: NEW 4VC graph, |Aut| = 16, orbits 19, 115 found, min 8
+step 125400: defect 0, 4VC graphs found 115 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1272s
+step 125589: NEW 4VC graph, |Aut| = 16, orbits 19, 116 found, min 8
+step 125600: defect 0, 4VC graphs found 116 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1275s
+step 125632: NEW 4VC graph, |Aut| = 16, orbits 19, 117 found, min 8
+step 125676: NEW 4VC graph, |Aut| = 16, orbits 19, 118 found, min 8
+step 125710: NEW 4VC graph, |Aut| = 16, orbits 19, 119 found, min 8
+step 125800: defect 0, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1277s
+step 126000: defect 448, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1279s
+step 126200: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1281s
+step 126400: defect 512, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1282s
+step 126600: defect 384, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1284s
+step 126800: defect 192, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1287s
+step 127000: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1289s
+step 127200: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1291s
+step 127400: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1293s
+step 127600: defect 384, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1295s
+step 127800: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1297s
+step 128000: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1300s
+step 128200: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1301s
+step 128400: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1303s
+step 128600: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1305s
+step 128800: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1307s
+step 129000: defect 128, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1310s
+step 129200: defect 128, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1312s
+step 129400: defect 128, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1313s
+step 129600: defect 192, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1316s
+step 129800: defect 128, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1318s
+step 130000: defect 128, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1320s
+step 130200: defect 128, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1322s
+step 130400: defect 320, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1324s
+step 130600: defect 320, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1326s
+step 130800: defect 192, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1328s
+step 131000: defect 320, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1330s
+step 131200: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1332s
+step 131400: defect 192, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1334s
+step 131600: defect 384, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1337s
+step 131800: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1339s
+step 132000: defect 320, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1341s
+step 132200: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1342s
+step 132400: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1345s
+step 132600: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1347s
+step 132800: defect 384, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1349s
+step 133000: defect 256, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1351s
+step 133200: defect 128, 4VC graphs found 119 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1354s
+step 133276: NEW 4VC graph, |Aut| = 16, orbits 19, 120 found, min 8
+step 133308: NEW 4VC graph, |Aut| = 16, orbits 19, 121 found, min 8
+step 133312: NEW 4VC graph, |Aut| = 16, orbits 19, 122 found, min 8
+step 133382: NEW 4VC graph, |Aut| = 16, orbits 19, 123 found, min 8
+step 133400: defect 0, 4VC graphs found 123 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1356s
+step 133458: NEW 4VC graph, |Aut| = 16, orbits 19, 124 found, min 8
+step 133511: NEW 4VC graph, |Aut| = 16, orbits 19, 125 found, min 8
+step 133528: NEW 4VC graph, |Aut| = 16, orbits 19, 126 found, min 8
+step 133600: defect 0, 4VC graphs found 126 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1358s
+step 133601: NEW 4VC graph, |Aut| = 16, orbits 19, 127 found, min 8
+step 133800: defect 0, 4VC graphs found 127 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1361s
+step 133892: NEW 4VC graph, |Aut| = 16, orbits 19, 128 found, min 8
+step 133967: NEW 4VC graph, |Aut| = 16, orbits 19, 129 found, min 8
+step 134000: defect 0, 4VC graphs found 129 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1364s
+step 134002: NEW 4VC graph, |Aut| = 16, orbits 19, 130 found, min 8
+step 134031: NEW 4VC graph, |Aut| = 16, orbits 19, 131 found, min 8
+step 134058: NEW 4VC graph, |Aut| = 32, orbits 13, 132 found, min 8
+step 134081: NEW 4VC graph, |Aut| = 32, orbits 13, 133 found, min 8
+step 134095: NEW 4VC graph, |Aut| = 16, orbits 17, 134 found, min 8
+step 134147: NEW 4VC graph, |Aut| = 16, orbits 17, 135 found, min 8
+step 134168: NEW 4VC graph, |Aut| = 8, orbits 21, 136 found, min 8
+step 134200: defect 0, 4VC graphs found 136 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1366s
+step 134257: NEW 4VC graph, |Aut| = 8, orbits 21, 137 found, min 8
+step 134264: NEW 4VC graph, |Aut| = 8, orbits 21, 138 found, min 8
+step 134400: defect 0, 4VC graphs found 138 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1370s
+step 134440: NEW 4VC graph, |Aut| = 16, orbits 17, 139 found, min 8
+step 134543: NEW 4VC graph, |Aut| = 16, orbits 17, 140 found, min 8
+step 134600: defect 0, 4VC graphs found 140 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1372s
+step 134680: NEW 4VC graph, |Aut| = 16, orbits 17, 141 found, min 8
+step 134733: NEW 4VC graph, |Aut| = 16, orbits 17, 142 found, min 8
+step 134751: NEW 4VC graph, |Aut| = 16, orbits 17, 143 found, min 8
+step 134800: defect 0, 4VC graphs found 143 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1375s
+step 134808: NEW 4VC graph, |Aut| = 16, orbits 17, 144 found, min 8
+step 134816: NEW 4VC graph, |Aut| = 8, orbits 21, 145 found, min 8
+step 134906: NEW 4VC graph, |Aut| = 8, orbits 21, 146 found, min 8
+step 134941: NEW 4VC graph, |Aut| = 32, orbits 13, 147 found, min 8
+step 134960: NEW 4VC graph, |Aut| = 16, orbits 17, 148 found, min 8
+step 135000: defect 0, 4VC graphs found 148 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1378s
+step 135050: NEW 4VC graph, |Aut| = 16, orbits 17, 149 found, min 8
+step 135078: NEW 4VC graph, |Aut| = 8, orbits 21, 150 found, min 8
+step 135134: NEW 4VC graph, |Aut| = 16, orbits 17, 151 found, min 8
+step 135200: defect 0, 4VC graphs found 151 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1381s
+step 135201: NEW 4VC graph, |Aut| = 16, orbits 17, 152 found, min 8
+step 135215: NEW 4VC graph, |Aut| = 32, orbits 13, 153 found, min 8
+step 135256: NEW 4VC graph, |Aut| = 32, orbits 13, 154 found, min 8
+step 135354: NEW 4VC graph, |Aut| = 8, orbits 21, 155 found, min 8
+step 135401: NEW 4VC graph, |Aut| = 8, orbits 21, 156 found, min 8
+step 135409: NEW 4VC graph, |Aut| = 16, orbits 17, 157 found, min 8
+step 135468: NEW 4VC graph, |Aut| = 8, orbits 21, 158 found, min 8
+step 135482: NEW 4VC graph, |Aut| = 8, orbits 21, 159 found, min 8
+step 135486: NEW 4VC graph, |Aut| = 8, orbits 21, 160 found, min 8
+step 135506: NEW 4VC graph, |Aut| = 16, orbits 17, 161 found, min 8
+step 135549: NEW 4VC graph, |Aut| = 8, orbits 21, 162 found, min 8
+step 135600: defect 0, 4VC graphs found 162 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1386s
+step 135663: NEW 4VC graph, |Aut| = 8, orbits 21, 163 found, min 8
+step 135780: NEW 4VC graph, |Aut| = 8, orbits 21, 164 found, min 8
+step 135800: defect 0, 4VC graphs found 164 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1390s
+step 135948: NEW 4VC graph, |Aut| = 8, orbits 21, 165 found, min 8
+step 135952: NEW 4VC graph, |Aut| = 8, orbits 21, 166 found, min 8
+step 135954: NEW 4VC graph, |Aut| = 8, orbits 21, 167 found, min 8
+step 135958: NEW 4VC graph, |Aut| = 16, orbits 17, 168 found, min 8
+step 135967: NEW 4VC graph, |Aut| = 8, orbits 21, 169 found, min 8
+step 136000: defect 0, 4VC graphs found 169 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1393s
+step 136114: NEW 4VC graph, |Aut| = 8, orbits 21, 170 found, min 8
+step 136200: defect 0, 4VC graphs found 170 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1396s
+step 136266: NEW 4VC graph, |Aut| = 16, orbits 17, 171 found, min 8
+step 136290: NEW 4VC graph, |Aut| = 16, orbits 17, 172 found, min 8
+step 136400: defect 0, 4VC graphs found 172 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1399s
+step 136566: NEW 4VC graph, |Aut| = 16, orbits 17, 173 found, min 8
+step 136600: defect 0, 4VC graphs found 173 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1402s
+step 136667: NEW 4VC graph, |Aut| = 8, orbits 21, 174 found, min 8
+step 136688: NEW 4VC graph, |Aut| = 8, orbits 21, 175 found, min 8
+step 136693: NEW 4VC graph, |Aut| = 16, orbits 17, 176 found, min 8
+step 136698: NEW 4VC graph, |Aut| = 16, orbits 17, 177 found, min 8
+step 136706: NEW 4VC graph, |Aut| = 16, orbits 17, 178 found, min 8
+step 136754: NEW 4VC graph, |Aut| = 16, orbits 17, 179 found, min 8
+step 136785: NEW 4VC graph, |Aut| = 8, orbits 23, 180 found, min 8
+step 136800: defect 0, 4VC graphs found 180 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1406s
+step 136953: NEW 4VC graph, |Aut| = 16, orbits 17, 181 found, min 8
+step 136955: NEW 4VC graph, |Aut| = 8, orbits 23, 182 found, min 8
+step 137000: defect 0, 4VC graphs found 182 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1409s
+step 137062: NEW 4VC graph, |Aut| = 16, orbits 17, 183 found, min 8
+step 137128: NEW 4VC graph, |Aut| = 16, orbits 17, 184 found, min 8
+step 137198: NEW 4VC graph, |Aut| = 16, orbits 17, 185 found, min 8
+step 137200: defect 0, 4VC graphs found 185 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1412s
+step 137335: NEW 4VC graph, |Aut| = 8, orbits 23, 186 found, min 8
+step 137400: defect 0, 4VC graphs found 186 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1415s
+step 137421: NEW 4VC graph, |Aut| = 8, orbits 23, 187 found, min 8
+step 137596: NEW 4VC graph, |Aut| = 16, orbits 17, 188 found, min 8
+step 137600: defect 0, 4VC graphs found 188 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1419s
+step 137607: NEW 4VC graph, |Aut| = 8, orbits 23, 189 found, min 8
+step 137791: NEW 4VC graph, |Aut| = 8, orbits 23, 190 found, min 8
+step 137800: defect 0, 4VC graphs found 190 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1422s
+step 137887: NEW 4VC graph, |Aut| = 8, orbits 23, 191 found, min 8
+step 138000: defect 0, 4VC graphs found 191 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1425s
+step 138027: NEW 4VC graph, |Aut| = 8, orbits 23, 192 found, min 8
+step 138130: NEW 4VC graph, |Aut| = 16, orbits 17, 193 found, min 8
+step 138160: NEW 4VC graph, |Aut| = 8, orbits 23, 194 found, min 8
+step 138184: NEW 4VC graph, |Aut| = 16, orbits 15, 195 found, min 8
+step 138200: defect 0, 4VC graphs found 195 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1429s
+step 138335: NEW 4VC graph, |Aut| = 8, orbits 23, 196 found, min 8
+step 138400: defect 0, 4VC graphs found 196 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1432s
+step 138508: NEW 4VC graph, |Aut| = 8, orbits 23, 197 found, min 8
+step 138600: defect 128, 4VC graphs found 197 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1435s
+step 138800: defect 128, 4VC graphs found 197 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1438s
+step 138931: NEW 4VC graph, |Aut| = 16, orbits 17, 198 found, min 8
+step 139000: defect 0, 4VC graphs found 198 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1441s
+step 139007: NEW 4VC graph, |Aut| = 16, orbits 17, 199 found, min 8
+step 139200: defect 0, 4VC graphs found 199 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1443s
+step 139262: NEW 4VC graph, |Aut| = 8, orbits 21, 200 found, min 8
+step 139274: NEW 4VC graph, |Aut| = 16, orbits 17, 201 found, min 8
+step 139400: defect 0, 4VC graphs found 201 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1447s
+step 139426: NEW 4VC graph, |Aut| = 16, orbits 17, 202 found, min 8
+step 139427: NEW 4VC graph, |Aut| = 8, orbits 21, 203 found, min 8
+step 139431: NEW 4VC graph, |Aut| = 8, orbits 21, 204 found, min 8
+step 139498: NEW 4VC graph, |Aut| = 8, orbits 21, 205 found, min 8
+step 139536: NEW 4VC graph, |Aut| = 8, orbits 21, 206 found, min 8
+step 139550: NEW 4VC graph, |Aut| = 8, orbits 21, 207 found, min 8
+step 139600: defect 0, 4VC graphs found 207 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1451s
+step 139630: NEW 4VC graph, |Aut| = 16, orbits 17, 208 found, min 8
+step 139631: NEW 4VC graph, |Aut| = 16, orbits 17, 209 found, min 8
+step 139641: NEW 4VC graph, |Aut| = 8, orbits 21, 210 found, min 8
+step 139800: defect 0, 4VC graphs found 210 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1456s
+step 139875: NEW 4VC graph, |Aut| = 8, orbits 21, 211 found, min 8
+step 139896: NEW 4VC graph, |Aut| = 8, orbits 21, 212 found, min 8
+step 140000: defect 0, 4VC graphs found 212 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1459s
+step 140015: NEW 4VC graph, |Aut| = 16, orbits 17, 213 found, min 8
+step 140046: NEW 4VC graph, |Aut| = 16, orbits 17, 214 found, min 8
+step 140060: NEW 4VC graph, |Aut| = 16, orbits 17, 215 found, min 8
+step 140068: NEW 4VC graph, |Aut| = 8, orbits 21, 216 found, min 8
+step 140155: NEW 4VC graph, |Aut| = 8, orbits 21, 217 found, min 8
+step 140200: defect 0, 4VC graphs found 217 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1462s
+step 140293: NEW 4VC graph, |Aut| = 16, orbits 17, 218 found, min 8
+step 140400: defect 0, 4VC graphs found 218 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1465s
+step 140550: NEW 4VC graph, |Aut| = 16, orbits 17, 219 found, min 8
+step 140785: NEW 4VC graph, |Aut| = 8, orbits 23, 220 found, min 8
+step 140800: defect 0, 4VC graphs found 220 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1471s
+step 140929: NEW 4VC graph, |Aut| = 16, orbits 17, 221 found, min 8
+step 140983: NEW 4VC graph, |Aut| = 16, orbits 17, 222 found, min 8
+step 141000: defect 0, 4VC graphs found 222 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1474s
+step 141101: NEW 4VC graph, |Aut| = 16, orbits 17, 223 found, min 8
+step 141191: NEW 4VC graph, |Aut| = 16, orbits 17, 224 found, min 8
+step 141200: defect 0, 4VC graphs found 224 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1477s
+step 141277: NEW 4VC graph, |Aut| = 8, orbits 23, 225 found, min 8
+step 141306: NEW 4VC graph, |Aut| = 16, orbits 19, 226 found, min 8
+step 141362: NEW 4VC graph, |Aut| = 16, orbits 19, 227 found, min 8
+step 141400: defect 0, 4VC graphs found 227 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1479s
+step 141427: NEW 4VC graph, |Aut| = 32, orbits 13, 228 found, min 8
+step 141472: NEW 4VC graph, |Aut| = 16, orbits 17, 229 found, min 8
+step 141484: NEW 4VC graph, |Aut| = 16, orbits 17, 230 found, min 8
+step 141513: NEW 4VC graph, |Aut| = 16, orbits 17, 231 found, min 8
+step 141522: NEW 4VC graph, |Aut| = 8, orbits 21, 232 found, min 8
+step 141600: defect 0, 4VC graphs found 232 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1482s
+step 141632: NEW 4VC graph, |Aut| = 8, orbits 21, 233 found, min 8
+step 141662: NEW 4VC graph, |Aut| = 8, orbits 21, 234 found, min 8
+step 141694: NEW 4VC graph, |Aut| = 32, orbits 13, 235 found, min 8
+step 141748: NEW 4VC graph, |Aut| = 16, orbits 17, 236 found, min 8
+step 141791: NEW 4VC graph, |Aut| = 16, orbits 17, 237 found, min 8
+step 141800: defect 0, 4VC graphs found 237 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1484s
+step 141818: NEW 4VC graph, |Aut| = 32, orbits 13, 238 found, min 8
+step 141954: NEW 4VC graph, |Aut| = 32, orbits 13, 239 found, min 8
+step 142000: defect 0, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1487s
+step 142200: defect 128, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1489s
+step 142400: defect 128, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1491s
+step 142600: defect 128, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1493s
+step 142800: defect 384, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1495s
+step 143000: defect 384, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1498s
+step 143200: defect 256, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1500s
+step 143400: defect 128, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1501s
+step 143600: defect 128, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1504s
+step 143800: defect 128, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1506s
+step 144000: defect 128, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1508s
+step 144200: defect 384, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1510s
+step 144400: defect 256, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1512s
+step 144600: defect 256, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1515s
+step 144800: defect 384, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1517s
+step 145000: defect 256, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1519s
+step 145600: defect 256, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1524s
+step 145800: defect 256, 4VC graphs found 239 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1526s
+step 145933: NEW 4VC graph, |Aut| = 16, orbits 19, 240 found, min 8
+step 146000: defect 0, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1528s
+step 146200: defect 0, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1531s
+step 146400: defect 128, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1533s
+step 146600: defect 320, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1535s
+step 146800: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1537s
+step 147000: defect 384, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1538s
+step 147200: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1540s
+step 147400: defect 448, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1543s
+step 147600: defect 384, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1546s
+step 147800: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1548s
+step 148000: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1549s
+step 148200: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1551s
+step 148400: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1553s
+step 148600: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1555s
+step 148800: defect 320, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1557s
+step 149000: defect 320, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1559s
+step 149200: defect 192, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1562s
+step 149400: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1565s
+step 149600: defect 320, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1567s
+step 149800: defect 256, 4VC graphs found 240 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1569s
+step 150000: NEW 4VC graph, |Aut| = 16, orbits 19, 241 found, min 8
+step 150000: defect 0, 4VC graphs found 241 (min |Aut| 8), asymmetric graphs sampled: refinement discrete 0, not 0, 1571s
