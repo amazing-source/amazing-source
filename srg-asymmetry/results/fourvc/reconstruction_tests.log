@@ -1,0 +1,25 @@
+# python3 scripts/r_determined.py g6/36-14-4-6.g6 177 179 180 ; g6/45-12-3-3.g6 5 22 ; work/fourvc63.g6 1 2 6 20
+# at each vertex: d = dim ker N, rank of the type-3 4VC equations on Sym(ker N) (full = Pi_R determined)
+36-14-4-6#177 {d=7 rank 28/28: 24, d=8 rank 36/36: 12}   complement {d=0: 24, d=1 rank 1/1: 12}
+36-14-4-6#179 {d=7 rank 28/28: 16, d=8 rank 36/36: 20}   complement {d=0: 16, d=1 rank 1/1: 20}
+36-14-4-6#180 {d=8 rank 36/36: 36}                        complement {d=1 rank 1/1: 36}
+45-12-3-3#5 (GQ(4,2), 4VC) {d=22 rank 16/253 twins: 45}   complement {d=2 rank 3/3: 45}
+63-vertex walk #1 (Sp(6,2)) {d=16 rank 0/136 twins: 63}   complement {d=14 rank 15/105: 63}
+63-vertex walk #2, #6, #20: deficient rank at every vertex (e.g. d=14 rank 8/105, d=8 rank 20/36)
+
+# python3 scripts/extension_test.py work/fourvc63.g6 ; g6/45-12-3-3.g6 5 22 24 ; (and local_vs_global.py on 36-14-4-6 177-180)
+# extension property  |G_loc| = |Aut_x| |Sw_x| / |Aut_x cap Sw_x|  (every local symmetry extends modulo within-class swaps)
+36-14-4-6 #177-#180: local = global at all 36 vertices (Sw_x = 1)
+63-vertex walk #1 (Sp(6,2)): holds at all 63 vertices, graph and complement (local 754974720 = 23040 * 2^15)
+63-vertex walk #2-#22: holds at 56-63 of 63 vertices; fails at 0-7 vertices per graph, e.g. #4: local 128 vs stabiliser 64 (Sw = 1);
+   complements: fails at 1-7 vertices, e.g. local 23040 vs stabiliser 512 (local structure of Sp(6,2), different completion)
+45-12-3-3 #5 (4VC): holds at all 45 vertices, graph and complement
+45-12-3-3 #22, #24 (not 4VC): fail at 4 vertices each (twin vertices with dependent mu-sets); complements hold
+# twin vertices: H^2 = (lam-mu)H + (k-mu)I holds and H has full support (regular two-graph on 16 points) at all twin vertices of
+# the Sp(6,2) graph and of the switched graphs tested
+
+# python3 scripts/linear_vs_extension.py work/fourvc63.g6 4 8 20 22
+#4:  linear system deficient at all 63 vertices; extends 59, obstructed 4
+#8:  deficient at all; extends 57, obstructed 6
+#20: deficient at all; extends 57, obstructed 6
+#22: deficient at all; extends 56, obstructed 7

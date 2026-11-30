@@ -789,7 +789,155 @@ For example (16,6,2,2), where the condition forces the lattice graph.
 
 ---
 
-## 7. Reproduce
+## 7. The reconstruction subspace: what the 4-vertex condition imposes on it
+
+Notation as in Lemma 9:
+- x is a vertex, and (A₁, N) is its local data;
+- C = A₂ is the exterior matrix and K = ker N;
+- P = Π_R is the projector onto the r-eigenspace of C on K;
+- C_det is the part of C determined by (A₁, N).
+
+Γ is equivalent to the triple (A₁, N, P).
+
+### 7.1 Completions and a counting principle
+
+Let 𝒮(x) be the set of projectors P′ on K such that C′ = C_det + sΠ_K + (r − s)P′ is a symmetric 0/1
+matrix with zero diagonal, and the resulting graph satisfies the 4-vertex condition with the same
+(α, β). These are the *completions* of the local data.
+
+The group G_loc of local symmetries acts on 𝒮(x), and Aut(Γ)_x is the stabiliser of P. A local
+symmetry ψ extends exactly when ψ(P) = P, and ψ(P) is always another completion. Hence:
+- if |𝒮(x)| = 1, every local symmetry extends;
+- the orbit of P has size |G_loc : Aut(Γ)_x| ≤ |𝒮(x)|, so |G_loc| > |𝒮(x)| forces Aut(Γ)_x ≠ 1.
+
+### 7.2 Linear equations on P
+
+Two families of G_loc-invariant equations are *linear* in P.
+
+- **Zero diagonal of C.** For every non-neighbour y,
+  (Π_K e_y)ᵀ P (Π_K e_y) = −[(C_det)_yy + s(Π_K)_yy]/(r − s).
+- **Type 3 of the 4-vertex condition** (pairs z, z′ of neighbours of x). Let U be the set of common
+  neighbours of z and z′ among the non-neighbours of x. Then ε(z,z′) = (local data) + ½·1_Uᵀ C 1_U,
+  so (Π_K 1_U)ᵀ P (Π_K 1_U) is prescribed by α or β.
+
+**Lemma 10** (linear criterion; proved). Suppose the matrices vvᵀ, with v running over
+{Π_K e_y} ∪ {Π_K 1_{U(z,z′)}}, span the symmetric matrices on K. Then P is determined by the local data
+and (α, β), and every local symmetry at x extends: Aut(Γ)_x = G_loc.
+
+*Proof.* The equations are linear in P, G_loc-equivariant, and have G_loc-invariant right sides. A
+unique solution is therefore G_loc-invariant. ∎
+
+**The twin swap as a case of Lemma 10** (the one-dimensional case was contributed in discussion,
+30 November).
+- *Setting.* In the twin basis (s_i, t_i = (e_{y_i} ± e_{y_i′})/√2), write
+  C = [[F, L],[Lᵀ, H]] and K = Z ⊕ W₋, where Z = ker D sits in the symmetric part. D has one μ-set
+  per pair.
+- *Two facts.* The defining equation gives DL = 0, and symmetry plus zero diagonal give
+  diag(L) = 0.
+- *Dimension one.* If ker D = span(z) with every z_i ≠ 0, then L = zaᵀ, and diag(L) = 0 forces a = 0.
+- *In the language above.* Subtracting the zero-diagonal equations for y_i and y_i′ gives
+  z_i·(P_{Z,t_i}) = 0. So full support kills the whole off-diagonal block P_{Z,W₋}, which is L up to
+  scaling.
+- *Higher dimension.* For dim Z = d ≥ 2, the diagonal equations give only one condition on each
+  column of that block, and the type 3 equations do not see the block at all: they involve only
+  σ-symmetric vectors. Linear equations therefore decide the twin swap only when d ≤ 1.
+
+*Data* (`scripts/r_determined.py`, `scripts/local_vs_global.py`, `results/fourvc/reconstruction_tests.log`):
+- In the three graphs of Klin et al. and the G2(2) graph tested (#177, #179, #180), the type 3
+  equations alone have full rank on Sym(K) at every vertex (28 of 28, 36 of 36). So
+  Aut(Γ)_x = G_loc there. A direct comparison of |G_loc| with |Aut(Γ)_x| agrees at all 36 vertices of
+  all four graphs, #177–#180.
+- In GQ(4,2), (45,12,3,3), the equations have full rank in the complement (d = 2).
+- In the symplectic family they are deficient. In Sp(6,2) the type 3 vectors vanish in K at every
+  vertex, because K = W₋ there.
+
+### 7.3 The twin block
+
+Lemma 9(a) applied to K = Z ⊕ W₋ gives, with F_Z = F|_Z:
+
+    L Lᵀ = −(F_Z − r)(F_Z − s),     Lᵀ L = −(H − r)(H − s),     F_Z L = L((λ − μ)I − H).
+
+*Consequences.*
+- L = 0 ⟺ H has only the eigenvalues r and s ⟺ F_Z does ⟺ the Z-block of P is idempotent.
+- rank L equals the number of eigenvalues of H other than r and s, which is at most dim Z.
+- L maps the θ-eigenspace of H into the (r + s − θ)-eigenspace of F_Z.
+
+*Entry structure.* For pairs i ≠ j with cross adjacencies a = C(y_i,y_j), b = C(y_i,y_j′),
+c = C(y_i′,y_j), d = C(y_i′,y_j′):
+
+    (F_ij, L_ij, L_ji, H_ij) = (a+b+c+d, a−b+c−d, a+b−c−d, a−b−c+d)/2.
+
+*Independent μ-sets (Z = 0).*
+- F is determined and L = 0.
+- H is a {0, ±1} matrix supported where F_ij = 1, with H² = (λ − μ)H + (k − μ)I: a signing with
+  exactly two eigenvalues.
+- Swaps inside single pairs act on H by switching.
+- So at such a vertex the global freedom is a two-eigenvalue signing of a graph determined by the
+  local data.
+
+For Sp(2d,2), F_ij = 1 for all i ≠ j, and H is the Seidel matrix of a regular two-graph on 2^{2d−2}
+points with eigenvalues −1 ± 2^{d−1}. This was confirmed at every twin vertex tested, in Sp(6,2) and
+in the switched graphs.
+- For d = 3 the regular two-graph on 16 points is unique.
+- For d = 4 there are many regular two-graphs on 64 points; the 63-vertex graphs with the 4-vertex
+  condition lie in such two-graphs.
+- The condition must select among them through the type 4 equations below, so the problem is
+  recursive in d.
+
+### 7.4 The type 4 equations on the twin block
+
+Take z ∈ Γ(x) and a twin pair i. Let Δ_z = diag(D_z1, …, D_zp), and let ω^z_ij = |Γ₁(z) ∩ S_i ∩ S_j|.
+The condition ε(z, y_i) = ε(z, y_i′) reads
+
+    2 Σ_j D_zj ω^z_ij L_ji + [Lᵀ Δ_z F Δ_z F + H Δ_z Lᵀ Δ_z F + Lᵀ Δ_z L Δ_z Lᵀ + H Δ_z H Δ_z Lᵀ]_ii = 0.   (★)
+
+This is odd in L.
+
+*Derivation.* ε(z,y) = e(T) + χ_Tᵀ N P_z C e_y + ½·e_yᵀ C P_z C P_z C e_y, with
+P_z = diag(row z of N) and T = Γ₁(z) ∩ S(y). In the twin basis P_z acts as Δ_z on both halves.
+
+The even part, ε(z,y_i) + ε(z,y_i′), gives cubic equations on H when L = 0: (H Δ_z H Δ_z H)_ii is
+prescribed. That is a prescribed sum of two-graph triangle signs H_ia H_ab H_bi over a, b ∈ J_z, the
+pairs whose μ-set contains z. These equations are switching-invariant, as they must be.
+
+### 7.5 Does the 4-vertex condition remove the obstruction?
+
+The *extension property* at x says that every local symmetry extends modulo swaps inside μ-classes:
+
+    |G_loc| = |Aut(Γ)_x| · |Sw_x| / |Aut(Γ)_x ∩ Sw_x|.
+
+Here Sw_x is the group of swaps inside μ-classes (`scripts/extension_test.py`).
+
+| graphs | extension property |
+|---|---|
+| (36,14,4,6), all four with the condition | every vertex (Sw_x = 1, so local symmetry = global symmetry) |
+| Sp(6,2) | every vertex, graph and complement: G_loc = Aut(Γ)_x × (swaps mod σ), 754,974,720 = 23,040 · 2¹⁵ |
+| the 21 switched 63-vertex graphs | 56 to 63 of the 63 vertices; at the others a local symmetry fails to extend even modulo swaps (for example \|G_loc\| = 128 against a stabiliser of 64) |
+| their complements | most vertices; at 1 to 7 vertices the local structure is exactly that of the Sp(6,2) complement (\|G_loc\| = 23,040) but the completion differs |
+| (45,12,3,3), the graph with the condition | every vertex, graph and complement |
+| (45,12,3,3), graphs 22 and 24 (without it) | fails at 4 vertices each, all twin vertices with dependent μ-sets |
+
+In the switched graphs the linear system of §7.2 (zero diagonal plus type 3) is deficient at
+*every* vertex (`scripts/linear_vs_extension.py`), yet the extension property holds at most of them.
+So where it holds there, it comes from the non-linear equations and from integrality, not from
+Lemma 10. In the family of Klin et al. Lemma 10 alone explains it.
+
+So the 4-vertex condition does not force every local symmetry to extend. What the conjecture
+needs is weaker: that it forces *some* non-trivial local symmetry to fix P. For example, it
+would suffice that Stab_{G_loc}(P) ≠ 1 whenever G_loc ≠ 1, together with G_loc ≠ 1 at some vertex. In
+every graph tested the stabilisers stay non-trivial (at least 32 in the switched family), including
+at the vertices where the extension property fails.
+
+### 7.6 Next steps
+
+1. Solve the twin-block system for dim Z ≥ 2: DL = 0, diag L = 0, the three spectral identities,
+   the entry structure and (★). Does it force L = 0?
+2. The symplectic recursion: which regular two-graphs on 2^{2d−2} points satisfy the type 4 even
+   equations for the local data of a graph with the 4-vertex condition?
+3. Compute 𝒮(x) at the vertices where the extension property fails, to see whether every
+   completion there has a non-trivial stabiliser.
+
+## 8. Reproduce
 
     python3 scripts/fourvc_params.py 200 > results/fourvc/params200.txt
     python3 scripts/fourvc_params_summary.py results/fourvc/params200.txt
