@@ -937,7 +937,92 @@ at the vertices where the extension property fails.
 3. Compute 𝒮(x) at the vertices where the extension property fails, to see whether every
    completion there has a non-trivial stabiliser.
 
-## 8. Reproduce
+## 8. Bent functions of degree ≤ 3: an infinite family with the 4-vertex condition
+
+This section starts from a graph found in discussion (30 November) with |Aut| = 9 and no involution.
+It is built from the cubic bent function h₄¹⁰ of Polujan and Pott (*Cubic bent functions outside the
+completed Maiorana–McFarland class*, Table 4). The certificate script is
+`scripts/verify_4vc_order9.py`. It refutes the involution version of the conjecture. The following
+theorem explains why the graph satisfies the condition: nothing about h₄¹⁰ beyond its degree is
+needed.
+
+**Setting.** Let n be even, and f: F₂ⁿ → F₂ bent with f(0) = 0. Put F = (−1)^f, F̂(v) = Σ_z F(z)(−1)^{v·z}
+and χ(a,b) = F(a+b)F(a)F(b). Let Γ_f be the graph on F₂ⁿ ∖ {0} with
+
+    x ~ y   ⟺   f(x+y) + f(x) + f(y) = 1.
+
+It is the descendant at 0 of the regular two-graph of f, an srg(2ⁿ−1, 2ⁿ⁻¹, 2ⁿ⁻², 2ⁿ⁻²). For quadratic
+f it is the complement of the symplectic graph.
+
+**Theorem B** (proved).
+
+(i) Γ_f satisfies the 4-vertex condition if and only if
+
+        S(x,y) = 2⁻ⁿ Σ_v Ĝ_{xy}(v)² F̂(v),     where G_{xy}(z) = F(z)F(z+x)F(z+y),
+
+    depends only on whether x ~ y.
+
+(ii) If deg f ≤ 3, then Ĝ_{xy}(v)² = 2ⁿ for all x, y, v. So S ≡ 2ⁿ, and Γ_f satisfies the 4-vertex
+     condition, with the same constants as the symplectic graph (for n = 10, α = 16320 and
+     β = 16384).
+
+(iii) Every L ∈ GL(n,2) with f∘L + f linear is an automorphism of Γ_f.
+
+*Proof.*
+
+*Step 1: no boundary terms.* Adjoin 0 as an isolated vertex. The adjacency of the resulting graph is
+(1 − χ)/2 everywhere, including the diagonal, because χ(a,a) = χ(a,0) = 1. Hence
+
+    ε(x,y) = ½ Σ_{z,w ∈ F₂ⁿ} Π_e (1 − χ_e)/2,
+
+with e running over the five pairs xz, yz, xw, yw, zw.
+
+*Step 2: expand into 32 character sums.*
+- Sums without the factor χ(z,w) split into a z-part times a w-part. Each part is 2ⁿ or an
+  autocorrelation of F at a non-zero point, which is 0 because f is bent.
+- In the sums with χ(z,w), write the z-part and w-part as P(z)F(z) and Q(w)F(w). Each of these has a
+  Fourier transform equal to F̂(v), to ±(−1)^{v·a}F̂(v) with a ∈ {x, y}, or to ±Ĝ_{xy}(v).
+- Using F̂(v) = 2^{n/2}(−1)^{f̃(v)}, F̂² = 2ⁿ and Fourier inversion, every such sum equals ±2ⁿ or
+  ±2ⁿχ(x,y). The only exception is the product of all five factors, which equals
+  Σ_{z,w} G(z)G(w)F(z+w) = S(x,y).
+
+This proves (i).
+
+*Step 3: degree ≤ 3.* If deg f ≤ 3, then D_xD_y f(z) = a·z + c is affine. So
+G(z) = (−1)^{a·z+c}F(z+x+y), and |Ĝ(v)| = |F̂(v+a)| = 2^{n/2}. Then
+S = 2^{n/2}Σ_v(−1)^{f̃(v)} = 2ⁿ(−1)^{f(0)} = 2ⁿ. This proves (ii).
+
+*Step 4: automorphisms.* If f∘L = f + ℓ with ℓ linear, then f(Lx+Ly) + f(Lx) + f(Ly) differs from
+f(x+y) + f(x) + f(y) by ℓ(x+y) + ℓ(x) + ℓ(y) = 0. This proves (iii). ∎
+
+*Checks.*
+- Six random cubic Maiorana–McFarland bent functions on F₂¹⁰ give graphs with ε ∈ {16320} on edges
+  and {16384} on non-edges at the sampled vertices (`scripts/cubic_bent.py`).
+- The identity |Ĝ| = 32 holds at every sampled (x, y, v) for h₄¹⁰.
+
+**Corollary B1** (proved; Maiorana–McFarland functions always have involutions in small dimension).
+
+*Setting.* Let f(x,y) = x·π(y) + g(y) on F₂ᵐ × F₂ᵐ, with π a quadratic permutation and deg g ≤ 3.
+
+*Conclusion.*
+- Every R with y ↦ (Ry)·π(y) affine gives an automorphism (x,y) ↦ (x + Ry, y) of order 2.
+- This is a linear condition on R: m² unknowns and at most C(m,3) + C(m,2) equations. So these
+  automorphisms form an elementary abelian group of rank at least m² − C(m+1,3). That is at least 5
+  for m = 5 and at least 1 for m = 6.
+- For π a Gold map the rank is 2m, from coincidences of cyclotomic cosets. A random example with
+  m = 5 has |Aut(Γ_f)| = 2¹⁰·5, and every generator is linear.
+
+h₄¹⁰ lies outside the completed Maiorana–McFarland class, which is why its group can be as small as 9.
+
+**What this does to the conjecture.** On this family the four-vertex conjecture becomes a statement
+about bent functions: *every bent function of degree ≤ 3 has a non-trivial linear self-equivalence
+modulo linear functions, or its graph Γ_f has a non-linear automorphism.*
+- For Maiorana–McFarland functions it holds when m ≤ 6, by Corollary B1. There is no such forced
+  symmetry from m = 7 on.
+- A single cubic bent function with trivial group would refute the conjecture. So would a single
+  cubic bent function whose graph has trivial group.
+
+## 9. Reproduce
 
     python3 scripts/fourvc_params.py 200 > results/fourvc/params200.txt
     python3 scripts/fourvc_params_summary.py results/fourvc/params200.txt
