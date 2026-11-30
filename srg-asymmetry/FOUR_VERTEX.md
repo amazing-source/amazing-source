@@ -640,22 +640,51 @@ So the whole "global freedom" of a strongly regular graph beyond its local data 
 single subspace R of ker N, and it is tightly constrained. The matrix
 (r − s)Π_R = A₂ − (determined part) − sΠ_K must make A₂ a 0/1 matrix with zero diagonal.
 
-Example: in the complement of the G2(2) graph, (36,21,12,12), ker N is one-dimensional at every
-vertex. The graph is therefore determined by the local structure at one vertex up to a choice
-between two eigenvalues on one known vector.
+Examples (`scripts/local_reconstruction.py`, `results/fourvc/local_reconstruction.log`):
+- In the complement of the G2(2) graph, (36,21,12,12), ker N is one-dimensional at every vertex.
+  The graph is therefore determined by the local structure at one vertex, up to a choice between
+  two eigenvalues on one known vector.
+- In the conference graphs on 37 vertices that were checked, ker N = 0 at every vertex: r and s are
+  irrational and are not local eigenvalues. Each such graph is determined by its local structure at
+  any single vertex. Two vertices lie in one orbit exactly when their local structures are
+  isomorphic.
+- For a conference graph the complement's local structure at x is (J − I − A₂, J − Nᵀ). Since A₂ is
+  a function of (A₁, N), self-complementarity becomes a statement about local structures: the
+  local structure at some x′ must be isomorphic to this "dual" of the one at x.
 
 Where the 4-vertex condition can enter: it adds cubic identities in A₂, through the pairs (z, y)
 with z ∈ Γ(x), y ∈ Δ(x), and through pairs inside Δ(x). These constrain R. Whether they force R to
 be invariant under a non-trivial local symmetry, or force such a symmetry to exist, is a precise
 form of the conjecture in this language.
 
-*Data* (`scripts/twin_fast.py`, `scripts/twin_rank.py`):
-- whenever the non-neighbours of a vertex pair up completely, the hypothesis of (iii) holds and
-  σ_x is an automorphism: 94 such vertices in the 63-vertex switched graphs and 298 in 60 of the
-  255-vertex ones;
-- when only some classes are pairs, the partial swap is never an automorphism;
-- the 4-vertex condition does not by itself create twins: in the (36,14,4,6) graphs the μ-sets at
-  every vertex are pairwise distinct.
+*Data* (`scripts/twin_fast.py`, `scripts/twin_rank.py`, `scripts/twin_catalogue.py`;
+`results/fourvc/twins*.log`):
+- **Independent μ-sets.** Whenever the μ-sets are independent, σ_x is an automorphism, as (iii)
+  says:
+  - 94 vertices in the 63-vertex switched graphs and 298 in 60 of the 255-vertex ones;
+  - 464 vertices in 377 graphs of Spence's (36,15,6,6) family, only one of which has the 4-vertex
+    condition;
+  - all 15 vertices of the (15,6,1,3) graph.
+- **Dependent μ-sets.** These occur only in the (45,12,3,3) family. There ker N has dimension 22
+  rather than 16, and (iii) does not apply.
+  - In the one graph with the 4-vertex condition (the generalized quadrangle GQ(4,2)), σ_x is
+    still an automorphism at all 45 vertices.
+  - In the graphs without the condition it fails at 5 of 40 such vertices (graphs 22 and 24).
+- **Partial pairing.** When only some classes are pairs, the partial swap is never an
+  automorphism.
+- **No twins at all.** The 4-vertex condition does not by itself create twins: in the
+  (36,14,4,6) graphs the μ-sets at every vertex are pairwise distinct.
+
+**Question** (where the condition itself may act). If Γ satisfies the 4-vertex condition and the
+non-neighbours of x pair up by μ-sets, is σ_x always an automorphism, even with dependent μ-sets?
+
+In the language of Lemma 9 below: split ℝ^{Δ(x)} into σ_x-symmetric and σ_x-antisymmetric vectors,
+W₊ ⊕ W₋. The question asks whether the block of A₂ from W₋ to W₊ vanishes. Lemma 8(i) shows that this
+block takes values in the space of linear dependencies among the μ-sets, so for independent
+μ-sets it vanishes automatically. The (45,12,3,3) data show that the plain strongly regular
+condition does not make it vanish in general, while the one graph there with the 4-vertex
+condition has it vanish everywhere. That graph is a generalized quadrangle with a large group, so
+this is a pointer, not yet evidence that the condition is the cause.
 
 Part (ii) is a general local-to-global principle, and the same computation gives more:
 
@@ -749,8 +778,12 @@ For example (16,6,2,2), where the condition forces the lattice graph.
    constancy of |Γ(z) ∩ L|, without assuming a partial geometry?
 3. *Conference graphs.* Is a conference graph with the 4-vertex condition self-complementary?
 4. *Twin reflections.* Under the 4-vertex condition, is σ_x an automorphism whenever it is
-   defined? (§6.2(a))
-5. *Generic graphs.* Do perturbations that preserve the condition stay equivariant under a
+   defined, also when the μ-sets are dependent? For plain strongly regular graphs the answer is
+   no, as (45,12,3,3) shows. (§6.2(a))
+5. *Local structures.* Lemma 9 reduces the question to the local data at one vertex together with
+   one subspace R of ker N. Do the cubic identities the 4-vertex condition imposes on A₂ force R to
+   be invariant under some non-trivial local symmetry, or force such a symmetry to exist?
+6. *Generic graphs.* Do perturbations that preserve the condition stay equivariant under a
    non-trivial subgroup? Lemma 5 gives this when the supports span a proper subspace. The data
    suggest the condition forces that alignment, but nothing proves it yet.
 

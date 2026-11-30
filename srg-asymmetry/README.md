@@ -171,6 +171,11 @@ invariant.
   Combined with Neumaier's theorem, an asymmetric example would need both eigenvalues large.
 - *In between.* Switching keeps the pointwise stabiliser of the switched set. On 255 vertices, all
   531 graphs with the condition that we reached by iterated switching have groups of order ≥ 32.
+- *Beyond closure.* Any strongly regular graph is determined by the local structure at one vertex
+  (local graph and μ-sets) together with one subspace of ker N. A local symmetry extends exactly
+  when it preserves that subspace (Lemma 9, pure linear algebra from A²). In particular,
+  non-neighbours that pair up with equal μ-sets always give an involution. The integrality step
+  also works for any graph with long cliques, not only partial geometries.
 
 ## The asymmetry computation
 
