@@ -944,6 +944,8 @@ at the vertices where the extension property fails.
     python3 scripts/fourvc_scan.py g6/36-14-4-6.g6              # the 4 graphs with the condition
     python3 scripts/twin_mu.py g6/36-14-4-6.g6 177 178 179 180  # no central reflections
     python3 scripts/check_formulas.py                           # PG(3,3) and H_3(2,2) constants
+    python3 scripts/r_determined.py g6/36-14-4-6.g6 177 179 180      # linear equations determine Pi_R
+    python3 scripts/extension_test.py results/fourvc/fourvc63_walk.g6 # extension property at each vertex
     gcc -O3 -march=native -o scripts/kcliques scripts/kcliques.c
     python3 scripts/sp_explore.py 3 40 1                        # Sp(6,2): the 22 graphs, smallest group 32
     python3 scripts/sp_explore.py 4 3000 7 150                  # Sp(8,2): stopped at 255 classes, smallest group 64
