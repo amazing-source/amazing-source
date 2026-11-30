@@ -611,6 +611,44 @@ S(y) = Γ(x) ∩ Γ(y).
 
 In Sp(2d,2), σ_x is the transvection at x; this is Fischer's 3-transposition mechanism.
 
+*Lemma 9* (reconstruction from local data; proved, any strongly regular graph). Let K = ker N ⊆ ℝ^{Δ(x)}.
+
+(a) K is A₂-invariant, and A₂ restricted to K has only the eigenvalues r and s.
+
+(b) On K^⊥ = range(Nᵀ), A₂ is determined by A₁ and N through (5).
+
+(c) Hence Γ is determined by the local structure (A₁, N) at x together with one subspace
+    R = K ∩ ker(A₂ − rI). Its dimension is fixed by the local data, because tr A₂ = 0.
+
+(d) A local automorphism (φ, ψ) extends to an automorphism fixing x if and only if ψ preserves R.
+    In particular it extends whenever ψ acts on K as a scalar, for instance as −1.
+
+*Proof.*
+- Every column of N sums to μ, so 1ᵀv = 0 for v ∈ K. Then (5) gives N A₂ v = 0, so A₂ maps K
+  into K.
+- The Δ(x) × Δ(x) block of A² gives NᵀN + A₂² = (k − μ)I + (λ − μ)A₂ + μJ. On K, both NᵀN and J
+  vanish, so (A₂ − rI)(A₂ − sI) = 0 there. This proves (a).
+- K^⊥ is invariant because A₂ is symmetric, and N is injective on K^⊥. So (5) determines A₂ on
+  K^⊥, which is (b).
+- (c) follows from (a) and (b): on K, A₂ is r on R and s on its complement.
+- For (d), a local automorphism leaves the determined part invariant by (i) of Lemma 8, and
+  ψ maps K to itself. So ψA₂ψᵀ = A₂ exactly when ψ maps R to R. ∎
+
+Lemma 8(iii) is the case ψ|_K = −I. Lemma 8(ii) is the case K = 0.
+
+So the whole "global freedom" of a strongly regular graph beyond its local data at one vertex is a
+single subspace R of ker N, and it is tightly constrained. The matrix
+(r − s)Π_R = A₂ − (determined part) − sΠ_K must make A₂ a 0/1 matrix with zero diagonal.
+
+Example: in the complement of the G2(2) graph, (36,21,12,12), ker N is one-dimensional at every
+vertex. The graph is therefore determined by the local structure at one vertex up to a choice
+between two eigenvalues on one known vector.
+
+Where the 4-vertex condition can enter: it adds cubic identities in A₂, through the pairs (z, y)
+with z ∈ Γ(x), y ∈ Δ(x), and through pairs inside Δ(x). These constrain R. Whether they force R to
+be invariant under a non-trivial local symmetry, or force such a symmetry to exist, is a precise
+form of the conjecture in this language.
+
 *Data* (`scripts/twin_fast.py`, `scripts/twin_rank.py`):
 - whenever the non-neighbours of a vertex pair up completely, the hypothesis of (iii) holds and
   σ_x is an automorphism: 94 such vertices in the 63-vertex switched graphs and 298 in 60 of the
@@ -619,12 +657,29 @@ In Sp(2d,2), σ_x is the transvection at x; this is Fischer's 3-transposition me
 - the 4-vertex condition does not by itself create twins: in the (36,14,4,6) graphs the μ-sets at
   every vertex are pairwise distinct.
 
-Part (ii) is a general local-to-global principle. When the μ-sets are independent, which needs
-n ≤ 2k + 1 (otherwise pass to the complement), the question "is there an automorphism fixing x?"
-becomes a question about the local structure at x: a λ-regular graph with α triangles at every
-vertex, carrying a family of μ-sets each spanning β edges. The 4-vertex condition makes that local
-structure uniform. A local symmetry would then extend automatically. What is missing is a reason
-for the local structure to have one.
+Part (ii) is a general local-to-global principle, and the same computation gives more:
+
+(ii′) If φ: Γ(x) → Γ(x′) and ψ: Δ(x) → Δ(x′) form an isomorphism of local structures and N(x′)
+      has trivial kernel, then x ↦ x′, φ, ψ together form an automorphism of Γ.
+
+Two facts make this usable:
+- *Ranks are spectral.* Comparing the Γ(x) × Γ(x) blocks of A² gives
+  NNᵀ = −(A₁ − rI)(A₁ − sI) + (μ − 1)J. So rank N is the number of eigenvalues of the local graph
+  other than r and s, counted with multiplicity, including the trivial eigenvalue λ.
+- *Uniform local statistics.* The 4-vertex condition gives every local structure the same
+  statistics: diag(A₁³) = 2α everywhere and diag(NᵀA₁N) = 2β everywhere. The local spectrum lies
+  in [s, r] by the same identity, which is where the window of §1 comes from.
+
+**A pigeonhole reformulation.** Wherever N(x) has trivial kernel, an asymmetric graph must have
+pairwise non-isomorphic local structures at all those vertices. A 4-vertex graph with n vertices
+whose local structures (with injective N) fall into fewer than n isomorphism types therefore has a
+non-trivial automorphism. The 4-vertex condition makes the local structures agree in their
+low-order statistics. The open question is whether that, together with the parameters, ever
+limits the number of possible types.
+
+*Data.* In the complements of Klin et al.'s graphs, (36,21,12,12), N(x) is 21 × 14 and has full
+rank 14 at 24, 24 and 16 of the 36 vertices. At those vertices (ii) and (ii′) apply. In the rank 3
+graph its rank is 13 everywhere, because the local graph has the eigenvalues ±3 once more.
 
 **(b) Antimorphisms.** *Lemma 6* (proved). If an isomorphism σ: Γ → Γ̄ exists, it has order
 divisible by 4, and σ^{ord(σ)/2} is an automorphism of Γ of order 2.
