@@ -1079,6 +1079,7 @@ less. Graphs are in `graphs/extremal/`. The exhaustive lists for n ≤ 14 are in
 | 41 | 20 | **20** | — | asymmetric conference graphs (Maksimović–Rukavina data), census |
 | 42, 43 | | **=U(n)** | — | switched Paley conference matrix (plus a vertex) |
 | 45 | 22 | **22** | — | asymmetric conference graphs (Mathon type), census |
+| 47 | 22 | **22** | — | conference matrix of order 46 (from an asymmetric conference graph on 45) plus a vertex |
 | 49 | 24 | **24** | — | asymmetric conference graphs, census |
 | 50 | 24 | **24** | — | Part IV |
 
@@ -1109,7 +1110,7 @@ Census data behind the 37–49 rows:
      exhaustive method used for n ≤ 14 does not scale that far, and local search has not produced
      a certificate.
 2. **Odd orders 41 to 61.**
-   - Closed at 41, 43, 45 and 49, using the asymmetric conference graphs that exist in the
+   - Closed at 41, 43, 45, 47 and 49, using the asymmetric conference graphs that exist in the
      literature data (18,440 known on 41 vertices, 11,288 of them asymmetric; ≥ 5,276 on 45;
      ≥ 1,233 on 49).
    - At 53 and 61 the only known conference graph is the Paley graph. By the equality case of
@@ -1119,9 +1120,12 @@ Census data behind the 37–49 rows:
      SRG(61,30,14,15)?), not to a gap in this analysis.
    - A(57) ≤ 27, since 57 is not a sum of two squares. Separation 27 is reached by deleting a vertex
      from a doubled conference graph on 58 vertices.
-   - The orders ≡ 3 (mod 4), namely 47, 51, 55 and 59, have graphs at the ceiling separation
-     (conference matrix of order n − 1 plus a vertex; Paley(61) minus two vertices for 59). Their
-     certification is computational. Order 47 is running.
+   - Order 47 is closed at 22. A conference matrix of order 46 plus one vertex, wired by Lemma
+     IV.2, has separation 22; `nearsym64` with T = 42 finds no permutation at all (7.4 × 10⁸
+     nodes).
+   - The other orders ≡ 3 (mod 4), namely 51, 55 and 59, have graphs at the ceiling separation by
+     the same construction (Paley(61) minus two vertices for 59). Their certification is the same
+     computation at larger size.
 3. **The Arf coupling.** A theorem (V.3), with the 2-adic/5-adic mechanism made explicit.
 4. **Transfer.**
    - A theorem for every Latin square type graph and every Steiner triple block graph, and hence for

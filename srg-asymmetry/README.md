@@ -79,7 +79,7 @@ So both bounds are attained. See the next section for how this was checked and h
 
 **Update (30 November 2026): the exact maximum.** Erdős and Rényi's own parity remark lowers their
 bound by one when n ≡ 3 (mod 4); call the corrected bound U(n). The largest possible asymmetry
-A(n) is now known at every order from 1 to 21, from 23 to 32, and at 37–39, 41–43, 45, 49 and 50
+A(n) is now known at every order from 1 to 21, from 23 to 32, and at 37–39, 41–43, 45, 47, 49 and 50
 (THEORY.md Parts IV and V):
 
 | n | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
@@ -87,9 +87,9 @@ A(n) is now known at every order from 1 to 21, from 23 to 32, and at 37–39, 41
 | A(n) | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 | 6 | 7 | 8 | 8 | 8 | 9 |
 | U(n) | 2 | 2 | 3 | 4 | 4 | 4 | 5 | 6 | 6 | 6 | 7 | 8 | 8 | 8 | 9 | 10 |
 
-| n | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 37 | 38 | 39 | 41 | 42 | 43 | 45 | 49 | 50 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A(n) = | 10 | 11 | 12 | 12 | 12 | 13 | 14 | 14 | 14 | 14 | 18 | 18 | 18 | 20 | 20 | 20 | 22 | 24 | 24 |
+| n | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 37 | 38 | 39 | 41 | 42 | 43 | 45 | 47 | 49 | 50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A(n) = | 10 | 11 | 12 | 12 | 12 | 13 | 14 | 14 | 14 | 14 | 18 | 18 | 18 | 20 | 20 | 20 | 22 | 22 | 24 | 24 |
 
 At 22, 33 and 34 the value is one of two numbers: 9–10, 14–15 and 15–16.
 
