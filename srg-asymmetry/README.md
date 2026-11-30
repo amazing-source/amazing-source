@@ -167,8 +167,12 @@ invariant.
     only a symplectic form on top of it.
   - When A² ≡ A (mod 2), that is k even, λ odd and μ even, the code determines the graph and
     Aut(Γ) = PAut(C). Every rank-two move is then a Siegel transformation of the code.
-  - The question stays open there. Its famous open cases (the 99-graph) are partial quadrangles,
-    where the condition is automatic, so the real question excludes them.
+  - The question stays open there, including partial quadrangles and their complements (which have
+    β > 0), such as the 99-graph and the complement of the Moore graph of valency 57.
+  - Every primitive graph has a *free prime* dividing r − s, where code and form separate. For
+    idempotent graphs these primes are odd.
+  - The counterexample is, intrinsically, a two-graph with the condition at every point and a regular
+    group. For any descendant, the condition is a three-point function of the two-graph.
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
   generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
   rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a

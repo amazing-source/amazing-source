@@ -17,9 +17,14 @@ non-trivial automorphism? A stronger version asks for an involution.
    - When A² ≡ A (mod 2), that is k even, λ odd and μ even, the code determines the graph and
      Aut(Γ) = PAut(C). Then this mechanism is impossible (Theorem 9.3), and every rank-two move
      between graphs with the same parameters is a Siegel transformation of the code (Theorem 9.5).
-   - The question stays open in that regime. Its famous open cases, such as Conway's 99-graph, are
-     partial quadrangles, where the condition is automatic and says nothing. Excluding them leaves a
-     question about the condition itself (§9.5).
+   - The question stays open in that regime, which contains Conway's 99-graph and, through
+     complements, the Moore graph of valency 57 (§9.5).
+   - Binary idempotency makes the prime 2 rigid, but every primitive strongly regular graph has a
+     *free prime* (one dividing r − s), where code and form separate again (Theorem 9.8). For
+     idempotent graphs these primes are odd.
+   - Intrinsically, the counterexample is a two-graph with the condition at every point whose group
+     acts regularly. For any descendant of a two-graph, the condition is a three-point function of
+     the two-graph (Theorem 9.9).
 1. **On one class the condition is automatic.** It holds for every partial quadrangle, including all
    generalized quadrangles, all triangle-free graphs and all graphs with λ = 1 or μ = 1. So a "yes"
    on this class would imply open rigidity statements (the last two survive in the idempotent
@@ -1381,19 +1386,21 @@ rank. Put U = im D.
     the condition passes to complements. So the idempotent version would still imply that such a
     Moore graph has a non-trivial automorphism.
 
-Both open cases are partial quadrangles (for the Moore graph, up to complement). There the
-condition is automatic and carries no information (Theorem 1), so they are rigidity problems about
-partial quadrangles, not about the 4-vertex condition. The same holds for the third consequence in
-the short answer, about generalized quadrangles. Their local structure is fixed by the parameters,
-which is also why local counting arguments get no grip on them. The question that is genuinely
-about the condition is:
+*Partial quadrangles are not a natural dividing line.* An earlier draft proposed restricting to
+β > 0, that is, excluding partial quadrangles. That restriction removes nothing:
+- the complements (99, 84, 71, 72) and (3250, 3192, 3135, 3136) are idempotent, satisfy the
+  condition and have β > 0;
+- complementation preserves the group.
 
-> **Must an idempotent strongly regular graph with the 4-vertex condition and β > 0 (equivalently,
-> by Theorem 1, one that is not a partial quadrangle) have a non-trivial automorphism?**
+Being a partial quadrangle is not invariant under complementation, while the condition and the
+group are. So it is not an intrinsic distinction for the asymmetry problem, and no parameter family
+is set aside below.
 
-Every known example is symmetric: rank 3 graphs (for instance the Paley graphs P(q) with
-q ≡ 1 mod 8, and the bilinear forms graphs H_q(2,h) with q odd) and the geometric graphs of
-Theorems 2–4. The bent family, which produced the counterexample, never enters this class.
+Every idempotent graph with the condition that we know of is symmetric: rank 3 graphs (for instance
+the Paley graphs P(q) with q ≡ 1 mod 8, the bilinear forms graphs H_q(2,h) with q odd, and the
+affine polar graphs VO^±(2m,q) with q odd), the known partial quadrangles and their complements,
+and the geometric graphs of Theorems 2–4. The bent family, which produced the counterexample, never
+enters this class.
 
 So the contrast does not prove the idempotent version. It proves where an asymmetric example would
 have to come from:
@@ -1403,6 +1410,178 @@ have to come from:
 - any graph with the same parameters at rank-two distance has a code that differs from its own by a
   Siegel transformation. For λ = 1, μ = 2 that transformation is a transposition, so the two graphs
   are isomorphic.
+
+These statements concern the prime 2. The next two sections show that the code–form split is a
+phenomenon at every prime dividing r − s, and that the counterexample is, intrinsically, a
+statement about a two-graph.
+
+### 9.6 Rigid primes and free primes
+
+**Theorem 9.8** (proved). Let Γ be a connected strongly regular graph with integral eigenvalues
+k > r > s, let p be a prime, and let j be the all-one vector.
+
+(a) *Rigid primes.* Suppose p ∤ (r − s). Choose θ ∈ {r, s} with θ ≢ k (mod p), and let θ′ be the
+    other eigenvalue. Let U ⊆ F_pⁿ be the reduction of the lattice ker(A − θ) ∩ Z_pⁿ (p-adic
+    integers). Then U is non-degenerate and
+
+        A ≡ (θ − θ′)·P_U + θ′·I + γ·J   (mod p)
+
+    for a constant γ, where P_U is the orthogonal projection onto U. Hence Aut(Γ) = PAut(U).
+
+(b) *Free primes.* Suppose p | (r − s), and put M = A − sI. Then M² ≡ μJ (mod p). M maps j^⊥ to
+    itself and squares to 0 there, so C = M(j^⊥) is totally isotropic. M is the Gram matrix of a
+    non-degenerate symmetric form on j^⊥/(j^⊥ ∩ C^⊥), with image C. Suppose j ∉ C. Then for every
+    symmetric D with Dj = 0 and D(j^⊥) ⊆ C, the matrix M + D satisfies the same identities and has
+    image inside C. So the code does not determine Γ modulo p.
+
+*Proof.*
+
+(a)
+- (θ − θ′)(θ − k) is a p-adic unit. So the projection onto the θ-eigenspace is p-integral, and
+  Z_pⁿ = L_θ ⊕ L′ with L′ = ker((A − θ′)(A − k)). These lattices are orthogonal.
+- Modulo p, F_pⁿ = U ⊥ W. So U is non-degenerate, and A ≡ θ on U.
+- On W, suppose first θ′ ≢ k. Then W = W_θ′ ⊥ ⟨j⟩, with A ≡ θ′ on W_θ′ and A ≡ k on j, so
+  A ≡ θP_U + θ′P_{W_θ′} + kJ/n.
+- If instead θ′ ≡ k, then over Z_p, (A − θ′)x = (k − θ′)(x·j/n)·j for x ∈ L′. So A − θ′ maps W
+  into ⟨j⟩, and being symmetric it is a multiple of J there.
+- Either way A ≡ θP_U + θ′(I − P_U) + γJ.
+- A permutation preserving U preserves P_U, I and J, hence A modulo p. Since A has entries 0 and 1,
+  it then preserves A. Conversely, every automorphism preserves L_θ, hence U.
+
+(b)
+- (A − rI)(A − sI) = μJ and A − rI = M − (r − s)I give M² = (r − s)M + μJ ≡ μJ.
+- Mj = (k − s)j, and M is symmetric, so M preserves j^⊥.
+- For x, y ∈ j^⊥, (Mx)·(My) = x·M²y = μ(x·j)(j·y) = 0. So C is totally isotropic, and C ⊆ ker M on
+  j^⊥.
+- Let D be as in the statement. For y ∈ C, Dy is orthogonal to j^⊥ (because z·Dy = Dz·y ∈ C·C = 0),
+  so Dy ∈ ⟨j⟩ ∩ C = 0. Hence MD = DM = D² = 0 on j^⊥. ∎
+
+*Consequences.*
+- Theorem 9.3 is the case p = 2. The idempotent class (k even, λ odd, μ even) has r − s odd, so 2 is
+  rigid. The all-even class has 2 | r − s and 2 | μ, so 2 is free and M ≡ A.
+- r − s is unchanged by complementation, so the set of free primes is an invariant of the
+  complementary pair.
+- A primitive strongly regular graph with integral eigenvalues has r ≥ 1 and s ≤ −2, so r − s ≥ 3:
+  *every such graph has a free prime.* In the idempotent class the free primes are odd. Examples:
+
+| graph or family | r − s | free primes |
+|---|---|---|
+| the bent family Γ_F (§8, §9.1) | 2^{n/2} | 2 |
+| srg(99,14,1,2) and its complement | 7 | 7 |
+| Moore graph of valency 57 and its complement | 15 | 3, 5 |
+| Paley(q²), VO^±(2m,q), H_q(2,h), q odd | a power of q | the characteristic |
+
+So binary idempotency does not remove the code–form split: it moves it to odd primes. The
+difference is the lift. At p = 2 every symmetric zero-diagonal matrix is a graph. At an odd prime, a
+move inside the fibre of the code must stay {0,1}-valued, and must still give a strongly regular
+graph with the condition.
+
+### 9.7 The counterexample as a two-graph
+
+Let T be a regular two-graph on Ω with triple function t (t = ±1 on 3-sets, and
+t(abc)t(abd)t(acd)t(bcd) = 1). The *descendant* Δ_v is the graph on Ω ∖ {v} with x ~ y exactly when
+t(v,x,y) = −1. Γ_f of §8 is the descendant at 0 of the two-graph of the bent function f.
+
+**Theorem 9.9** (proved; the 4-vertex condition of a descendant is a three-point function).
+
+(a) Aut(Δ_v) = Aut(T)_v.
+
+(b) Put
+
+        Ψ(x, y, v) = Σ_{z,w} t(x,z,w)·t(y,z,w)·t(v,z,w),
+
+    summed over ordered pairs of distinct z, w outside {x, y, v}. For any Seidel matrix S of T this
+    is uᵀSu with u = S_x ∘ S_y ∘ S_v (S_x is row x of S, ∘ the entrywise product). Ψ is symmetric in
+    x, y, v and does not depend on the choice of S. Then
+
+        ε_{Δ_v}(x, y) = c(t(x,y,v)) − Ψ(x, y, v)/64,
+
+    with constants c(±1) that depend only on the parameters. So Δ_v satisfies the 4-vertex condition
+    if and only if Ψ(x, y, v) depends only on t(x, y, v).
+
+(c) Replacing t by −t (the complementary two-graph) complements every descendant and changes Ψ
+    to −Ψ.
+
+*Proof.*
+- (a) Δ_v determines t: t(x,y,z) = t(v,x,y)·t(v,x,z)·t(v,y,z).
+- (b) Normalize S at v, so that Δ_v together with an isolated vertex v has Seidel matrix S. Put
+  χ = I + S and expand ε = ½ Σ_{z,w} Π (1 − χ_e)/2 over the five pairs xz, yz, xw, yw, zw, as in
+  Step 1 of Theorem B.
+  - Every term except the product of all five factors is fixed by S² = (ρ₁ + ρ₂)S − ρ₁ρ₂I, the row
+    sums and S_xy.
+  - The five-fold term equals −Ψ/64 plus terms of the same kind.
+  - The identity t(xzw)t(yzw)t(vzw) = u_z u_w S_zw gives the triple form of Ψ, and switching
+    S ↦ DSD sends u to ±Du, which leaves uᵀSu unchanged.
+- (c) Negate S. ∎
+
+*Check.* The identity ε + Ψ/64 = c(adjacency) holds exactly on 62 descendants, with and without the
+condition: all graphs of 9-4-1-2, 17-8-3-4 and 25-12-5-6, samples on 41 and 49 vertices, and 22
+graphs on 63 vertices. Theorem B is the case of a bent two-graph and v = 0.
+
+**What the counterexample is, intrinsically.** T_F, the two-graph of F on F₂²⁰, satisfies the
+condition at every point (Theorem B and translation invariance), and translations act on it
+transitively. Aut(Δ₀) = 1 by Theorem 9.1, so by (a) Aut(T_F) is exactly the translation group: a
+*regular* group. The counterexample is a two-graph with the condition at every point whose group is
+transitive but has trivial point stabilisers.
+
+**Which descendants are idempotent.** Let the Seidel eigenvalues be ρ₁ > 0 > ρ₂ (convention:
+adjacent = −1, as in Theorem 9.9). The descendants have r = −(1 + ρ₂)/2, s = −(1 + ρ₁)/2, μ = −rs,
+k = 2μ and λ = μ + r + s. Since ρ₁ + ρ₂ = −2(r + s + 1), they are idempotent if and only if
+ρ₁ + ρ₂ ≡ 0 (mod 4) and μ is even.
+- The bent two-graphs have ρ₁ + ρ₂ = −2 (for the Seidel matrix of Γ_f with 0 adjoined), so their
+  descendants are never idempotent.
+- Conference two-graphs (ρ₁ = −ρ₂) on v ≡ 2 (mod 8) points always give idempotent descendants. Their
+  free primes are the primes dividing ρ when ρ is an integer.
+
+*Data* (observed; from the earlier scan, `results/fourvc/scan.log`, and the check above). Conference
+graphs are exactly the descendants of conference two-graphs. Among 18440 conference graphs on 41
+vertices, 1233 on 49 and 32 on 65 in the catalogues, and the 15 graphs srg(25,12,5,6), the only ones
+with the condition are rank 3. So in these catalogues, every point at which a conference two-graph
+satisfies the condition has a transitive stabiliser.
+
+### 9.8 A wider sufficient condition in the bent family
+
+**Proposition 9.10** (proved). Let f be bent on F₂ⁿ with f(0) = 0. If f + D_aD_b f is bent for all
+a, b, then Γ_f satisfies the 4-vertex condition, with S ≡ 2ⁿ in Theorem B.
+
+*Proof.* G_{ab}(z) = (−1)^{f(z+a+b) + D_aD_bf(z)}, and D_aD_b f is invariant under translation by a
+and by b. So G_{ab} is a translate of (−1)^{f + D_aD_bf}, and Ĝ_{ab}² ≡ 2ⁿ. ∎
+
+*Cases.*
+- deg f ≤ 3: D_aD_b f is affine (Theorem B(ii)).
+- Maiorana–McFarland f(x, y) = x·π(y) + g(y) with deg π ≤ 2 and *any* g. Here
+  D_{(a,b)}D_{(a′,b′)} f = x·c + φ(y) with c constant, so f + D D f = x·(π(y) + c) + g′(y) is again
+  Maiorana–McFarland. Degrees up to n/2 occur.
+
+*Observed* (F₂⁸, `scripts/bent_degree_test.py`):
+- With π linear and deg g = 4, the graphs have degree 4, satisfy the condition, and have 2-rank 14
+  (versus 8 for the degree-3 controls).
+- With π a random permutation (f of degree 4), none of four examples satisfies it. S then takes 8
+  to 10 values, and the 2-rank is 24 to 28.
+
+So in the bent family the condition is not a degree condition. It is closure of f under the twists
+f ↦ f + D_aD_b f. The involutions of Corollary B1, (x, y) ↦ (x + Ry, y), do not involve g, so they
+persist in the new graphs whenever the R-space is non-zero.
+
+### 9.9 Where the idempotent question stands
+
+Open, for every idempotent parameter set, including partial quadrangles and their complements. What
+the mathematics now says:
+- *At 2:* rigid. Aut(Γ) = PAut(C₂), and no rank-two move keeps the binary code (Theorems 9.3, 9.5).
+- *At odd free primes:* the code–form split exists (Theorem 9.8(b)). An asymmetric example could
+  come from a form-layer move there, provided the move keeps the matrix {0,1}-valued and keeps both
+  the strongly regular property and the condition. This is the precise odd-prime analogue of the
+  counterexample's coupling. No such move is known.
+- *Through two-graphs:* the counterexample's own structure reaches the idempotent class only via
+  two-graphs with ρ₁ + ρ₂ ≡ 0 (mod 4), chiefly conference two-graphs on v ≡ 2 (mod 8) points. The
+  question there is whether some point has a Ψ-regular descendant and a trivial stabiliser. The
+  catalogued cases have none.
+
+Two concrete next questions:
+1. Construct a form-layer move at an odd free prime that keeps the strongly regular property, or
+   show that the {0,1} lift prevents it.
+2. Find a conference two-graph with a point where Ψ is regular and the stabiliser is trivial, or
+   show that Ψ-regularity at a point of a conference two-graph forces a non-trivial stabiliser.
 
 ## 10. Reproduce
 
@@ -1420,6 +1599,9 @@ have to come from:
     python3 scripts/fourvc_switch.py g6/36-14-4-6.g6 180 3      # Klin et al.'s graphs from G2(2)
     python3 -I scripts/verify_asymmetric_4vc.py                 # Theorem 9.1: the certificate (2 s)
     python3 scripts/audit_asymmetric_4vc.py                     # independent audit, shared code, 6216 count
+    python3 scripts/descendant_psi_check.py results/fourvc/g6/*.g6 results/fourvc/fourvc63_walk.g6
+                                                                # Theorem 9.9 on 62 descendants
+    python3 scripts/bent_degree_test.py                         # Proposition 9.10: degree is not the criterion
 
 ## Sources
 

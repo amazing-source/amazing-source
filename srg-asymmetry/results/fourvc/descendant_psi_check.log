@@ -1,0 +1,6 @@
+17-8-3-4.g6: 1 graphs (n=17, k=8); identity eps + Psi/64 = const(adjacency) fails for 0; 4VC graphs: [1]
+25-12-5-6.g6: 15 graphs (n=25, k=12); identity eps + Psi/64 = const(adjacency) fails for 0; 4VC graphs: [15]
+41-20-9-10.g6: 12 graphs (n=41, k=20); identity eps + Psi/64 = const(adjacency) fails for 0; 4VC graphs: []
+49-24-11-12.g6: 11 graphs (n=49, k=24); identity eps + Psi/64 = const(adjacency) fails for 0; 4VC graphs: []
+9-4-1-2.g6: 1 graphs (n=9, k=4); identity eps + Psi/64 = const(adjacency) fails for 0; 4VC graphs: [1]
+fourvc63_walk.g6: 22 graphs (n=63, k=30); identity eps + Psi/64 = const(adjacency) fails for 0; 4VC graphs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]

@@ -1,0 +1,12 @@
+Random permutations pi (f of degree 4):
+deg 4: 4VC False; distinct S on non-edges 8, on edges 8; 2-rank 26
+deg 4: 4VC False; distinct S on non-edges 10, on edges 10; 2-rank 28
+deg 4: 4VC False; distinct S on non-edges 9, on edges 9; 2-rank 24
+deg 4: 4VC False; distinct S on non-edges 9, on edges 9; 2-rank 26
+Linear pi:
+cubic: pi linear, deg g=3: deg 3; 4VC True; S values {0: [256], 1: [256]}; 2-rank 8
+cubic: pi linear, deg g=3: deg 3; 4VC True; S values {0: [256], 1: [256]}; 2-rank 8
+cubic: pi linear, deg g=3: deg 3; 4VC True; S values {0: [256], 1: [256]}; 2-rank 8
+quartic: pi linear, deg g=4: deg 4; 4VC True; distinct S 1/1; 2-rank 14
+quartic: pi linear, deg g=4: deg 4; 4VC True; distinct S 1/1; 2-rank 14
+quartic: pi linear, deg g=4: deg 4; 4VC True; distinct S 1/1; 2-rank 14
