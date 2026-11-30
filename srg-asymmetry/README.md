@@ -173,6 +173,10 @@ invariant.
     idempotent graphs these primes are odd.
   - The counterexample is, intrinsically, a two-graph with the condition at every point and a regular
     group. For any descendant, the condition is a three-point function of the two-graph.
+  - If the p-ary code determines the graph, Aut(Γ) is the code's permutation group. The 99-graph and
+    the Moore graph of valency 57 are determined by their codes at every prime. Thousands of
+    asymmetric conference graphs of prime order are too, so rigidity alone does not force symmetry.
+    In every rigid family tested, only rank 3 graphs satisfy the condition.
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
   generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
   rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a

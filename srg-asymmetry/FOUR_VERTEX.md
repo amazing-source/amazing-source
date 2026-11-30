@@ -25,6 +25,12 @@ non-trivial automorphism? A stronger version asks for an involution.
    - Intrinsically, the counterexample is a two-graph with the condition at every point whose group
      acts regularly. For any descendant of a two-graph, the condition is a three-point function of
      the two-graph (Theorem 9.9).
+   - Rigidity versus symmetry (§9.10–9.11). If the p-ary code determines the graph (rigidity at p),
+     then Aut(Γ) equals the code's permutation group; in general Aut(Γ) is a stabiliser in a fibre
+     (Theorem 9.15). The 99-graph and the Moore graph of valency 57 are rigid at every prime
+     (Theorem 9.12, found in discussion). Rigidity alone does not force symmetry: thousands of
+     asymmetric conference graphs of prime order are rigid at every prime (Theorem 9.14). In every
+     rigid family tested, only rank 3 graphs satisfy the condition (Conjecture S).
 1. **On one class the condition is automatic.** It holds for every partial quadrangle, including all
    generalized quadrangles, all triangle-free graphs and all graphs with λ = 1 or μ = 1. So a "yes"
    on this class would imply open rigidity statements (the last two survive in the idempotent
@@ -1583,6 +1589,234 @@ Two concrete next questions:
 2. Find a conference two-graph with a point where Ψ is regular and the stabiliser is trivial, or
    show that Ψ-regularity at a point of a conference two-graph forces a non-trivial stabiliser.
 
+Question 1 is answered negatively for the 99-graph and the Moore graph of valency 57 in §9.10.
+
+### 9.10 Rigidity at free primes: the counting criterion, audited and generalized
+
+*Notation.* Let p | r − s, and θ ∈ Z with θ ≡ r ≡ s (mod p). The *code* of Γ at p is
+C_p(Γ) = im(A − θI) over F_p. The *fibre* F_p(Γ) is the set of strongly regular graphs with the same
+parameters on the same vertex set and the same code. Γ is *rigid at p* if F_p(Γ) = {Γ}, and *rigid up
+to complementation* if F_p(Γ) ⊆ {Γ, Γ̄}. At primes p ∤ r − s, Γ is always rigid (Theorem 9.8(a)).
+
+**Lemma 9.11** (proved). Let Γ′ ∈ F_p(Γ), and let d be column v of A′ − A. Its negative support
+S ⊆ N(v) consists of removed neighbours and its positive support T ⊆ V ∖ N[v] of added ones, with
+|S| = |T| = h. Then (A − θI)d ≡ −h·j (mod p). If p ∤ n or p | μ, then h ≡ 0 (mod p) and Ad ≡ θd.
+
+*Proof.* d ∈ C_p, so (A − θI)d ∈ im((A − θI)²) = im(μJ) ⊆ ⟨j⟩ modulo p, because
+(A − θI)² ≡ (A − rI)(A − sI) = μJ. Its v-th coordinate is −h. Its coordinates also sum to
+(k − θ)·Σd = 0, so nh ≡ 0. If p | μ, then (A − θI)d ≡ 0 directly. ∎
+
+**Theorem 9.12** (the criterion was found in discussion; the general form and the parity statement
+are proved here). Let p be an odd prime with p | r − s, and p ∤ n or p | μ. Put
+L = min{z ∈ Z : z ≥ −λ, z ≡ −θ (mod p)}. If L > μ, then every column of A is the only {0,1}-vector of
+weight k, vanishing at v, in its coset of C_p. In particular Γ is rigid at p. Moreover, since
+2θ ≡ r + s = λ − μ (mod p):
+- if λ − μ is even, L ≤ (μ − λ)/2 ≤ μ, so the criterion never applies;
+- if λ − μ is odd, L > μ ⟺ p > λ + μ.
+
+Codes of Γ and Γ̄ agree (after adjoining j if necessary), so rigidity is invariant under
+complementation. The criterion may therefore be applied to whichever of Γ, Γ̄ has the smaller
+λ + μ; λ − μ has the same parity for both.
+
+*Proof.*
+- For i ∈ S, (Ad)_i = |N(i) ∩ T| − |N(i) ∩ S|. This is ≥ −λ (S ⊆ N(v) and i ~ v) and ≡ −θ, so it is
+  ≥ L. Hence |N(i) ∩ T| ≥ L, and e(S, T) ≥ Lh.
+- Each t ∈ T is a non-neighbour of v, so |N(t) ∩ S| ≤ μ, and e(S, T) ≤ μh. If L > μ, then h = 0.
+- The congruence −θ ≡ (μ − λ)/2 is what the count must meet: each local value lies in the window
+  [−λ, μ].
+  - If μ − λ is even, the residue is represented by (μ − λ)/2, the centre of the window.
+  - If it is odd, the residue is represented by (μ − λ ± p)/2. Both lie outside the window exactly
+    when p > λ + μ. ∎
+
+*The arithmetic behind it.* Rigidity at an odd free prime is decided by where the residue of θ falls
+relative to the window [−λ, μ]. The parity of λ − μ, that is, whether 2 is a rigid prime, decides
+whether the residue is the centre of the window or its antipode.
+
+The criterion gives the two cases found in discussion, (99,14,1,2) at p = 7 (L = 4 > 2) and
+(3250,57,0,1) at p = 3 (L = 2 > 1), and also (10,3,0,1) at p = 3.
+
+**Proposition 9.13** (proved; the case p | n, p ∤ μ). For two realizations with the same code, write
+D = A′ − A.
+- (A − θI)D = j·wᵀ with w ≡ 0 or w ≡ −2μ·j. So either every column has h ≡ 0 (mod p), and the count of
+  Theorem 9.12 applies, or every column has h ≡ 2μ (mod p).
+- For (50,7,0,1) and (3250,57,0,1) at p = 5 the second branch is impossible, so both graphs are rigid
+  at 5.
+
+*Proof.*
+- The columns of D lie in C_p, so D = (A − θI)Y. Then (A − θI)D = μJY = j·wᵀ, D(A − θI) = w·jᵀ and
+  D² = w·wᵀ/μ.
+- Comparing (A′ − θI)² ≡ μJ ≡ (A − θI)² gives j·wᵀ + w·jᵀ + w·wᵀ/μ ≡ 0. The diagonal gives
+  w_i ∈ {0, −2μ}, and the off-diagonal entries give (μ + w_i)(μ + w_l) ≡ μ², so w is constant.
+  Row v gives w_v ≡ −h.
+- *Moore graphs at 5, second branch.* The residues are 1 on S and 3 on N(v) ∖ S. Summing (Ad)_u over
+  N(v), which totals (μ − λ)h = h, forces h = k: every neighbour is removed. Then each vertex w of the
+  block P(u) = N(u) ∖ {v} outside T has |N(w) ∩ T| ≡ 4 (mod 5). But the whole block meets T in only
+  h − 1 = k − 1 edges, so 4(k − 2) ≤ k − 1. That is impossible for k = 7, 57. ∎
+
+**Theorem 9.14** (proved; conference graphs of prime order). Let Γ be a conference graph on a prime
+number p of vertices.
+- F_p(Γ) = {Γ, Γ̄}, with the code im(A + I/2) over F_p.
+- Γ is rigid at every other prime.
+
+*Proof.*
+- (A + I/2)² = (p/4)I + μJ ≡ μJ, and p | n with p ∤ μ, so Proposition 9.13 applies.
+- If h ≡ 0, then h = 0, because h ≤ k < p.
+- If h ≡ 2μ = k, then h = k at every vertex: every column is complemented, and Γ′ = Γ̄. Conversely
+  Γ̄ ∈ F_p(Γ), because j ∈ C_p.
+- At ℓ ≠ p, r − s = √p is an ℓ-adic unit, and Theorem 9.8(a) applies over Z_ℓ[√p]. ∎
+
+*Example.* For Paley(p), A + I/2 has entries (1 + (j − i)^{(p−1)/2})/2. So C_p is the Reed–Solomon code
+of polynomials of degree ≤ (p − 1)/2, of dimension (p + 1)/2. AGL(1, p) preserves it. AGL(1, p) has
+order p(p − 1) = 2|Aut(Paley(p))|, so by Theorem 9.15 below PAut(C_p) = AGL(1, p), and the extra half
+maps Γ to Γ̄.
+
+*Checks* (`scripts/rigid_decode.py`, column-wise decoding by meet in the middle):
+- Petersen at 3: unique at every vertex.
+- Paley 13 at 13, Paley 17 at 17, and all 41 conference graphs on 29 vertices at 29: the column or its
+  complement, at every vertex. So does Paley 9 at 3, which neither theorem covers.
+
+**Which parameter sets are certified** (`scripts/rigid_param_table.py`, feasible primitive parameter
+sets with n ≤ 1300, one per complementary pair).
+- Of 2168 parameter sets, 121 are certified rigid at every prime by Theorems 9.8 and 9.12–9.14:
+  - 104 are conference parameter sets of prime order;
+  - 17 are integral: (10,3,0,1), (50,7,0,1), (57,14,1,4), (85,14,3,2), (99,14,1,2), (196,39,2,9),
+    (232,33,2,5), (342,33,4,3), (364,33,2,3), (430,39,8,3), (507,46,5,4), (630,68,1,8),
+    (676,45,2,3), (856,95,6,11), (1086,155,4,25), (1156,77,6,5), (1236,95,10,7).
+- Of the 17 integral ones, the Petersen and Hoffman–Singleton graphs exist. (57,14,1,4) does not
+  (Wilbrink–Brouwer 1983), and (85,14,3,2) does not (Shpectorov–Zhao, 2025 preprint). For the others
+  we know of no construction.
+- At the free primes where certification fails, the reasons are: λ − μ even (2652 instances), p ≤ λ + μ
+  (1240), or an unresolved second branch of Proposition 9.13 (5).
+- (3250,57,0,1) lies beyond the table and is certified at 3 and 5.
+
+### 9.11 Rigidity and symmetry: the exact relationship
+
+**Theorem 9.15** (proved). For every strongly regular graph Γ and prime p, PAut(C_p(Γ)) acts on the
+fibre F_p(Γ), and Aut(Γ) is the stabiliser of Γ. Hence
+
+    |PAut(C_p(Γ))| = |Aut(Γ)|·|PAut(C_p(Γ))·Γ| ≤ |Aut(Γ)|·|F_p(Γ)|.
+
+In particular:
+- (a) If Γ is rigid at p, then Aut(Γ) = PAut(C_p(Γ)).
+- (b) If Γ is rigid up to complementation, then [PAut(C_p) : Aut(Γ)] ≤ 2, with equality exactly when Γ
+  is self-complementary. Then Γ has an involution (Lemma 6).
+- (c) If Aut(Γ) = 1, then |F_p(Γ)| ≥ |PAut(C_p(Γ))| at every prime.
+
+*Proof.* If π ∈ PAut(C_p), then πΓ is a strongly regular graph with the same parameters and code
+πC_p = C_p. ∎
+
+Call p a *gap prime* of Γ when PAut(C_p(Γ)) ≠ Aut(Γ). A graph whose asymmetry is not visible in some
+code needs a gap prime there. By Theorems 9.8 and 9.12–9.13:
+- gap primes divide r − s;
+- if r − s is odd, a gap prime p satisfies p ≤ min(λ + μ, λ̄ + μ̄), or p | n and p ∤ μ with the second
+  branch of Proposition 9.13 occurring.
+
+*Data.*
+- The counterexample has the gap prime 2 (r − s even), with [PAut(C₂) : Aut] ≥ 162.
+- In srg(36,14,4,6), r − s = 6 (`scripts/code_gap.py`):
+
+| graph | 4-vertex condition | \|Aut\| | \|PAut(C₂)\| |
+|---|---|---|---|
+| #177 | yes | 32 | 262144 |
+| #178 | yes | 24 | 147456 |
+| #179 | yes | 64 | 2048 |
+| #180 (rank 3) | yes | 12096 | 12096 |
+| #1, #2, #3 | no | 4 | 4096, 2048, 4096 |
+
+**Rigidity at every prime does not force symmetry.** By Theorem 9.14 the conference graphs of prime
+order are rigid at every prime, up to complementation at p. Many are asymmetric
+(`scripts/aut_batch.py`):
+
+| vertices | graphs | trivial group | with the 4-vertex condition |
+|---|---|---|---|
+| 29 | 41 | 18 | Paley(29) only |
+| 37 | 6760 | 6726 | Paley(37) only |
+| 41 | 18440 | 11288 | Paley(41) only |
+
+Their asymmetry is visible in every code: PAut(C_p) = Aut = 1 at every prime.
+
+So Theorem 9.15 is the exact relationship. Rigidity does not produce symmetry; it moves the question
+into the code. Rigidity at one prime already gives Aut = PAut(C_p), and non-free primes are always
+rigid. What rigidity at every prime adds is that Γ has no gap prime. Then Γ is symmetric if and only
+if C_p(Γ) is symmetric for some prime, equivalently for every prime. This removes every
+code-preserving deformation (the counterexample's mechanism) but not asymmetry of the codes
+themselves.
+
+**Parity, observed** (column-wise decoding, `results/fourvc/rigid_decode.log`).
+- *λ − μ odd:* decoding is unique (column or complement for conference parameters) at every free
+  prime tested, including where Theorem 9.12 does not apply:
+  - (25,12,5,6) at 5: all 15 graphs, all vertices;
+  - (26,10,3,4) at 5: all 10 graphs, all vertices;
+  - (21,10,3,6) at 5, (25,8,3,2) at 5 and (36,14,7,4) at 7.
+- *λ − μ even, at p = 2:* non-unique in every family tested: (15,6,1,3), (16,5,0,2), (16,6,2,2),
+  (27,10,1,5), (28,12,6,4) and (36,14,4,6).
+- *λ − μ even, at odd p:* mixed. (27,10,1,5) and (28,12,6,4) are unique at 3, but in (36,14,4,6)
+  every graph has 14 other decodings per column at 3.
+
+> **Conjecture R.** If λ − μ is odd, every strongly regular graph is rigid at every prime (up to
+> complementation for conference parameters).
+
+Proved for free primes p > min(λ + μ, λ̄ + μ̄) with p ∤ n or p | μ, and for the cases of
+Proposition 9.13 and Theorem 9.14.
+
+**The 4-vertex condition in rigid families.** In every family tested in which all graphs are rigid at
+every prime, the only graphs with the condition are rank 3:
+- the conference graphs on 29, 37 and 41 vertices;
+- (25,12,5,6) and (26,10,3,4), by the observed decoding (none in the latter).
+
+Every 4VC graph with a small group that we know (the counterexample, #177–#179) has a gap prime.
+
+> **Conjecture S.** A strongly regular graph that satisfies the 4-vertex condition and is rigid at
+> every prime has a non-trivial automorphism.
+
+Neither hypothesis can be dropped: the counterexample has the condition and a gap prime, and the
+conference graphs above are rigid and asymmetric. With Conjecture R, Conjecture S says that every
+graph with the condition and λ − μ odd is symmetric. This class is closed under complementation and
+contains the idempotent class.
+
+### 9.12 Partial quadrangles and the window
+
+The restoration of rigidity is arithmetic, not geometric. Theorem 9.12 needs λ − μ odd and every
+odd free prime larger than λ + μ (on the side of the complementary pair where this is smaller).
+- The Moore graphs (λ = 0, μ = 1) satisfy this at every free prime: (10,3,0,1) at 3, (50,7,0,1) at 5
+  (Proposition 9.13), and (3250,57,0,1) at 3 and 5.
+- In the family λ = 1, μ = 2:
+  - (99,14,1,2) is certified at its only free prime, 7;
+  - (6273,112,1,2) and (494019,994,1,2) are certified at 7 but not at 3 = λ + μ;
+  - (243,22,1,2), whose only free prime is 3, is not certified.
+- Most generalized quadrangles have λ − μ = s − t − 2 even (s ≡ t mod 2). For them 2 is a free prime
+  and the count is vacuous. The collinearity graphs of GQ(2,2) and GQ(2,4) decode non-uniquely at 2.
+- Families that cannot be partial quadrangles are certified too: all conference graphs of prime order,
+  and integral sets where λ + 1 does not divide k, such as (85,14,3,2), (342,33,4,3) and
+  (430,39,8,3).
+- Partial-quadrangle parameter sets are nevertheless over-represented: 11 of the 17 certified integral
+  sets have them, for example (196,39,2,9) = PQ(3,12,9) and (364,33,2,3) = PQ(3,10,3). Their k = s(t + 1)
+  is large compared with λ + μ, so their free primes, which have size about 2√k, tend to exceed the
+  window.
+
+What the 99-graph and the Moore graphs share with the other rigid families is a narrow local window
+[−λ, μ] relative to the free primes, together with λ − μ odd.
+
+### 9.13 Connections
+
+- *Orbit counting.* Σ_{Γ up to isomorphism} 1/|Aut(Γ)| = N/n!, where N counts labelled graphs with the
+  parameters. Rigidity at p bounds N by the number of labelled codes that occur, and symmetry is
+  forced when that number is below n!. In the families above it is far larger, so this route gives
+  nothing there. It is the graph analogue of the Smith–Minkowski–Siegel mass formula, where class
+  number one fixes |Aut| from local data.
+- *Peeters (1995):* graphs of minimal p-rank are determined by it in several families. This is a
+  uniqueness statement at a free prime about isomorphism classes, not about fibres.
+- *Brouwer–van Eijl (1992):* p-ranks are determined by the parameters when p ∤ r − s. This is the rank
+  shadow of Theorem 9.8(a).
+- *Codes with forced symmetry.* For Paley(p), the code is a Reed–Solomon code, whose symmetry
+  AGL(1, p) comes from its algebraic definition (as in Gleason–Prange for quadratic residue codes).
+  Rigidity transfers it to the graph.
+- *Lattices.* For a column difference d ⊥ j, Lemma 9.11 says (A − sI)d ≡ 0 (mod p) when p ∤ n or
+  p | μ. That
+  is, the component of d in the r-eigenspace has denominator dividing (r − s)/p instead of r − s: the
+  p-part of the glue between the eigenlattices L_r and L_s is trivial. Rigidity at p means that no
+  column-difference vector has trivial p-glue. Conjecture R asks for this whenever λ − μ is odd.
+
 ## 10. Reproduce
 
     python3 scripts/fourvc_params.py 200 > results/fourvc/params200.txt
@@ -1602,6 +1836,11 @@ Two concrete next questions:
     python3 scripts/descendant_psi_check.py results/fourvc/g6/*.g6 results/fourvc/fourvc63_walk.g6
                                                                 # Theorem 9.9 on 62 descendants
     python3 scripts/bent_degree_test.py                         # Proposition 9.10: degree is not the criterion
+    python3 scripts/rigid_decode.py results/fourvc/g6/29-14-6-7.g6 29 14 29   # Theorem 9.14: column or complement
+    python3 scripts/rigid_decode.py results/fourvc/g6/26-10-3-4.g6 5 2 26     # Conjecture R data (see the log)
+    python3 scripts/rigid_param_table.py 1300                   # 121 parameter sets certified at every prime
+    python3 scripts/aut_batch.py results/fourvc/g6/37-18-8-9.g6.gz             # 6726 of 6760 asymmetric
+    python3 scripts/code_gap.py results/fourvc/g6/36-14-4-6.g6 177,178,179,180  # gap primes at 2
 
 ## Sources
 
@@ -1616,7 +1855,9 @@ Math. 311 (2011); Makhnev–Minakova, Discrete Math. Appl. 14 (2004); Crnković�
 Discrete Math. 15 (2020); Cesarz–Woldar, Algebr. Comb. 8 (2025); Mačaj–Širáň, Linear Algebra Appl.
 432 (2010); Ishida, arXiv 2606.29183 (unrefereed); Gleason, Amer. J. Math. 78 (1956); Baer, Amer. J.
 Math. 64 (1942); Tits, LNM 386 (1974); Hall–Rehren–Shpectorov, J. Algebra 437 (2015); Kantor, Eur. J.
-Combin. 25 (2004); Mendelsohn, J. Geom. 2 (1972); Paolini, Proc. AMS 146 (2018); Polujan–Pott,
+Combin. 25 (2004); Mendelsohn, J. Geom. 2 (1972); Paolini, Proc. AMS 146 (2018); Peeters, J. Combin.
+Theory Ser. A 69 (1995); Wilbrink–Brouwer, Indag. Math. 45 (1983); Shpectorov–Zhao, arXiv 2025
+(srg(85,14,3,2) does not exist); Polujan–Pott,
 *Cubic bent functions outside the completed Maiorana–McFarland class*, Des. Codes Cryptogr. 88
 (2020), arXiv 1908.11271; Carlet, *Boolean Functions for Cryptography and Coding Theory* (2021);
 Brouwer–van Eijl, J. Algebraic Combin. 1 (1992).

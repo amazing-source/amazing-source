@@ -1,0 +1,22 @@
+feasible primitive parameter sets (one per complementary pair), n <= 1300: 2168
+certified rigid at every prime: 121  (conference: 104, integral: 17)
+reasons at failing free primes: Counter({'even': 2652, 'small': 1240, 'branch open': 5})
+integral parameter sets certified at every prime:
+  (10,3,0,1)  free primes: {3: 'yes'}
+  (50,7,0,1)  free primes: {5: 'yes'}
+  (57,14,1,4)  free primes: {7: 'yes'}
+  (85,14,3,2)  free primes: {7: 'yes'}
+  (99,14,1,2)  free primes: {7: 'yes'}
+  (196,39,2,9)  free primes: {13: 'yes'}
+  (232,33,2,5)  free primes: {11: 'yes'}
+  (342,33,4,3)  free primes: {11: 'yes'}
+  (364,33,2,3)  free primes: {11: 'yes'}
+  (430,39,8,3)  free primes: {13: 'yes'}
+  (507,46,5,4)  free primes: {13: 'yes'}
+  (630,68,1,8)  free primes: {17: 'yes'}
+  (676,45,2,3)  free primes: {13: 'yes'}
+  (856,95,6,11)  free primes: {19: 'yes'}
+  (1086,155,4,25)  free primes: {31: 'yes'}
+  (1156,77,6,5)  free primes: {17: 'yes'}
+  (1236,95,10,7)  free primes: {19: 'yes'}
+conference parameter sets certified (n):  [5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113, 137, 149, 157, 173, 181, 193, 197, 229, 233, 241, 257, 269, 277, 281, 293, 313, 317, 337, 349, 353, 373, 389, 397, 401, 409, 421, 433, 449, 457, 461, 509, 521, 541, 557, 569, 577, 593, 601, 613, 617, 641, 653, 661, 673, 677, 701]

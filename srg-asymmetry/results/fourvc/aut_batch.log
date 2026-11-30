@@ -1,0 +1,7 @@
+# scripts/aut_batch.py
+25-12-5-6.g6: 15 graphs; |Aut| distribution (smallest 8): [(1, 2), (2, 4), (3, 2), (6, 4), (72, 2), (600, 1)]; trivial group: 2; 4VC graphs: [15] (their |Aut|: [600])
+26-10-3-4.g6: 10 graphs; |Aut| distribution (smallest 8): [(1, 1), (2, 2), (3, 1), (4, 1), (6, 3), (39, 1), (120, 1)]; trivial group: 1; 4VC graphs: [] (their |Aut|: [])
+29-14-6-7.g6: 41 graphs; |Aut| distribution (smallest 8): [(1, 18), (2, 10), (3, 10), (6, 2), (406, 1)]; trivial group: 18; 4VC graphs: [41] (their |Aut|: [406])
+37-18-8-9.g6.gz: 6760 graphs; |Aut| distribution (smallest 8): [(1, 6726), (2, 3), (3, 24), (9, 4), (18, 2), (666, 1)]; trivial group: 6726; 4VC graphs: [1] (their |Aut|: [666])
+41-20-9-10-all.g6.gz: 18440 graphs; |Aut| distribution (smallest 8): [(1, 11288), (2, 6874), (3, 184), (4, 3), (5, 2), (6, 80), (8, 8), (820, 1)]; trivial group: 11288; 4VC graphs: skipped (their |Aut|: )
+4VC among the 18440 graphs on 41 vertices: only #3276 (|Aut| = 820), from results/fourvc/scan.log

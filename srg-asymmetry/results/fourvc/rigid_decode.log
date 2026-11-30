@@ -1,0 +1,24 @@
+# scripts/rigid_decode.py: column-wise decoding at free primes (graphs by: other decodings exist, complement decodes)
+## small checks
+10-3-0-1.g6 p=3: graphs by (other decodings exist, complement decodes) over first 10 vertices: {(False, False): 1}
+9-4-1-2.g6 p=3: graphs by (other decodings exist, complement decodes) over first 9 vertices: {(False, True): 1}
+13-6-2-3.g6 p=13: graphs by (other decodings exist, complement decodes) over first 13 vertices: {(False, True): 1}
+17-8-3-4.g6 p=17: graphs by (other decodings exist, complement decodes) over first 17 vertices: {(False, True): 1}
+## r - s odd, all vertices
+25-12-5-6.g6 p=5: graphs by (other decodings exist, complement decodes) over first 25 vertices: {(False, True): 15}
+26-10-3-4.g6 p=5: graphs by (other decodings exist, complement decodes) over first 26 vertices: {(False, False): 10}
+29-14-6-7.g6 p=29: graphs by (other decodings exist, complement decodes) over first 29 vertices: {(False, True): 41}
+## r - s odd (not covered by p > lambda + mu) and r - s even, first 4 vertices
+21-10-3-6.g6 p=5: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(False, False): 1}
+25-8-3-2.g6 p=5: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(False, False): 1}
+36-14-7-4.g6 p=7: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(False, False): 1}
+16-6-2-2.g6 p=2: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(True, False): 2}
+15-6-1-3.g6 p=2: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(True, False): 1}
+16-5-0-2.g6 p=2: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(True, False): 1}
+27-10-1-5.g6 p=2: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(True, False): 1}
+27-10-1-5.g6 p=3: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(False, False): 1}
+28-12-6-4.g6 p=2: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(True, False): 4}
+28-12-6-4.g6 p=3: graphs by (other decodings exist, complement decodes) over first 4 vertices: {(False, False): 4}
+## r - s even, srg(36,14,4,6), first 2 vertices (every graph: 14 other decodings per column)
+36-14-4-6.g6 p=3: graphs by (other decodings exist, complement decodes) over first 2 vertices: {(True, False): 180}
+36-14-4-6.g6 p=2: graphs by (other decodings exist, complement decodes) over first 2 vertices: {(True, False): 180}
