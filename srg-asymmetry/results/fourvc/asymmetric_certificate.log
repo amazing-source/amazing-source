@@ -1,0 +1,14 @@
+Base Walsh spectrum: [-32, 32]
+Quadratic-part map is injective and linear.
+Nonzero R-neighbourhood sizes: {4: 792, 16: 222, 64: 9}
+High set: size 231, spans dimension 10, nonrelation graph connected.
+Linear form 1: color-class refinement [(12, 12), (1011, 1011), (1024, 1024)]; discrete.
+Linear form 3: color-class refinement [(12, 12), (999, 999), (1024, 1024)]; discrete.
+Forms 1 and 3: refinement [(12, 12)]; different color histograms.
+Large graph parameters: (1048575, 524288, 262144, 262144)
+4VC alpha,beta: 17179803648 17179869184
+ALL FINITE CERTIFICATE CHECKS PASSED.
+
+real	0m1.787s
+user	0m1.689s
+sys	0m0.086s

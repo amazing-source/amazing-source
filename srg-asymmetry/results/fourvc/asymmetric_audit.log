@@ -1,0 +1,10 @@
+(1) |Walsh values| of F on F_2^20: [1024]
+(2) |G_hat| = 2^10 at 4 random pairs on F_2^20: True
+(3) |R_f| sizes {4: 792, 16: 222, 64: 9} | |H| = 231 rank 10 | non-R graph on H connected: True
+(4) |Aut(Gamma_f)| = 9, all linear: True; fixing x0: 1; fixing x0+x1: 1; carrying x0 to x0+x1: 0
+(5) rank_2 Gamma_F = 40  rank_2 Gamma_{f+f} = 40  joint rank = 40
+(6) forms with trivial stabiliser: 1008 (112 orbits); admissible ordered pairs (l,m): 1006992; pairwise non-isomorphic asymmetric graphs: 6216
+
+real	12m9.494s
+user	11m59.302s
+sys	0m1.591s

@@ -7,9 +7,21 @@ non-trivial automorphism? A stronger version asks for an involution.
 
 **Short answer.**
 
+0. **No (§9).** Put F(x,y) = h₄¹⁰(x) + h₄¹⁰(y) + x₀(y₀ + y₁), a coupled sum of two copies of a cubic bent
+   function. Its graph, found in discussion, is an srg(2²⁰−1, 2¹⁹, 2¹⁸, 2¹⁸) with the condition and a
+   trivial group.
+   - We audited the proof independently.
+   - It is one of 6216 such graphs at that order, and chains of couplings give infinitely many.
+   - The mechanism is binary. These graphs have A² ≡ 0 (mod 2), so their binary code does not
+     determine them: the coupling changes only a symplectic form sitting on top of a symmetric code.
+   - When A² ≡ A (mod 2), that is k even, λ odd and μ even, the code determines the graph and
+     Aut(Γ) = PAut(C). Then this mechanism is impossible (Theorem 9.3), and every rank-two move
+     between graphs with the same parameters is a Siegel transformation of the code (Theorem 9.5).
+   - The question stays open in that regime, which contains Conway's 99-graph.
 1. **On one class the condition is automatic.** It holds for every partial quadrangle, including all
    generalized quadrangles, all triangle-free graphs and all graphs with λ = 1 or μ = 1. So a "yes"
-   would imply open rigidity statements:
+   on this class would imply open rigidity statements (the last two survive in the idempotent
+   regime, §9.5):
    - every finite generalized quadrangle has a non-trivial collineation;
    - Conway's 99-graph, if it exists, has a group of order 2 or 3;
    - the missing Moore graph of valency 57, if it exists, has a non-trivial automorphism.
@@ -1063,7 +1075,320 @@ modulo linear functions, or its graph Γ_f has a non-linear automorphism.*
 - A single cubic bent function with trivial group would refute the conjecture. So would a single
   cubic bent function whose graph has trivial group.
 
-## 9. Reproduce
+§9 shows that this is exactly what happens, for a function that is not new but a coupled sum of
+two copies of h₄¹⁰.
+
+## 9. The counterexample, and why it needs a self-orthogonal binary code
+
+**The conjecture is false.** The graph of Theorem 9.1 was found in discussion (30 November).
+- Certificate: `scripts/verify_asymmetric_4vc.py` (standard library only, 2 s).
+- Independent audit, re-deriving every finite fact by a different route:
+  `scripts/audit_asymmetric_4vc.py`, log in `results/fourvc/asymmetric_audit.log`.
+
+The sections after the proof explain what makes it work, and why the same mechanism cannot work
+for graphs whose adjacency matrix is idempotent modulo 2.
+
+### 9.1 The counterexample and an audited proof
+
+**Theorem 9.1** (proved). Let f = h₄¹⁰, ℓ(x) = x₀ and m(y) = y₀ + y₁ on F₂¹⁰, and put
+
+    F(x, y) = f(x) + f(y) + ℓ(x)·m(y)        on V = F₂¹⁰ × F₂¹⁰.
+
+Then Γ_F (notation of §8):
+- is an srg(2²⁰−1, 2¹⁹, 2¹⁸, 2¹⁸);
+- satisfies the 4-vertex condition, with α = 2³⁴ − 2¹⁶ and β = 2³⁴;
+- has trivial automorphism group.
+
+*Proof.*
+
+*Step 1: F is bent.* This follows from a factorization lemma (proved). Let G on F₂ᵃ and g on F₂ᵇ be
+bent, and let ℓ, m be linear, identified with their vectors. Split the Walsh sum of
+G(x) + g(y) + ℓ(x)m(y) according to the value of ℓ(x):
+
+    W(u, v) = S₀·W_g(v) + S₁·W_g(v + m),     S₀, S₁ = (W_G(u) ± W_G(u + ℓ))/2.
+
+Since W_G = ±2^{a/2}, exactly one of S₀, S₁ is ±2^{a/2} and the other is 0. So |W| = 2^{(a+b)/2}.
+
+*Step 2: the 4-vertex condition.* deg F = 3 and F(0) = 0, so Theorem B(ii) applies.
+
+*Step 3: a relation, defined from adjacency, that forces additivity.* The row of z is
+r_z(w) = F(z+w) + F(z) + F(w), a polynomial of degree ≤ 2 in w.
+- Its quadratic part Q(z) is linear in z. Suppose Q is injective. If r_z + r_{z′} is a row r_{z″},
+  comparing quadratic parts gives z″ = z + z′.
+- r_z + r_{z′} + r_{z+z′} = D_zD_{z′}F + D_zD_{z′}F(0) = T(z, z′, ·), where T is the symmetric
+  trilinear form of the cubic part of F.
+
+So
+
+    r_z + r_{z′} is a row   ⟺   T(z, z′, ·) = 0   =:   z R z′
+
+(R is not the subspace R of §7). R is defined from the adjacency matrix alone. So every
+automorphism σ preserves R, and σ(z + z′) = σz + σz′ whenever z R z′.
+
+*Step 4: product structure.* The coupling ℓ(x)m(y) is quadratic. So T = T_f ⊕ T_f and
+Q = Q_f ⊕ Q_f. Hence R(x, y) = R_f(x) × R_f(y), where R_f(x) = {x′ : T_f(x, x′, ·) = 0} is a
+subspace containing 0 and x. Finite facts about f, checked by both scripts:
+- Q_f is injective;
+- |R_f(x)| = 4, 16 and 64 for 792, 222 and 9 non-zero x;
+- H = {x : |R_f(x)| ≥ 16} has 231 points and spans F₂¹⁰;
+- the graph "not R_f" on H is connected.
+
+*Step 5: the two factors are intrinsic.* Write X = F₂¹⁰ × 0, Y = 0 × F₂¹⁰, H_X = H × 0 and
+H_Y = 0 × H.
+- |R(z)| > 4096 exactly on H_X ∪ H_Y. A point with both coordinates non-zero has |R| ≤ 64², and a
+  point (x, 0) has |R| = 1024·|R_f(x)|.
+- Every point of H_X is R-related to every point of H_Y, and "not R" is connected on each. So H_X
+  and H_Y are the components of "not R" on H_X ∪ H_Y.
+- X ∖ 0 = {z : z R h for all h ∈ H_Y}. For z = (x, y) the condition says H ⊆ R_f(y). Since H spans,
+  this gives R_f(y) = F₂¹⁰, hence y = 0.
+
+So every automorphism maps the pair {X, Y} to itself.
+
+*Step 6: each factor is rigid.* Γ_F induces Γ_f on X and on Y, and (x, 0) ~ (0, y) exactly when
+ℓ(x)m(y) = 1. So the points of X with a neighbour in Y form the set {ℓ = 1}, and the corresponding
+points of Y form {m = 1}.
+- An automorphism that fixes X restricts to an automorphism of Γ_f fixing the ℓ-colouring, and
+  to another fixing the m-colouring.
+- An automorphism that exchanges X and Y restricts to an automorphism of Γ_f carrying the
+  ℓ-colouring to the m-colouring.
+
+Finite facts:
+- Aut(Γ_f) has order 9, and every element is linear;
+- only the identity fixes ℓ, only the identity fixes m, and no element maps ℓ to m.
+
+So σ is the identity on X and on Y.
+
+*Step 7: everything else.* T is block-diagonal, so (x, 0) R (0, y) always. By Step 3,
+σ(x, y) = σ(x, 0) + σ(0, y) = (x, y). ∎
+
+**Audit.** The certificate proves Step 6 by colour refinement on the three relations A, A∩R and
+R∖A. The refinement is discrete for both colourings and separates them. The audit re-derived each
+finite fact by a different route:
+
+| fact | certificate | audit |
+|---|---|---|
+| F is bent | f's spectrum, then Step 1 | full Walsh transform on 2²⁰ points: every value is ±1024 |
+| Theorem B's identity, for F itself | — | \|Ĝ_{zz′}\| = 2¹⁰ at random pairs in F₂²⁰ |
+| R_f | sums of rows looked up among rows | second derivatives D_aD_b f tested for constancy |
+| Step 6 | refinement on (A, A∩R, R∖A) | nauty: \|Aut(Γ_f)\| = 9, all linear; ℓ and m have trivial stabilisers; no element maps ℓ to m |
+
+Every value agrees. The nauty route uses only the adjacency of Γ_f, so Step 6 does not even need R.
+Neither script computes the 4-vertex counts of the large graph; they follow from Theorem B, which is
+proved. *Verdict: the theorem and its proof are correct.*
+
+### 9.2 Not an isolated example
+
+**Proposition 9.2** (proved). Let G = Aut(Γ_f), acting on linear forms.
+
+(i) Let ℓ, m be non-zero linear forms on F₂¹⁰, and F_{ℓ,m} = f(x) + f(y) + ℓ(x)m(y). Its graph is
+    asymmetric if and only if Stab_G(ℓ) = Stab_G(m) = 1 and m ∉ Gℓ. Two such graphs are isomorphic
+    exactly when their pairs lie in one orbit of (G × G) ⋊ C₂.
+
+(ii) 1008 of the 1023 non-zero forms have trivial stabiliser. So this shape alone gives
+     1008·999/162 = **6216 pairwise non-isomorphic asymmetric** srg(2²⁰−1, 2¹⁹, 2¹⁸, 2¹⁸) with the
+     4-vertex condition.
+
+(iii) For every t ≥ 2 the chain
+
+          F_t = Σ_{i ≤ t} f(x_i) + Σ_{i < t} ℓ(x_i)·m(x_{i+1})        on (F₂¹⁰)ᵗ
+
+      gives an asymmetric srg(2^{10t}−1, 2^{10t−1}, 2^{10t−2}, 2^{10t−2}) with the 4-vertex condition.
+      So there are infinitely many.
+
+*Proof.*
+
+(i) Steps 3–7 apply verbatim to an isomorphism Γ_{F_{ℓ,m}} → Γ_{F_{ℓ′,m′}}, because the cubic part,
+and hence R, is the same. Such a map is linear and preserves or exchanges the blocks. On each block
+it acts by an element of G that carries colourings to colourings. Conversely, (g, h) ∈ G × G sends
+F_{ℓ,m} to F_{ℓ∘g, m∘h} plus linear terms, and the swap sends it to F_{m,ℓ}. Linear terms do not
+change the graph.
+
+(ii) is a computation.
+
+(iii)
+- F_t = F_{t−1} + f(x_t) + ℓ(x_{t−1})m(x_t), so F_t is bent by Step 1 and induction.
+- The threshold in Step 5 becomes 4·1024^{t−1}. "Not R" on the high set has the t blocks' high
+  sets as its components, so automorphisms permute the blocks.
+- Edges between blocks occur only between consecutive blocks. So the permutation is the identity or
+  the reversal of the path.
+- The reversal would carry the ℓ-colouring of block 1 to the m-colouring of block t, which is
+  impossible. So each block is fixed, and then fixed pointwise because Stab_G(ℓ) = Stab_G(m) = 1.
+- Additivity across blocks finishes the proof as in Step 7. ∎
+
+### 9.3 The mechanism: a binary code and a form on top of it
+
+Let C be the row space of A over F₂ (the *binary code* of Γ), and PAut(C) its group of coordinate
+permutations.
+
+**Theorem 9.3** (proved; code and form).
+
+(a) If A² ≡ A (mod 2), then C ∩ C^⊥ = 0 and A is the orthogonal projection onto C. So Γ is
+    determined by C, and Aut(Γ) = PAut(C).
+
+(b) If A² ≡ 0 (mod 2), then C ⊆ C^⊥. The graphs with A² ≡ 0 and code C correspond one-to-one to
+    the non-degenerate alternating forms ω on F₂ⁿ/C^⊥, with A as Gram matrix. So
+    Aut(Γ) = PAut(C) ∩ Stab(ω), which can be much smaller than PAut(C).
+
+For a strongly regular graph, A² ≡ (k − μ)I + (λ − μ)A + μJ (mod 2). So (a) is the case k even,
+λ odd, μ even, called *idempotent* below. (b) is the case k, λ, μ all even, called *nilpotent*.
+
+*Proof.*
+- (a) Since A is symmetric, ker A = C^⊥. Since A is idempotent, F₂ⁿ = C ⊕ C^⊥ and A is the projection
+  along C^⊥. That projection depends only on C, and πAπ⁻¹ is the projection onto πC.
+- (b) A symmetric matrix with zero diagonal is the Gram matrix of an alternating form, with radical
+  ker A = C^⊥. A² = 0 means im A ⊆ ker A, that is C ⊆ C^⊥. Conversely, every non-degenerate
+  alternating form on F₂ⁿ/C^⊥ lifts to such a matrix. ∎
+
+**Proposition 9.4** (proved; the cubic bent family in these terms). Let F be bent of degree 3 with
+F(0) = 0, and suppose no w ≠ 0 has T(·, ·, w) = 0. Then:
+- Γ_F is nilpotent.
+- C_F = (linear functions) ⊕ span{quadratic part of D_zF}. This depends only on the cubic part of
+  F. So all bent functions with the same cubic part give graphs with the same binary code.
+- A linear map L is an automorphism of Γ_F exactly when F∘L + F is linear. Write F = F₃ + q, with
+  F₃ the cubic part. The maps that preserve F₃ modulo degree ≤ 2 form a group G₃. G₃ acts affinely
+  on the quadratic layer q (modulo linear functions), and the linear automorphisms of Γ_F are the
+  stabiliser of q.
+
+*Proof.*
+- r_z + r_{z′} + r_{z+z′} = T(z, z′, ·). So C_F contains every T(z, z′, ·), hence every linear
+  function.
+- Modulo linear functions, r_z is the quadratic part of D_zF, which comes from F₃ alone.
+- The last point is Theorem B(iii) together with its converse: B_{F∘L} = B_F if and only if F∘L + F
+  is affine. ∎
+
+**What the counterexample does, in these terms.**
+- Γ_F and Γ_{f⊕f} have the same binary code. Both have 2-rank 40, and the joint rank is 40 (computed;
+  the hypothesis of Proposition 9.4 holds because R_f(x) ≠ F₂¹⁰ for x ≠ 0).
+- The coupling changes A by D = ℓmᵀ + mℓᵀ with ℓ, m ∈ C. So it changes only the form ω.
+- PAut(C_F) contains Aut(Γ_{f⊕f}) ⊇ (G × G) ⋊ C₂, a group of order 162. The code of the asymmetric
+  graph is symmetric; the asymmetry lies entirely in the form.
+- All 6216 graphs of Proposition 9.2 share this one code.
+
+This description is intrinsic; it does not depend on regarding Γ_f ⊕ Γ_f as an ancestor. Γ_F is
+asymmetric while [PAut(C_F) : Aut(Γ_F)] ≥ 162, and Theorem 9.3(a) says that this index is always 1
+when A² ≡ A.
+
+So four properties let the coupling destroy symmetry without touching the 4-vertex condition:
+1. *A self-orthogonal binary code.* A form with image in C can be added without changing the code
+   or the identity A² ≡ 0.
+2. *An integral lift that ignores the quadratic layer.* Being strongly regular with the 4-vertex
+   condition depends only on bentness and degree ≤ 3, and a cross term between independent summands
+   keeps both.
+3. *A relation forcing linearity.* R makes every automorphism linear and block-preserving. The
+   group then becomes a stabiliser inside the small group (G × G) ⋊ C₂.
+4. *A base function whose group has free orbits on linear forms.*
+
+### 9.4 Rank-two moves in the two regimes
+
+**Theorem 9.5** (proved). Let A and A′ = A + D be symmetric with zero diagonal over F₂, with
+rank D = 2. Then D = uvᵀ + vuᵀ; put U = ⟨u, v⟩.
+
+(a) *Idempotent.* Suppose A² = A, A′² = A′ and rank A = rank A′. Then:
+    - U = ⟨c, d⟩ with c ∈ C, d ∈ C^⊥ and c·c = d·d = c·d = 0;
+    - s = I + D is an orthogonal involution (a Siegel transformation), and A′ = sAs;
+    - C′ = s(C) ≠ C. *No rank-two move keeps the code.*
+
+(b) *Nilpotent.* Suppose A² = A′² = 0. Then U is totally isotropic and A-invariant, and A|_U is
+    nilpotent. The code is kept (C′ = C) exactly when U ⊆ C and rank A′ = rank A; the move then
+    changes only ω, by adding u∧v. Conversely, for any u, v ∈ C the matrix A + uvᵀ + vuᵀ again
+    squares to 0 and has its code inside C.
+
+(c) For strongly regular graphs in the idempotent regime, rank₂ A is the multiplicity of the
+    eigenvalue among r, s that is a 2-adic unit (the odd one, when r and s are integers). So the
+    rank hypothesis in (a) holds for any two graphs with the same parameters.
+
+(d) Exchanging two vertices p and q is the move in (a) with c = A(e_p + e_q) and
+    d = (I + A)(e_p + e_q).
+
+*Proof.*
+
+(a) From (A + D)² = A + D and A² = A:
+
+    AD + DA + D² = D,   that is,
+    a⊗v + v⊗a + b⊗u + u⊗b + (u·v + 1)(u⊗v + v⊗u) + (v·v) u⊗u + (u·u) v⊗v = 0,
+
+where a = Au and b = Av.
+- Suppose a ∉ U. Apply φ ⊗ id with φ(a) = 1 and φ(U) = 0. This gives v + φ(b)u = 0, which is
+  impossible. So a ∈ U, and likewise b ∈ U.
+- Comparing coefficients in U ⊗ U gives u·u = v·v = 0 and tr(A|_U) = 1 + u·v. A|_U is idempotent,
+  so its trace is its rank mod 2.
+- If u·v = 1, then U is a hyperbolic plane, D is the projection P_U, and A|_U is 0 or I. Then
+  A′ = P_{C⊕U} or P_{C∩U^⊥}, which changes the rank by ±2. This is excluded.
+- So u·v = 0, A|_U has rank 1, and U = ⟨c, d⟩ with Ac = c and Ad = 0. A change of basis of U
+  leaves uvᵀ + vuᵀ unchanged, so D = cdᵀ + dcᵀ.
+- D² = 0, so s = I + D satisfies sᵀs = s² = I. Also AD = cdᵀ, DA = dcᵀ and DAD = 0, so
+  sAs = A + D = A′.
+- If C′ = C, then A′ = P_C = A by Theorem 9.3(a), which contradicts D ≠ 0.
+
+(b) The same computation with A² = 0 (and without the term D on the right) shows a, b ∈ U,
+u·u = v·v = 0 and tr(A|_U) = u·v. A|_U is nilpotent, so u·v = 0.
+- If U ⊆ C ⊆ C^⊥, then AU = 0 and D² = 0. So A′² = 0 and C′ ⊆ C, and equal rank gives C′ = C.
+- Conversely, C′ = C forces U = im D ⊆ C + C′ = C.
+
+(c) Here r + s = λ − μ is odd and the discriminant (λ − μ)² + 4(k − μ) is ≡ 1 mod 8. So r and s are
+2-adic integers, exactly one of them, say r, is a unit, and (r − k)(r − s) is a unit. Hence
+Z₂ⁿ = ker(A − r) ⊕ ker((A − k)(A − s)). Modulo 2, A acts as 1 on the first summand. On the second,
+0 = (A − k)(A − s) ≡ A² ≡ A.
+
+(d) Put e = e_p + e_q and w = Ae. The transposition matrix I + eeᵀ conjugates A to
+A + ewᵀ + weᵀ, since eᵀAe = 0. This equals cdᵀ + dcᵀ with c = w ∈ C and d = e + w ∈ C^⊥. ∎
+
+*Integral content.* The pairs flipped by a rank-two move form a complete tripartite graph on the
+three classes supp c ∖ supp d, supp d ∖ supp c and supp c ∩ supp d. A transposition is the case in
+which one class has two vertices and another is empty.
+
+Theorem 9.5 is the F₂ part of the rank-two rigidity theorem for λ = 1, μ = 2, and it holds for every
+idempotent parameter set: every rank-two difference between realizations is a Siegel move of the
+code. The theorem for λ = 1, μ = 2, k ≥ 14 adds the integral part: the Siegel move must be a
+transposition.
+
+**Proposition 9.6** (proved; higher rank). Let A and A′ be idempotent, and let D = A + A′ have any
+rank. Put U = im D.
+- U is invariant under A and A′, because AD + DA + D² = D gives A(Dx) = Dx + D(Ax) + D(Dx).
+- A and A′ agree on U^⊥ = ker D. So C ∩ U^⊥ = C′ ∩ U^⊥.
+- If D maps C into C^⊥ and C^⊥ into C, then D² = 0 and A′ = (I + D)A(I + D) is a conjugation by an
+  orthogonal involution.
+- Otherwise the move also removes and adds non-degenerate pieces of the code. For example,
+  exchanging a hyperbolic plane in C with one in C^⊥ is a rank-four move that keeps the rank.
+- In the nilpotent regime, the moves that keep the code are D = Σ (uᵢvᵢᵀ + vᵢuᵢᵀ) with all
+  uᵢ, vᵢ ∈ C, of any rank. A cross term xᵀMy between two summands with rank M = r is such a move,
+  of rank 2r. Bentness then has to be checked; Step 1 covers r = 1.
+
+### 9.5 What the contrast proves, and what stays open
+
+**Corollary 9.7** (proved). For strongly regular graphs with k even, λ odd and μ even:
+1. Γ is asymmetric if and only if its binary code is: Aut(Γ) = PAut(C).
+2. No move that keeps the code changes the graph. Every rank-two move between graphs with the same
+   parameters is a Siegel move s = I + cdᵀ + dcᵀ of the code, with c ∈ C and d ∈ C^⊥. So the
+   mechanism of §9.3 (keep a symmetric code, change the form) does not exist in this regime.
+   Symmetry can only be broken in the code itself.
+3. No graph Γ_F of §8, and no complement of one, lies in this regime: Γ_F has all parameters even,
+   and its complement has μ odd.
+
+**Is the idempotent version true?** Open. What is known:
+- *Geometric graphs.* Theorems 2–4 do not depend on the regime. For example, the Latin square
+  graphs LS_m(n) with n odd are idempotent, and for each m the condition forces H_q(2, h) outside
+  finitely many orders.
+- *Known idempotent partial quadrangles.* srg(9,4,1,2), srg(81,20,1,6), srg(243,22,1,2),
+  srg(729,112,1,20) and the n × n grids with n odd are all symmetric.
+- *Open cases inside this version.*
+  - Conway's 99-graph srg(99,14,1,2) is an idempotent partial quadrangle. Its group is known to have
+    order 1, 2 or 3 (Cesarz–Woldar; Behbahani–Lam; Crnković–Maksimović). So the idempotent version
+    would still imply that a 99-graph has a group of order 2 or 3.
+  - The complement of a Moore graph of valency 57 is idempotent and satisfies the condition, since
+    the condition passes to complements. So the idempotent version would still imply that such a
+    Moore graph has a non-trivial automorphism.
+
+So the contrast does not prove the idempotent version. It proves where an asymmetric example would
+have to come from:
+- it must have an asymmetric binary code, whose projection is a strongly regular graph with the
+  condition;
+- it cannot come from a symmetric code with a perturbed form;
+- any graph with the same parameters at rank-two distance has a code that differs from its own by a
+  Siegel transformation. For λ = 1, μ = 2 that transformation is a transposition, so the two graphs
+  are isomorphic.
+
+## 10. Reproduce
 
     python3 scripts/fourvc_params.py 200 > results/fourvc/params200.txt
     python3 scripts/fourvc_params_summary.py results/fourvc/params200.txt
@@ -1077,6 +1402,8 @@ modulo linear functions, or its graph Γ_f has a non-linear automorphism.*
     python3 scripts/sp_explore.py 4 3000 7 150                  # Sp(8,2): stopped at 255 classes, smallest group 64
     python3 scripts/sp_explore.py 4 3000 8 150                  # Sp(8,2): stopped at 282 classes, smallest group 32
     python3 scripts/fourvc_switch.py g6/36-14-4-6.g6 180 3      # Klin et al.'s graphs from G2(2)
+    python3 -I scripts/verify_asymmetric_4vc.py                 # Theorem 9.1: the certificate (2 s)
+    python3 scripts/audit_asymmetric_4vc.py                     # independent audit, shared code, 6216 count
 
 ## Sources
 
@@ -1091,4 +1418,7 @@ Math. 311 (2011); Makhnev–Minakova, Discrete Math. Appl. 14 (2004); Crnković�
 Discrete Math. 15 (2020); Cesarz–Woldar, Algebr. Comb. 8 (2025); Mačaj–Širáň, Linear Algebra Appl.
 432 (2010); Ishida, arXiv 2606.29183 (unrefereed); Gleason, Amer. J. Math. 78 (1956); Baer, Amer. J.
 Math. 64 (1942); Tits, LNM 386 (1974); Hall–Rehren–Shpectorov, J. Algebra 437 (2015); Kantor, Eur. J.
-Combin. 25 (2004); Mendelsohn, J. Geom. 2 (1972); Paolini, Proc. AMS 146 (2018).
+Combin. 25 (2004); Mendelsohn, J. Geom. 2 (1972); Paolini, Proc. AMS 146 (2018); Polujan–Pott,
+*Cubic bent functions outside the completed Maiorana–McFarland class*, Des. Codes Cryptogr. 88
+(2020), arXiv 1908.11271; Carlet, *Boolean Functions for Cryptography and Coding Theory* (2021);
+Brouwer–van Eijl, J. Algebraic Combin. 1 (1992).

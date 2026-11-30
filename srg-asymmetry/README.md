@@ -158,6 +158,16 @@ For the 25- and 26-vertex families, the mod-2 quadratic form of the graph has Ar
 invariant.
 
 **8. Does the 4-vertex condition force symmetry? ([FOUR_VERTEX.md](FOUR_VERTEX.md))**
+- *No.* A counterexample found in discussion: F(x,y) = h₄¹⁰(x) + h₄¹⁰(y) + x₀(y₀ + y₁) gives an
+  asymmetric srg(2²⁰−1, 2¹⁹, 2¹⁸, 2¹⁸) with the condition.
+  - Certificate: `scripts/verify_asymmetric_4vc.py`; independent audit:
+    `scripts/audit_asymmetric_4vc.py`.
+  - It is one of 6216 at that order, and chains of couplings give infinitely many.
+  - It needs A² ≡ 0 (mod 2): the coupling keeps the binary code, which is symmetric, and changes
+    only a symplectic form on top of it.
+  - When A² ≡ A (mod 2), that is k even, λ odd and μ even, the code determines the graph and
+    Aut(Γ) = PAut(C). Every rank-two move is then a Siegel transformation of the code.
+  - The question stays open there, and that regime contains the 99-graph.
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
   generalized quadrangles and all graphs with λ ≤ 1 or μ = 1. So a "yes" would settle open
   rigidity problems: every finite generalized quadrangle would have a non-trivial collineation, a
