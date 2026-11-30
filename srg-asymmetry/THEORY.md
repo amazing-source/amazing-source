@@ -1129,3 +1129,23 @@ Census data behind the 37–49 rows:
    - For conference graphs it is the same question as item 2, settled for every graph computed.
    - For Steiner systems with blocks of size ≥ 4, one finite combinatorial inequality remains, the
      displacement bound.
+
+## V.7 Reproduce
+
+    python3 scripts/eiglat.py 25-12-5-6          # T17 / Theorem V.3: det M_r, det M_s, 5-rank, Arf, per graph
+    python3 scripts/eiglat.py 26-10-3-4
+    gcc -O3 -o scripts/minsep scripts/minsep.c && gcc -O3 -o scripts/extend scripts/extend.c
+    nauty-geng -q 10 | scripts/minsep 2 | cut -d' ' -f1 \
+      | scripts/extend 3 | nauty-labelg -q | sort -u \
+      | scripts/extend 4 | nauty-labelg -q | sort -u \
+      | scripts/extend 5 | nauty-labelg -q | sort -u > sep5_n13.g6     # 272 graphs; then extend 6 -> 46
+    python3 scripts/small_table.py               # certificates for 12, 16, 17, 18, 19
+    python3 scripts/tabu_certify.py 21 9 600     # search + certificate (also 13 4, 14 5, 15 6)
+    python3 scripts/build_extremal.py confplus 30 2 14 1      # n = 32 graph; certify with nearsym 26 31 3
+    python3 scripts/build_extremal.py delete 37-18-8-9 3 1    # n = 34, A >= 15; nearsym 28 33 3
+    python3 scripts/build_extremal.py double 17-8-3-4 0       # doubled Paley graph, n = 34 at the ceiling
+    CENSUS_BIN=census2 python3 scripts/census_run.py 41-20-9-10 2 first:4   # likewise 45-22-10-11, 49-24-11-12
+
+The conference graphs on 41, 45 and 49 vertices come from M. Maksimović and S. Rukavina's data
+(math.uniri.hr/~mmaksimovic/) and E. Spence's conference two-graph files (maths.gla.ac.uk/~es/twograph/).
+The three g6 files used are in `results/extremal/`.
