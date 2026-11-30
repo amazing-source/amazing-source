@@ -1,0 +1,3 @@
+work/fourvc63.g6 {('all pairs', True): 94, ('pairs + singletons', False): 788} | graphs with some sigma_x defined / all of them automorphisms: {(True, True): 1, (True, False): 19, (False, True): 2}
+work/fourvc63.g6 all-pairs vertices: (number of pairs, rank of distinct mu-sets) -> {(16, np.int64(16)): 94}
+/home/user/amazing-source/srg-asymmetry/results/fourvc/sp8_explore_seed7.csv.gz all-pairs vertices: (number of pairs, rank of distinct mu-sets) -> {(64, np.int64(64)): 298}

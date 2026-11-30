@@ -7,30 +7,34 @@ non-trivial automorphism? A stronger version asks for an involution.
 
 **Short answer.**
 
-1. **Part of the question is a problem about something else entirely.** On partial quadrangles the
-   condition holds automatically. That class includes all generalized quadrangles, all triangle-free
-   graphs, and all graphs with λ = 1 or μ = 1. So a "yes" would prove open rigidity statements:
+1. **On one class the condition is automatic.** It holds for every partial quadrangle, including all
+   generalized quadrangles, all triangle-free graphs and all graphs with λ = 1 or μ = 1. So a "yes"
+   would imply open rigidity statements:
    - every finite generalized quadrangle has a non-trivial collineation;
    - Conway's 99-graph, if it exists, has a group of order 2 or 3;
    - the missing Moore graph of valency 57, if it exists, has a non-trivial automorphism.
 
-   No argument built from 4-vertex information alone can do this, because there every 4-vertex
-   count is fixed by the parameters (§2).
+   These are consequences, not prerequisites. They do mean that in this class a proof must use more
+   than the 4-vertex counts, because there those counts are fixed by the parameters (§2). Among
+   partial geometries the same class appears as exactly the case in which the free configuration
+   count E vanishes (§3, Proposition 3′).
 2. **Where the condition carries information, it forces symmetry in the geometric regime.**
    - It forces a block design to be a projective space, for every block size (Theorem 2).
    - It forces a net to be covered by affine subplanes, for every degree (Theorem 3).
    - Together with Neumaier's theorem: for every m, apart from finitely many parameter sets, a
      graph with smallest eigenvalue −m or second eigenvalue m − 1 that satisfies the condition is
-     symmetric (Theorem 4). The nets case relies on a published classification that still has to
-     be checked.
+     symmetric (Theorem 4). The nets case uses Thas–De Clerck's classification of nets satisfying
+     the diagonal axiom.
 
    The mechanism is the same each time:
    - an integrality identity pushes a free configuration count to its maximum;
    - the maximum is a closure axiom (Veblen–Pasch);
    - the closure axiom produces planes;
    - planes force coordinates over a field, and the field brings the classical group.
-3. **Outside both regimes the evidence is strong, but the only mechanism is inheritance.**
-   Switching keeps the pointwise stabiliser of the switched set (Lemma 5). Data:
+
+   §6 analyses why this works and what other mechanisms could do the same job.
+3. **Outside these regimes the evidence is strong; the mechanism we can prove there is
+   inheritance.** Switching keeps the pointwise stabiliser of the switched set (Lemma 5). Data:
    - In 13.5 million switched relatives of Sp(6,2), 61% are asymmetric. The 280 with the
      4-vertex condition all have groups of order ≥ 4.
    - On 255 vertices, all 531 graphs with the condition that our iterated switchings reached
@@ -138,11 +142,14 @@ carries no information, so the question becomes the bare rigidity question for p
 - Ishida (arXiv 2606.29183, unrefereed) argues that a Moore graph of valency 57 has no involution.
   If that is right, the involution version implies that **no such Moore graph exists**.
 
-**What this means for a proof.** A proof of the full statement must include an argument that
-produces automorphisms of partial quadrangles from their axioms alone. No such argument is known
-in any part of mathematics. This is a property of the problem, not of a technique. For infinite
-rank 2 geometries the opposite is known: free constructions give rigid projective planes
-(Mendelsohn 1972, Paolini 2018) and Tits's free generalized polygons.
+**What this means for a proof.** These are consequences of the conjecture, not prerequisites for
+proving it. A proof of the general statement would yield them, by whatever route it takes. What
+Theorem 1 does say is narrower and definite. On partial quadrangles every 4-vertex count is a
+function of the parameters, so in that class a proof must draw on information beyond the 4-vertex
+counts. Natural candidates are the incidence structure of the lines and higher pair-rooted counts.
+(For infinite rank 2 geometries free constructions do give rigid examples: Mendelsohn 1972, Paolini
+2018, and Tits's free generalized polygons. Finiteness is not used there, and nothing comparable is
+known for finite ones.)
 
 ---
 
@@ -208,7 +215,8 @@ A net of order N and degree m has N² points and m parallel classes of N lines o
 different classes meet in exactly one point. Equivalently it is m − 2 mutually orthogonal Latin
 squares. Write ℓ_c(x) for the line of class c through x.
 
-**Theorem 3** (steps 1–2 proved here; the last step cites a classification still to be checked).
+**Theorem 3** (step 1 proved here; the classification step is Thas–De Clerck 1977; step 2 is a
+self-contained proof of the subplanes).
 
 *Setting.* 𝒩 is a net of degree m ≥ 3 and order N. Put q = m − 1 and
 E = (m−1)(m−2)(m² − 5m + 7)/2.
@@ -218,10 +226,19 @@ E = (m−1)(m−2)(m² − 5m + 7)/2.
 - 𝒩 is *subplane covered*: any two collinear points lie in a unique affine subplane of order q.
   The subplane is a clique, and its q + 1 parallel classes come from the m classes of 𝒩.
 
-By Johnson's classification of subplane covered nets, the second case means:
+The second case means:
 - q is a prime power and N = q^h;
 - 𝒩 is the net of rank-one differences of 2 × h matrices over GF(q);
 - the graph is the bilinear forms graph H_q(2,h), which is rank 3.
+
+The reason is that P = E is exactly the *diagonal axiom*: any two common neighbours of collinear
+x, y that are off the line xy are collinear. That is the Pasch axiom for the dual net. Thas and De
+Clerck (Simon Stevin 51 (1977); Theorem 7 in De Clerck–Van Maldeghem, *Handbook of Incidence
+Geometry*, ch. 10) prove the following. A dual net of order s + 1 and degree t + 1 with t + 1 > s
+that satisfies the Pasch axiom is H_q^{n+1}, the points of PG(n+1,q) off a PG(n−1,q) with the lines
+skew to it. Its dual is the rank-one matrix net. The condition t + 1 > s says only that 𝒩 is not
+an affine plane. De Clerck and Johnson (Discrete Math. 106/107 (1992)) give the same conclusion for
+subplane covered nets, which step 2 shows 𝒩 to be.
 
 For m = 3 the second case is Bailey's lemma (1982; Heinrich–Wallis 1981): the Latin square of an
 elementary abelian 2-group (T10 of LAWS.md).
@@ -277,9 +294,17 @@ R_ρσ.
      - Lower bound. Take p = (ρ,s) and p′ = (σ,t) collinear by a class c. Consider the
        (q−1)(q−2) points ℓ_e(p) ∩ ℓ_f(p′), for e ≠ f and e, f ∉ {a, c}.
        - By P = E, together with the forced adjacencies, each of them is collinear with all of
-         {ρ,σ} × K.
-       - So each lies in 𝓡 × K, outside rows ρ and σ, and they are distinct.
-       - Hence q(|𝓡| − 2) ≥ (q−1)(q−2), which gives |𝓡| ≥ q.
+         {ρ,σ} × K. So each lies in 𝓡 × K, outside rows ρ and σ, and they are distinct.
+       - The line ℓ_c(p) also has one point in each row of 𝓡 ∖ {ρ,σ} inside 𝓡 × K, by the upper
+         bound argument. None of these is one of the points above: a point on both ℓ_e(p) and
+         ℓ_c(p) with e ≠ c would be p.
+       - Counting the q(|𝓡| − 2) points of 𝓡 × K outside rows ρ and σ:
+
+             (q−1)(q−2) + (|𝓡| − 2) ≤ q(|𝓡| − 2),   i.e.   (q−1)(q−2) ≤ (q−1)(|𝓡| − 2),
+
+         so |𝓡| ≥ q. (The cruder count without the line ℓ_c(p) gives the same conclusion by
+         integrality: |𝓡| − 2 ≥ (q−1)(q−2)/q = q − 3 + 2/q > q − 3. The version above needs no
+         rounding.)
 
      So π = 𝓡 × K is a clique of q² points meeting every line through each of its points in q
      points. That makes it an affine plane of order q.
@@ -293,13 +318,91 @@ R_ρσ.
 lines of PG(3,3) and (42, 24) for H_3(2,2), matching direct computation. The step-2 lemmas need
 P = E and Q = 0, which these rank 3 graphs satisfy.
 
+### All partial geometries: one identity
+
+**Proposition 3′** (proved).
+
+*Setting.* 𝒫 is a partial geometry pg(s,t,α): lines of size s + 1, t + 1 lines on a point, and every
+point off a line L collinear with exactly α points of L. Put
+
+    E = t(α−1)(t(α−1) − 2α + 3)/2.
+
+*Eligible pairs.* For collinear x, y the common neighbours off the line xy are t(α−1) points z, each
+joined to x and to y by lines other than xy. In t(α−1)(α−2) pairs of them the two points lie on a
+common line through x or through y. The remaining E pairs are *eligible*. Let P(x,y) be the number
+of collinear eligible pairs. For non-collinear x, y, let Q(x,y) be the number of collinear pairs
+among their α(t+1) common neighbours that share no line with x or with y.
+
+*Formulas.* Then
+
+    C(λ,2) − ε(x,y) = t(α−1)(s−α+1) + E − P(x,y)      (x ~ y),
+    ε(x,y) = (t+1)α(α−1) + Q(x,y)                     (x ≁ y),
+
+and under the 4-vertex condition
+
+    t(s − α + 1) · Q = α(t + 1) · (E − P).                                           (4)
+
+*Proof.* An off-line common neighbour z sees exactly α points of the line xy, two of which are x
+and y, so it misses s − α + 1 of the other s − 1. In (1), k − λ − 1 = t(s − α + 1) and μ = α(t + 1),
+and the forced parts of the two sides cancel. ∎
+
+*Consequences.*
+- α = t + 1 (Steiner systems) gives (2). α = t (nets) gives (3).
+- **E = 0 exactly when α = 1 (generalized quadrangles) or (t, α) = (1, 2) (triangular graphs)**.
+  These are precisely the partial geometries on which the condition is automatic. So "blind" has
+  a precise meaning: there is no configuration whose number the condition could constrain.
+- If α ≥ 2 and t(s − α + 1) > α(t + 1)E, then P = E and Q = 0. That is the diagonal axiom.
+- For small s, (4) is an arithmetic obstruction (`scripts/check_pg.py`).
+  - For pg(5,5,2) it reads 5Q = 3(10 − P), so P ∈ {0, 5, 10}. The van Lint–Schrijver geometry has
+    P = 6 on every edge (Q ∈ {0, 6}), so it fails the condition.
+  - For pg(4,17,2) it requires 17 | 136 − P. Haemers' geometry has P = 12, so it fails too.
+
+### Beyond partial geometries: long lines
+
+The same arithmetic needs much less than a partial geometry.
+
+**Proposition 7** (proved).
+
+*Setting.* Γ satisfies the 4-vertex condition and is the collinearity graph of a partial linear
+space with lines of size s + 1 and t + 1 lines on each point. (Metsch showed that strongly regular
+graphs with λ large compared with μ carry such a structure.) Let ν = λ − s + 1 be the number of
+common neighbours of an edge off its line.
+
+*Two quantities.* For collinear x, y let A(x,y) = Σ_z |Γ(z) ∩ L(xy)| over those ν points, and
+let nn(x,y) be the number of non-collinear pairs among them.
+
+*Conclusion.* If
+
+    s > ν·C(μ,2) + μν(t + 2) + μ·C(ν,2),
+
+then tβ = μν, and for every collinear pair
+
+    A(x,y) − nn(x,y) = ν(t + ν)/t.
+
+In particular t | ν² and t | μν.
+
+*Proof.*
+- The λ-graph of x, y consists of the s − 1 other points of L(xy) and the ν off-line points.
+- An off-line point z misses s + 1 − |Γ(z) ∩ L| of the line points, so
+  C(λ,2) − α = ν(s+1) − A + nn.
+- With k − λ − 1 = ts − ν, identity (1) becomes s(tβ − μν) = νβ + μν − μA + μ·nn.
+- The right side is bounded in absolute value by the bound on s above, using β ≤ C(μ,2),
+  A ≤ ν(t+1) and nn ≤ C(ν,2).
+- So both sides vanish. ∎
+
+For a partial geometry A = να and nn = E − P, and the relation is P = E again. In general it is one
+exact constraint on how the off-line common neighbourhood of every edge sees the line and closes up.
+It is derived from integrality alone, for graphs that need not be partial geometries. Whether it
+forces the diagonal axiom in this generality is the natural next question.
+
 ### Bounded eigenvalues
 
-**Theorem 4** (proved from Theorems 2 and 3 and Neumaier 1979; the nets case awaits the citation
-check in Theorem 3).
+**Theorem 4** (proved from Theorems 2 and 3, Neumaier 1979 and the geometrisability theorems of
+Bose and Bruck).
 
-*Statement.* For every m ≥ 2 there is a finite set F_m of parameter sets with the following
-property. Every strongly regular graph that
+*Statement.* For m = 2 every strongly regular graph with smallest eigenvalue −2 is symmetric
+(Seidel). For every m ≥ 3 there is a finite set F_m of parameter sets with the following property.
+Every strongly regular graph that
 - has smallest eigenvalue −m, or second eigenvalue m − 1,
 - satisfies the 4-vertex condition, and
 - has parameters outside F_m
@@ -312,7 +415,7 @@ is one of:
 
 All of these are rank 3, and so have involutions.
 
-*Proof.* For m = 2 this is Seidel's classification. Let m ≥ 3.
+*Proof.* Let m ≥ 3.
 - If μ ∉ {m², m(m−1)}, Neumaier's claw bound and μ-bound (1979) bound r and μ. That leaves
   finitely many parameter sets.
 - If μ = m(m−1), the parameters are those of a net of degree m and order N = r + m.
@@ -418,43 +521,183 @@ has the same μ-set. This is the Fischer-space mechanism (Buekenhout; conjugatio
 
 ---
 
-## 6. The mechanisms and what they have in common
+## 6. Why the mechanism works, and what else could do the same job
+
+### 6.1 Anatomy
+
+The proofs of Theorems 2 and 3 and Propositions 3′ and 7 have five steps of different kinds.
+
+1. **Homogeneity.** The 4-vertex condition makes the free counts constant (P, Q; or A − nn).
+2. **Conservation.** Identity (1) is a conservation law (T7.3). Missing edges in λ-graphs and edges
+   in μ-graphs are exchanged at the fixed rate μ/(k − λ − 1).
+3. **Scale separation.** Once there is a line structure, the parts of both sides forced by the
+   lines cancel exactly. What remains relates the free counts, which are bounded independently of
+   the line length, to a denominator that grows with it. Integrality then forces an extreme value
+   (or, in Proposition 7, an exact relation).
+4. **The extreme is a universal axiom.** P = E says that every eligible pair closes. This is a
+   statement for all collinear pairs and all their configurations: the diagonal (Veblen–Pasch)
+   axiom.
+5. **Universal axiom ⟹ automorphisms.** The axiom is what makes canonical local maps well defined
+   and adjacency-preserving: perspectivities (Veblen–Young, Baer), the row involutions in Bailey's
+   proof, central collineations. Their compositions form a transitive group.
+
+Steps 1–3 are arithmetic. A homogeneous, bounded, integer-valued local count, tied by an exact
+averaging identity to a denominator that grows, must sit at an extreme. The same arithmetic drives:
+- Feit–Higman (integral multiplicities);
+- Bruck–Ryser–Chowla;
+- Higman's theorem on Steiner triple systems;
+- Bose's and Bruck's geometrisability theorems;
+- Wilbrink–Brouwer: semipartial geometries with μ = α(α+1) satisfy the diagonal axiom up to
+  finitely many exceptions.
+
+Step 5 is the coordinatisation principle of incidence geometry. Its real content is that a
+universally quantified local property makes locally defined maps globally consistent. Closure is
+the form this takes in incidence geometry. *It is the only route in the proofs we have; that is a
+fact about these proofs, not a theorem about where symmetry can come from.*
+
+So this mechanism needs two things from a graph:
+- (a) a split of the λ- and μ-graphs into a part forced by the parameters and a bounded free
+  part, so that integrality can act;
+- (b) canonical local maps whose consistency follows from the extreme value.
+
+Graphs with long lines supply (a) (Proposition 7), and partial geometries also supply (b).
+Partial quadrangles have no free part (E = 0). For a general strongly regular graph, neither (a)
+nor (b) is available in any evident form. That is where the general conjecture lives, so §6.2 looks
+for mechanisms with different requirements.
+
+### 6.2 Other mechanisms that produce automorphisms from local or numerical data
+
+None of these goes through geometric closure. For each we give what it produces, what it would need
+from the 4-vertex condition, and what the data say.
+
+**(a) Linear extension and twin reflections.** This mechanism is pure linear algebra from the
+equation A² = kI + λA + μ(J − I − A). It uses no configuration axiom.
+
+*Notation.* Fix a vertex x. Let A₁ be the adjacency matrix of Γ(x), A₂ that of Δ(x) (the
+non-neighbours), and N the Γ(x) × Δ(x) incidence matrix. Column y of N is the μ-set
+S(y) = Γ(x) ∩ Γ(y).
+
+*Lemma 8* (proved, any strongly regular graph). Comparing the Γ(x) × Δ(x) blocks of A² gives
+
+    N·A₂ = λN + μ(J − N) − A₁N.                                                     (5)
+
+(i) Let φ, ψ be permutations of Γ(x) and Δ(x) with φA₁φᵀ = A₁ and φNψᵀ = N; that is, (φ, ψ) is an
+    automorphism of the *local structure* (the local graph together with its family of μ-sets).
+    Then N(ψA₂ψᵀ − A₂) = 0.
+
+(ii) If the μ-sets at x are linearly independent in ℝ^{Γ(x)} (N has trivial kernel), every
+     automorphism of the local structure extends, fixing x, to an automorphism of Γ. So
+     Aut(Γ)_x is the group of automorphisms of the local graph that permute the μ-sets.
+
+(iii) **Twin reflections.** Suppose instead that the non-neighbours of x fall into pairs {y, y′}
+      with S(y) = S(y′), and that the distinct μ-sets are linearly independent. Then the involution
+      σ_x that fixes x ∪ Γ(x) and swaps each pair is an automorphism of Γ.
+
+*Proof.*
+
+(i) From φNψᵀ = N we get Nψ = φN. Multiply (5) on the left by φ and on the right by ψᵀ, and use
+    φA₁φᵀ = A₁. This gives N(ψA₂ψᵀ) = λN + μ(J − N) − A₁N = N A₂.
+
+(ii) This is immediate from (i).
+
+(iii) Let P be the permutation matrix of σ_x on Δ(x) and D = PA₂P − A₂. By (i), with φ = id and
+      ψ = P, ND = 0.
+      - Under the hypothesis, ker N is spanned by the vectors e_y − e_{y′}. That is exactly the
+        (−1)-eigenspace of P, so PD = −D. Transposing (D is symmetric) gives DP = −D, hence
+        PDP = D.
+      - But PDP = A₂ − PA₂P = −D.
+      - So D = 0, and σ_x preserves the adjacency inside Δ(x). It preserves everything else by
+        construction. ∎
+
+In Sp(2d,2), σ_x is the transvection at x; this is Fischer's 3-transposition mechanism.
+
+*Data* (`scripts/twin_fast.py`, `scripts/twin_rank.py`):
+- whenever the non-neighbours of a vertex pair up completely, the hypothesis of (iii) holds and
+  σ_x is an automorphism: 94 such vertices in the 63-vertex switched graphs and 298 in 60 of the
+  255-vertex ones;
+- when only some classes are pairs, the partial swap is never an automorphism;
+- the 4-vertex condition does not by itself create twins: in the (36,14,4,6) graphs the μ-sets at
+  every vertex are pairwise distinct.
+
+Part (ii) is a general local-to-global principle. When the μ-sets are independent, which needs
+n ≤ 2k + 1 (otherwise pass to the complement), the question "is there an automorphism fixing x?"
+becomes a question about the local structure at x: a λ-regular graph with α triangles at every
+vertex, carrying a family of μ-sets each spanning β edges. The 4-vertex condition makes that local
+structure uniform. A local symmetry would then extend automatically. What is missing is a reason
+for the local structure to have one.
+
+**(b) Antimorphisms.** *Lemma 6* (proved). If an isomorphism σ: Γ → Γ̄ exists, it has order
+divisible by 4, and σ^{ord(σ)/2} is an automorphism of Γ of order 2.
+
+*Proof.*
+- σ² is an automorphism.
+- σ has no 2-cycle, since a 2-cycle {x, σx} would be both an edge and a non-edge.
+- Every cycle of σ has length divisible by 4, except at most one fixed point. This is Sachs and
+  Ringel's lemma for self-complementary graphs.
+- Hence ord(σ) = 4j, and σ^{2j} is an even power of σ: an automorphism of order 2. ∎
+
+Strongly regular self-complementary graphs are conference graphs. For these the 4-vertex condition
+removes the first obstruction to self-complementarity: Γ and Γ̄ then have the same constants
+(α, β). Paley(49) and Peisert(49) are both self-complementary with different α, so the
+complementation map on the constants is the identity.
+
+*Data* (`results/fourvc/selfcomp.log`):
+- all 15 conference graphs on 25 vertices: exactly one is self-complementary, and it is the one
+  with the 4-vertex condition;
+- all 41 on 29 vertices: the same;
+- the 6760 known on 37 vertices: two are self-complementary, and the one with the condition is
+  one of them;
+- Paley(41), Paley(49) and Peisert(49) are self-complementary.
+
+**Question.** Is every conference graph with the 4-vertex condition self-complementary? A yes would
+give every such graph an involution, with no closure involved.
+
+**(c) Inheritance.** Lemma 5: switching keeps the pointwise stabiliser of the switched set.
+
+**(d) Fusion laws (axial algebras).** A Z/2-graded fusion law for the axes E_r e_x of a Norton
+algebra makes the Miyamoto map an algebra automorphism (Hall–Rehren–Shpectorov). The adjoint of
+the axis E_r e_x acts on the eigenspace with spectrum an affine image of the local graph's spectrum,
+apart from a few exceptional directions. So a fusion law with few eigenvalues needs local graphs
+with few eigenvalues. The 4-vertex condition fixes only the third moment of the local spectrum, so
+on its own it does not provide a fusion law.
+
+**(e) Spectral extremality.** For every pair, ‖E_i χ_{S(x,y)}‖² is an affine function of
+ε(x,y). Its part orthogonal to span(E_i e_x, E_i e_y) is ≥ 0. Zero would mean a linear identity among
+eigenvectors, a "balanced" common neighbourhood, which is the kind of identity behind
+Matsuo–Fischer reflections. On the four (36,14,4,6) graphs with the condition these parts are
+constant but not zero: 1.0 and 0.8 on edges (for E_r and E_s), 1.33 and 0.67 on non-edges
+(`scripts/spectral_extremal.py`). So the condition does not force such identities there.
+
+**(f) Uniqueness with a symmetric model.** Uniqueness alone gives nothing. Uniqueness of the graph
+with the condition for given parameters, together with a known symmetric example, gives symmetry.
+For example (16,6,2,2), where the condition forces the lattice graph.
+
+### 6.3 Summary by family
 
 | family | how the 4-vertex condition acts | where the automorphisms come from |
 |---|---|---|
 | Latin square graphs | intercalate count pushed to its maximum (Bailey) | elementary abelian 2-group: translations |
 | Steiner graphs, block size m | Pasch-type count pushed to its maximum, giving Veblen's axiom (Theorem 2) | PG(n,q): PΓL, transvections |
-| nets, degree m | Pasch-type counts maximal and μ-graphs closed, giving subplanes (Theorem 3) | GF(q)-structure (Johnson): bilinear forms group |
+| nets, degree m | diagonal axiom forced (Theorem 3) | rank-one matrix net (Thas–De Clerck): bilinear forms group |
+| long-line graphs | exact relation A − nn = ν(t + ν)/t forced (Proposition 7) | open |
 | rank 3 graphs | consequence, not cause | the defining group; arc-transitive implies even order, hence an involution |
 | switched graphs | rare and confined to aligned supports (observed) | inheritance (Lemma 5) |
-| partial quadrangles | vacuous | unknown in general |
+| conference graphs | removes the level-4 obstruction to self-complementarity | if self-complementary: Lemma 6 |
+| partial quadrangles | automatic (E = 0) | needs information beyond 4-vertex counts |
 
-The same pattern appears elsewhere in mathematics:
-- Baer: (p,L)-Desargues ⟺ (p,L)-transitivity.
-- Gleason: the Fano condition gives an elation for every flag.
-- Buekenhout: Hall and Fischer spaces, where local planes give point reflections.
-- Tits: thick spherical buildings of rank ≥ 3 are Moufang; rank 2 is free.
-- Dembowski–Wagner: parameters alone force nothing; a condition at every pair of points forces
-  PG(d,q). Kantor showed that every group is the full group of a design with PG parameters.
-- Hall–Rehren–Shpectorov: a Z/2-graded fusion law gives each axis a Miyamoto involution.
+### 6.4 What the present mechanisms do not reach, and the next questions
 
-**The principle that survives.** The 4-vertex condition never builds an automorphism. It is a
-constraint on the λ- and μ-graphs. It forces symmetry only through closure: where those graphs
-contain configurations whose number is not fixed by the parameters, integrality drives the number
-to its extreme. The extreme is a closure axiom, closure produces rank 3 residues (planes), and rank
-≥ 3 forces coordinates with their classical groups. Where the λ- and μ-graphs contain no such
-configurations (partial quadrangles), the condition is empty. That is precisely the rank 2
-situation, in which Tits's free constructions and the open rigidity problems for planes and
-quadrangles live.
-
-**The missing capabilities, stated precisely.**
-1. *Blind regime:* a way to produce automorphisms of rank 2 geometries (generalized quadrangles,
-   partial quadrangles) from their axioms alone. No branch of mathematics has one. The finite
-   rigid-plane problem, the 99-graph and the Moore graph of valency 57 are all instances.
-2. *Generic regime:* a local rigidity theorem saying that 4-vertex-preserving perturbations of a
-   symmetric graph stay equivariant under a non-trivial subgroup. Lemma 5 gives this only when the
-   supports span a proper subspace. The data suggest that the condition forces exactly that
-   alignment, but nothing proves it.
+1. *Partial quadrangles.* The 4-vertex counts are functions of the parameters here. A proof must
+   use other information: the incidence structure of the lines, or pair-rooted counts at level 5,
+   which LAWS.md shows do vary across the vertices of the switched graphs.
+2. *Long-line graphs.* Does the exact relation of Proposition 7 force the diagonal axiom, or
+   constancy of |Γ(z) ∩ L|, without assuming a partial geometry?
+3. *Conference graphs.* Is a conference graph with the 4-vertex condition self-complementary?
+4. *Twin reflections.* Under the 4-vertex condition, is σ_x an automorphism whenever it is
+   defined? (§6.2(a))
+5. *Generic graphs.* Do perturbations that preserve the condition stay equivariant under a
+   non-trivial subgroup? Lemma 5 gives this when the supports span a proper subspace. The data
+   suggest the condition forces that alignment, but nothing proves it yet.
 
 ---
 
