@@ -1,0 +1,24 @@
+m orbit    0: configuration 6 vertices, fan side          0, induced-count side          0
+m orbit    1: configuration 6 vertices, fan side      12348, induced-count side      12348
+m orbit    2: configuration 7 vertices, fan side          0, induced-count side          0
+m orbit    3: configuration 7 vertices, fan side      12348, induced-count side      12348
+m orbit    4: configuration 7 vertices, fan side      18522, induced-count side      18522
+y orbit  251: configuration 6 vertices, fan side          0, induced-count side          0
+y orbit  193: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  252: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  253: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  184: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  103: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  117: configuration 6 vertices, fan side      12348, induced-count side      12348
+y orbit  118: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  119: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit    4: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  128: configuration 7 vertices, fan side          0, induced-count side          0
+y orbit  168: configuration 8 vertices, fan side       6174, induced-count side       6174
+y orbit  194: configuration 8 vertices, fan side       6174, induced-count side       6174
+y orbit   42: configuration 8 vertices, fan side          0, induced-count side          0
+y orbit  120: configuration 8 vertices, fan side      24696, induced-count side      24696
+y orbit  264: configuration 7 vertices, fan side          0, induced-count side          0
+y orbit    0: configuration 7 vertices, fan side      12348, induced-count side      12348
+y orbit  202: configuration 7 vertices, fan side      18522, induced-count side      18522
+tested 23 linking identities on T(7); worst absolute difference 0

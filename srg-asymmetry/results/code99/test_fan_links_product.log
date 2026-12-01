@@ -1,0 +1,26 @@
+m orbit    0: 6 vertices, 1 completion(s), fan side      29700, induced-count side     29700.00
+m orbit    1: 6 vertices, 1 completion(s), fan side      27000, induced-count side     27000.00
+m orbit    2: 7 vertices, 1 completion(s), fan side          0, induced-count side         0.00
+m orbit    3: 7 vertices, 1 completion(s), fan side      27000, induced-count side     27000.00
+m orbit    4: 7 vertices, 1 completion(s), fan side       6750, induced-count side      6750.00
+y orbit  251: 6 vertices, 1 completion(s), fan side      29700, induced-count side     29700.00
+y orbit  193: 8 vertices, 0 completion(s), fan side          0, induced-count side         0.00
+y orbit  252: 8 vertices, 1 completion(s), fan side      29700, induced-count side     29700.00
+y orbit  253: 8 vertices, 0 completion(s), fan side          0, induced-count side         0.00
+y orbit  184: 8 vertices, 1 completion(s), fan side          0, induced-count side         0.00
+y orbit  103: 8 vertices, 0 completion(s), fan side          0, induced-count side         0.00
+y orbit  117: 6 vertices, 1 completion(s), fan side      27000, induced-count side     27000.00
+y orbit  118: 8 vertices, 0 completion(s), fan side          0, induced-count side         0.00
+y orbit  119: 8 vertices, 0 completion(s), fan side          0, induced-count side         0.00
+y orbit    4: 8 vertices, 1 completion(s), fan side          0, induced-count side         0.00
+y orbit  128: 7 vertices, 1 completion(s), fan side          0, induced-count side         0.00
+y orbit  168: 8 vertices, 1 completion(s), fan side          0, induced-count side         0.00
+y orbit  194: 8 vertices, 1 completion(s), fan side      27000, induced-count side     27000.00
+y orbit   42: 8 vertices, 1 completion(s), fan side      27000, induced-count side     27000.00
+y orbit  120: 8 vertices, 1 completion(s), fan side      27000, induced-count side     27000.00
+y orbit  264: 7 vertices, 1 completion(s), fan side          0, induced-count side         0.00
+y orbit    0: 7 vertices, 1 completion(s), fan side      27000, induced-count side     27000.00
+y orbit  202: 7 vertices, 1 completion(s), fan side       6750, induced-count side      6750.00
+T(5) x H(2,3): tested 23 linking identities (12 with nonzero counts); worst absolute difference 0
+
+[exited with code 0]

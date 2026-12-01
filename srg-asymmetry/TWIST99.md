@@ -192,9 +192,58 @@ nonnegative multipliers.
 all-variable formulation (`scripts/flag_cuts_full.py`) still needs better LP conditioning before it can run
 at that size.
 
+## 4. Fan-rooted moments: a level-1 relaxation of the whole graph
+
+Fix a vertex v. Its 7 lines (14 points) are forced, and every other vertex is named by a pair of points on
+different lines (84 labels). The whole graph is then the adjacency A among the 84 labels.
+
+`scripts/fan_sdp.py` averages over v and over the frame group W (order 2⁷·7! = 645 120) and keeps two kinds
+of unknowns:
+- first moments of A on the 5 W-orbits of label pairs;
+- second moments on the 269 W-orbits of pairs of label pairs.
+
+The constraints are:
+- the degree and λ/μ identities;
+- the degree identities multiplied by every A_gh (Sherali–Adams);
+- the 0/1 bounds;
+- positive semidefiniteness of the 3487 × 3487 moment matrix, by cutting planes with one cut per eigenspace
+  cluster.
+
+The flat rate m_A gives the twist directly: n₃ = 4158 (1 − m_A).
+
+**Observations.**
+- *Small cases.* For N = 2 it forces the 3 × 3 grid's values (flat). For N = 3, where srg(19,6,1,2) fails
+  only by integrality, it forces complete twist.
+- *Combined with §3.* 23 fan moments describe configurations of at most 8 vertices, so they are exact linear
+  combinations of induced counts. `scripts/fan_link.py` builds these linking equations, and
+  `scripts/combined_sdp.py` solves the two SDPs jointly. The minimum of n₃ stays at about 908: at level 1 the
+  fan moments add nothing to the order-8 flag SDP.
+- *The links are verified.* All 23 identities hold exactly on two real (1,2)-geometries with 7 lines per
+  point, computed independently on each side (fan side from the adjacency, induced side by LAD subgraph
+  counting):
+  - T(7), fully twisted (`scripts/test_fan_links_T7.py`, `results/code99/test_fan_links_T7.log`);
+  - T(5) × H(2,3), flat in two directions and twisted in five, with 12 nonzero identities
+    (`scripts/test_fan_links_product.py`, `results/code99/test_fan_links_product.log`).
+
+**A second false alarm, audited.** A first combined run was infeasible after two rounds, which would have
+ruled out the 99-graph.
+- The T(7) test showed three linking identities failing. Their fan sides summed exactly to the induced side
+  (18546 + 3100 + 3050 = 24696), so they were pieces of one W-orbit that had been split.
+- The cause was a bookkeeping bug in the orbit keys. igraph's `permute_vertices(perm)` builds new vertex i
+  from old vertex perm[i], while the `canonical_permutation` docstring describes the opposite direction. The
+  vertex colours had been attached in that opposite direction.
+- After the fix, keys are invariant under 300 random elements of W. The orbit count dropped from 1088 to 269,
+  every linking identity holds on both test geometries, and the combined SDP is feasible with the bound
+  above.
+- The earlier fan-only results were recomputed with the fixed keys; the edge-only canonical forms used in
+  §2–§3 never involved colours.
+
 ## Reproduce
 
     python3 scripts/local_counting.py 7 8                 # §2: LP range of n3 (log: local_counting.log)
     python3 scripts/flag_cuts.py 7 8                      # §3: flag SDP by cutting planes (also 11 8; flag_cuts.log)
     python3 scripts/certify_twist.py 7 8                  # §3: exact certificate (writes twist_certificate_7_8.json)
     python3 scripts/verify_twist_certificate.py results/code99/twist_certificate_7_8.json   # §3: exact check
+    python3 scripts/fan_sdp.py 7                          # §4: fan-rooted SDP alone (also 2, 3)
+    python3 scripts/test_fan_links_T7.py; python3 scripts/test_fan_links_product.py           # §4: link tests
+    python3 scripts/combined_sdp.py --extended flag_blocks.pkl fan_system.pkl                 # §4: joint SDP
