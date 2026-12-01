@@ -628,7 +628,16 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
           - The Krein conditions of the design's coherent configuration (type (2,3;2), algebra M₂ ⊕ M₂ ⊕ M₁)
             hold (`srg196_design_branch.py`). So that test does not kill the design either.
           - Literature: no source found that settles a quasi-symmetric 2-(49,13,13) design with intersection
-            numbers {1,4}.
+            numbers {1,4}. Its parameters satisfy the block-graph conditions of Pawale–Shrikhande–Nyayate
+            (EJC 22 (2015) #P1.36, Lemma 5: m = 4, n = 13, and the formula returns x = 1). Even so, their
+            tables of designs keyed by strongly regular graphs list neither srg(196,39,2,9) nor its complement
+            srg(196,156,125,120).
+          - Calderbank's mod-p theorem (as restated by Krčadinac–Vlahović Kruc, arXiv:2003.05556, Thm 2.1)
+            does not exclude it. For p = 3, condition (3) holds: v = 49 is odd, v ≡ k ≡ s ≡ 1 (mod 3), and
+            (−1)^24·1 = 1 is a square. This is consistent with the forced ternary structure (rank 25, a
+            maximal self-orthogonal hull).
+          - So the design branch is an open design-theory problem in its own right. Every diamond-free
+            srg(196,39,2,9) without a prism is the 1-graph of such a design.
        6. **Residual line sums are class functions (proved; `srg196_linesum_formula.py`).** For any line K not
           through x, the residual of the sum of its points in Δ(x) is R_K = (2/√13)·π_x(χ_U(K)). Since
           π_x kills N[x], R_K depends only on the class of K. With X = [x ∈ U], a_j = |U ∩ L_j|, and
