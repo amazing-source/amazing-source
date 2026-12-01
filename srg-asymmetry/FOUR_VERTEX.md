@@ -2112,6 +2112,24 @@ is specific to prime-order conference graphs.
     - Every automorphism fixes an even number of points. With M_g a monomial lift commuting with S,
       tr(M_g|V₊) − tr(M_g|V₋) = tr(M_g S)/√p must vanish because √p ∉ Q(ζ_{2o(g)}).
 
+**Where Conjecture S stands for conference graphs of prime order p** (1 December 2026).
+
+Let Δ = Δ_v be a counterexample: asymmetric, with the condition, descendant of the two-graph T. Then:
+- Aut(T) is intransitive (Corollary 9.20), and p ∤ |Aut(T)| (Proposition 9.22(a)).
+- Either Aut(T) = 1, or v lies in a regular orbit of Aut(T).
+- If Aut(T) is abelian of odd order, or cyclic, that orbit holds at most half the points. Equality holds
+  exactly for the two-orbit (torus) families (Proposition 9.22(b)), which were searched completely for
+  p ≤ 53.
+- The code C_T is not MDS (Theorem 9.17).
+
+What is proved is that the one mechanism known to produce asymmetric graphs with the condition (a regular
+group on the two-graph) is impossible here, for every order (Theorem 9.19). What the data adds:
+- generic two-graphs miss the condition by a spread that does not shrink as their codes approach MDS;
+- the graphs that come closest are symmetric.
+
+What is missing is a way to turn the five-point regularity of the condition into an automorphism or into the
+MDS property. No stability argument can do it, because Paley is an isolated point in both measures.
+
 ## 10. Reproduce
 
     python3 scripts/fourvc_params.py 200 > results/fourvc/params200.txt
