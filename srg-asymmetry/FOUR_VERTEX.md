@@ -2159,10 +2159,68 @@ Let Δ = Δ_v be a counterexample: asymmetric, with the condition, descendant of
 What is proved is that the one mechanism known to produce asymmetric graphs with the condition (a regular
 group on the two-graph) is impossible here, for every order (Theorem 9.19). What the data adds:
 - generic two-graphs miss the condition by a spread that does not shrink as their codes approach MDS;
-- the graphs that come closest are symmetric.
+- the graphs with the smallest spread tend to be symmetric, but none is close to the condition (§9.15).
 
 What is missing is a way to turn the five-point regularity of the condition into an automorphism or into the
 MDS property. No stability argument can do it, because Paley is an isolated point in both measures.
+
+### 9.15 How symmetry and the condition coexist, and whether Conjecture S is provable
+
+**Symmetry gives the condition only through rank 3.** Rank 3 implies the t-vertex condition for every t. For
+conference graphs of prime order nothing weaker does the job:
+- A vertex-transitive graph of prime order is a circulant, and a circulant conference graph of prime order is
+  Paley. So every non-Paley conference graph of prime order has an intransitive group, and its pairs fall into
+  at least p(p − 1)/(2|Aut|) orbits. The condition would need ε to take one value on every edge orbit and
+  another on every non-edge orbit, so all but two of these agreements are coincidences that no symmetry
+  explains.
+- The data shows these coincidences do not happen even approximately (`scripts/eps_vs_aut.py` and the checks
+  below). On 37 vertices a non-Paley graph has the Paley value of ε on 22% of its pairs on average and on at
+  most 34.5%. The graphs with the smallest spread are not the ones with the most hits: #21 (group of order 9)
+  has the Paley value on only 10 of its 74 pair orbits (13.5% of pairs), and #19 (group of order 18) on 14 of
+  38. So "the closest approaches are symmetric" (§9.14) should be read as "symmetric graphs miss by smaller
+  amounts". No non-Paley graph approaches the condition; it is all or nothing.
+- Transitivity without rank 3 is not enough either. The pseudo-Paley graph of Dickson's commutative semifield
+  of order 81 (`scripts/pseudo_paley_4vc.py`) is a vertex-transitive conference graph with |Aut| = 10368, not
+  rank 3. It fails the condition: ε is 73 or 80 on edges (Paley(81): 81) and 91 or 98 on non-edges (90).
+
+**The only source of the condition outside rank 3 is binary.** The counterexample family gets the condition from
+a Cayley-type algebraic identity: bent functions of degree ≤ 3 have affine second derivatives (Theorem B,
+Proposition 9.10). The asymmetric graph is then a descendant of the two-graph of such a function. Both steps are
+tied to characteristic 2:
+- Two-graphs are ±1 objects. The asymmetric descendant needs a group acting regularly on the two-graph, and for
+  conference two-graphs, whose codes live at odd primes, that is impossible in every order (Theorem 9.19).
+- The standard constructions of strongly regular Cayley graphs from p-ary bent functions need f(−x) = f(x).
+  For odd p this removes every odd-degree term, so the degree-3 mechanism has no direct analogue.
+- At prime order the algebraic route collapses to Paley anyway: the only Paley-type partial difference set in
+  Z_p is the set of squares.
+
+So within the rigid families every known instance of the condition comes from rank-3 symmetry, and the one
+known exception lives exactly where rigidity fails (the gap prime 2). Conjecture S says this is not a
+coincidence. That is the core of how the two coexist.
+
+**Is Conjecture S provable?**
+- *In full it is at least as hard as Conway's problem.* The 99-graph satisfies the condition automatically
+  (λ = 1, μ = 2) and is rigid at every prime (§9.12 at 7, Theorem 9.8(a) elsewhere). So Conjecture S implies it
+  has a non-trivial automorphism. Since any 99-graph is now known to be asymmetric, Conjecture S implies that
+  no 99-graph exists. It likewise implies that a Moore graph of valency 57 is not asymmetric, which is open.
+  Conjecture S is therefore a strictly stronger statement than these problems, not an easier route to them.
+- *Its partial-quadrangle case has no mechanism.* There the condition is automatic, and Conjecture S reduces to
+  "rigid at every prime implies symmetric". Rigidity alone does not imply symmetry: thousands of asymmetric
+  conference graphs of prime order are rigid at every prime (§9.11). The only evidence for that case is the two
+  known Moore graphs, so this part rests on analogy alone.
+- *Its conference case S_conf is self-contained and probably true, but out of reach of the methods available.*
+  - Every computation supports it.
+  - It asks that a system of about p²/2 equations (ε constant on edges and on non-edges) have no "accidental"
+    solution, that is, no solution not forced by a rank-3 group. Statements of that kind are proved only when
+    an algebraic structure can be exploited, and both natural ones are blocked.
+  - The code route is blocked. Near-misses have random codes. Self-duality gives exactly Castelnuovo's
+    condition on quadrics (dim C*C = 2k − 1), but with one point too few (p + 1 = 2k points in PG(k − 1, p),
+    where Castelnuovo needs 2k + 1), so only Ball's theorem applied to an exactly MDS code reaches Paley.
+  - The symmetry route needs automorphisms built from the condition. Since no non-Paley graph comes close and
+    there is no intermediate structure to bootstrap from, there is nothing to grow them from.
+  - A proof would be a new characterisation of the Paley graphs of prime order by five-point regularity.
+  - The extremal case (two regular orbits, Proposition 9.22) is the realistic proved target: a character-sum
+    proof for all primes. It is checked exhaustively for every group at every prime p ≤ 53.
 
 ## 10. Reproduce
 
@@ -2191,6 +2249,7 @@ MDS property. No stability argument can do it, because Paley is an isolated poin
     python3 scripts/regular50_conference.py                     # Theorem 9.19 check: no Z5 x D5 development
     python3 scripts/regular50_all.py                            # Theorem 9.19 check: all five groups of order 50
     python3 scripts/conf86_check.py                             # order-86 conference matrix: no descendant with 4VC
+    python3 scripts/pseudo_paley_4vc.py                         # transitive, not rank 3, no 4VC (81 vertices)
     python3 scripts/abelian_torus_square.py 5 5                 # p = 49, general D (also: 1 25)
     python3 scripts/eps_vs_mds.py results/fourvc/g6/37-18-8-9.g6.gz 37 600     # no stability
     python3 scripts/transitive_twographs.py results/fourvc/g6/37-18-8-9.g6.gz  # 38 points: only Paley transitive
