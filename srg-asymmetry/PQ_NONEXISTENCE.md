@@ -405,6 +405,13 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
        9 − ℓ − c otherwise (with c ≥ 1, since b is a common neighbour).
      - It must be positive semidefinite of rank ≤ 9, with zero row sums, integral, and balanced as above.
      - This is a finite classification problem, and the planned next step.
+     - *Cost* (observed, `scripts/srg196_pilot_branching.py`). Fix the first outer line canonically. By sampling,
+       about 1.8·10¹³ balanced second lines satisfy |M| ≤ 3 and the 6 × 6 positivity. That is about 2·10⁸ up to
+       the symmetry fixing the first line, and the rank-9 condition only starts to prune at the fourth line. So
+       the naive line-by-line search is out of reach.
+     - The classification has to be lattice-first, as in C2: pin down the rank-9 lattice, then enumerate inside
+       it. Two structural shortcuts are available: an unbalanced line makes a norm-1 vector, which splits off a
+       Z summand; a balanced line is a rigid triple with Gram 4I − J.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
