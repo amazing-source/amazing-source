@@ -563,6 +563,18 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
          Niemeier root systems D₄⁶ and A₅⁴D₄.
        - The obstacle to check: norm-1 vectors of Λ (sums over unbalanced outer lines) could pair with a spinor
          to form mixed roots. Next step: prove root isolation, or choose the partner that guarantees it.
+     - **The case split (proved).** It comes from the identity U_out = 3n₆ + 2n₄: the number of unbalanced outer
+       lines at x equals 3·#(inner lines of pattern {2³,3¹⁰}) + 2·#(pattern {1,2,3¹¹}).
+       - *Case B: some outer line at x is unbalanced.* Its residual sum R_m has norm 1. So Λ_x = Z·R_m ⊕ R_m^⊥,
+         exactly 52 of the y_u have ⟨y_u, R_m⟩ = ±1 by the frame identity, and (R_m, s) is a mixed root for any
+         norm-1 partner class s. Root isolation fails, and this case needs its own argument.
+       - *Case A: every outer line at x is balanced.* Then every inner line has pattern {0, 3¹²}: its four
+         residuals sum to zero, and it misses exactly one line L_{j(n)} through x. Each of its points misses three
+         further lines, which partition the other 12 lines into four triples.
+       - In Case A, the 468 outer line sums R_m (all norm 3) satisfy Σ_{m ∋ u} R_m = 3y_u (9 lines) and
+         Σ_{m ∋ a} R_m = 0 (12 lines). Hence Σ_{m ≠ m′ ∋ u} ⟨R_m, R_m′⟩ = 0.
+       - Plan: settle Case A first, since it is rigid and has no norm-1 obstruction to root isolation. Then
+         Case B, using the splitting Λ = Z ⊕ Λ′.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
