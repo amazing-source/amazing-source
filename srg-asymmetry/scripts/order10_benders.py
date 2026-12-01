@@ -130,6 +130,9 @@ def main(N, exact9, types10, certfile, iters=200):
         As = Ar_csc[:, rest].tocsc()
         h = highspy.Highs(); h.setOptionValue('output_flag', False)
         h.setOptionValue('presolve', 'off')
+        h.setOptionValue('solver', 'simplex')
+        h.setOptionValue('simplex_strategy', 1)          # dual simplex: fast infeasibility detection, with rays
+        h.setOptionValue('time_limit', 1800.0)
         lp = highspy.HighsLp()
         lp.num_col_ = len(rest); lp.num_row_ = As.shape[0]
         lp.col_cost_ = np.zeros(len(rest))
