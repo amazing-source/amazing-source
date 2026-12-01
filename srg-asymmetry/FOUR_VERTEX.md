@@ -2063,15 +2063,18 @@ is specific to prime-order conference graphs.
   every edge and 18 on every non-edge; the non-Paley ones have 9–13 and 15–19, with the same means, as
   identity (1) forces. For conference parameters (1) reads α + β = C(λ, 2), so the 4-vertex condition is
   exactly zero variance of ε on edges and on non-edges.
-- *Two regular orbits, any group N of odd order* (`scripts/group_torus_conference.py`,
-  `scripts/abelian_torus_conference.py`). The Seidel matrix is [[A, B], [Bᵀ, D]] over N, with D general.
-  - Complete: p = 17 with N = Z₃² (no two-graph), and p = 53 with N = Z₃ × Z₉ (one two-graph, descendant group 6,
-    no condition).
-  - Enumeration still running (CP-SAT, all solutions):
-    - p = 41, N = Z₇ ⋊ Z₃: 2 two-graphs so far, descendant groups 4 and 1;
-    - p = 53, N = Z₉ ⋊ Z₃: 4 so far, all with asymmetric descendants;
-    - p = 53, N = 3^{1+2}₊: 1 so far (group 4);
-    - p = 53, N = Z₃³: 1 so far (group 3).
+- *Two regular orbits, any group N of odd order* (`scripts/group_torus_mitm.py`, exhaustive by meet in the middle
+  in Z[N]: A² + BB* = p on integer autocorrelations; `scripts/abelian_torus_conference.py` for abelian N). The
+  Seidel matrix is [[A, B], [Bᵀ, D]] over N. **Complete for every group of odd order (p + 1)/2 at every prime
+  p ≤ 53**:
+  - p = 17, N = Z₃²: none.
+  - p = 41, N = Z₇ ⋊ Z₃: 2 two-graphs (descendant groups 1 and 4).
+  - p = 53:
+    - N = Z₃ × Z₉: 1 (group 6);
+    - N = Z₃³: 1 (group 3);
+    - N = Z₉ ⋊ Z₃: 9 (five with asymmetric descendants);
+    - N = 3^{1+2}₊: 3 (two with asymmetric descendants).
+  - Cyclic N: the nonsplit family above.
   - None has the condition.
 - *The conference matrix of order 86* (arXiv:2610.08893, 2026; `scripts/conf86_check.py`). Rebuilt from the
   printed data, with C² = 85I and both stated automorphisms checked. Its group C₇ ⋊ C₃ has orbits of sizes
