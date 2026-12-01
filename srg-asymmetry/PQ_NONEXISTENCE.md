@@ -15,11 +15,12 @@ Reading notes, 1 December 2026. They continue PARTIAL_QUADRANGLES.md and CAMERON
   ([Kantor's copy](https://darkwing.uoregon.edu/~kantor/PAPERS/2-WeightCodes.pdf)). Calderbank's 1982
   theorem and the Tzanakis–Wolfskill result are quoted from here.
 
-**Not read.**
-- Wilbrink, *On the (99,14,1,2) strongly regular graph* (EUT Report 84-WSK-03, 1984). It is free at TU/e, but
-  the site's bot check blocks automated downloads.
-- Behbahani–Lam (2011); Cameron–Goethals–Seidel (1978); Calderbank (1982) and Tzanakis–Wolfskill (1987)
-  themselves.
+- H. A. Wilbrink, *On the (99,14,1,2) strongly regular graph*, in *Papers dedicated to J. J. Seidel*, EUT Report
+  84-WSK-03 (1984) 342–355 ([PDF of the volume](https://pure.tue.nl/ws/files/2449333/256699.pdf); the
+  research.tue.nl file link cited on Wikipedia is dead). See §7a.
+
+**Not read.** Behbahani–Lam (2011); Cameron–Goethals–Seidel (1978); Calderbank (1982) and Tzanakis–Wolfskill
+(1987) themselves.
 
 **Computations.**
 - `scripts/pq_tightness.py` → `results/pq/tightness.txt`.
@@ -149,8 +150,9 @@ The family is srg((n²+3n−2)², n(n²+3n−1), 2, n(n+1)), diamond-free, with 
   (n − λ + 1)p_u(v,w) + q_u(v,w) = λ(n+1) or μ.
 - An order-3 local rotation (cycling the three other points on each line) is forced to extend. That is the
   λ = 2 analogue of σ.
-- The Behbahani–Lam fixed-point bound (a non-trivial automorphism fixes ≤ v·max(λ,μ)/(k − r) points) makes
-  the rotations generate an abelian group acting transitively, with all products of pairs of order 2.
+- A fixed-point bound makes the rotations generate an abelian group acting transitively, with all products
+  of pairs of order 2. The bound says a non-trivial automorphism fixes ≤ v·max(λ,μ)/(k − r) points. The paper
+  cites Behbahani–Lam (2011), but it is already Wilbrink 1984, Theorem 1 (§7a), proved by Haemers' interlacing.
 - So n² + 3n − 2 is a power of 2, and Beukers' theorem leaves n ∈ {3, 10}.
 - *Proviso.* The paper assumes condition (1): for non-adjacent u, v there is a vertex adjacent to neither u, v nor
   any common neighbour. The authors believe it is automatic.
@@ -306,6 +308,39 @@ candidate is provably not an automorphism. This is the same wall as Conjecture S
 either force a symmetry that the asymmetry theorem then contradicts, which is Conjecture S, or extract a
 contradiction from inequalities alone, which is what the flag-algebra bounds of TWIST99 approximate.
 
+## 7a. Wilbrink 1984: the first paper on the 99-graph
+
+Read in full; the garbled table and equations were checked against the page images. It is an automorphism paper.
+It contains no structural nonexistence argument, and says: "An exhaustive search for such a graph on a computer
+seems to be impossible."
+- *Theorem 1* (proved via Haemers' interlacing). A non-trivial automorphism fixes at most v·max(λ,μ)/(k − r)
+  points, and at most v/(k − r) if its order is a prime p > max(λ, μ). This is the bound later attributed to
+  Behbahani–Lam.
+- *Theorem 2* (Brouwer, unpublished). A graph with constant λ and μ > 0 is regular, unless μ = 1 and it is a
+  bouquet of cliques through one point.
+- *Corollary 3.* For prime p > max(λ, μ), the fixed set is empty, a point, a clique of size λ + 2, or a strongly
+  regular graph with the same λ and μ.
+- *Theorem 4.* Let an automorphism group have t orbits of sizes n_i, and let N = diag(n₁, …, n_t). The quotient
+  ("orbit") matrix C of column sums satisfies C² + (μ−λ)C + (μ−k)I = μ·NJ. Its eigenvalues are eigenvalues of
+  A, and tr C ≡ k + s(t−1) (mod r − s).
+- *For the 99-graph.* The only possible prime orders are 2, 3, 5, 7 and 11, with fixed sets as follows:
+  - order 2: at most 17 points (the bound 18, plus parity);
+  - order 3: empty, or a line;
+  - order 5: a 3×3 grid;
+  - order 7: a single point;
+  - order 11: empty.
+- *Check of the order-3 entry.* Corollary 3 would also allow a 3×3 grid, but a grid point has 5 lines outside
+  the grid. None can be fixed, since its other two points would be fixed, so 5 lines would have to fall into
+  orbits of size 3, which is impossible. So the entry is right.
+- *Theorem 5.* There is no automorphism of order 11, so Aut is not transitive. The proof is an orbit-matrix
+  search over 9 orbits of size 11: row sums 14 and Σ_j c_ij² = 34 − c_ii leave 7 row types, partly done by
+  hand and partly by "6 hours on a pocket calculator".
+- He also writes down the orbit matrix of a hypothetical automorphism of order 10 fixing a 3×3 grid.
+
+Everything here is superseded by the asymmetry of every 99-graph (FOUR_VERTEX §9.15). Its interest for these notes
+is historical, together with the attribution of the fixed-point bound. It also fits §7: in 1984, as now, the only
+handle on the 99-graph was symmetry, and there was nothing tight to exploit.
+
 ## 8. Directions
 
 1. **srg(196,39,2,9), diamond-free (PQ(3,12,9)).** It is open, fits no construction template, is rigid at every
@@ -321,7 +356,7 @@ contradiction from inequalities alone, which is what the flag-algebra bounds of 
 5. **The 99-graph by cocliques.** Case A: a 22-coclique, giving a 2-(22,4,2) design with extra structure: 3
    block-only triangles at every block, and adjacent blocks meeting in ≤ 1 point. Case B: α ≤ 21, which
    tightens Lemma 1-type counts.
-6. **Read Wilbrink 1984.** It is free; a browser download is all that is needed.
+6. ~~Read Wilbrink 1984~~: done (§7a).
 
 ## Reproduce
 
