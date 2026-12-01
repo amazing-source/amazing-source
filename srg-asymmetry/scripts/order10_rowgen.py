@@ -172,7 +172,7 @@ def main(N, exact9, types10, certfile, rounds=12, add=150):
             bf = [((0, 0) if zero[rinv[cc]] else (0, 1)) for cc in range(nx_)]
             del cache
             t2 = time.time()
-            rc = linprog(np.zeros(nx_), A_eq=Ar, b_eq=br, bounds=bf, method='highs')
+            rc = linprog(np.zeros(nx_), A_eq=Ar, b_eq=br, bounds=bf, method='highs-ds', options={'presolve': False, 'time_limit': 10800})
             resid = np.abs(Ar @ rc.x - br).max() if rc.status == 0 else None
             print(f'   joint completion: {nx_} variables, {rr} identities: status {rc.status} ({rc.message[:60]}), '
                   f'max scaled residual {resid} ({time.time() - t2:.0f}s)', flush=True)
