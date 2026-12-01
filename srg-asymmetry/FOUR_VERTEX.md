@@ -1917,9 +1917,10 @@ involution.
 - So N is a group of odd order with N = [N, N]. By Feit–Thompson it is solvable, hence trivial, and v = 2. ∎
 
 Step 1 alone covers the abelian case of Proposition 9.18, and Step 2 alone covers the dihedral case. A direct
-search over G = Z₅ × D₅ agrees: no admissible f (`scripts/regular50_conference.py`). This is the one group of
-order 50 that is neither abelian nor generalised dihedral, and the Fourier reduction used there was checked
-against the eigenvalues of S.
+search over all five groups of order 50 (v − 1 = 49, the first order not settled by brute force before)
+agrees: no admissible f (`scripts/regular50_all.py`; `scripts/regular50_conference.py` for Z₅ × D₅, the one
+group of order 50 that is neither abelian nor generalised dihedral). For each group the Fourier reduction
+was checked against the eigenvalues of S on random symmetric f.
 
 **Corollary 9.20.** Let T be a conference two-graph on v > 2 points. If Aut(T) is transitive on points, every
 descendant has a non-trivial automorphism. So every asymmetric conference graph, of any order, is a descendant
@@ -2155,6 +2156,7 @@ MDS property. No stability argument can do it, because Paley is an isolated poin
     python3 scripts/aut_batch.py results/fourvc/g6/37-18-8-9.g6.gz             # 6726 of 6760 asymmetric
     python3 scripts/code_gap.py results/fourvc/g6/36-14-4-6.g6 177,178,179,180  # gap primes at 2
     python3 scripts/regular50_conference.py                     # Theorem 9.19 check: no Z5 x D5 development
+    python3 scripts/regular50_all.py                            # Theorem 9.19 check: all five groups of order 50
     python3 scripts/abelian_torus_square.py 5 5                 # p = 49, general D (also: 1 25)
     python3 scripts/eps_vs_mds.py results/fourvc/g6/37-18-8-9.g6.gz 37 600     # no stability
     python3 scripts/transitive_twographs.py results/fourvc/g6/37-18-8-9.g6.gz  # only Paley is transitive
