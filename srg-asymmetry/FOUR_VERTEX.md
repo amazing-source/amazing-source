@@ -1981,7 +1981,7 @@ exactly one r-cycle, and r = p forces Paley.
 
 A descendant with trivial stabiliser sits at a point of a regular orbit of Aut(T) (when Aut(T) ≠ 1). So, for
 abelian symmetry of odd order or cyclic symmetry, the two-orbit families are the extremal case of a symmetric
-two-graph with an asymmetric descendant. Those are the torus families searched completely above for p ≤ 53:
+two-graph with an asymmetric descendant. Those are the torus families searched completely below for p ≤ 53:
 the cyclic nonsplit family, Z₃² and Z₃ × Z₉. For nonabelian G of odd order the same argument gives the weaker
 bound |O^c| ≥ Σ_ρ dim ρ, since a kernel of ρ(R) carries ±√p in equal numbers and so has even dimension.
 
@@ -2077,7 +2077,7 @@ is specific to prime-order conference graphs.
   printed data, with C² = 85I and both stated automorphisms checked. Its group C₇ ⋊ C₃ has orbits of sizes
   1, 1, 7 (six times) and 21 (twice).
   - The descendants (srg(85, 42, 20, 21)) have groups of order 21, 3 and 1. The two orbits of size 21 give
-    asymmetric conference graphs, as Corollary 9.20 allows only for intransitive groups.
+    asymmetric conference graphs; as Corollary 9.20 requires, the group is intransitive.
   - None of the ten descendants has the condition: ε ranges over 79–94 on edges and 96–108 on non-edges.
 - *Square orders* (`scripts/abelian_torus_square.py`). For p = q², a character may have B̂(ψ) = 0, and then
   D = −A is not forced, so the pure searches above were not complete a priori.
@@ -2086,7 +2086,7 @@ is specific to prime-order conference graphs.
   - For N cyclic of prime order m (p = 25, 81, 121), B̂(ψ) = 0 is impossible. The nontrivial characters form
     one Galois orbit, so B̂ = 0 at one of them forces Â(ψ) = ±q at all of them. Then A(0) = 0 gives
     |Σ A| = (m − 1)q > m − 1.
-- *No stability* (`scripts/eps_vs_mds.py`). For each graph in the complete catalogues, the spread of ε (its
+- *No stability* (`scripts/eps_vs_mds.py`). For each graph in the catalogues, the spread of ε (its
   distance from the condition) was compared with the frequency of singular (p + 1)/2-minors of C_T (its
   distance from MDS).
   - 29 vertices, 1000 samples: Spearman 0.18 (p-value 0.27, 40 graphs).

@@ -3,30 +3,41 @@ with two orbits X, Y (a group of odd order always acts without switching, so an 
 
 S = [[A, B], [B^T, -A]] with A, B in Z[N], A symmetric with A(0) = 0, entries +-1 otherwise.
 S^2 = (2|N| - 1) I  <=>  psi(A)^2 + |psi(B)|^2 = 2|N| - 1 for every character psi of N.
-Meet in the middle on power spectra: all symmetric A, then all B streamed in chunks.
+(For non-square p = 2|N| - 1 every character has B^(psi) != 0, which forces D = -A; for square p see
+abelian_torus_square.py.)  Meet in the middle: all symmetric A, then all B with B(0) = +1 (negating B gives an equivalent two-graph)
+streamed in chunks; the condition |B^|^2 = p - |A^|^2 is matched exactly as R_B = p*delta_0 - R_A on integer
+autocorrelations (hashed).
 Descendants at x_0 and y_0 are tested for the 4-vertex condition and their automorphism groups.
-Usage: python3 abelian_torus_conference.py q1 q2      (N = Z_q1 x Z_q2)
+Usage: python3 abelian_torus_conference.py q1 q2 [q3 ...]      (N = Z_q1 x Z_q2 x ...)
 """
 import sys, itertools, time
 import numpy as np
 import dc_conference_4vc as dc
 
 
-def main(q1, q2, chunk=1 << 20):
+def main(mods, chunk=1 << 19):
     t0 = time.time()
-    N = [(i, j) for i in range(q1) for j in range(q2)]
+    mods = tuple(mods)
+    N = list(itertools.product(*[range(q) for q in mods]))
     n = len(N); v1 = 2 * n - 1
     idx = {g: k for k, g in enumerate(N)}
-    neg = [idx[((-i) % q1, (-j) % q2)] for (i, j) in N]
+    neg = [idx[tuple((-x) % q for x, q in zip(g, mods))] for g in N]
     pairs = []; seen = {0}
     for k in range(1, n):
         if k in seen:
             continue
         pairs.append((k, neg[k])); seen |= {k, neg[k]}
 
+    axes = tuple(range(1, len(mods) + 1))
+
     def spec(X):                                   # |psi(X)|^2 for all characters, rows of X are functions on N
-        Z = X.reshape(-1, q1, q2)
-        return np.round(np.abs(np.fft.fft2(Z)) ** 2, 4).reshape(len(X), -1)
+        F = np.fft.fftn(X.reshape((-1,) + mods), axes=axes)
+        return (np.abs(F) ** 2).reshape(len(X), -1)
+
+    def autocorr(X):                               # exact integer autocorrelation R_X(s) = sum_x X(x) X(x + s)
+        F = np.fft.fftn(X.reshape((-1,) + mods), axes=axes)
+        R = np.fft.ifftn(np.abs(F) ** 2, axes=axes).real
+        return np.rint(R).astype(np.int64).reshape(len(X), -1)
     As = []
     for bits in itertools.product((1, -1), repeat=len(pairs)):
         a = np.zeros(n)
@@ -34,32 +45,43 @@ def main(q1, q2, chunk=1 << 20):
             a[k1] = a[k2] = b
         As.append(a)
     As = np.array(As)
-    PA = spec(As)
-    ok = (PA <= v1 + 1e-6).all(1)
-    As, PA = As[ok], PA[ok]
+    ok = (spec(As) <= v1 + 1e-6).all(1)
+    As = As[ok]
+    RA = autocorr(As)
+    # |B^|^2 = p - |A^|^2  <=>  R_B = p*delta_0 - R_A  (exact integer vectors)
+    delta = np.zeros(n, np.int64); delta[0] = v1
     targets = {}
-    for i, row in enumerate(PA):
-        targets.setdefault(tuple(np.round(v1 - row, 4)), []).append(i)
-    print(f'N = Z_{q1} x Z_{q2}: {len(As)} admissible A, {len(targets)} distinct target spectra '
+    for i, row in enumerate(RA):
+        targets.setdefault(tuple(delta - row), []).append(i)
+    tarr = np.array(list(targets.keys()), dtype=np.int64)
+    tkeys = list(targets.keys())
+    name = ' x '.join(f'Z_{q}' for q in mods)
+    print(f'N = {name}: {len(As)} admissible A, {len(targets)} distinct target autocorrelations '
           f'({time.time() - t0:.0f}s)', flush=True)
     sols = []
-    total = 1 << n
+    rng = np.random.default_rng(12345)
+    rvec = rng.integers(1, 1 << 20, size=n).astype(np.int64)
+    htar = tarr @ rvec
+    total = 1 << (n - 1)
+    shifts = np.arange(n - 1)
     for start in range(0, total, chunk):
         ints = np.arange(start, min(total, start + chunk), dtype=np.int64)
-        B = 1 - 2 * ((ints[:, None] >> np.arange(n)) & 1).astype(np.int8)
-        PB = spec(B.astype(float))
-        for r in range(len(B)):
-            key = tuple(PB[r])
-            if key in targets:
-                for i in targets[key]:
-                    sols.append((As[i].astype(int), B[r].astype(int)))
+        B = np.ones((len(ints), n), np.int8)
+        B[:, 1:] = 1 - 2 * ((ints[:, None] >> shifts) & 1).astype(np.int8)
+        RB = autocorr(B.astype(float))
+        hrow = RB @ rvec
+        for r in np.where(np.isin(hrow, htar))[0]:
+            for ti in np.where(htar == hrow[r])[0]:
+                if (RB[r] == tarr[ti]).all():
+                    for i in targets[tkeys[ti]]:
+                        sols.append((As[i].astype(int), B[r].astype(int)))
     print(f'  {len(sols)} solution pairs (A, B) ({time.time() - t0:.0f}s)', flush=True)
     seen_forms = {}
     for a, b in sols:
         S = np.zeros((2 * n, 2 * n), np.int64)
         for g in range(n):
             for h in range(n):
-                d = idx[((N[h][0] - N[g][0]) % q1, (N[h][1] - N[g][1]) % q2)]
+                d = idx[tuple((y - x) % q for x, y, q in zip(N[g], N[h], mods))]
                 S[g, h] = a[d]; S[n + g, n + h] = -a[d]; S[g, n + h] = b[d]; S[n + h, g] = b[d]
         if not (S @ S == v1 * np.eye(2 * n, dtype=np.int64)).all():
             continue
@@ -76,4 +98,4 @@ def main(q1, q2, chunk=1 << 20):
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    main([int(x) for x in sys.argv[1:]])
