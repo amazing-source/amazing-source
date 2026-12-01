@@ -1974,6 +1974,11 @@ catalogues fix 1 (mod 4) vertices and have half of their 2-cycles on edges.
     them. The trivial character occurs in every orbit's permutation module, so O^c is a single orbit, and it
     is regular. ∎
 
+*Corollary.* If T is a non-Paley conference two-graph of prime order p, every automorphism g with a cycle of
+length o(g) has o(g) ≤ (p + 1)/2. Indeed ⟨g⟩ is cyclic and that cycle is a regular orbit. In particular every
+prime dividing |Aut(T)| is at most (p + 1)/2: an element of prime order r with (p + 1)/2 < r < p would have
+exactly one r-cycle, and r = p forces Paley.
+
 A descendant with trivial stabiliser sits at a point of a regular orbit of Aut(T) (when Aut(T) ≠ 1). So, for
 abelian symmetry of odd order or cyclic symmetry, the two-orbit families are the extremal case of a symmetric
 two-graph with an asymmetric descendant. Those are the torus families searched completely above for p ≤ 53:
