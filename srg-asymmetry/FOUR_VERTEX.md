@@ -2073,6 +2073,12 @@ is specific to prime-order conference graphs.
     - p = 53, N = 3^{1+2}₊: 1 so far (group 4);
     - p = 53, N = Z₃³: 1 so far (group 3).
   - None has the condition.
+- *The conference matrix of order 86* (arXiv:2610.08893, 2026; `scripts/conf86_check.py`). Rebuilt from the
+  printed data, with C² = 85I and both stated automorphisms checked. Its group C₇ ⋊ C₃ has orbits of sizes
+  1, 1, 7 (six times) and 21 (twice).
+  - The descendants (srg(85, 42, 20, 21)) have groups of order 21, 3 and 1. The two orbits of size 21 give
+    asymmetric conference graphs, as Corollary 9.20 allows only for intransitive groups.
+  - None of the ten descendants has the condition: ε ranges over 79–94 on edges and 96–108 on non-edges.
 - *Square orders* (`scripts/abelian_torus_square.py`). For p = q², a character may have B̂(ψ) = 0, and then
   D = −A is not forced, so the pure searches above were not complete a priori.
   - p = 49: no solution with B̂(ψ) = 0 occurs for N = Z₂₅ or Z₅². The two-graphs are Paley(49) (from Z₂₅) and
@@ -2171,6 +2177,7 @@ MDS property. No stability argument can do it, because Paley is an isolated poin
     python3 scripts/code_gap.py results/fourvc/g6/36-14-4-6.g6 177,178,179,180  # gap primes at 2
     python3 scripts/regular50_conference.py                     # Theorem 9.19 check: no Z5 x D5 development
     python3 scripts/regular50_all.py                            # Theorem 9.19 check: all five groups of order 50
+    python3 scripts/conf86_check.py                             # order-86 conference matrix: no descendant with 4VC
     python3 scripts/abelian_torus_square.py 5 5                 # p = 49, general D (also: 1 25)
     python3 scripts/eps_vs_mds.py results/fourvc/g6/37-18-8-9.g6.gz 37 600     # no stability
     python3 scripts/transitive_twographs.py results/fourvc/g6/37-18-8-9.g6.gz  # only Paley is transitive
