@@ -1,6 +1,7 @@
 """Conference two-graphs on 2|N| points invariant under an arbitrary group N of odd order acting semiregularly
-with two orbits X, Y (odd order: the action fixes a Seidel matrix).  For prime p = 2|N| - 1 this family contains
-every conference two-graph with a regular automorphism group (its index-2 subgroup is such an N).
+with two orbits X, Y (odd order: the action fixes a Seidel matrix).  No conference two-graph has a regular group
+(FOUR_VERTEX Theorem 9.19), so two regular orbits is the closest case to the counterexample's mechanism: the
+descendants at the points of one orbit are pairwise isomorphic and have trivial stabiliser in N.
 
 Seidel matrix: S(x_g, x_h) = A(g^-1 h), S(y_g, y_h) = D(g^-1 h), S(x_g, y_h) = B(g^-1 h), with A, D symmetric
 (A(z^-1) = A(z)), A(1) = D(1) = 0.  S^2 = (2|N| - 1) I reduces, by N-invariance, to

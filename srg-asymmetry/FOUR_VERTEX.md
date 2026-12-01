@@ -1845,13 +1845,13 @@ It holds on the complete catalogues for 29, 37 and 41 vertices (§9.11). Three n
 order. A two-graph developed over a group G acting regularly on its v points (Seidel matrix
 S_{x,y} = f(x⁻¹y), as for bent two-graphs) gives F = Σ f(g)g ∈ Z[G] with F² = (v − 1)·1 when S is a
 conference matrix. The trivial character gives (Σ_g f(g))² = v − 1, so v − 1 must be a perfect square. For
-prime-order descendants v − 1 = p. (A regular action twisted by switchings is not excluded.)
+prime-order descendants v − 1 = p. (Theorem 9.19 below removes both restrictions: no regular group at all, for
+any v > 2, with or without switchings.)
 
 **Proposition 9.18** (proved). The untwisted form of that mechanism fails for conference two-graphs of
 every order over abelian and dihedral groups. There is no F = Σ f(g)g ∈ Z[G] with f(1) = 0, f(g) = ±1
 otherwise, f(g⁻¹) = f(g) and F² = (v − 1)·1 when |G| = v > 2 and G is abelian or dihedral. So no conference
-two-graph admits a regular abelian or dihedral group acting without switching. Paley two-graphs do contain
-regular dihedral groups (normalizers of nonsplit tori), so these act with switchings.
+two-graph admits a regular abelian or dihedral group acting without switching.
 
 *Proof.* The trivial character gives v − 1 = q², so q is odd and v = 2m with m odd. A group of order 2m with
 m odd has a normal subgroup N of index 2. The two characters trivial on N give Σ_{N∖1} f ± Σ_{G∖N} f = ±q;
@@ -1869,10 +1869,65 @@ the first sum is even, so it is 0 and the second is ±q.
 Brute force agrees (no solutions): Z_v for every even v ≤ 30, and D₃, D₅, D₁₃, which include the square
 cases v − 1 = 9 and 25.
 
-What remains of the mechanism is a regular action twisted by switchings, which is how Paley carries its
-dihedral groups. For prime p, every two-graph with a twisted regular dihedral group lies in the
-nonsplit-torus family below (its cyclic subgroup of odd order (p + 1)/2 acts without switching). That family
-was searched completely for p ≤ 53.
+**Theorem 9.19** (proved). No conference two-graph on v > 2 points has a group of automorphisms acting
+regularly on its points, with or without switchings. The order v need not be prime.
+
+*Proof.* Let G act regularly. Then |G| = v ≡ 2 (mod 4), so G = N ⋊ ⟨τ⟩ with N of odd order v/2 and τ an
+involution.
+- *Switchings can be removed.* The switchings attached to the elements of G form a class in H¹(G, M), with
+  M = {±1}^Ω/{±1}.
+  - Because the action is regular, {±1}^Ω is a coinduced module. So H¹(G, M) ≅ H²(G, Z₂).
+  - Restriction to the Sylow 2-subgroup ⟨τ⟩ is injective on H²(G, Z₂), so it suffices to untwist τ alone.
+  - Suppose S(τx, τy) = d(x)d(y)S(x, y). Apply this to a 2-cycle (x, τx): symmetry of S gives d(x)d(τx) = 1.
+    Put d′ = 1 on one point x of each 2-cycle and d′(τx) = d(x). The switched matrix d′Sd′ is then
+    τ-invariant.
+  - So some Seidel matrix of T is G-invariant: S_{x,y} = f(x⁻¹y) with f(1) = 0, f = ±1 elsewhere and
+    f(g⁻¹) = f(g). Then F = Σ f(g)g satisfies F² = q²·1 in Z[G], with q² = v − 1 (Proposition 9.16).
+- q is odd, and gcd(q, |G|) = gcd(q, q² + 1) = 1.
+- *Coset sums.* For K ⊴ G put s(h) = Σ_{x∈hK} f(x) for h ∈ G/K, and F̄ = Σ s(h)h ∈ Z[G/K]. Then F̄² = q²·1,
+  s(h⁻¹) = s(h), and:
+  - *(Parseval)* The coefficient of 1 in F̄² gives Σ_h s(h)² = q².
+  - *(Divisibility)* If G/K is abelian, then q | s(h) for every h. Indeed ψ(F̄) = ±q for every character ψ.
+    The signs are Galois-invariant, so Σ_ψ ψ(F̄)ψ(h⁻¹) is q times a rational integer. Fourier inversion then
+    gives |G/K|·s(h) ∈ qZ.
+  - *(Parity)* If |K| is odd and hK ≠ K, then s(h) is a sum of |K| terms ±1, so it is odd.
+- *Step 1: G/[G, G] = Z₂.*
+  - Take K = [G, G]. It lies in N, so |K| is odd.
+  - Every coset hK ≠ K has s(h) odd and divisible by q, so |s(h)| ≥ q. Parseval allows at most one such
+    coset.
+  - Now G/[G, G] ≅ A^τ × Z₂, where A = N/[N, N] and A^τ is its τ-fixed part. So A^τ = 1: τ inverts A.
+- *Step 2: A = 1.*
+  - Take K = [N, N]. Then G/K = A ⋊ ⟨τ⟩ is generalised dihedral.
+  - Write F̄ = F̄₀ + F̄₁τ with F̄₀, F̄₁ ∈ Z[A]. Since τ inverts A and F̄₀ is symmetric,
+    F̄² = (F̄₀² + F̄₁F̄₁*) + 2F̄₀F̄₁τ. So F̄₀F̄₁ = 0 and F̄₀² + F̄₁F̄₁* = q².
+  - For every character ψ of A, ψ(F̄₀) is real and ψ(F̄₀)ψ(F̄₁) = 0. Hence ψ(F̄₀) ∈ {0, ±q}.
+  - The Galois argument, applied to F̄₀, gives q | s(a) for every a ∈ A. For a ≠ 1, s(a) is odd, so
+    |s(a)| ≥ q, and Parseval gives |A| ≤ 2. So A = 1.
+- So N is a group of odd order with N = [N, N]. By Feit–Thompson it is solvable, hence trivial, and v = 2. ∎
+
+Step 1 alone covers the abelian case of Proposition 9.18, and Step 2 alone covers the dihedral case. A direct
+search over G = Z₅ × D₅ agrees: no admissible f (`scripts/regular50_conference.py`). This is the one group of
+order 50 that is neither abelian nor generalised dihedral, and the Fourier reduction used there was checked
+against the eigenvalues of S.
+
+**Corollary 9.20.** Let T be a conference two-graph on v > 2 points. If Aut(T) is transitive on points, every
+descendant has a non-trivial automorphism. So every asymmetric conference graph, of any order, is a descendant
+of a conference two-graph with an intransitive automorphism group.
+
+*Proof.* |Aut(T)| = v·|Aut(Δ_v)| by Theorem 9.9(a). If Aut(Δ_v) = 1, then Aut(T) is transitive with trivial
+point stabilisers, i.e. regular, which Theorem 9.19 forbids. ∎
+
+So the counterexample's mechanism cannot occur for conference two-graphs of any order. That mechanism is a
+two-graph with the condition at every point and a transitive group with trivial point stabilisers (§9.7). A
+counterexample to S_conf, or to Conjecture S among conference graphs of any order, needs a two-graph whose group
+is intransitive.
+
+*Correction.* An earlier version of this section said that Paley two-graphs contain regular dihedral groups
+(normalisers of nonsplit tori) acting with switchings. That is false. For p ≡ 1 (mod 4), every involution of
+PSL(2, p) has two fixed points on PG(1, p), so no subgroup of even order acts regularly. The nonsplit torus of
+order (p + 1)/2 is semiregular with two orbits, and its dihedral normaliser is not regular. The torus families
+searched below are therefore not "regular groups with switchings". They are the next case: a group with two
+regular orbits, at whose points the descendants are pairwise isomorphic.
 
 **Theorem 9.17** (proved, using Ball's classification of MDS codes over prime fields). Let p ≡ 1 (mod 4) be
 prime and T a conference two-graph on p + 1 points with Seidel matrix S. The rows of S span modulo p a
