@@ -1879,6 +1879,25 @@ singular with frequency about 1/p, as for a random code:
 - on 29 vertices, in 1000 samples, Paley shows 0 singular sets and the other 40 graphs show 27–51;
 - on 37 vertices, in 300 samples, Paley and two others show 0. The two others show 86 and 93 in 3000
   samples, so their zeros were sampling luck. The other 6757 graphs show 1–22.
+- on 41 vertices (all 18440 catalogued graphs), in 300 samples, seven show 0. In 3000 samples Paley (#3276,
+  group 820) shows 0 and the other six show 65–91.
+
+Since Theorem 9.17 is a proof, these counts check it rather than add evidence for S_conf. What they add
+is that the codes of all other conference graphs, symmetric or not, look like random codes, not like
+near-MDS ones.
+
+**The other family with the 99-graph's eigenvalues.** srg(50,21,8,9) has eigenvalues 3 and −4 and
+λ − μ = −1, and there λ = 8, so the 4-vertex condition carries information. None of the 18 known graphs
+satisfies it; two of them are asymmetric. In all catalogued families the only graphs with the condition
+that are not rank 3 remain #177–#179 on 36 vertices, which have the gap prime 2 (`results/fourvc/scan.log`).
+
+**How S_conf relates to the 99-graph.** For the 99-graph, Conjecture S is the partial-quadrangle case.
+There λ = 1 makes the 4-vertex condition automatic, so the statement is "rigid at every prime implies
+symmetric". The only populated family in that regime is the Moore graphs on 10 and 50 vertices, which are
+symmetric. Conference graphs of prime order are where the condition carries information, so they test
+whether "condition plus rigidity" can force symmetry at all. A proof of S_conf would not settle the
+99-graph by itself; its mechanism would have to transfer. The step S_conf ⟸ (4-vertex condition ⇒ MDS)
+is specific to prime-order conference graphs.
 
 **Searches for a counterexample** (observed; `scripts/paley_switch_4vc.py`, `scripts/dc_conference_sat.py`,
 `scripts/dc2_conference_sat.py`):
