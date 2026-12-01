@@ -2096,6 +2096,15 @@ is specific to prime-order conference graphs.
     - Graphs with an automorphism of order 3 are nearer than typical: median variance rank 2718 for |Aut| = 6
       and 4306 for |Aut| = 3, out of 18440.
     - Graphs whose group is a 2-group are typically farther: median rank 13958 for |Aut| = 2.
+    - Among the 6874 graphs with |Aut| = 2, distance from the condition grows with the number of fixed
+      vertices of the involution (median rank out of 18440):
+      - 5 fixed vertices: 4742 (2274 graphs, including the nearest);
+      - 9 fixed vertices: 9529 (56 graphs);
+      - 13 fixed vertices: 15856 (4544 graphs).
+
+      Paley's involutions fix exactly one vertex. Traces alone cannot explain this: under the condition,
+      tr(E·P_σ) reproduces the same identity for every number of fixed vertices. The trend may also reflect how
+      the catalogue was generated.
   - So the condition is approached through symmetry, though not through every kind, and not through the code
     at all (previous item). A proof would have to build automorphisms, as in the geometric regime (§3), rather
     than show that the code is MDS.
