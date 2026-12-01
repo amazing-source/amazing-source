@@ -492,6 +492,37 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
        eigenvalues on Z near 16 (for example 16.19, 16.0, 15.6, 15.34, then a gap down to about 10), never exactly.
      - Because this is an exact integer-eigenvector condition, it is a natural organising principle for an exact
        search: grow the core together with integral w ∈ Z satisfying NNᵀw = 16w.
+     - *Remark* (proved). The edge-core condition is equivalent to Cauchy interlacing for the induced subgraph on
+       P ∪ Q ∪ L_i (76 vertices): λ₂ ≤ 3, with eigenvalue 3 of multiplicity ≥ 27. The P-side and Q-side
+       conditions are equivalent to each other: both are Schur complements of the same 76 × 76 Gram matrix of
+       rank ≤ 48.
+   - **Resolution plan: lattice completion, as in arXiv:2609.08319.** That paper (September 2026) proves that
+     srg(266,45,0,9) does not exist, one of the open partial quadrangles of §6 (family (0,9)). It is formalised
+     in Lean.
+     - Its mechanism, in its own words: "a hypothetical graph gives a rank-12 integral Gram lattice with an
+       integral centroid"; a Lorentzian change of form and a marked D₇ gluing give marked norm-4 vectors in an
+       even lattice; a rank-6 complement completes it to an even unimodular lattice of rank 24; harmonic theta
+       identities force the root system; first and second moments of the marked frame give a contradiction.
+     - That local Gram lattice is exactly our residual lattice. The correspondence:
+
+       | srg(266,45,0,9) | srg(196,39,2,9), diamond-free |
+       |---|---|
+       | 220 non-neighbours, norm 3 | 156 non-neighbours, norm 3 |
+       | rank 11 zero-sum frame (plus centroid: rank 12) | rank 9 zero-sum frame (M·1 = 0) |
+       | frame constant 45, so disc killed by 45·(…) | frame constant 52, so 52·L* ⊆ L |
+       | Q² = 180·Q | M² = 52·M |
+       | D₇ spinor makes the marks norm 4 | a unit vector e: t_u = (y_u, e), norm 4, Gram M + J |
+
+     - *Parity gluing* (proved). Let L⁰ be the even sublattice of L_x (index 2); every y_u lies in its odd coset.
+       Then E = L⁰ + 2Ze + Z(y_{u₀}, e) is an even lattice of rank 10 and determinant 4·det L_x, containing every
+       t_u.
+     - *Main differences from 266.* The frame constant 52 = 4·13 has a 2-primary part, where 45 had none. The
+       13-part of the discriminant is elementary; after a maximal overlattice it is anisotropic, so of dimension
+       ≤ 2 over F₁₃. A₁₂ (determinant 13) is the natural 13-cancelling piece. The complement needed has rank 14
+       to reach rank 24.
+     - *Milestones.* (1) Determine the possible discriminant forms of E, or of a maximal even overlattice keeping
+       the marks. (2) Complete to an even unimodular rank-24 lattice. (3) Root system via Venkov's harmonic
+       identities. (4) Moment contradictions from the frame (52·I on the 9-dimensional part, Gram M + J).
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
