@@ -640,6 +640,43 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
           In the design branch, the 36 outer classes give vectors w_D with ⟨w_D, w_D′⟩ = 4 − (agreement of
           runs D, D′), and y_u = (1/3)Σ_{D∈S(u)} w_D. In Case B, each partner class of the class of a line
           through x gives a norm-1 vector, and Σ_C s(C) R_C R_Cᵀ = 156·I₉.
+          For a single vertex u ∈ Δ(x), with b_j = [u meets L_j] and h_u = |N(u) ∩ U ∩ N(x)|:
+
+              ⟨y_u, R_C⟩ = 4[u ∈ U] − 13 + 9X + Σ_j b_j a_j + h_u.
+       7. **The design has no point-regular automorphism group (exhaustive; `srg196_base_blocks.c`).**
+          - Under a group of order 49 acting regularly on points, no block is fixed (13 is not a multiple of
+            7). So the blocks form 4 orbits B_i + G, and each base block needs |B ∩ (B + g)| ∈ {1, 4} for
+            all g ≠ 0.
+          - A depth-first search over 13-subsets containing 0 and 1 finds no such B, in Z₇² or in Z₄₉. The
+            normalisation is valid because GL(2,7), and the units of Z₄₉, act transitively on the relevant
+            elements.
+          - Local tests also pass. Every OA(36, 3¹³, 2) and every OA(48, 4¹³, 2) satisfies the ternary-rank
+            conditions (in examples from generalized Hadamard matrices GH(3,4) and GH(4,3), found by
+            backtracking), and the lattice conditions det Λ_x = 2^c with c even and 3P₉ ⊆ S ⊆ P₉.
+          - So a contradiction in the design branch has to be global.
+       8. **Case B as a signed graph on classes (proved).** Let s(C) be the size of a class, W = diag(s), and
+          ε the signed adjacency on classes: +1 for e = 2 pairs, −1 for partners, 0 otherwise.
+          - The U-set Gram H′ = [|U(C) ∩ U(D)|/13] equals Q + J with Q = 3I + ε. The frame identity
+            Σ_L χ_U(L) χ_U(L)ᵀ = 13(9I − 3A + 4J) becomes
+
+                Q W Q = 39 Q,   rank Q = 49,   Q s = 39·1.
+
+            In the design branch, ε = 0. In Case B the classes give K > 49 norm-3 vectors with inner products
+            in {0, ±1}, forming a weighted tight frame Σ s(C) ŷ_C ŷ_Cᵀ = 39 I in R⁴⁹. Their difference lattice
+            is an even sublattice of Λ_Γ.
+          - Off the diagonal: Σ_F s(F) ε_CF ε_FD = (39 − 3s(C) − 3s(D))·ε_CD.
+          - If every class is a single line (s ≡ 1), ε is a signed graph with spectrum {36⁴⁹, (−3)⁵⁸⁸}.
+          - *e = 2 pairs.* For a line E and each of its 6 point pairs, the classes C with T(C) ∩ E = that
+            pair have total size 13 − s(E). Hence s(C) + s(D) ≤ 13 for every e = 2 pair, and
+            |T(C) ∩ T(D)| = 2(13 − s(C) − s(D)).
+          - *Trace sizes.* |T(D) ∩ U(C)| equals 0, 26 − 2s(D) or 13 − s(D) for partners, e = 2 pairs, and the
+            rest respectively.
+          - *A 3-eigenvector per class.* s(D)·χ_T(D) − (13 − s(D))·χ_(lines of D) = −13·P₃χ_(lines of D) lies
+            in E₃.
+          - *At a vertex.* For each line m through a vertex, the unbalanced classes whose 4-line is m and those
+            whose 2-line is m both have total size n₄(m) = 39 − 3s(m).
+          - *Partners and the T-graph.* Each partner line of C partitions T(C) into four parts of size
+            13 − s(C), and each part induces exactly one T-edge.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
@@ -656,3 +693,4 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
     python3 scripts/hidden_dim_check.py               # §6 checks on Brouwer–Haemers and the 243-vertex graph
     python3 scripts/srg196_design_branch.py           # §8.1 line-pair moments, the design, Krein conditions
     python3 scripts/srg196_linesum_formula.py         # §8.1 residual line sums as class functions
+    gcc -O2 -o bb scripts/srg196_base_blocks.c && ./bb 0 && ./bb 1   # §8.1 no point-regular group (0 found)

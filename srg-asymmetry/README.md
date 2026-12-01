@@ -427,6 +427,7 @@ there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bou
     python3 scripts/hidden_dim_check.py                 # hidden dimensions checked on the 81- and 243-vertex graphs
     python3 scripts/srg196_design_branch.py             # PQ_NONEXISTENCE §8.1: line-pair moments, design, Krein
     python3 scripts/srg196_linesum_formula.py           # PQ_NONEXISTENCE §8.1: residual line sums from U-sets
+    gcc -O2 -o bb scripts/srg196_base_blocks.c && ./bb 0 && ./bb 1   # PQ_NONEXISTENCE §8.1: no point-regular group
 
 Files: `graphs/` holds the three graphs as 0/1 adjacency matrices; `results/aut_group_sizes.txt`
 the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;
