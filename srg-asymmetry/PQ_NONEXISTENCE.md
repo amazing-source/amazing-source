@@ -381,6 +381,30 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
      - Every graph gives such a lattice at each of its 196 vertices, and the lattices must be compatible.
      - The next step is the C2-style one: classify rank-9 integral lattices carrying such a frame, then exclude
        each case or force a symmetry.
+   - **Local structure at x** (proved unless marked). Notation: lines through x are L₁, …, L₁₃; Δ = Δ(x).
+     - *Lines.* Besides the 13 through x, 468 lines meet N(x) in exactly one point ("outer") and 156 lie inside
+       Δ ("inner"). So Δ with its inner lines is a symmetric configuration 156₄.
+     - *Forced adjacency* (from |κ − ℓ − c| ≤ 3). For u, w ∈ Δ: ℓ + c ≥ 9 forces u ≁ w, and (ℓ, c) = (5, 0)
+       forces u ∼ w.
+     - *Linear relations* (from the eigenvalue equation). Σ_{t ∈ N(b)∩Δ} y_t = 0 for every b ∈ N(x), and
+       Σ_{w ∈ N(u)∩Δ} y_w = −10·y_u for every u ∈ Δ.
+     - *Balance of outer lines* (from positivity alone). Let m be an outer line through b ∈ L_i, with points p, q, r
+       in Δ, and let m_j be the number of them meeting L_j.
+       - Then ‖y_p + y_q + y_r‖² = 27 − 2·Σ_{j≠i} C(m_j, 2) ≥ 0, with Σ_{j≠i} m_j = 24 and m_j ≤ 3.
+       - The only solutions: m_j = 2 for all j ≠ i (squared norm 3), or one 3, one 1 and ten 2's (squared norm 1).
+       - Every outer line meets the other lines through x evenly, up to one unit.
+     - *Inner lines.* The patterns are {0, 3¹²} (the four residuals sum to zero), {1, 2, 3¹¹} (squared norm 4) and
+       {2³, 3¹⁰} (squared norm 6).
+     - *Counting at one point is not enough* (observed, `scripts/srg196_local_lp.py`). Combine the exact counts
+       around one u ∈ Δ (moments of ℓ and c, the 30 neighbours, of which 18 have c = 1), the bound |M| ≤ 3 and
+       the Delsarte inequalities of the residual 2-design. The LP is feasible. The decisive information is global:
+       rank 9 plus integrality.
+   - **The finite core, the analogue of C2's frames.** Fix b ∈ N(x). Its 36 neighbours in Δ lie on its 12 outer
+     lines, and two of them are adjacent exactly when they share an outer line.
+     - So their 36 × 36 residual Gram matrix is determined by their μ-sets alone: 4 − ℓ on a common line, and
+       9 − ℓ − c otherwise (with c ≥ 1, since b is a common neighbour).
+     - It must be positive semidefinite of rank ≤ 9, with zero row sums, integral, and balanced as above.
+     - This is a finite classification problem, and the planned next step.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
