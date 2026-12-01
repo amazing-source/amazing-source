@@ -1828,6 +1828,73 @@ The reconstruction direction is continued in [CODE99.md](CODE99.md). It covers:
 - the lower bound on the code dimension (Theorem 4.3), and a comparison with the Golay and
   Berlekamp–van Lint–Seidel constructions.
 
+### 9.14 Conjecture S for conference graphs of prime order
+
+Conference graphs of prime order p are the only populated family known to be rigid at every prime
+(Theorem 9.14). When p ≡ 1 (mod 8) they also have A² ≡ A (mod 2) and λ − μ odd: the 99-graph's regime.
+Conjecture S restricted to them reads:
+
+> **Conjecture S_conf.** A conference graph of prime order that satisfies the 4-vertex condition is a
+> Paley graph.
+
+(A conference graph of prime order with a non-trivial automorphism of order p is a circulant, hence Paley;
+so S_conf is equivalent to S on this family once asymmetric and non-Paley symmetric cases are excluded.)
+It holds on the complete catalogues for 29, 37 and 41 vertices (§9.11). Three new facts follow.
+
+**Proposition 9.16** (proved). The counterexample's mechanism cannot produce conference graphs of prime
+order. A two-graph developed over a group G acting regularly on its v points (Seidel matrix
+S_{x,y} = f(x⁻¹y), as for bent two-graphs) gives F = Σ f(g)g ∈ Z[G] with F² = (v − 1)·1 when S is a
+conference matrix. The trivial character gives (Σ_g f(g))² = v − 1, so v − 1 must be a perfect square. For
+prime-order descendants v − 1 = p. (A regular action twisted by switchings is not excluded.)
+
+**Theorem 9.17** (proved, using Ball's classification of MDS codes over prime fields). Let p ≡ 1 (mod 4) be
+prime and T a conference two-graph on p + 1 points with Seidel matrix S. The rows of S span modulo p a
+self-dual code C_T of length p + 1 and dimension (p + 1)/2. Then T is the Paley two-graph if and only if
+C_T is MDS.
+
+*Proof.*
+- S² = pI and det S = ±p^{(p+1)/2}. Every elementary divisor of S over Z_p divides p, so exactly
+  (p + 1)/2 of them equal p. Hence rank_p S = (p + 1)/2, and C_T = C_T^⊥.
+- *Paley ⇒ MDS.* For the Paley conference matrix S_{ab} = χ(x_b − x_a) ≡ (x_b − x_a)^{(p−1)/2}, and the
+  row of ∞ is constant. So C_T is the doubly extended Reed–Solomon code of binary forms of degree
+  (p − 1)/2, which is MDS.
+- *MDS ⇒ Paley.* For k = (p + 1)/2 ≤ p, Ball (JEMS 2012) proved that an MDS code of length p + 1 over F_p
+  comes from a normal rational curve. So after a bijection of the points with PG(1, p) (standard
+  representatives) and scalars v_b ≠ 0, every codeword is (v_b F(β_b))_b for a binary form F of degree
+  d = (p − 1)/2.
+  - Write row a of S as S_{ab} = v_b F_a(β_b). Then F_a(β_a) = 0, and F_a(β_b)² = v_b⁻² for b ≠ a.
+  - F_a² is a form of degree p − 1. Evaluations of such forms at the p + 1 points make up a [p + 1, p]
+    code whose dual is spanned by the all-ones vector (Σ_{x∈F_p} x^j = 0 for j < p − 1, and −1 for
+    j = p − 1). Hence Σ_{b≠a} v_b⁻² = 0 for every a, so v_a⁻² = Σ_b v_b⁻² = Λ is independent of a.
+  - A form of degree p − 1 is determined by its values at the p + 1 points. F_a² takes the value Λ off β_a
+    and 0 at β_a, so F_a² = Λ·L_a^{p−1}, where L_a = x − x_a y (or y if β_a = ∞). Unique factorization
+    gives F_a = ±√Λ·L_a^{(p−1)/2}.
+  - Therefore S_{ab} = ε_a δ_b P_{ab}, with ε, δ = ±1 and P the Paley conference matrix (Legendre symbol,
+    bordered by ones). Since S and P are symmetric, ε = ±δ, so S is a switching of P. ∎
+
+So, through rigidity (Theorem 9.14), S_conf is equivalent to: *the 4-vertex condition forces the p-ary code
+of a conference graph of prime order to be MDS.* Non-Paley codes are nowhere near MDS
+(`scripts/conf_code_mds.py`, `scripts/conf_code_mds_catalog.py`). A random set of (p + 1)/2 columns is
+singular with frequency about 1/p, as for a random code:
+- on 29 vertices, in 1000 samples, Paley shows 0 singular sets and the other 40 graphs show 27–51;
+- on 37 vertices, in 300 samples, Paley and two others show 0. The two others show 86 and 93 in 3000
+  samples, so their zeros were sampling luck. The other 6757 graphs show 1–22.
+
+**Searches for a counterexample** (observed; `scripts/paley_switch_4vc.py`, `scripts/dc_conference_sat.py`,
+`scripts/dc2_conference_sat.py`):
+- Paley(p) has no Godsil–McKay 4-set at all for p = 29, 37, 41, 53, so switching cannot even start.
+- *Split-torus family.* Two-graphs invariant under a cyclic group of order (p − 1)/2 fixing two points.
+  The conditions reduce to ±1 sequences (a, b) with P_a + P_b ≡ −2. Complete CP-SAT enumeration for p ≤ 53:
+  only Paley, except one non-Paley two-graph at p = 37 (groups 18 at the fixed points, 1 elsewhere) without
+  the condition.
+- *Nonsplit-torus family.* Two-graphs invariant under a cyclic group of order (p + 1)/2 acting
+  semiregularly, with Seidel matrix [[A, B], [Bᵀ, −A]] and P_a + P_b ≡ 0. Complete for p ≤ 53: only Paley,
+  except two non-Paley two-graphs at p = 37 (descendant groups 1 and 3) without the condition.
+- The non-Paley examples miss the condition by a spread, not a shift. On 37 vertices Paley has ε = 10 on
+  every edge and 18 on every non-edge; the non-Paley ones have 9–13 and 15–19, with the same means, as
+  identity (1) forces. For conference parameters (1) reads α + β = C(λ, 2), so the 4-vertex condition is
+  exactly zero variance of ε on edges and on non-edges.
+
 ## 10. Reproduce
 
     python3 scripts/fourvc_params.py 200 > results/fourvc/params200.txt
