@@ -200,6 +200,10 @@ invariant.
       vectors form a tight frame, and Delsarte's cubic inequality gives n₃ ≥ 693 in three lines. The spectral
       SDP raises the certified bound to n₃ ≥ 943, checked by an independent exact verifier.
     - Order 9 adds exactly 48 parameters and no linear constraint (exact multimodular rank 5263 of 5311).
+      Yet nonnegativity of the order-9 frequencies alone, with no SDP, gives n₃ ≥ 20790/13. So every
+      99-graph has at least 1600 twisted quadrilaterals: at least 5/13 of the transport slots twist. This is
+      verified rigorously, in exact integer arithmetic, and the same computation allows zero twist for the
+      243-vertex graph.
   - [SYMMETRY99.md](SYMMETRY99.md): where the symmetry of (1,2)-geometries comes from.
     - G₁₄₇ is the q = 7 member of a family T(q), one for every odd prime power q. Every twist gives the
       same graph, and the transport at every edge is multiplication by 4 on the parabola parameter.

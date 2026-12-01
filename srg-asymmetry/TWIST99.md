@@ -51,9 +51,16 @@ points of the two opposite lines are adjacent. Otherwise the 4-cycle is a *twist
          n₃ ≥ 943   for every srg(99,14,1,2)        (at most 1071 prisms, at least 210 229 hexagons),
 
      with an exact certificate that an independent script re-derives from scratch (§5.3).
-5. **Order 9 adds no linear information** (exact). The 33 892 order-9 identities have rank 5263 on the 5311
-   order-9 frequencies, exactly, and impose no condition on the order-8 parameters: order 9 brings 48 new free
-   parameters and nothing else (§6).
+5. **Order 9: positivity alone forces 38% twist** (computer-assisted, verified exactly). The 33 892 order-9
+   identities have rank 5263 on the 5311 order-9 frequencies and impose no new linear condition, so order 9
+   brings 48 new free parameters. But requiring all 5311 order-9 frequencies to be nonnegative, with no
+   semidefinite programming at all, already gives
+
+         n₃ ≥ 20790/13 = (5/13)·4158,  so  n₃ ≥ 1600   for every srg(99,14,1,2).
+
+   At least 5/13 of the transport slots twist; there are at most 852 prisms and at least 210 886 hexagons.
+   The same computation allows n₃ = 0 for N = 11 (the flat 243-vertex graph) and forces n₃ = 0 for N = 2
+   (the 3×3 grid), as it must (§6).
 
 Status labels as in CODE99.md: **proved**, **observed** (computation), **cited**.
 
@@ -367,6 +374,35 @@ parameters of the exact order-8 solution.
   blocks (largest 794 × 794) are built by `scripts/order9_sdp.py`, checked against brute force by
   `scripts/test_blocks9.py`.
 
+**Theorem 4** (computer-assisted, verified exactly). Every srg(99,14,1,2) has n₃ ≥ 20790/13, hence n₃ ≥ 1600.
+
+The proof is a linear program: minimize n₃ over the 57-parameter family subject to y_T ≥ 0 for all 6534
+types of order ≤ 9. Its exact dual is an identity of affine functions
+
+    n₃ − 20790/13 = Σ_{i=1}^{19} λ_i y_{T_i},   λ_i ≥ 0,
+
+over 17 configurations on 9 vertices and 2 on 8 (`scripts/certify_lp9.py`,
+`results/code99/lp9_certificate_7_min.json`). The two heaviest terms, each with coefficient 3/26 per copy,
+are three pairwise non-adjacent vertices together with their six common neighbours. In one of them each of the
+three vertices also has a line through two of those common neighbours.
+
+`scripts/verify_lp9.py` checks the proof rigorously:
+1. the rational parametrization satisfies all 33 892 identities exactly (integer arithmetic after clearing
+   an 11-digit common denominator);
+2. the identity matrix has rank 5263 modulo a 62-bit prime, so rank ≥ 5263 over Q. With step 1, the
+   48-parameter family is the complete solution set, and every graph's frequencies lie in it;
+3. the 19-term identity holds exactly with nonnegative multipliers.
+
+Controls, by the same code:
+- every identity of orders ≤ 9 (41 761 of them) holds exactly on the 3×3 rook graph
+  (`scripts/test_identities_rook.py`);
+- for N = 11 the order-9 LP range is the full [0, 26730], consistent with the flat 243-vertex graph;
+- for N = 2 the LP forces n₃ = 0, the value of the 3×3 grid.
+
+The bound is a quantitative form of Theorem 1, from configurations of only 9 vertices: at most 8/13 of the
+transport slots of a 99-graph can be flat. The maximum is still 4158, so order 9 does not exclude a
+prism-free 99-graph.
+
 ## Reproduce
 
     python3 scripts/local_counting.py 7 8                 # §2: LP range of n3 (log: local_counting.log)
@@ -382,3 +418,6 @@ parameters of the exact order-8 solution.
     python3 scripts/certify_spec.py 7                     # §5.3: exact certificate (spectral_certificate_7_8.json)
     python3 scripts/verify_spectral_certificate.py        # §5.3: independent exact check
     python3 scripts/order9.py 7; python3 scripts/order9_exact.py 7 out.pkl   # §6: order-9 rank, exact solution
+    python3 scripts/test_identities_rook.py               # §6: all identities of order <= 9 on the 3x3 grid
+    python3 scripts/certify_lp9.py 7 out.pkl min          # §6: Theorem 4 certificate (also N = 2, 11 controls)
+    python3 scripts/verify_lp9.py 7 out.pkl results/code99/lp9_certificate_7_min.json   # §6: rigorous check
