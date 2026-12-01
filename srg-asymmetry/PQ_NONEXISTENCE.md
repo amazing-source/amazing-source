@@ -441,6 +441,32 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
      - *Next.* Prove that K is never positive semidefinite (a 12 × 12 statement about two partition systems and a
        matching), or find a core where it is. Either is a much smaller problem than the full lattice
        classification.
+   - **Route 1, first attempt: no single natural witness suffices** (proved formulas; observed searches).
+     - *The class sum.* Take the 36 vectors V_p = Σ_{j ∈ miss(p)} Y_j and sum their squared lengths:
+       Φ = Σ_p ‖V_p‖² = tr(K·S), with S = T_Q + 12I. Exactly,
+
+           Φ = 228096 − 20·tr T_Q² − tr T_Q³ − Σ_q β(q)ᵀ S β(q)
+
+       (verified). It is negative on all 300 random cores (−20028 to −6568).
+       - But annealing makes Φ_P alone positive (about 1500). On both sides the best min(Φ_P, Φ_Q) is −110.
+       - So Φ is not a universal witness.
+       - In eigenvalue form, Φ < 0 ⟺ Σ_i θ_i²(20 + θ_i) + Σ_q β⊥(q)ᵀ S β⊥(q) > 8064, where θ_i ∈ [−12, 0] are the
+         eigenvalues of T_Q on 1⊥. Crude bounds give only Φ ≤ 51840 − tr T_Q³ with tr T_Q³ ≤ 46656.
+     - *Skeleton conditions are easy.* The line-sum conditions on the row-partition system (Σ_k Π_k ⪯ 3I on 1⊥,
+       with eigenvalue 3 at least twice) are met by annealing with violation about 10⁻⁴.
+     - So the obstruction involves the matchings inside the blocks. It is collective: it is not a single averaging
+       inequality of the kinds tried.
+   - **The residual lattice is an eigenspace of the second subconstituent** (proved from Cameron–Goethals–Seidel
+     restricted eigenvalues; checked on the 243-vertex graph, `scripts/srg196_subconstituent.py`).
+     - Δ(x) is 30-regular on 156 vertices. Its spectrum is forced: {30, 3¹⁰⁸, (−6)²⁶, (−9)¹², (−10)⁹}. Here −9 and
+       −6 come from the eigenvalues 2 and −1 of Γ(x) = 13K₃ via λ − μ − θ.
+     - Hence M = 52·E₋₁₀(Δ) = (1/40)(A − 30)(A − 3)(A + 6)(A + 9). The 9-dimensional residual space is exactly
+       the −10 eigenspace of Δ(x).
+     - So the 196 question is a spectral question about a single graph on 156 vertices. It must have this spectrum,
+       contain 156 four-cliques (inner lines) and 468 triangles (outer lines), and its −10 eigenprojection must
+       equal (κ − ℓ − c)/52 entrywise.
+     - On the real 243-vertex graph the analogous spectrum {20, 4¹¹⁰, (−5)⁸⁸, (−2)¹⁰, 0¹¹} and eigenprojection
+       statement hold exactly.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
