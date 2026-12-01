@@ -1,0 +1,116 @@
+807 table rows; 91 partial-quadrangle parameter sets (v up to the table bound)
+family (lambda, mu): integrality modulus N; members [status v (s,t) v=power of s+1? free primes rigid?]
+  (0,1) N=15: !5(s=1,t=1, conf); !10(s=1,t=2, fp=3, rigid); !50(s=1,t=6, fp=5)
+  (0,2) N=0 (infinite): !16(s=1,t=4, pow, fp=2); !56(s=1,t=9, fp=2,3); ?352(s=1,t=25, fp=2,5)
+  (0,3) N=9: ?162(s=1,t=20, fp=3)
+  (0,4) N=0 (infinite): -28(s=1,t=8, fp=2,3); !77(s=1,t=15, fp=2); ?176(s=1,t=24, fp=2,5); ?352(s=1,t=35, fp=2,3)
+  (0,6) N=0 (infinite): !100(s=1,t=21, fp=2,5); ?210(s=1,t=32, fp=2,3); ?392(s=1,t=45, fp=2,7)
+  (0,9) N=945: ?266(s=1,t=44, fp=3,5)
+  (0,10) N=1920: -64(s=1,t=20, pow, fp=2,3)
+  (0,12) N=5760: -324(s=1,t=56, fp=2,3)
+  (1,2) N=63: !9(s=2,t=1 GQ, pow, fp=3); ?99(s=2,t=6, fp=7, rigid); +243(s=2,t=10, pow, fp=3)
+  (1,3) N=0 (infinite): !15(s=2,t=2 GQ, fp=2); ?115(s=2,t=8, fp=2); ?495(s=2,t=18, fp=2,3)
+  (1,4) N=91: -57(s=2,t=6, fp=7, rigid); ?507(s=2,t=21, fp=13)
+  (1,5) N=24: !27(s=2,t=4 GQ, pow, fp=2,3)
+  (1,6) N=27: !81(s=2,t=9, pow, fp=3)
+  (1,8) N=255: +378(s=2,t=25, fp=3,5)
+  (1,11) N=8064: -63(s=2,t=10 GQ, fp=2,3)
+  (1,12) N=33507: -289(s=2,t=26, fp=17)
+  (1,18) N=595665: -225(s=2,t=27, fp=3,7)
+  (2,1) N=9: ?400(s=3,t=6, fp=3)
+  (2,2) N=8: !16(s=3,t=1 GQ, pow, fp=2)
+  (2,3) N=143: ?364(s=3,t=10, fp=11, rigid)
+  (2,4) N=0 (infinite): !40(s=3,t=3 GQ, fp=2,3)
+  (2,5) N=187: ?232(s=3,t=10, fp=11, rigid)
+  (2,6) N=64: !64(s=3,t=5 GQ, pow, fp=2)
+  (2,7) N=117: -76(s=3,t=6 GQ, fp=3)
+  (2,9) N=65: ?196(s=3,t=12, fp=13, rigid)
+  (2,10) N=144: !112(s=3,t=9 GQ, fp=2,3)
+  (2,12) N=6656: +256(s=3,t=16, pow, fp=2)
+  (2,16) N=82368: -184(s=3,t=15 GQ, fp=2,3)
+  (2,22) N=381888: -256(s=3,t=21 GQ, pow, fp=2,3)
+  (2,34) N=1371960: -400(s=3,t=33 GQ, fp=2,3)
+  (3,1) N=0 (infinite): -209(s=4,t=3, fp=2)
+  (3,2) N=105: !25(s=4,t=1 GQ, pow, fp=5)
+  (3,3) N=12: !45(s=4,t=2 GQ, fp=2,3)
+  (3,5) N=0 (infinite): +85(s=4,t=4 GQ, fp=2); ?329(s=4,t=9, fp=2,3)
+  (3,7) N=120: +125(s=4,t=6 GQ, pow, fp=2,5)
+  (3,9) N=0 (infinite): +165(s=4,t=8 GQ, fp=2,3)
+  (3,12) N=1155: ?225(s=4,t=11 GQ, fp=3,5)
+  (3,13) N=5376: ?245(s=4,t=12 GQ, fp=2)
+  (3,16) N=91245: ?505(s=4,t=20, fp=3,7)
+  (3,17) N=76800: +325(s=4,t=16 GQ, fp=2,5)
+  (3,21) N=130560: -405(s=4,t=20 GQ, fp=2,3)
+  (4,2) N=0 (infinite): !36(s=5,t=1 GQ, pow, fp=2,3)
+  (4,4) N=16: +96(s=5,t=3 GQ, fp=2)
+  (4,6) N=0 (infinite): +156(s=5,t=5 GQ, fp=2,5)
+  (4,8) N=192: +216(s=5,t=7 GQ, pow, fp=2,3)
+  (4,11) N=225: ?306(s=5,t=10 GQ, fp=3,5)
+  (4,16) N=11200: ?456(s=5,t=15 GQ, fp=2,5)
+  (5,2) N=35: !49(s=6,t=1 GQ, pow, fp=7)
+  (5,4) N=585: ?133(s=6,t=3 GQ, fp=3)
+  (5,5) N=20: +175(s=6,t=4 GQ, fp=2,5)
+  (5,7) N=0 (infinite): ?259(s=6,t=6 GQ, fp=2,3)
+  (5,9) N=280: +343(s=6,t=8 GQ, pow, fp=2,7)
+  (5,10) N=225: ?385(s=6,t=9 GQ, fp=3,5)
+  (5,13) N=36: ?511(s=6,t=12 GQ, fp=2,3)
+  (6,2) N=192: !64(s=7,t=1 GQ, pow, fp=2)
+  (6,6) N=24: ?288(s=7,t=5 GQ, fp=2,3)
+  (6,8) N=0 (infinite): +400(s=7,t=7 GQ, fp=2,7)
+  (6,10) N=384: +512(s=7,t=9 GQ, pow, fp=2)
+  (7,2) N=3213: !81(s=8,t=1 GQ, pow, fp=3)
+  (7,5) N=384: +297(s=8,t=4 GQ, fp=2,3)
+  (7,7) N=28: +441(s=8,t=6 GQ, fp=2,7)
+  (8,2) N=4480: !100(s=9,t=1 GQ, pow, fp=2,5)
+  (8,4) N=0 (infinite): +280(s=9,t=3 GQ, fp=2,3)
+  (9,2) N=20295: !121(s=10,t=1 GQ, pow, fp=11)
+  (9,3) N=1152: +231(s=10,t=2 GQ, fp=2,3)
+  (10,2) N=5040: !144(s=11,t=1 GQ, pow, fp=2,3)
+  (11,2) N=73073: !169(s=12,t=1 GQ, pow, fp=13)
+  (12,2) N=61824: !196(s=13,t=1 GQ, pow, fp=2,7)
+  (13,2) N=198315: !225(s=14,t=1 GQ, pow, fp=3,5)
+  (14,2) N=76160: !256(s=15,t=1 GQ, pow, fp=2)
+  (15,2) N=451605: !289(s=16,t=1 GQ, pow, fp=17)
+  (16,2) N=324864: !324(s=17,t=1 GQ, pow, fp=2,3)
+  (17,2) N=911183: !361(s=18,t=1 GQ, pow, fp=19)
+  (18,2) N=78120: !400(s=19,t=1 GQ, pow, fp=2,5)
+  (19,2) N=1681785: !441(s=20,t=1 GQ, pow, fp=3,7)
+  (20,2) N=1112320: !484(s=21,t=1 GQ, pow, fp=2,11)
+Finite PQ families (N != 0) with lambda <= 3, mu <= 12: every member passing integrality, Krein, absolute bound
+  (lambda, mu) = (0,1), N = 15: v=10 k=3 PQ(1,2,1) r-s=3 [!]; v=50 k=7 PQ(1,6,1) r-s=5 [!]; v=3250 k=57 PQ(1,56,1) r-s=15 [beyond table]
+  (lambda, mu) = (0,3), N = 9: v=162 k=21 PQ(1,20,3) r-s=9 [?]
+  (lambda, mu) = (0,5), N = 15: v=650 k=55 PQ(1,54,5) r-s=15 [not in table]
+  (lambda, mu) = (0,7), N = 105: v=1666 k=105 PQ(1,104,7) r-s=21 [beyond table]; v=13202 k=301 PQ(1,300,7) r-s=35 [beyond table]; v=1083502 k=2751 PQ(1,2750,7) r-s=105 [beyond table]
+  (lambda, mu) = (0,8), N = 384: v=2432 k=136 PQ(1,135,8) r-s=24 [beyond table]
+  (lambda, mu) = (0,9), N = 945: v=266 k=45 PQ(1,44,9) r-s=15 [?]; v=1178 k=99 PQ(1,98,9) r-s=21 [not in table]; v=3402 k=171 PQ(1,170,9) r-s=27 [beyond table]; v=27666 k=495 PQ(1,494,9) r-s=45 [beyond table]; v=107802 k=981 PQ(1,980,9) r-s=63 [beyond table]; v=839666 k=2745 PQ(1,2744,9) r-s=105 [beyond table]; v=2299266 k=4545 PQ(1,4544,9) r-s=135 [beyond table]; v=8846658 k=8919 PQ(1,8918,9) r-s=189 [beyond table]; v=68332266 k=24795 PQ(1,24794,9) r-s=315 [beyond table]; v=5537790666 k=223245 PQ(1,223244,9) r-s=945 [beyond table]
+  (lambda, mu) = (0,10), N = 1920: v=800 k=85 PQ(1,84,10) r-s=20 [not in table]; v=4600 k=210 PQ(1,209,10) r-s=30 [beyond table]; v=15170 k=385 PQ(1,384,10) r-s=40 [beyond table]; v=79120 k=885 PQ(1,884,10) r-s=60 [beyond table]; v=1288450 k=3585 PQ(1,3584,10) r-s=120 [beyond table]
+  (lambda, mu) = (0,11), N = 3465: v=6050 k=253 PQ(1,252,11) r-s=33 [beyond table]; v=7750 k=287 PQ(1,286,11) r-s=35 [beyond table]; v=50050 k=737 PQ(1,736,11) r-s=55 [beyond table]; v=195910 k=1463 PQ(1,1462,11) r-s=77 [beyond table]; v=539462 k=2431 PQ(1,2430,11) r-s=99 [beyond table]; v=4193750 k=6787 PQ(1,6786,11) r-s=165 [beyond table]; v=16143842 k=13321 PQ(1,13320,11) r-s=231 [beyond table]; v=124737250 k=37037 PQ(1,37036,11) r-s=385 [beyond table]; v=340962050 k=61237 PQ(1,61236,11) r-s=495 [beyond table]; v=1310138390 k=120043 PQ(1,120042,11) r-s=693 [beyond table]; v=10110628550 k=333487 PQ(1,333486,11) r-s=1155 [beyond table]; v=819023125250 k=3001537 PQ(1,3001536,11) r-s=3465 [beyond table]
+  (lambda, mu) = (0,12), N = 5760: v=324 k=57 PQ(1,56,12) r-s=18 [-]; v=552 k=76 PQ(1,75,12) r-s=20 [not in table]; v=3552 k=201 PQ(1,200,12) r-s=30 [beyond table]; v=7776 k=300 PQ(1,299,12) r-s=36 [beyond table]; v=64752 k=876 PQ(1,875,12) r-s=60 [beyond table]; v=335502 k=2001 PQ(1,2000,12) r-s=90 [beyond table]; v=5442552 k=8076 PQ(1,8075,12) r-s=180 [beyond table]
+  (lambda, mu) = (1,2), N = 63: v=9 k=4 PQ(2,1,2) r-s=3 [!] pow; v=99 k=14 PQ(2,6,2) r-s=7 [?]; v=243 k=22 PQ(2,10,2) r-s=9 [+] pow; v=6273 k=112 PQ(2,55,2) r-s=21 [beyond table]; v=494019 k=994 PQ(2,496,2) r-s=63 [beyond table]
+  (lambda, mu) = (1,4), N = 91: v=57 k=14 PQ(2,6,4) r-s=7 [-]; v=507 k=44 PQ(2,21,4) r-s=13 [?]; v=1074333 k=2072 PQ(2,1035,4) r-s=91 [beyond table]
+  (lambda, mu) = (1,5), N = 24: v=27 k=10 PQ(2,4,5) r-s=6 [!] pow
+  (lambda, mu) = (1,6), N = 27: v=81 k=20 PQ(2,9,6) r-s=9 [!] pow
+  (lambda, mu) = (1,8), N = 255: v=378 k=52 PQ(2,25,8) r-s=15 [+]; v=630 k=68 PQ(2,33,8) r-s=17 [not in table]; v=52650 k=646 PQ(2,322,8) r-s=51 [beyond table]; v=407253 k=1802 PQ(2,900,8) r-s=85 [beyond table]; v=33028128 k=16252 PQ(2,8125,8) r-s=255 [beyond table]
+  (lambda, mu) = (1,9), N = 252: v=21267 k=434 PQ(2,216,9) r-s=42 [beyond table]
+  (lambda, mu) = (1,10), N = 6601: v=1587 k=122 PQ(2,60,10) r-s=23 [beyond table]; v=17139 k=410 PQ(2,204,10) r-s=41 [beyond table]; v=4191267 k=6470 PQ(2,3234,10) r-s=161 [beyond table]; v=42378339 k=20582 PQ(2,10290,10) r-s=287 [beyond table]; v=4941995763 k=222302 PQ(2,111150,10) r-s=943 [beyond table]; v=11866385417043 k=10893290 PQ(2,5446644,10) r-s=6601 [beyond table]
+  (lambda, mu) = (1,11), N = 8064: v=8991 k=310 PQ(2,154,11) r-s=36 [beyond table]; v=54531 k=770 PQ(2,384,11) r-s=56 [beyond table]; v=4513923 k=7042 PQ(2,3520,11) r-s=168 [beyond table]; v=22885983 k=15862 PQ(2,7930,11) r-s=252 [beyond table]
+  (lambda, mu) = (1,12), N = 33507: v=289 k=54 PQ(2,26,12) r-s=17 [-]; v=33813 k=632 PQ(2,315,12) r-s=51 [beyond table]; v=144979 k=1314 PQ(2,656,12) r-s=73 [beyond table]; v=2841159 k=5834 PQ(2,2916,12) r-s=153 [beyond table]; v=11954043 k=11972 PQ(2,5985,12) r-s=219 [beyond table]; v=970182849 k=107894 PQ(2,53946,12) r-s=657 [beyond table]; v=12352532503 k=385002 PQ(2,192500,12) r-s=1241 [beyond table]; v=1000616349879 k=3465164 PQ(2,1732581,12) r-s=3723 [beyond table]; v=81050475303093 k=31186622 PQ(2,15593310,12) r-s=11169 [beyond table]
+  (lambda, mu) = (2,1), N = 9: v=400 k=21 PQ(3,6,1) r-s=9 [?]
+  (lambda, mu) = (2,2), N = 8: v=16 k=6 PQ(3,1,2) r-s=4 [!] pow
+  (lambda, mu) = (2,3), N = 143: v=364 k=33 PQ(3,10,3) r-s=11 [?]; v=676 k=45 PQ(3,14,3) r-s=13 [not in table]; v=8721076 k=5115 PQ(3,1704,3) r-s=143 [beyond table]
+  (lambda, mu) = (2,5), N = 187: v=232 k=33 PQ(3,10,5) r-s=11 [?]; v=1156 k=75 PQ(3,24,5) r-s=17 [not in table]; v=15298504 k=8745 PQ(3,2914,5) r-s=187 [beyond table]
+  (lambda, mu) = (2,6), N = 64: v=64 k=18 PQ(3,5,6) r-s=8 [!] pow
+  (lambda, mu) = (2,7), N = 117: v=76 k=21 PQ(3,6,7) r-s=9 [-]; v=20956 k=381 PQ(3,126,7) r-s=39 [beyond table]; v=1675804 k=3423 PQ(3,1140,7) r-s=117 [beyond table]
+  (lambda, mu) = (2,9), N = 65: v=196 k=39 PQ(3,12,9) r-s=13 [?]; v=123904 k=1053 PQ(3,350,9) r-s=65 [beyond table]
+  (lambda, mu) = (2,10), N = 144: v=112 k=30 PQ(3,9,10) r-s=12 [!]; v=616 k=75 PQ(3,24,10) r-s=18 [not in table]; v=10336 k=318 PQ(3,105,10) r-s=36 [beyond table]
+  (lambda, mu) = (2,11), N = 4921: v=10324 k=333 PQ(3,110,11) r-s=37 [beyond table]; v=3331961994820 k=6054051 PQ(3,2018016,11) r-s=4921 [beyond table]
+  (lambda, mu) = (2,12), N = 6656: v=256 k=51 PQ(3,16,12) r-s=16 [+] pow; v=2146 k=156 PQ(3,51,12) r-s=26 [beyond table]; v=605476 k=2691 PQ(3,896,12) r-s=104 [beyond table]; v=9733504 k=10803 PQ(3,3600,12) r-s=208 [beyond table]
+  (lambda, mu) = (3,2), N = 105: v=25 k=8 PQ(4,1,2) r-s=5 [!] pow; v=6161 k=112 PQ(4,27,2) r-s=21 [beyond table]; v=47125 k=308 PQ(4,76,2) r-s=35 [beyond table]
+  (lambda, mu) = (3,3), N = 12: v=45 k=12 PQ(4,2,3) r-s=6 [!]
+  (lambda, mu) = (3,4), N = 255: v=901 k=60 PQ(4,14,4) r-s=15 [not in table]; v=1445 k=76 PQ(4,18,4) r-s=17 [beyond table]; v=66096901 k=16260 PQ(4,4064,4) r-s=255 [beyond table]
+  (lambda, mu) = (3,6), N = 105: v=621 k=60 PQ(4,14,6) r-s=15 [not in table]; v=1270521 k=2760 PQ(4,689,6) r-s=105 [beyond table]
+  (lambda, mu) = (3,7), N = 120: v=125 k=28 PQ(4,6,7) r-s=10 [+] pow; v=7525 k=228 PQ(4,56,7) r-s=30 [beyond table]
+  (lambda, mu) = (3,8), N = 357: v=1625 k=112 PQ(4,27,8) r-s=21 [beyond table]; v=53465 k=652 PQ(4,162,8) r-s=51 [beyond table]; v=126930245 k=31864 PQ(4,7965,8) r-s=357 [beyond table]
+  (lambda, mu) = (3,10), N = 225: v=25705 k=504 PQ(4,125,10) r-s=45 [beyond table]
+  (lambda, mu) = (3,11), N = 60: v=4541 k=220 PQ(4,54,11) r-s=30 [beyond table]
+  (lambda, mu) = (3,12), N = 1155: v=225 k=48 PQ(4,11,12) r-s=15 [?]; v=5985 k=264 PQ(4,65,12) r-s=33 [beyond table]; v=47125 k=748 PQ(4,186,12) r-s=55 [beyond table]; v=631125 k=2748 PQ(4,686,12) r-s=105 [beyond table]; v=14820741 k=13332 PQ(4,3332,12) r-s=231 [beyond table]; v=114404225 k=37048 PQ(4,9261,12) r-s=385 [beyond table]
