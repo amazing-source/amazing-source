@@ -2,12 +2,15 @@
 
 The cyclic group C_h acts semiregularly with two orbits X, Y (the nonsplit torus of PSL(2,p) does this for
 Paley).  Seidel matrix S = [[A, B], [B^T, -A]], A symmetric circulant with zero diagonal, B any circulant;
-S^2 = pI  <=>  P_a(s) + P_b(s) = 0 for s != 0 (A and B commute).  Every point has trivial stabiliser in C_h, so
-if Aut(two-graph) is semiregular every descendant is asymmetric: a descendant with the 4-vertex condition
-would refute Conjecture S (p prime: rigid at every prime).
-Usage: python3 dc2_conference_sat.py p [max_solutions]
+S^2 = pI  <=>  P_a(s) + P_b(s) = 0 for s != 0, and (sum a)^2 + (sum b)^2 = p.  Every point has trivial
+stabiliser in C_h, so unless the two-graph has extra symmetry every descendant is asymmetric, and a descendant
+with the 4-vertex condition would refute Conjecture S (p prime: rigid at every prime).
+Admissible a (|a^(w)|^2 <= p) are enumerated directly, one per class under multipliers and a -> -a; CP-SAT
+enumerates b; solutions are reduced on the fly under multipliers, rotations and negation of b.
+Usage: python3 dc2_conference_sat.py p
 """
-import sys, time
+import sys, time, itertools
+from math import gcd, isqrt
 import numpy as np
 from ortools.sat.python import cp_model
 import dc_conference_4vc as dc
@@ -22,62 +25,95 @@ def seidel2(a, b):
     return S
 
 
-def solve_all(p, max_solutions=200000, time_limit=6000):
-    h = (p + 1) // 2
-    M = cp_model.CpModel()
-    xa = [M.NewBoolVar(f'a{i}') for i in range(h)]
-    xb = [M.NewBoolVar(f'b{i}') for i in range(h)]
-    M.Add(xa[0] == 0)
-    for i in range(1, h):
-        M.Add(xa[i] == xa[h - i])
+def admissible_a(p):
+    h = (p + 1) // 2; half = (h - 1) // 2
+    out = []
+    for bits in itertools.product((1, -1), repeat=half):
+        a = np.zeros(h, np.int64)
+        for i in range(1, half + 1):
+            a[i] = a[h - i] = bits[i - 1]
+        r = p - int(a.sum()) ** 2
+        if r < 0 or isqrt(r) ** 2 != r:
+            continue
+        P = np.abs(np.fft.fft(a)) ** 2
+        if (P[1:] <= p + 1e-6).all():
+            out.append(a)
+    units = [u for u in range(1, h) if gcd(u, h) == 1]
+    reps, seen = [], set()
+    idx = np.arange(h)
+    for a in out:
+        key = min(min(tuple(a[(u * idx) % h]), tuple(-a[(u * idx) % h])) for u in units)
+        if key not in seen:
+            seen.add(key); reps.append(np.array(key))
+    return reps, units
 
-    def xor(u, v, name):
-        z = M.NewBoolVar(name); M.AddBoolXOr([u, v, z.Not()]); return z
+
+def canon_b(b, h, units):
+    best = None; idx = np.arange(h)
+    for u in units:
+        bu = b[(u * idx) % h]
+        for eps in (1, -1):
+            for t in range(h):
+                key = tuple(eps * np.roll(bu, -t))
+                if best is None or key < best:
+                    best = key
+    return best
+
+
+def solve_b(p, a, units, log_every=2000, time_limit=20000):
+    h = len(a)
+    Pa = [int(sum(a[i] * a[(i + s) % h] for i in range(h))) for s in range(h)]
+    sb = isqrt(p - int(a.sum()) ** 2)
+    M = cp_model.CpModel()
+    xb = [M.NewBoolVar(f'b{i}') for i in range(h)]
+    M.Add(h - 2 * sum(xb) == sb)                           # sum b = +sqrt(p - (sum a)^2)  (sign by negation)
     for s in range(1, h // 2 + 1):
-        pa_terms = [(i, (i + s) % h) for i in range(h) if i != 0 and (i + s) % h != 0]
-        za = [xor(xa[i], xa[j], f'za{s}_{i}') for i, j in pa_terms]
-        zb = [xor(xb[i], xb[(i + s) % h], f'zb{s}_{i}') for i in range(h)]
-        M.Add(len(pa_terms) - 2 * sum(za) + h - 2 * sum(zb) == 0)
-    M.Add(xb[0] == 0)
-    sols = []
+        zb = []
+        for i in range(h):
+            z = M.NewBoolVar(f'z{s}_{i}'); M.AddBoolXOr([xb[i], xb[(i + s) % h], z.Not()]); zb.append(z)
+        M.Add(h - 2 * sum(zb) == -Pa[s])
+    classes = {}; count = [0]; t0 = time.time()
 
     class CB(cp_model.CpSolverSolutionCallback):
         def on_solution_callback(self):
-            a = np.array([0] + [1 - 2 * self.Value(xa[i]) for i in range(1, h)])
-            b = np.array([1 - 2 * self.Value(xb[i]) for i in range(h)])
-            sols.append((a, b))
-            if len(sols) >= max_solutions:
-                self.StopSearch()
+            b = np.array([1 - 2 * self.Value(v) for v in xb])
+            count[0] += 1
+            key = canon_b(b, h, units)
+            if key not in classes:
+                classes[key] = b
+            if count[0] % log_every == 0:
+                print(f'    {count[0]} solutions, {len(classes)} classes of b ({time.time() - t0:.0f}s)', flush=True)
     solver = cp_model.CpSolver()
     solver.parameters.enumerate_all_solutions = True
     solver.parameters.max_time_in_seconds = time_limit
     solver.parameters.num_workers = 1
     st = solver.Solve(M, CB())
-    return sols, solver.StatusName(st)
+    return list(classes.values()), count[0], solver.StatusName(st)
 
 
-def main(p, max_solutions=200000):
+def main(p):
     t0 = time.time()
     h = (p + 1) // 2
-    sols, status = solve_all(p, max_solutions)
-    print(f'p = {p} (h = {h}): {len(sols)} solution pairs with b_0 = +1, status {status} ({time.time() - t0:.0f}s)',
-          flush=True)
+    reps, units = admissible_a(p)
+    print(f'p = {p} (h = {h}): {len(reps)} admissible a up to multipliers and sign', flush=True)
     seen = {}
-    for a, b in sols:
-        S = seidel2(a, b)
-        assert (S @ S == p * np.eye(2 * h, dtype=np.int64)).all()
-        c = dc.canon(dc.descendant(S, 0))
-        if c not in seen:
-            seen[c] = (a, b, S)
-    print(f'  {len(seen)} two-graphs up to isomorphism of the descendant at x_0 ({time.time() - t0:.0f}s)', flush=True)
-    for c, (a, b, S) in seen.items():
-        info = []
-        for v in (0, h):
-            D = dc.descendant(S, v)
-            info.append((dc.is4vc(D), dc.aut_order(D)))
-        print(f'  a={"".join("+" if x > 0 else ("-" if x < 0 else "0") for x in a)} '
-              f'b={"".join("+" if x > 0 else "-" for x in b)}: 4VC/|Aut| at x0, y0: {info}', flush=True)
+    for ia, a in enumerate(reps):
+        bs, cnt, status = solve_b(p, a, units)
+        print(f'  a #{ia}: {cnt} solutions b, {len(bs)} classes, status {status} ({time.time() - t0:.0f}s)', flush=True)
+        for b in bs:
+            S = seidel2(a, b)
+            assert (S @ S == p * np.eye(2 * h, dtype=np.int64)).all()
+            c = dc.canon(dc.descendant(S, 0))
+            if c in seen:
+                continue
+            forms = {dc.canon(dc.descendant(S, w)) for w in (0, h)}
+            if any(f in seen for f in forms):
+                continue
+            seen[c] = (a, b)
+            info = [(dc.is4vc(dc.descendant(S, v)), dc.aut_order(dc.descendant(S, v))) for v in (0, h)]
+            print(f'    two-graph #{len(seen)}: 4VC/|Aut| at x0, y0: {info}', flush=True)
+    print(f'p = {p}: {len(seen)} pure double-circulant two-graphs ({time.time() - t0:.0f}s)', flush=True)
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 200000)
+    main(int(sys.argv[1]))
