@@ -1,6 +1,6 @@
 # Does the four-vertex condition force symmetry?
 
-Working notes, 30 November 2026.
+Working notes, 30 November 2026; §9.14 updated 1 December 2026.
 
 **Question.** Must every strongly regular graph that satisfies the 4-vertex condition have a
 non-trivial automorphism? A stronger version asks for an involution.
@@ -31,6 +31,16 @@ non-trivial automorphism? A stronger version asks for an involution.
      (Theorem 9.12, found in discussion). Rigidity alone does not force symmetry: thousands of
      asymmetric conference graphs of prime order are rigid at every prime (Theorem 9.14). In every
      rigid family tested, only rank 3 graphs satisfy the condition (Conjecture S).
+   - The counterexample's mechanism is impossible for conference two-graphs of every order (§9.14).
+     - No conference two-graph on more than 2 points has a regular group, with or without switchings
+       (Theorem 9.19).
+     - So the descendants of a point-transitive conference two-graph are never asymmetric
+       (Corollary 9.20). A counterexample to Conjecture S among conference graphs needs a two-graph
+       whose group is intransitive.
+     - For prime order p, the restricted conjecture S_conf (the condition forces Paley) is equivalent
+       to "the condition forces the p-ary code to be MDS" (Theorem 9.17).
+     - In the catalogues, distance from the condition and distance from MDS are uncorrelated. Paley is
+       an isolated point, so a proof must be exact rather than a stability argument.
 1. **On one class the condition is automatic.** It holds for every partial quadrangle, including all
    generalized quadrangles, all triangle-free graphs and all graphs with λ = 1 or μ = 1. So a "yes"
    on this class would imply open rigidity statements (the last two survive in the idempotent
@@ -1995,6 +2005,45 @@ is specific to prime-order conference graphs.
   every edge and 18 on every non-edge; the non-Paley ones have 9–13 and 15–19, with the same means, as
   identity (1) forces. For conference parameters (1) reads α + β = C(λ, 2), so the 4-vertex condition is
   exactly zero variance of ε on edges and on non-edges.
+- *Two regular orbits, any group N of odd order* (`scripts/group_torus_conference.py`,
+  `scripts/abelian_torus_conference.py`). The Seidel matrix is [[A, B], [Bᵀ, D]] over N, with D general.
+  - Complete: p = 17 with N = Z₃² (no two-graph), and p = 53 with N = Z₃ × Z₉ (one two-graph, descendant group 6,
+    no condition).
+  - Enumeration still running (CP-SAT, all solutions):
+    - p = 41, N = Z₇ ⋊ Z₃: 2 two-graphs so far, descendant groups 4 and 1;
+    - p = 53, N = Z₉ ⋊ Z₃: 4 so far, all with asymmetric descendants;
+    - p = 53, N = 3^{1+2}₊: 1 so far (group 4);
+    - p = 53, N = Z₃³: 1 so far (group 3).
+  - None has the condition.
+- *Square orders* (`scripts/abelian_torus_square.py`). For p = q², a character may have B̂(ψ) = 0, and then
+  D = −A is not forced, so the pure searches above were not complete a priori.
+  - p = 49: no solution with B̂(ψ) = 0 occurs for N = Z₂₅ or Z₅². The two-graphs are Paley(49) (from Z₂₅) and
+    one with descendant group 6 (from Z₅²), as before.
+  - For N cyclic of prime order m (p = 25, 81, 121), B̂(ψ) = 0 is impossible. The nontrivial characters form
+    one Galois orbit, so B̂ = 0 at one of them forces Â(ψ) = ±q at all of them. Then A(0) = 0 gives
+    |Σ A| = (m − 1)q > m − 1.
+- *No stability* (`scripts/eps_vs_mds.py`). For each graph in the complete catalogues, the spread of ε (its
+  distance from the condition) was compared with the frequency of singular (p + 1)/2-minors of C_T (its
+  distance from MDS).
+  - 29 vertices, 1000 samples: Spearman 0.18 (p-value 0.27, 40 graphs).
+  - 37 vertices, 600 samples: Spearman 0.008 (p-value 0.49, 6759 graphs). The mean singular count is 16.6–16.8
+    in every decile of the spread, against 16.2 for a random code. Even the graphs closest to the condition (ε
+    in 10–13 and 15–19) have random-looking codes.
+  - Paley is an isolated point. So a proof of S_conf cannot go through "almost the condition implies almost
+    MDS". It has to be exact and algebraic.
+- *Transitive two-graphs* (`scripts/transitive_twographs.py`). The number of point orbits of Aut(T) equals the
+  number of non-isomorphic descendants, because a descendant determines T.
+  - 26 points: 4 two-graphs, with 1, 2, 4 and 8 orbits.
+  - 30 points: 6 two-graphs, with 1, 4, 4, 6, 8 and 18 orbits.
+  - 38 points: 191 two-graphs. 173 of them have trivial group (38 orbits) and two have 2 orbits.
+  - In each catalogue the only transitive two-graph is Paley.
+  - By Corollary 9.20, S_conf would follow from two statements: the condition at one point forces a
+    transitive group, and a transitive group forces Paley. The second holds in every catalogue. It is a theorem
+    when p divides |Aut(T)|: an element of order p fixes one point and makes that descendant a circulant, hence
+    Paley. When p ∤ |Aut(T)|:
+    - The action must involve switchings: a G-invariant S would have constant row sum c with c² = p.
+    - Every automorphism fixes an even number of points. With M_g a monomial lift commuting with S,
+      tr(M_g|V₊) − tr(M_g|V₋) = tr(M_g S)/√p must vanish because √p ∉ Q(ζ_{2o(g)}).
 
 ## 10. Reproduce
 
@@ -2020,6 +2069,10 @@ is specific to prime-order conference graphs.
     python3 scripts/rigid_param_table.py 1300                   # 121 parameter sets certified at every prime
     python3 scripts/aut_batch.py results/fourvc/g6/37-18-8-9.g6.gz             # 6726 of 6760 asymmetric
     python3 scripts/code_gap.py results/fourvc/g6/36-14-4-6.g6 177,178,179,180  # gap primes at 2
+    python3 scripts/regular50_conference.py                     # Theorem 9.19 check: no Z5 x D5 development
+    python3 scripts/abelian_torus_square.py 5 5                 # p = 49, general D (also: 1 25)
+    python3 scripts/eps_vs_mds.py results/fourvc/g6/37-18-8-9.g6.gz 37 600     # no stability
+    python3 scripts/transitive_twographs.py results/fourvc/g6/37-18-8-9.g6.gz  # only Paley is transitive
 
 ## Sources
 
