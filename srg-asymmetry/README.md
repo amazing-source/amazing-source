@@ -195,6 +195,11 @@ invariant.
       at order 8 can: every srg(99,14,1,2) has at least 909 twisted quadrilaterals (21.9% of the transport
       slots). The bound has an exact certificate with seven density terms and two semidefinite cuts. The
       same computation allows zero twist for the existing 243-vertex graph.
+    - Spectral flag algebras: Gram matrices in the −4 eigenspace enter the SDP. In that 44-dimensional space,
+      lines through a point are orthogonal and grids sum to zero (only for N ∈ {2, 7}). The 231 line
+      vectors form a tight frame, and Delsarte's cubic inequality gives n₃ ≥ 693 in three lines. The spectral
+      SDP raises the certified bound to n₃ ≥ 943, checked by an independent exact verifier.
+    - Order 9 adds exactly 48 parameters and no linear constraint (exact multimodular rank 5263 of 5311).
   - [SYMMETRY99.md](SYMMETRY99.md): where the symmetry of (1,2)-geometries comes from.
     - G₁₄₇ is the q = 7 member of a family T(q), one for every odd prime power q. Every twist gives the
       same graph, and the transport at every edge is multiplication by 4 on the parabola parameter.

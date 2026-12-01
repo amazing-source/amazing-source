@@ -41,6 +41,19 @@ points of the two opposite lines are adjacent. Otherwise the 4-cycle is a *twist
    - So at least 909 of the 4158 transport slots (21.9%) are twisted. Equivalently there are at least
      210 195 induced hexagons, and at most 1083 induced prisms.
    - Reimbayev's conjecture n₃ = 0 therefore fails for every hypothetical 99-graph by at least 909.
+4. **The eigenspaces force more twist** (proved for 693; computer-assisted for 943). The −4 eigenspace of a
+   99-graph is 44-dimensional. In it, lines through a point are orthogonal and every 3×3 grid sums to zero; this
+   happens only for N ∈ {2, 7}, and it is the same coincidence as Lemma 1.1. Summing the three point vectors
+   of each line gives 231 line vectors that form a tight frame. Their inner products are fixed by n₃, so:
+   - Delsarte's cubic inequality gives **n₃ ≥ 693**, with a three-line proof (§5.1);
+   - adding these "spectral" Gram matrices to the flag SDP raises the certified bound to
+
+         n₃ ≥ 943   for every srg(99,14,1,2)        (at most 1071 prisms, at least 210 229 hexagons),
+
+     with an exact certificate that an independent script re-derives from scratch (§5.3).
+5. **Order 9 adds no linear information** (exact). The 33 892 order-9 identities have rank 5263 on the 5311
+   order-9 frequencies, exactly, and impose no condition on the order-8 parameters: order 9 brings 48 new free
+   parameters and nothing else (§6).
 
 Status labels as in CODE99.md: **proved**, **observed** (computation), **cited**.
 
@@ -238,6 +251,122 @@ ruled out the 99-graph.
 - The earlier fan-only results were recomputed with the fixed keys; the edge-only canonical forms used in
   §2–§3 never involved colours.
 
+## 5. Spectral flag algebras: the eigenspaces enter the relaxation
+
+The flag SDP of §3 uses one fact about pairs of extension vertices: Σ_θ X Xᵀ is PSD, the Gram matrix of the
+all-ones kernel. The spectrum of the graph supplies two more kernels. They carry information that first- and
+second-moment counting of the same order does not see.
+
+**Euclidean representation.** srg(2N²+1, 2N, 1, 2) has eigenvalues r, s = (−1 ± √(8N−7))/2 besides k = 2N
+(N = 7: r = 3, s = −4, multiplicities 54 and 44). For θ ∈ {r, s} the minimal idempotent E_θ is PSD, so there
+are vectors φ_θ(u) with
+
+    ⟨φ_θ(u), φ_θ(w)⟩ = 1, θ/k, (−1−θ)/(n−k−1)   for u = w, u ~ w, u ≁ w.
+
+For N = 7 and θ = s this is 1, −2/7, 1/28.
+
+**Lemma 5.1 (the N ∈ {2, 7} coincidence)** (proved). In the s-eigenspace, two lines through a common point
+are orthogonal, and the nine vectors of a 3×3 grid sum to zero, exactly when N ∈ {2, 7}.
+
+*Proof.* Both quantities equal 1 + 4u₁ + 4u₂, where u₁, u₂ are the two cosines (the grid's squared sum is 9
+times this). Clearing denominators, 1 + 4u₁ + 4u₂ = 0 becomes (N − 2)(N + 1 + 2s) = 0. Since
+N + 1 + 2s = N − √(8N−7), the second factor vanishes only for N ∈ {1, 7}. ∎
+
+The grid statement is the spectral form of Lemma 1.1. A vertex outside a grid with g grid neighbours has
+inner product −2g/7 + (9 − g)/28 with the zero vector, so g = 1.
+
+### 5.1 The line code: a three-line bound
+
+Put ψ_L = Σ_{u∈L} φ_s(u) for each of the 231 lines of a 99-graph. Then:
+- |ψ_L|² = 9/7, and lines through a point are orthogonal (Lemma 5.1);
+- two disjoint lines joined by e edges have ⟨ψ_L, ψ_L'⟩ = 9(1 − e)/28;
+- Σ_L ψ_L ψ_Lᵀ = Φᵀ(7I + A)Φ = (27/4)·I₄₄, so the line vectors form a tight frame.
+
+A point off a line is adjacent to at most one of its points, so e ∈ {0, 1, 2, 3}. A pair with e = 3 is a
+prism, and a pair with e = 2 is a twisted quadrilateral. Let N_e be the number of disjoint pairs with e edges.
+Counting meeting pairs (2079), edges between disjoint lines (Σ e·N_e = 24 948) and quadrilaterals
+(N₂ + 3N₃ = 4158) gives
+
+    N₂ = n₃,   N₃ = (4158 − n₃)/3,   N₁ = 20790 − n₃,   N₀ = 2310 + n₃/3.
+
+**Proposition 5.2** (proved). Every 99-graph has n₃ ≥ 693, which is its number of edges. Equivalently, it
+has at most 1155 prisms.
+
+*Proof.* Normalize ψ̂ = ψ/|ψ|. The inner products are 0 (meeting lines, or e = 1), and 1/4, −1/4, −1/2 for
+e = 0, 2, 3. Then
+
+    0 ≤ ‖Σ_L ψ̂_L^{⊗3}‖² = Σ_{L,L'} ⟨ψ̂_L, ψ̂_L'⟩³ = 231 + (N₀ − N₂)/32 − N₃/4 = (n₃ − 693)/16.   ∎
+
+This is Delsarte's cubic inequality for a 231-point spherical code in R⁴⁴; the other Gegenbauer degrees are
+slack. Putting the 99 point vectors into the same Gram matrix (the 2×2 Gegenbauer matrix must be PSD) improves
+the bound to n₃ ≥ 704.7.
+
+In the same normalization S = 4Ĝ − 4I has entries in {−2, −1, 0, 1} and satisfies S² = 13S + 68I. If a
+99-graph had no prisms, S would be a signed graph on 231 vertices, 68-regular, with spectrum {17⁴⁴, (−4)¹⁸⁷}.
+
+### 5.2 Spectral blocks
+
+For a root embedding θ (t vertices) and a flag F (the type of an s-set U outside θ), put
+Φ_θ(F) = Σ_{U of type F} Σ_{u∈U} φ(u). Then
+
+    B_σ = Σ_θ Gram(Φ_θ(F) over all flags F, and φ(θ₁), …, φ(θ_t))  ⪰ 0.
+
+Every entry is a fixed linear combination of induced counts: a pair (u, w) contributes 1, θ/k or
+(−1−θ)/(n−k−1). Products aⁱbʲ of a = ⟨ψ_r(U), ψ_r(W)⟩ and b = ⟨ψ_s(U), ψ_s(W)⟩, where
+ψ(U) = Σ_{u∈U} φ(u), are again PSD kernels on sets (Schur product theorem). They give rooted forms of
+Delsarte's inequalities. For single-vertex flags they add nothing: a kernel on vertices lies in the
+Bose–Mesner algebra, and the Krein conditions express it through E_r and E_s.
+
+Root-free blocks with s ≤ 4 vanish identically. The number of configurations of at most 4 vertices through a
+vertex is constant, so each Φ is a multiple of Σ_u φ(u) = 0. Such blocks must be recognized and dropped.
+
+**A third false alarm.** The first run scaled each block by its own largest entry. On an identically zero
+block that turns rounding noise into O(1) "negative eigenvalues". It reported infeasibility for N = 7, but
+equally for N = 2 and N = 11, where the graphs exist. With blocks scaled by the magnitude of their terms
+before cancellation, and numerically null cuts discarded, N = 2 gives exactly n₃ = 0 and N = 11 gives the full
+interval [0, 26730].
+
+`scripts/spectral_blocks.py` and `scripts/kernel_blocks.py` build the blocks from integer configuration
+counts. `scripts/test_spectral.py`, `scripts/test_kernels.py` and `scripts/test_ext.py` check every formula
+against brute force on random graphs with λ ≤ 1 and μ ≤ 2 (maximum relative difference about 10⁻¹³).
+
+### 5.3 Results at order 8 (N = 7)
+
+| constraints | min n₃ |
+|---|---|
+| standard flag blocks (§3) | 907.06 |
+| + linear spectral blocks, both eigenvalues | 942.21 |
+| + tensor kernels aⁱbʲ, i + j ≤ 3 | 944.19 |
+| + root-vector rows | 944.19 |
+
+The maximum stays 4158 in every variant: no constraint yet rules out a prism-free 99-graph. For N = 2 and
+N = 11 the spectral constraints cut nothing.
+
+**Theorem 3** (computer-assisted, certified). Every srg(99,14,1,2) has n₃ ≥ 943.
+- `scripts/certify_spec.py` writes `results/code99/spectral_certificate_7_8.json`, an exact identity
+  n₃ − L = Σ λ_j g_j with rational λ_j ≥ 0 and L = 942.2148. The terms are seven density terms, one standard
+  cut and one spectral cut.
+- The standard cut is on the root of §3 (a path of length 2 and an isolated vertex, s = 2). The spectral cut
+  is in the −4 eigenspace, on an edge root with three extension vertices.
+- `scripts/verify_spectral_certificate.py` recomputes both cut functionals from scratch, by direct
+  enumeration of ordered root embeddings and pairs of extension sets, without the block builders. It checks
+  the identity coefficient by coefficient.
+
+## 6. Order 9
+
+The order-9 identities read A₉y₉ = B₉(1, p), where y₉ are the 5311 order-9 frequencies and p the 9 free
+parameters of the exact order-8 solution.
+- **Rank.** A rank-revealing QR of the row-normalized system finds rank 5263, with a gap from 3·10⁻⁵ to 6·10⁻¹⁶
+  in |R_ii|/|R₀₀| (`scripts/order9.py`). This holds for N = 2, 7 and 11. An earlier normal-equations
+  prototype had suggested 2937 new parameters; that was an artefact of squaring the condition number.
+- **Exact solution.** `scripts/order9_exact.py` row-reduces [A₉ | B₉] modulo 62-bit primes. The rank is 5263
+  with no pivot in the B-part, so there is no condition on p. Rational reconstruction stabilizes after three
+  primes and is checked modulo fresh primes.
+- **So order 9 adds exactly 48 free parameters and no linear constraint.** Whatever order 9 contributes must
+  come from positivity: y₉ ≥ 0 and the order-9 blocks (1,4), (3,3), (5,2), (7,1). The 356 order-9 standard
+  blocks (largest 794 × 794) are built by `scripts/order9_sdp.py`, checked against brute force by
+  `scripts/test_blocks9.py`.
+
 ## Reproduce
 
     python3 scripts/local_counting.py 7 8                 # §2: LP range of n3 (log: local_counting.log)
@@ -247,3 +376,9 @@ ruled out the 99-graph.
     python3 scripts/fan_sdp.py 7                          # §4: fan-rooted SDP alone (also 2, 3)
     python3 scripts/test_fan_links_T7.py; python3 scripts/test_fan_links_product.py           # §4: link tests
     python3 scripts/combined_sdp.py --extended flag_blocks.pkl fan_system.pkl                 # §4: joint SDP
+    python3 scripts/gram_test.py 7 9                      # §5: every configuration <= 9 vertices has PSD Gram
+    python3 scripts/test_spectral.py check 7 11 4; python3 scripts/test_kernels.py check 6 10 5 7   # §5: formulas
+    python3 scripts/test_kernels.py sdp 7 8 300 all       # §5.3: order-8 spectral SDP (modes: -, lin, all, ext)
+    python3 scripts/certify_spec.py 7                     # §5.3: exact certificate (spectral_certificate_7_8.json)
+    python3 scripts/verify_spectral_certificate.py        # §5.3: independent exact check
+    python3 scripts/order9.py 7; python3 scripts/order9_exact.py 7 out.pkl   # §6: order-9 rank, exact solution
