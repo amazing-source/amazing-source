@@ -29,6 +29,20 @@ def main(N, exact9, types10, method='highs-ipm'):
     keys10 = list(types[10]); i10 = {key: i for i, key in enumerate(keys10)}
     N10 = len(keys10)
     from math import factorial
+    # Rigorous per-variable scaling: the total identity at a parent H gives w_T <= w(H)(u) for every T = T_A,
+    # so s_T = min over parents H of max_{u in box} w(H)(u) bounds w_T; we use x_T = w_T / s_T in [0, 1].
+    bound9 = {}
+    for key, (adj, aut) in types[9].items():
+        row = Yu[pos9[key]] * (aut / factorial(9))
+        bound9[key] = max(0.0, row[0] + np.clip(row[1:], 0, None).sum())
+    s10 = np.full(N10, np.inf)
+    for key in types[9]:
+        for A, k2 in ext[key]:
+            j = i10[k2]; s10[j] = min(s10[j], bound9[key])
+    s10[~np.isfinite(s10)] = 0.0
+    fixed0 = s10 <= 0
+    s10[fixed0] = 1.0
+    print(f'  order-10 variables forced to 0 by a parent with zero frequency: {int(fixed0.sum())}', flush=True)
     rows_i, rows_j, rows_v = [], [], []
     rhs = []
     r = 0
@@ -52,7 +66,7 @@ def main(N, exact9, types10, method='highs-ipm'):
                     continue
                 j = i10[k2]; acc[j] = acc.get(j, 0) + (n - 9)
             for j, v in acc.items():
-                rows_i.append(r); rows_j.append(j); rows_v.append(float(v))
+                rows_i.append(r); rows_j.append(j); rows_v.append(float(v) * s10[j])
             rhs.append(f * yH)
             r += 1
     A10 = sp.csr_matrix((rows_v, (rows_i, rows_j)), shape=(r, N10))
@@ -69,7 +83,7 @@ def main(N, exact9, types10, method='highs-ipm'):
     Aub = sp.hstack([sp.csr_matrix(A0[live] / rs[live, None]), sp.csr_matrix((int(live.sum()), N10))]).tocsr()
     bub = b0[live] / rs[live]
     c = np.zeros(P + N10); c[:P] = Yu[jq, 1:] * comb(n, 6); d = Yu[jq, 0] * comb(n, 6)
-    bounds = [(0, 1)] * P + [(0, None)] * N10
+    bounds = [(0, 1)] * P + [(0, 0) if fixed0[j] else (0, 1) for j in range(N10)]
     out = {}
     for sense in ('min', 'max'):
         t1 = time.time()
