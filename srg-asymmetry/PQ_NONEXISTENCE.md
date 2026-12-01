@@ -362,6 +362,25 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
      - For a 99-graph without symmetry, the same lattice has rank 30, which is why the C1 case has no finite
        classification to lean on.
      - The 156 of Borcherds and the 156 non-neighbours here are a coincidence.
+   - **First step done: the residual lattice** (proved; verified exactly, `scripts/srg196_residual_lattice.py`).
+     Fix x, and put y_u = (√624/7)·z_u for the 156 non-neighbours u. Let
+     - ℓ = the number of lines through x met by both u and w;
+     - c = the number of common neighbours of u and w in N(x).
+
+     Then
+
+         ⟨y_u, y_w⟩ = κ − ℓ − c,   κ = 21 (u = w), 5 (u ∼ w), 9 (u ≁ w).
+
+     So the y_u are 156 vectors of norm 3 spanning an **integral lattice L_x of rank 9**, with these
+     consequences:
+     - They form a tight frame, Σ y_u y_uᵀ = 52·I. Hence 52·L_x* ⊆ L_x: the discriminant group has exponent
+       dividing 52 = 4·13, and 13 is the free prime r − s.
+     - Cauchy–Schwarz gives |κ − ℓ − c| ≤ 3. So any two non-adjacent non-neighbours of x satisfy ℓ + c ≥ 6,
+       and adjacent ones satisfy ℓ + c ≤ 8. Equality means y_u = ±y_w.
+     - For adjacent non-neighbours, c ≤ 1: the line through them meets N(x) at most once.
+     - Every graph gives such a lattice at each of its 196 vertices, and the lattices must be compatible.
+     - The next step is the C2-style one: classify rank-9 integral lattices carrying such a frame, then exclude
+       each case or force a symmetry.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
