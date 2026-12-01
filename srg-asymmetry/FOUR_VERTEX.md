@@ -2124,12 +2124,22 @@ is specific to prime-order conference graphs.
   - 26 points: 4 two-graphs, with 1, 2, 4 and 8 orbits.
   - 30 points: 6 two-graphs, with 1, 4, 4, 6, 8 and 18 orbits.
   - 38 points: 191 two-graphs. 173 of them have trivial group (38 orbits) and two have 2 orbits.
-  - In each catalogue the only transitive two-graph is Paley.
-  - By Corollary 9.20, S_conf would follow from two statements: the condition at one point forces a
-    transitive group, and a transitive group forces Paley. The second holds in every catalogue. It is a theorem
-    when p divides |Aut(T)|: an element of order p fixes one point and makes that descendant a circulant, hence
-    Paley. When p ∤ |Aut(T)|:
-    - The action must involve switchings: a G-invariant S would have constant row sum c with c² = p.
+  - 42 points (Spence's catalogue): 752 two-graphs. Every one has a non-trivial group (at most 28 orbits), so
+    the catalogue consists of descendants of two-graphs with non-trivial automorphisms. The orbit counts are 1
+    (twice), 2, 4 (×4), 6 (×4), 10 (×7), 12 (×41), 18 (×17), 24 (×348), 26 (×4) and 28 (×324).
+  - On 26, 30 and 38 points the only transitive two-graph is Paley. **On 42 points there is a second one**,
+    the two-graph of catalogue graph #6565.
+    - Its group is PSL(2, 7), of order 168, acting transitively but imprimitively on the 42 points. The point
+      stabiliser is cyclic of order 4, and the element orders are 2 (21 elements), 3 (56), 4 (42) and 7 (48).
+    - Its descendants have group Z₄ and do not satisfy the condition (variance rank 15533 of 18440).
+    - It agrees with the results above. Each involution fixes 2 points, the stabiliser has even order,
+      41 ∤ 168, every prime is at most 21, and PSL(2, 7) has no subgroup of order 42.
+  - So "a transitive group forces Paley" is false, and S_conf cannot be reduced to "the condition at one point
+    forces a transitive group". What survives:
+    - It is a theorem that a transitive group whose order is divisible by p forces Paley: an element of order
+      p fixes one point and makes that descendant a circulant.
+    - When p ∤ |Aut(T)|, the action involves switchings: a G-invariant S would have constant row sum c with
+      c² = p.
     - Every automorphism fixes an even number of points. With M_g a monomial lift commuting with S,
       tr(M_g|V₊) − tr(M_g|V₋) = tr(M_g S)/√p must vanish because √p ∉ Q(ζ_{2o(g)}).
 
@@ -2180,7 +2190,8 @@ MDS property. No stability argument can do it, because Paley is an isolated poin
     python3 scripts/conf86_check.py                             # order-86 conference matrix: no descendant with 4VC
     python3 scripts/abelian_torus_square.py 5 5                 # p = 49, general D (also: 1 25)
     python3 scripts/eps_vs_mds.py results/fourvc/g6/37-18-8-9.g6.gz 37 600     # no stability
-    python3 scripts/transitive_twographs.py results/fourvc/g6/37-18-8-9.g6.gz  # only Paley is transitive
+    python3 scripts/transitive_twographs.py results/fourvc/g6/37-18-8-9.g6.gz  # 38 points: only Paley transitive
+    python3 scripts/transitive_twographs.py results/fourvc/g6/41-20-9-10-all.g6.gz  # 42 points: also PSL(2,7)
     python3 scripts/eps_vs_aut.py results/fourvc/g6/37-18-8-9.g6.gz            # closest approaches are symmetric
 
 ## Sources
