@@ -78,6 +78,10 @@ second subconstituent is strongly regular; (iv) r = ½(3t + 1 + (t − 1)√(4t 
   proved not to exist (Gavrilyuk–Makhnev; Kaski–Östergård). s = 4 is (784, 116, 0, 20), which is still open:
   Makhnev's proof is flagged as wrong in Brouwer–Van Maldeghem.
 - Noda's characterisation is strengthened, and there is a corollary on extending duals of symmetric designs.
+- In later language this is the λ = 0 member of the g = k family: the negative eigenvalue has multiplicity equal
+  to the valency (PQ_NONEXISTENCE §5). Its λ = 1 and λ = 2 analogues were settled by Bondarenko–Radchenko and
+  Mohammadian–Tayfeh-Rezaie. For λ = 0 there are no lines of size ≥ 3, so there is no local reflection to
+  extend, and their method has nothing to work with.
 
 **§4, Theorem 6 (linear representations).**
 - (i) A set S ⊆ PG(d − 1, q) represents a PQ(r, q, t) iff S is an r-cap and every point outside S lies on r − t
@@ -120,9 +124,19 @@ second subconstituent is strongly regular; (iv) r = ½(3t + 1 + (t − 1)√(4t 
    - The smallest open candidate is srg(7645, 156, 11, 3), a PQ with a square incidence matrix.
    - Det(kI + A) is a perfect square there, so the next filter is a Bruck–Ryser–Chowla condition: rational
      equivalence of kI + A with the identity form.
-4. **Classification of linear representations** (problem a). Calderbank (1982) and Tzanakis–Wolfskill (1986)
-   essentially did it; secondary sources mention remaining open cases.
-5. **Intrinsic characterisation of linear representations** (problem b). Still open as far as we know.
+4. **Classification of linear representations** (problem a). Solved at the level of parameters (PQ_NONEXISTENCE
+   §5, from Calderbank–Kantor's account).
+   - Calderbank (1982) reduced it to y² = 4q^{a/2} + 4q + 1, and Tzanakis–Wolfskill (1987) solved that equation.
+   - Besides grids, hyperoval GQs and the ovoid graphs on q⁴ points, the list is: the 11-cap and 56-cap over F₃
+     (243 and 729 points), the 78-cap over F₄ (4096), and possibly a 430-cap in PG(6,4). The 430-cap is the
+     one open case.
+5. **Intrinsic characterisation of linear representations** (problem b). Open in general. It is solved in one
+   family: the partial quadrangles whose valency equals a multiplicity (g = k), which is exactly Calderbank's
+   case (5).
+   - Bondarenko–Radchenko (2013) prove that every such graph with λ = 1 is linear.
+   - Mohammadian–Tayfeh-Rezaie do λ = 2 under an extra hypothesis.
+   - The intrinsic property is that local reflections (or rotations) at each point are automorphisms
+     (PQ_NONEXISTENCE §3–§5).
    - Necessary conditions: v = qⁿ, and r − s′ is a power of the characteristic (Delsarte).
    - The template rule in PARTIAL_QUADRANGLES.md §4 is the empirical answer in range. Every known PQ with lines of
      ≥ 3 points is a generalized quadrangle, derived from one, or a linear representation, and every open

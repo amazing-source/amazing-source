@@ -2,9 +2,12 @@
 
 Working notes, 1 December 2026. Sources: Brouwer & Van Maldeghem, *Strongly Regular Graphs* (book manuscript,
 §8.7 and the parameter table of Chapter 12), Bamberg–De Clerck–Durante (arXiv:0812.2871), Calderbank (1982),
-and the computations below. Cameron's original paper (*Partial quadrangles*, Quart. J. Math. Oxford (2) 26
-(1975) 61–73, DOI 10.1093/qmath/26.1.61) is behind a paywall and was **not** read; nothing here is attributed
-to it beyond what the secondary sources state.
+and the computations below.
+
+**Update.** Two companion notes now exist:
+- [CAMERON_PQ_1975.md](CAMERON_PQ_1975.md): Cameron's paper, read in full.
+- [PQ_NONEXISTENCE.md](PQ_NONEXISTENCE.md): the successful nonexistence proofs, Calderbank's classification of
+  linear representations, and the hidden-dimension measure of difficulty. It sharpens §3 and §5 below.
 
 ## 1. Definition
 
@@ -72,6 +75,12 @@ numbers. Their difference is q(h₁ − h₂), and h₁ − h₂ = w₂ − w₁
 of the characteristic. With λ = q − 2 = 1 we get q = 3, so d must be a power of 3: d ∈ {3, 9}. **Every member
 with 7 | d is excluded from the cap construction by arithmetic alone.**
 
+*Sharper, and complete* (cited; PQ_NONEXISTENCE §5). Calderbank (1982) classified the caps that give linear
+representations, and Bremner–Calderbank–Hanlon–Morton–Wolfskill (1983) solved the resulting equation for q = 3.
+The only linear partial quadrangles with lines of size 3 are 9, 81, 243 and 729. Among them, μ = 2 holds exactly
+for 9 and 243. So the 3/7 split is precisely "linear / not linear", and the linear side is a theorem, not just
+the known examples.
+
 The other known construction, from generalized quadrangles, cannot produce μ = 2 with s = 2:
 - deleting a point-perp from GQ(s, s²) gives PQ(s − 1, s², s² − s), which has μ ≥ 6 once s − 1 ≥ 2;
 - hemisystems give PQ((q − 1)/2, q², (q − 1)²/2), and μ = 2 forces q = 3, hence s = 1.
@@ -121,13 +130,22 @@ partial quadrangle; Bondarenko–Radchenko for (289, 54, 1, 12), using the Eucli
 Gavrilyuk–Makhnev and Kaski–Östergård for (324, 57, 0, 12). Their methods are the natural tools to try on the
 open cases.
 
+5. *Slackness* (PQ_NONEXISTENCE §6–§7). Those proofs all rest on an equality: zero or tiny hidden dimension
+   (one vertex's neighbourhood determines the graph), or a tight counting inequality. The open cases are slack.
+   - The 99-graph is determined by its local structure only up to a hidden 40-dimensional subspace of a
+     70-dimensional space.
+   - Its only tight configurations are 3×3 grids and, if they exist, Hoffman 22-cocliques.
+   - Bondarenko–Radchenko kill graphs by forcing a local symmetry to extend. A 99-graph is asymmetric, so it
+     has no symmetry to force.
+
 ## 6. How much they are studied
 
 The 1975 paper has about 32 citations in zbMATH. Partial quadrangles are mostly studied through special cases:
 - generalized quadrangles (a large field);
 - triangle-free graphs and Moore graphs;
-- linear representations of caps: Calderbank (1982), Hill's caps, Tzanakis–Wolfskill (1986), who settle the
-  ovoid case by a Diophantine equation;
+- linear representations of caps: Calderbank (1982), Hill's caps, Tzanakis–Wolfskill (1986, 1987). Calderbank
+  reduced the classification to y² = 4q^{a/2} + 4q + 1, and Tzanakis–Wolfskill solved it, which finishes the
+  classification at the level of parameters (PQ_NONEXISTENCE §5);
 - hemisystems: Cossidente–Penttila (2005), Bamberg et al.;
 - intriguing sets: Bamberg–De Clerck–Durante (2009);
 - the λ = 1, μ = 2 family: Wilbrink (1984), Behbahani–Lam (2011), Minakova and Makhnev, and several arXiv
@@ -135,8 +153,9 @@ The 1975 paper has about 32 citations in zbMATH. Partial quadrangles are mostly 
 
 ## 7. Directions
 
-1. **Read Cameron's paper** once a copy is available, and compare the family constants N(λ, μ) and the template
-   rule with what he proved.
+1. ~~Read Cameron's paper~~: done, CAMERON_PQ_1975.md. The successful nonexistence papers are read in
+   PQ_NONEXISTENCE.md. The most tractable open cases by hidden dimension are srg(196,39,2,9) (h = 9) and
+   srg(505,84,3,16) (h = 16), both diamond-free.
 2. **Abelian Cayley partial quadrangles are linear representations?** If the connection set is a partial
    difference set with partial-quadrangle parameters, Ma-type exponent restrictions might force an elementary
    abelian group of order (s + 1)ⁿ. That would show no open case admits a regular abelian group.
@@ -146,3 +165,7 @@ The 1975 paper has about 32 citations in zbMATH. Partial quadrangles are mostly 
    from one, or a linear representation. For s = 1 this fails (Gewirtz, M22, Higman–Sims, Hoffman–Singleton are
    sporadic), so the conjecture is specifically about s ≥ 2. It would imply that the 99-graph, 6273, 494019,
    507, 400, 364, 232 and 196 all do not exist.
+   - By Calderbank's classification, the linear representations are a short explicit list (PQ_NONEXISTENCE §5).
+   - The conjecture is proved in one family: the g = k family with λ = 1 (Bondarenko–Radchenko), and with λ = 2
+     under an extra hypothesis (Mohammadian–Tayfeh-Rezaie).
+   - The next case, λ ≥ 3, predicts that only the ovoid graphs on (λ+2)⁴ vertices exist.

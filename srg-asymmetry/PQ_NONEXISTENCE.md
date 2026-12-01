@@ -1,0 +1,330 @@
+# How partial quadrangles have been ruled out, and why the 99-graph escapes
+
+Reading notes, 1 December 2026. They continue PARTIAL_QUADRANGLES.md and CAMERON_PQ_1975.md.
+
+**Read in full** (all freely available):
+- H. A. Wilbrink and A. E. Brouwer, *A (57,14,1) strongly regular graph does not exist*, Mathematisch Centrum
+  report ZW 121/78 (1978); Indag. Math. 45 (1983) 117–121. [CWI copy](https://ir.cwi.nl/pub/6822).
+- M. Milošević, *An example of using star complements in classifying strongly regular graphs*, Filomat 22:2
+  (2008) 53–57: a computer reproof of the same result.
+- A. V. Bondarenko and D. V. Radchenko, *On a family of strongly regular graphs with λ = 1*, J. Combin. Theory
+  Ser. B 103 (2013) 521–531, [arXiv:1201.0383](https://arxiv.org/abs/1201.0383).
+- A. Mohammadian and B. Tayfeh-Rezaie, *On a family of diamond-free strongly regular graphs*,
+  [arXiv:1303.0473](https://arxiv.org/abs/1303.0473) (2013).
+- R. Calderbank and W. M. Kantor, *The geometry of two-weight codes*, Bull. London Math. Soc. 18 (1986) 97–122
+  ([Kantor's copy](https://darkwing.uoregon.edu/~kantor/PAPERS/2-WeightCodes.pdf)). Calderbank's 1982
+  theorem and the Tzanakis–Wolfskill result are quoted from here.
+
+**Not read.**
+- Wilbrink, *On the (99,14,1,2) strongly regular graph* (EUT Report 84-WSK-03, 1984). It is free at TU/e, but
+  the site's bot check blocks automated downloads.
+- Behbahani–Lam (2011); Cameron–Goethals–Seidel (1978); Calderbank (1982) and Tzanakis–Wolfskill (1987)
+  themselves.
+
+**Computations.**
+- `scripts/pq_tightness.py` → `results/pq/tightness.txt`.
+- `scripts/nls_family_count.py` → `results/pq/nls_family_count.txt`.
+- `scripts/hidden_dim_check.py`: checks on graphs that exist.
+
+Status labels as in CODE99.md: **proved**, **observed** (computation), **cited**.
+
+## Summary
+
+1. **Every partial-quadrangle nonexistence proof we know rests on an equality** (§1–§4, §6).
+   - One vertex's neighbourhood determines the whole graph (hidden dimension 0): (289,54,1,12) and the
+     diamond-free (676,108,2,20).
+   - Or the hidden part is tiny, 4 dimensions: (57,14,1,4).
+   - Or a counting inequality is tight: (57,14,1,4) again.
+   - Or a divisibility or Krein condition fails outright: (209,16,3,1), (225,56,1,18).
+2. **Bondarenko–Radchenko prove "rigidity forces symmetry"** in its purest form (§3).
+   - When the neighbourhood of a vertex spans an eigenspace, the obvious local symmetry (swap the two other
+     points on every line through the vertex) is forced to extend to an automorphism.
+   - These reflections then turn the vertex set into a vector space over F₃, and arithmetic finishes.
+   - This is the mechanism Conjecture S posits, proved in the regime where nothing is hidden.
+3. **The 99-graph is the exact opposite** (§7).
+   - Its neighbourhood structure is as symmetric as possible: 645 120 local symmetries, and the reflection
+     exists as a permutation for free.
+   - But it determines the graph only up to a hidden 40-dimensional subspace of a 70-dimensional space.
+   - Since every 99-graph is asymmetric, that subspace must break every one of those symmetries.
+   - Bondarenko–Radchenko kill graphs by forcing symmetry; the 99-graph provably has none to force.
+4. **One family, three papers, one Diophantine equation** (§5).
+   - The g = k family contains Cameron's Theorem 5 (λ = 0), Bondarenko–Radchenko (λ = 1) and
+     Mohammadian–Tayfeh-Rezaie (λ = 2).
+   - It is exactly case (5) of Calderbank's 1982 classification of caps; its linear members are the solutions of
+     Tzanakis–Wolfskill's equation x² = 4q^{a/2} + 4q + 1.
+   - With this, Cameron's problem (a) is solved at the level of parameters. Only one parameter set is open: a
+     430-cap in PG(6,4), i.e. srg(16384,1290,2,110).
+   - For λ = 1, problem (b) is solved: every graph with these parameters is linear.
+   - The (1,2) family's linear members are exactly 9 and 243. That is a theorem, sharper than the Delsarte
+     argument of PARTIAL_QUADRANGLES §3.
+5. **Targets** (§8).
+   - The open parameter sets with the smallest hidden dimension: diamond-free srg(196,39,2,9) (h = 9,
+     star-complement gap 9) and srg(505,84,3,16) (h = 16).
+   - The g = k family for λ ≥ 3.
+   - A coclique case split for the 99-graph.
+
+---
+
+## 1. Wilbrink–Brouwer: two counting lemmas at equality
+
+**The proof** (checked line by line; correct).
+- *Lemma 1.* For an induced subgraph H with N points, M edges and degrees dᵢ, let x_i count the outside points
+  with i neighbours in H. Three counts give Σx_i, Σix_i and Σ C(i,2)x_i. Then Σ (i−1)(i−2)/2 · x_i ≥ 0. Equality
+  forces every outside point to have 1 or 2 neighbours in H.
+- *Lemma 2.* This is Hoffman's coclique bound V ≤ v(−s)/(k − s). At equality, the outside points are the blocks of
+  a 2-(V, K, μ) design on the coclique.
+- *Case A* (a 15-coclique exists, the Hoffman value). It gives a 2-(15,5,4) design with 42 blocks.
+  - Block-only triangles force at least 4 disjoint blocks. The intersection counts force x₄ = 0 and
+    x₀ + x₃ = 6.
+  - A short configuration argument then gives two blocks with 5 common neighbours, but λ, μ ≤ 4.
+- *Case B* (no 15-coclique).
+  - Lemma 1 holds with equality for any 6-vertex cubic subgraph (K₃,₃ or prism): 66 − 15 = 51 = n − N. It
+    would produce a 15-coclique, so there is none.
+  - A group-divisible-design argument on Γ(∞) (7 groups of size 2, blocks of size μ = 4) then finishes the
+    proof by pigeonhole: 42 blocks, but only C(7,4) = 35 sets of 4 groups.
+
+**What it needs.** Both cases live on equalities, and they exist because μ = 4 is large next to k = 14.
+
+**Transfer** (computed, `pq_tightness.py`).
+- For a 99-graph, Lemma 1 is tight for the 3×3 grid: slack 0, and every outside vertex has exactly one
+  neighbour in the grid. That is TWIST99 Lemma 1.1, the same argument. For the prism the slack is 30, and
+  K₃,₃ cannot occur at all (μ = 2).
+- The Hoffman bound is 22. A 22-coclique would make the 77 other vertices the blocks of a 2-(22,4,2) design.
+  - Such designs exist; the necessary conditions are sufficient for block size 4 (Hanani).
+  - The analogue of Case A gives intersection numbers (x₀, x₁, x₂) = (30, 40, 6) with x₃ = x₄ = 0, so no
+    contradiction appears at this level.
+  - Whether a 99-graph contains a 22-coclique is open. The split "22-coclique / none" is a new handle (§8).
+
+## 2. Milošević: star complements
+
+A star complement for an eigenvalue θ of multiplicity m is an induced subgraph on v − m vertices without θ as an
+eigenvalue. Given one, every other vertex is determined by its adjacencies to it (Reconstruction Theorem). For
+(57,14,1,4), θ = 2 has m = 38, so the star complement has 19 vertices: N[u] ∪ {v} (16 vertices) plus 3 more.
+- Of the 3720 extensions, no compatibility graph has the required 38-clique; the largest has 31.
+- Correct as described. It is a computer proof that depends on the star-complement gap, the number of
+  vertices beyond N[u]: here 19 − 15 = 4.
+- For the 99-graph the gap is min(99 − 54, 99 − 44) − 15 = **30**. That is far out of reach.
+
+## 3. Bondarenko–Radchenko: a local symmetry forced to extend
+
+The family is srg((n²+3n−1)², n²(n+3), 1, n(n+1)), the λ = 1 graphs whose negative eigenvalue −(n²+2n−1) has
+multiplicity g = k. Members: 9 (3×3 grid), 81 (Brouwer–Haemers), 289 (n = 3), 729 (Games graph), …
+
+**The proof, in our language** (checked; correct).
+1. *Nothing is hidden.*
+   - The k neighbour vectors of v∞ in the g-eigenspace have a non-singular Gram matrix. Since g = k, they form a
+     basis.
+   - So every vertex vector is a fixed combination (their (4)) of x_{v∞}, the neighbours in A(u) = μ-set, and
+     their line-partners B(u).
+   - In FOUR_VERTEX Lemma 9 this is the case R = 0: the graph is a function of its local data at one vertex.
+2. *The local symmetry exists.* Let σ swap the two other points on each line through v∞.
+   - Inner products translate into the identity n|A(u) ∩ A(w)| + |A(u) ∩ B(w)| ∈ {n + 1, n(n+1)}.
+   - Counting, plus one linear-independence estimate (their (8), by a 3 × 3 quadratic form with negative
+     determinant), gives a unique w with A(w) = B(u) for every u.
+3. *It extends.* Since the vectors are determined by the μ-sets, σ preserves every inner product, so σ is an
+   automorphism (Proposition 1). It fixes only v∞.
+4. *Reflections make a vector space.* The reflections σ_v satisfy σ_u(v) = σ_v(u) and gσ_ug⁻¹ = σ_{g(u)}.
+   Also (σ_uσ_v)³ = 1 and (σ_vσ_wσ_u)² = 1 (Lemmas 2–3; diameter 2 is used once). Setting u + v := σ_{v₀}(σ_u(v))
+   makes V a vector space over F₃, and Γ is a Cayley graph on F₃^m whose connection set is ± a cap
+   (Proposition 2).
+5. *Arithmetic.* v = 3^m gives (2n+3)² − 13 = 4·3^{m/2}, which has only the solutions n = 1, 2, 4 (Bremner,
+   Calderbank, Hanlon, Morton, Wolfskill 1983). So 289 does not exist. Hill's uniqueness of the 56-cap then makes
+   the Games graph unique.
+
+*Minor points.*
+- The basis claim fails for n = 1: there 1 + p − 2q = 0, so the Gram matrix is singular. The paper fixes n ≥ 2 in
+  §3, which is fine.
+- Lemma 2(i) uses uniqueness (m₀ = 1) from inside the proof of Proposition 1. This is correct, but the
+  dependence is not flagged.
+
+**Why this matters for Conjecture S.** Step 3 derives a non-trivial automorphism from spectral rigidity alone
+(no group assumed), in a family where the 4-vertex condition holds automatically. It is a proved instance of
+"rigid ⟹ symmetric". It works because nothing is hidden: in Lemma 9's terms, a local automorphism extends
+exactly when it preserves R, and here R = 0.
+
+## 4. Mohammadian–Tayfeh-Rezaie: the same for λ = 2
+
+The family is srg((n²+3n−2)², n(n²+3n−1), 2, n(n+1)), diamond-free, with lines of size 4.
+- They write the g = k property as "N[u] is a star complement for the eigenvalue n". This gives the identity
+  (n − λ + 1)p_u(v,w) + q_u(v,w) = λ(n+1) or μ.
+- An order-3 local rotation (cycling the three other points on each line) is forced to extend. That is the
+  λ = 2 analogue of σ.
+- The Behbahani–Lam fixed-point bound (a non-trivial automorphism fixes ≤ v·max(λ,μ)/(k − r) points) makes
+  the rotations generate an abelian group acting transitively, with all products of pairs of order 2.
+- So n² + 3n − 2 is a power of 2, and Beukers' theorem leaves n ∈ {3, 10}.
+- *Proviso.* The paper assumes condition (1): for non-adjacent u, v there is a vertex adjacent to neither u, v nor
+  any common neighbour. The authors believe it is automatic.
+- n = 10 (16384 vertices) is open. Their Theorem 12 kills the diamond-free (676,108,2,20) by a three-line count.
+
+**The count generalises** (proved; computed, `nls_family_count.py`).
+- For every λ the same identity gives three moments of the numbers s_i of lines through u that meet i points of a
+  line through v:
+  - Σs_i = t;
+  - Σis_i = (λ+1)(μ−1);
+  - ΣC(i,2)s_i = C(λ+1,2)((λ−1)n + 2λ − 1).
+- Over λ ≤ 10, n ≤ 30 this kills only three diamond-free parameter sets: (676,108,2,20), as in the paper, and two
+  beyond the tables, (4225,462,5,56) and (15129,1240,7,110). Hand check for 4225: the moments force
+  ΣC(i,2)s_i ≥ 560 > 555.
+- Everything else survives. The count is weak, and the structural argument is what does the work.
+
+## 5. One family, three papers, and Calderbank's classification
+
+**The g = k family.** Fix λ and let q = λ + 2 be the line size. A strongly regular graph whose valency equals the
+multiplicity of its negative eigenvalue (and which is not a conference graph) has parameters
+srg((n²+3n−λ)², n(n²+3n−λ+1), λ, n(n+1)). Here n is the positive eigenvalue.
+- λ = 0: Cameron's Theorem 5 family, the triangle-free graphs whose point design is a 3-design.
+  - Members: 16 (Clebsch), 100 (Higman–Sims), 324 (does not exist: Gavrilyuk–Makhnev, Kaski–Östergård), 784
+    (open).
+- λ = 1: Bondarenko–Radchenko. Complete: 9, 81, 729 only.
+- λ = 2: Mohammadian–Tayfeh-Rezaie. Complete under their condition (1): 64, 256, and possibly 16384.
+
+**Calderbank's theorem** (cited, Calderbank–Kantor Theorem 12.1; we write d for their k). Let O be a cap in
+PG(d−1, q), d ≥ 3, with two intersection numbers with hyperplanes. Equivalently, O is a linear representation of a
+partial quadrangle with lines of size q, on v = q^d points. Then one of the following holds:
+- q = 2: O is a hyperplane complement or the 5-point ovoid of PG(3,2);
+- q even: O is a hyperoval in PG(2,q);
+- O is an ovoid of PG(3,q);
+- (5) |O|(q−1) = t(q^{d/2}+1) with (2t+3)² = 4q^{d/2} + 4q + 1;
+- (6) 2(q−1)|O| = (2t+1)q^{(d−1)/2} + q − 2 − t(t+1)/q with (2t + 2q + 1)² = 4q^{(d+1)/2} + 4q + 1.
+
+The scan of (6) is garbled. We fixed the reading against the 11-cap (q = 3, d = 5, t = 2) and the 78-cap (q = 4,
+d = 6, t = 7), which satisfy it exactly.
+
+Both cases lead to y² = 4q^{a/2} + 4q + 1, and Tzanakis–Wolfskill (1987) solved this equation. As Calderbank–Kantor
+report, it allows no cap parameters beyond hyperovals, ovoids and the following:
+- q = 3, where the solutions are y = 5, 7, 11 (Bremner et al.);
+- q = 4, where they are y = 5, 7, 9, 23 (Beukers).
+
+**Dictionary** (proved). Case (5) is the g = k family with t = n.
+- The equation gives q^{d/2} = n² + 3n + 2 − q = n² + 3n − λ, so v = (n² + 3n − λ)².
+- The valency is t(q^{d/2}+1) = n(n² + 3n − λ + 1), and then μ = n(n+1).
+- Checked on 81, 729, 256 and 16384.
+
+**Consequences.**
+1. *Cameron's problem (a) is solved at the level of parameters.* The linear representations of partial
+   quadrangles with lines of size ≥ 3 are:
+   - grids (d = 2);
+   - hyperoval GQs T₂*(O) (q even);
+   - the ovoid graphs on q⁴ vertices (every q);
+   - the 11-cap in PG(4,3) (243 vertices);
+   - Hill's 56-cap in PG(5,3) (729 vertices);
+   - Hill's 78-cap in PG(5,4) (srg(4096,234,2,14));
+   - possibly a 430-cap in PG(6,4).
+
+   The 430-cap is the one open case. It would give srg(16384,1290,2,110), the n = 10 case of
+   Mohammadian–Tayfeh-Rezaie.
+2. *The (1,2) family.* For q = 3 the list gives exactly 9 and 243 with μ = 2. So "linear (1,2)-graph" means
+   9 or 243. This is a theorem. It explains the 3/7 split of PARTIAL_QUADRANGLES §3 completely: the members
+   divisible by 3 are the linear ones, and that side is classified.
+3. *Cameron's problem (b), intrinsic characterisation.* In the g = k family, Bondarenko–Radchenko prove that every
+   graph with these parameters is linear (λ = 1). Mohammadian–Tayfeh-Rezaie prove it for λ = 2 under condition
+   (1). The intrinsic property doing the work is that local reflections or rotations are automorphisms.
+4. *For the (1,2) family the reflections always exist* (proved).
+   - Because μ = 2, every non-neighbour of v is the second common neighbour of exactly one pair of points of Γ(v)
+     on different lines. So σ_v is a well-defined involution of V for every srg(2N²+1, 2N, 1, 2).
+   - An automorphism is determined by its action on N[v]. So if σ_v is an automorphism, gσ_vg⁻¹ = σ_{g(v)} for
+     every automorphism g.
+   - If σ_u and σ_v are both automorphisms, then σ_u(v) = σ_v(u) ⟺ (σ_uσ_v)³ = 1, because σ_x has the single
+     fixed point x.
+   - If every σ_v is an automorphism and these braid relations hold, Bondarenko–Radchenko §4 applies verbatim:
+     Γ is linear, so v ∈ {9, 243}.
+5. *Conjecture* (natural; we have not seen it stated for λ ≥ 3). For λ ≥ 1, a diamond-free graph in the g = k
+   family is a linear representation.
+   - By Tzanakis–Wolfskill, for λ ≥ 3 this means n = λ + 1 and λ + 2 a prime power: the ovoid graph on
+     (λ+2)⁴ vertices.
+   - In particular there would be none at all when λ + 2 is not a prime power (λ = 4, 8, 10, …).
+   - The cases λ = 1 (proved) and λ = 2 (proved under (1)) are the evidence.
+   - Mohammadian–Tayfeh-Rezaie's method, with order-(q−1) local "homotheties", is the natural tool.
+
+## 6. Hidden dimension: why the open cases resist
+
+**Definition.** Let θ be an eigenvalue of an srg with lines of size s + 1 and t + 1 lines per point. Restrict the
+eigenspace E_θ to N[x]. The vertex x depends on its neighbours (θ·E e_x = Σ_{a∼x} E e_a). The Gram matrix of the
+k neighbour vectors has eigenvalues
+- 1 − u₁ (multiplicity (t+1)(s−1)),
+- 1 + (s−1)u₁ − su₂ (multiplicity t),
+- 1 + (s−1)u₁ + (k−s)u₂ (multiplicity 1),
+
+where u₁ = θ/k and u₂ = −(1+θ)/(v−k−1). Put h_θ = mult(θ) − rank.
+- By FOUR_VERTEX Lemma 9, the graph is its local data together with an h_r-dimensional subspace R of
+  K = ker N, and dim K = h_r + h_s. The freedom is a Grassmannian of dimension h_r·h_s.
+- The graph is locally determined exactly when h_r = 0 or h_s = 0. A negative h means the neighbours do not fit
+  into the eigenspace, and the parameter set dies.
+- *Checks* (`hidden_dim_check.py`, observed): Brouwer–Haemers gives (40, 0) and the 243-vertex graph gives
+  (110, 88), both exactly as predicted.
+
+**Solved cases** (all tight):
+
+| parameter set | (h_r, h_s) | gap | how it died |
+|---|---|---|---|
+| (289,54,1,12) | (180, 0) | 0 | Bondarenko–Radchenko |
+| (676,108,2,20) diamond-free | (459, 0) | 0 | Mohammadian–Tayfeh-Rezaie count |
+| (324,57,0,12) | (209, 0) | 0 | Gavrilyuk–Makhnev; Kaski–Östergård |
+| (57,14,1,4) | (24, 4) | 4 | Wilbrink–Brouwer equalities; Milošević |
+| (225,56,1,18) | (144, −32) | — | neighbours do not fit (Krein-type) |
+| (209,16,3,1) | — | — | number of lines 167.2 is not an integer |
+
+**Open non-GQ partial quadrangles with s ≥ 2 in the table**, ordered by min(h_r, h_s):
+
+| v | PQ(s,t,μ) | (h_r, h_s) | gap | Hoffman coclique → design |
+|---|---|---|---|---|
+| 196 | (3,12,9) | (108, 9) | 9 | 40 → 2-(40,10,9) |
+| 505 | (4,20,16) | (320, 16) | 16 | 85 → 2-(85,17,16) |
+| 115 | (2,8,3) | (51, 27) | 27 | 25 → 2-(25,5,3) |
+| **99** | **(2,6,2)** | **(40, 30)** | **30** | **22 → 2-(22,4,2)** |
+| 232 | (3,10,5) | (111, 54) | 54 | not integral |
+| 329 | (4,9,5) | (148, 100) | 100 | 49 → 2-(49,7,5) |
+| 364 | (3,10,3) | (162, 135) | 135 | 56 → 2-(56,6,3) |
+| 400 | (3,6,1) | (154, 203) | 154 | 64 → 2-(64,4,1) |
+| 507 | (2,21,4) | (264, 154) | 154 | 78 → 2-(78,8,4) |
+| 495 | (2,18,3) | (247, 171) | 171 | 77 → 2-(77,7,3) |
+
+For comparison, the Moore graph on 3250 vertices has (1672, 1463). Existing graphs can be far from tight: 243 has
+(110, 88) and the hemisystem PQ on 378 vertices has (221, 52). Tightness is what the proofs need, not what
+existence needs.
+
+## 7. The 99-graph against each method
+
+- **Wilbrink–Brouwer.** Only two configurations are tight: 3×3 grids (perfect dominating sets, already used in
+  TWIST99) and Hoffman 22-cocliques (2-(22,4,2) designs), if any exist. Everything else has slack.
+- **Milošević.** Star-complement gap 30, against 4 for the solved case.
+- **Bondarenko–Radchenko.** The two halves of their proof trade places.
+  - Their hard half, the existence of the local symmetry, is free here. The μ-sets at x are all 84 transversal
+    pairs, so the local structure (7K₂ with all transversal pairs) has the full group Z₂ ≀ S₇ of order 645 120,
+    and σ_x is one of its elements.
+  - Their easy half, that nothing is hidden, fails as badly as it can. K = ker N has dimension 70 and the hidden
+    subspace R has dimension 40 (with R_s of dimension 30).
+  - Lemma 9(d): Aut(Γ)_x is exactly the subgroup of Z₂ ≀ S₇ preserving R. Any 99-graph is asymmetric
+    (FOUR_VERTEX §9.15), so R is moved by every non-identity element of a group of order 645 120.
+  - Central reflections in particular are never automorphisms (SYMMETRY99 Proposition 4.2 gives the exact
+    condition).
+- **Mohammadian–Tayfeh-Rezaie.** Their identity needs g = k. For the 99-graph g = 44 and k = 14.
+
+So the methods that killed partial quadrangles all prove nonexistence by forcing structure out of tightness: a
+design, a symmetry, a vector space. The 99-graph has no tightness beyond its grids, and its one canonical symmetry
+candidate is provably not an automorphism. This is the same wall as Conjecture S. A proof for the 99-graph must
+either force a symmetry that the asymmetry theorem then contradicts, which is Conjecture S, or extract a
+contradiction from inequalities alone, which is what the flag-algebra bounds of TWIST99 approximate.
+
+## 8. Directions
+
+1. **srg(196,39,2,9), diamond-free (PQ(3,12,9)).** It is open, fits no construction template, is rigid at every
+   prime, and is the most tractable open case.
+   - Every non-neighbour's vector is its local projection plus a residual in a 9-dimensional space: 156 vectors in
+     ℝ⁹ with a combinatorially prescribed Gram matrix. Every residual has squared norm 49/208.
+   - Two routes: a Bondarenko–Radchenko analysis with 9 extra dimensions, or Milošević's computer method with
+     gap 9.
+2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
+3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
+   exist is the ovoid graph srg(625,104,3,20).
+4. **Remove condition (1)** from Mohammadian–Tayfeh-Rezaie, and decide the 430-cap in PG(6,4).
+5. **The 99-graph by cocliques.** Case A: a 22-coclique, giving a 2-(22,4,2) design with extra structure: 3
+   block-only triangles at every block, and adjacent blocks meeting in ≤ 1 point. Case B: α ≤ 21, which
+   tightens Lemma 1-type counts.
+6. **Read Wilbrink 1984.** It is free; a browser download is all that is needed.
+
+## Reproduce
+
+    python3 scripts/pq_tightness.py book.txt         # §6 tables (book.txt: text of the Brouwer–Van Maldeghem PDF)
+    python3 scripts/nls_family_count.py 10 30         # §4 count over the g = k family
+    python3 scripts/hidden_dim_check.py               # §6 checks on Brouwer–Haemers and the 243-vertex graph

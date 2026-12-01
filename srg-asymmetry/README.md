@@ -234,6 +234,24 @@ invariant.
   non-neighbours that pair up with equal μ-sets always give an involution. The integrality step
   also works for any graph with long cliques, not only partial geometries.
 
+**9. Partial quadrangles: why the open cases resist**
+- [PARTIAL_QUADRANGLES.md](PARTIAL_QUADRANGLES.md): families with fixed (λ, μ), whose integrality constants
+  N(λ, μ) leave finitely many members (63 for the 99-graph's family). The "template rule": every known one
+  with lines of ≥ 3 points is a generalized quadrangle, comes from one, or is a linear representation.
+- [CAMERON_PQ_1975.md](CAMERON_PQ_1975.md): Cameron's founding paper, read in full. Every proof checks.
+  His self-dual question is not settled by parameters (smallest candidate srg(7645,156,11,3)).
+- [PQ_NONEXISTENCE.md](PQ_NONEXISTENCE.md): the successful nonexistence proofs (Wilbrink–Brouwer,
+  Milošević, Bondarenko–Radchenko, Mohammadian–Tayfeh-Rezaie) and Calderbank's classification.
+  - Every proof rests on an equality. The cleanest is a *hidden dimension* of zero: one vertex's
+    neighbourhood determines the graph, a local symmetry is forced to extend, and arithmetic finishes.
+  - Calderbank's case (5) is exactly the family of graphs whose valency equals a multiplicity. Cameron's
+    classification problem for linear representations is solved at the level of parameters, with one open
+    case, a 430-cap in PG(6,4). The linear (1,2)-graphs are exactly 9 and 243.
+  - The 99-graph is the opposite extreme. Its local structure has 645 120 symmetries, it hides a
+    40-dimensional subspace, and since it is asymmetric that subspace breaks all of them. There is no
+    symmetry to force.
+  - The most tractable open cases by hidden dimension are srg(196,39,2,9) (9) and srg(505,84,3,16) (16).
+
 ## The asymmetry computation
 
 For a permutation π put mism(π) = |E(G) Δ π(E(G))|, the number of vertex pairs {i,j} with
@@ -400,6 +418,9 @@ there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bou
     scripts/pairlevel 5 < g6/36-14-4-6.g6               # pair-rooted 5-vertex counts with refinement
     python3 scripts/fourvc_walk.py 4000 both            # 4-vertex-condition graphs on 63 vertices
     python3 scripts/levels_tables.py                    # the tables of LAWS.md section 9
+    python3 scripts/pq_tightness.py book.txt            # PQ_NONEXISTENCE §6: hidden dimensions (book.txt = BvM text)
+    python3 scripts/nls_family_count.py 10 30           # PQ_NONEXISTENCE §4: counting over the g = k family
+    python3 scripts/hidden_dim_check.py                 # hidden dimensions checked on the 81- and 243-vertex graphs
 
 Files: `graphs/` holds the three graphs as 0/1 adjacency matrices; `results/aut_group_sizes.txt`
 the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;
