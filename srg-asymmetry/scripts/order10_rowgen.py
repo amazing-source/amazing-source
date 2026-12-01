@@ -164,18 +164,18 @@ def main(N, exact9, types10, certfile, rounds=12, add=150):
                             cc = rcols.setdefault(j, len(rcols)); restI.append(rr); restJ.append(cc); restV.append(v * s10[j])
                     restB.append(b); rr += 1
             Ar = sp.csr_matrix((restV, (restI, restJ)), shape=(rr, len(rcols))); br = np.array(restB)
-            # minimise total violation sum(p + m) with A x + p - m = b, 0 <= x <= 1
+            # pure feasibility: A x = b, 0 <= x <= 1 (zero objective)
             scr = np.asarray(abs(Ar).max(axis=1).todense()).ravel() + np.abs(br); scr[scr == 0] = 1
-            Ar = sp.diags(1 / scr) @ Ar; br = br / scr
+            Ar = (sp.diags(1 / scr) @ Ar).tocsr(); br = br / scr
             nx_ = len(rcols)
-            Afull = sp.hstack([Ar, sp.eye(rr), -sp.eye(rr)]).tocsr()
-            cf = np.concatenate([np.zeros(nx_), np.ones(2 * rr)])
             rinv = {cc: j for j, cc in rcols.items()}
-            bf = [((0, 0) if zero[rinv[cc]] else (0, 1)) for cc in range(nx_)] + [(0, None)] * (2 * rr)
+            bf = [((0, 0) if zero[rinv[cc]] else (0, 1)) for cc in range(nx_)]
+            del cache
             t2 = time.time()
-            rc = linprog(cf, A_eq=Afull, b_eq=br, bounds=bf, method='highs')
-            print(f'   joint completion: {nx_} variables, {rr} identities: status {rc.status}, total scaled '
-                  f'violation {rc.fun if rc.status == 0 else None} ({time.time() - t2:.0f}s)', flush=True)
+            rc = linprog(np.zeros(nx_), A_eq=Ar, b_eq=br, bounds=bf, method='highs')
+            resid = np.abs(Ar @ rc.x - br).max() if rc.status == 0 else None
+            print(f'   joint completion: {nx_} variables, {rr} identities: status {rc.status} ({rc.message[:60]}), '
+                  f'max scaled residual {resid} ({time.time() - t2:.0f}s)', flush=True)
             break
         for _, key in viol[:add]:
             work.add(key)
