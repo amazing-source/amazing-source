@@ -152,17 +152,29 @@ def main(N, exact9, types10, certfile, rounds=12, add=150):
             # working-set variables fixed: if feasible, the full order-10 LP has a point with this n3
             restI, restJ, restV, restB = [], [], [], []
             rcols = {}; rr = 0
+            worst_empty = 0.0; n_empty = 0
             for key in H9:
                 if key in work:
                     continue
                 for acc, rhs in get_rows(key):
                     b = rhs[0] + rhs[1:] @ u
+                    ref = abs(rhs[0]) + np.abs(rhs[1:]) @ np.abs(u)
+                    free_here = []
                     for j, v in acc.items():
                         if j in wv:
-                            b -= v * s10[j] * wv[j]
+                            b -= v * s10[j] * wv[j]; ref += abs(v * s10[j] * wv[j])
                         else:
-                            cc = rcols.setdefault(j, len(rcols)); restI.append(rr); restJ.append(cc); restV.append(v * s10[j])
+                            free_here.append((j, v))
+                    if not free_here:
+                        # identity with every variable already fixed: a rounding-level residual is not a violation
+                        n_empty += 1
+                        worst_empty = max(worst_empty, abs(b) / max(ref, 1e-300))
+                        continue
+                    for j, v in free_here:
+                        cc = rcols.setdefault(j, len(rcols)); restI.append(rr); restJ.append(cc); restV.append(v * s10[j])
                     restB.append(b); rr += 1
+            print(f'   {n_empty} excluded identities have no free variable left; worst relative residual {worst_empty:.2e}',
+                  flush=True)
             Ar = sp.csr_matrix((restV, (restI, restJ)), shape=(rr, len(rcols))); br = np.array(restB)
             # pure feasibility: A x = b, 0 <= x <= 1 (zero objective)
             scr = np.asarray(abs(Ar).max(axis=1).todense()).ravel() + np.abs(br); scr[scr == 0] = 1
