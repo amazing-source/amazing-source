@@ -412,6 +412,35 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
      - The classification has to be lattice-first, as in C2: pin down the rank-9 lattice, then enumerate inside
        it. Two structural shortcuts are available: an unbalanced line makes a norm-1 vector, which splits off a
        Z summand; a balanced line is a rigid triple with Gram 4I − J.
+   - **The edge core, and evidence that it cannot exist** (observed by heuristic search; not a proof).
+     - *Symmetric form.* For an edge x ∼ b on the line L_i, let P = N(b) ∖ L_i and Q = N(x) ∖ L_i, 36 points
+       each. Their adjacency is a 12 × 12 array of 3 × 3 partial permutations (rows: lines through b; columns:
+       lines through x).
+     - The residual Grams M_P (at x) and M_Q (at b) are both given by the same formula. Both must be positive
+       semidefinite of rank ≤ 9.
+     - *Validation.* The same framework applied to the 243-vertex graph, which exists, reproduces its true residual
+       Gram exactly, and its edge core comes out positive semidefinite.
+     - The 196 core code agrees entry by entry with the exact rational formula. Row sums are 0 and the trace is
+       108, as they must be.
+     - *Search results* (`scripts/srg196_core_anneal.py`, `scripts/srg196_core_psd.py`).
+       - Random balanced cores have λ_min(M_P) between −29 and −13 over 2000 samples.
+       - Annealing on rank ≤ 9 plateaus at Σ_{i>9} λ_i² ≈ 664 over both sides.
+       - Annealing on positivity alone, in any dimension, gets no better than λ_min ≈ −6.6 (balanced cores) or
+         −8.3 (unbalanced allowed).
+       - No core found is even positive semidefinite.
+     - *Where the obstruction sits.* 77–90% of the negative eigenvector lies in the 12-dimensional span of the
+       miss indicators. There the Gram of the twelve vectors Y_j has an exact formula:
+
+           K = 64·I − (T_Q + 4I)² + 384·J − Σ_q β(q)β(q)ᵀ,
+
+       where T_Q counts how often two lines through x are missed by the same point, and β_j(q) is the number of
+       neighbours of q missing line j.
+       - Its diagonal, ‖Y_j‖² = 432 − Σ τ(j,·)² − Σ β_j(·)², has slack only 30 above its forced minimum.
+       - The 24 diagonal conditions can be met almost exactly (best violation one −2).
+       - But annealing cannot make K positive semidefinite on both sides: best λ_min(K) is about −30.
+     - *Next.* Prove that K is never positive semidefinite (a 12 × 12 statement about two partition systems and a
+       matching), or find a core where it is. Either is a much smaller problem than the full lattice
+       classification.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
