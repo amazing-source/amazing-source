@@ -2127,6 +2127,9 @@ is specific to prime-order conference graphs.
   - 42 points (Spence's catalogue): 752 two-graphs. Every one has a non-trivial group (at most 28 orbits), so
     the catalogue consists of descendants of two-graphs with non-trivial automorphisms. The orbit counts are 1
     (twice), 2, 4 (×4), 6 (×4), 10 (×7), 12 (×41), 18 (×17), 24 (×348), 26 (×4) and 28 (×324).
+    - The two-graph with 2 orbits (catalogue graphs #6807 and #16174) has group Z₇ ⋊ Z₃, acting with two
+      regular orbits of size 21. So it lies in the nonabelian two-orbit family searched above. Its descendants
+      are asymmetric and do not have the condition.
   - On 26, 30 and 38 points the only transitive two-graph is Paley. **On 42 points there is a second one**,
     the two-graph of catalogue graph #6565.
     - Its group is PSL(2, 7), of order 168, acting transitively but imprimitively on the 42 points. The point
