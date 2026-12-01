@@ -575,6 +575,71 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
          Σ_{m ∋ a} R_m = 0 (12 lines). Hence Σ_{m ≠ m′ ∋ u} ⟨R_m, R_m′⟩ = 0.
        - Plan: settle Case A first, since it is rigid and has no norm-1 obstruction to root isolation. Then
          Case B, using the splitting Λ = Z ⊕ Λ′.
+     - **Line pairs and a global dichotomy (proved).** For disjoint lines L, L′ let e(L, L′) ∈ {0,…,4} be the
+       number of edges between them (a partial matching). For a fixed line L let n_e count the 588 lines
+       disjoint from L with e(L, ·) = e.
+       1. *No single edges: e = 1 never occurs.* If exactly one point x ∈ L′ sees L, then L is an outer line at
+          x and L′ is one of its 12 other lines with m = e − 1 = 0. The balance theorem forbids m = 0: with
+          Σm = 24 over 12 lines, a 0 forces Σ(m − 2)² ≥ 6, and the residual norm 27 − 2ΣC(m,2) would be ≤ −3.
+       2. *Distribution.* Counting Σn_e = 588, Σe·n_e = 4·36·12 = 1728 and Σe(e−1)n_e = 12·36·8 = 3456 gives
+          n₂ = 2n₄, n₃ = 576 − 8n₄/3, n₀ = 12 − n₄/3. So n₄ ≡ 0 (mod 3).
+       3. *U-sets.* Let F(L) be the 48 points with no neighbour on L, and U(L) = L ∪ F(L) (52 points).
+          {U(L), rest} is always equitable with quotient [[3,36],[13,26]], and χ_U(L) − 13/49 = 13·P₋₁₀χ_L.
+          Also |U(L) ∩ U(L′)| = 13 if the lines meet and 52 − 13e if they are disjoint. Hence:
+          - *Classes.* Lines with equal U-sets are L and its far lines (e = 0). They are pairwise far, so
+            "equal U-set" is an equivalence relation, and the class of L has 13 − n₄/3 lines.
+          - *Partners* (e = 4, a "prism") are exactly the pairs of classes with disjoint U-sets, so partnership
+            is a relation between classes. At most three U-sets are pairwise disjoint. If three are, the
+            remaining 40 points form a Hoffman coclique.
+          - The partner lines of L are pairwise disjoint: a point of N(L) lies on at most one, since its outer
+            pattern has at most one 4. Writing s(C) for the size of class C, Σ_{C′ partner of C} s(C′) =
+            39 − 3s(C).
+          - T(L) = U(L) minus the class lines has 4n₄/3 points and induces a triangle-free cubic graph.
+            Its edges correspond to the e = 2 lines of L. These also correspond to the edges of a 4-regular
+            graph on the partner lines, since each e = 2 line has two points on partners and two in T(L).
+            So n₄ ∈ {0, 6, 9, …, 36}; n₄ = 3 would make T(L) a K₄, that is, a far line.
+       4. **Dichotomy.** Either Γ contains a prism (two lines joined by a perfect matching), or n₄ = 0 for every
+          line. In the second case:
+          - there are exactly 49 classes, each of 13 pairwise far lines covering 52 points;
+          - every point outside a class has exactly one neighbour on each of its lines;
+          - the 196 × 49 incidence I satisfies IIᵀ = 9I − 3A + 4J and IᵀI = 39I + 13J.
+
+          Dually, this gives a **quasi-symmetric 2-(49,13,13) design with block intersections 1 and 4 whose
+          1-graph is Γ**. Its parameters are b = 196 and r = 52. Lines of Γ are pencils of four blocks through
+          a point, partitioning the other 48 points.
+          - Derived structure at a point: a TD₃(13,4), i.e. an OA(48, 4¹³, 2) of index 3. Such arrays exist,
+            so this alone is no obstruction.
+          - Residual structure at a block: an OA(36, 3¹³, 2) of index 4 on the 36 outer classes. The 156
+            non-neighbours give 9-subsets S(u) of its runs.
+          - Case A at a vertex is exactly "no prism through that vertex". So Case B at x means a line through x
+            lies in a prism.
+       5. **Arithmetic of the design branch (proved).**
+          - L₀ = ⟨B_p − B_q⟩ ⊂ Z⁴⁹ is isometric to Λ_Γ(3), where Λ_Γ = (Z¹⁹⁶₀, 3I − A) is the even rank-48
+            lattice of Γ.
+          - Λ_Γ ≅ 13^{−1/2}·(3I − A)Z¹⁹⁶₀. P₋₁₀ is 3-integral, and P₃ is 3- and 7-integral. Writing d_i for
+            the nonzero invariant factors of A − 3I, det Λ_Γ = 49·∏d_i/9 = 49·2^a·13^b, with
+            a ≤ 2 and b = 49 − rank₁₃(A − 3I).
+          - Since det(block lattice) = 3⁴⁸·13²·det Λ_Γ/49 must be a square, and the block lattice contains
+            3Z⁴⁹₀ + Z(j + 3e_C) (index 3⁴⁸·52), the design forces a = b = 0 and det Λ_Γ = 49.
+          - In words: the cokernel torsion of A − 3I is exactly Z/9, rank₂(A − 3I) = rank₁₃(A − 3I) = 49, and
+            the 13-part of disc Λ_x vanishes.
+          - Over F₃ the blocks span exactly 25 dimensions. Their complements span a maximal self-orthogonal
+            [49,24] code D, and the block code is D^⊥ = D ⊥ ⟨j⟩.
+          - The Krein conditions of the design's coherent configuration (type (2,3;2), algebra M₂ ⊕ M₂ ⊕ M₁)
+            hold (`srg196_design_branch.py`). So that test does not kill the design either.
+          - Literature: no source found that settles a quasi-symmetric 2-(49,13,13) design with intersection
+            numbers {1,4}.
+       6. **Residual line sums are class functions (proved; `srg196_linesum_formula.py`).** For any line K not
+          through x, the residual of the sum of its points in Δ(x) is R_K = (2/√13)·π_x(χ_U(K)). Since
+          π_x kills N[x], R_K depends only on the class of K. With X = [x ∈ U], a_j = |U ∩ L_j|, and
+          L₁,…,L₁₃ the lines through x minus x:
+
+              ⟨R_K, R_K′⟩ = (4/13)|U ∩ U′| + 13 − 13(X + X′) + 9XX′ − Σ_j a_j a′_j − |U ∩ U′ ∩ N(x)|.
+
+          It reproduces the norms 3, 1, 0, 6 of balanced outer, unbalanced outer, {0,3¹²} and {2³,3¹⁰} lines.
+          In the design branch, the 36 outer classes give vectors w_D with ⟨w_D, w_D′⟩ = 4 − (agreement of
+          runs D, D′), and y_u = (1/3)Σ_{D∈S(u)} w_D. In Case B, each partner class of the class of a line
+          through x gives a norm-1 vector, and Σ_C s(C) R_C R_Cᵀ = 156·I₉.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
@@ -589,3 +654,5 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
     python3 scripts/pq_tightness.py book.txt         # §6 tables (book.txt: text of the Brouwer–Van Maldeghem PDF)
     python3 scripts/nls_family_count.py 10 30         # §4 count over the g = k family
     python3 scripts/hidden_dim_check.py               # §6 checks on Brouwer–Haemers and the 243-vertex graph
+    python3 scripts/srg196_design_branch.py           # §8.1 line-pair moments, the design, Krein conditions
+    python3 scripts/srg196_linesum_formula.py         # §8.1 residual line sums as class functions

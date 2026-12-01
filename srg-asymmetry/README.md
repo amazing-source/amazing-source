@@ -251,6 +251,10 @@ invariant.
     40-dimensional subspace, and since it is asymmetric that subspace breaks all of them. There is no
     symmetry to force.
   - The most tractable open cases by hidden dimension are srg(196,39,2,9) (9) and srg(505,84,3,16) (16).
+  - For the diamond-free srg(196,39,2,9): two disjoint lines are never joined by exactly one edge, and the
+    problem splits globally. Either two lines are joined by a perfect matching, or the graph is the block graph
+    of a quasi-symmetric 2-(49,13,13) design with intersections 1 and 4. In the design case, the ternary block
+    code has dimension 25 and the even lattice (Z^196_0, 3I − A) has determinant 49.
 
 ## The asymmetry computation
 
@@ -421,6 +425,8 @@ there A(G) = D. The two asymmetric srg(50,21,8,9) attain the Erdős–Rényi bou
     python3 scripts/pq_tightness.py book.txt            # PQ_NONEXISTENCE §6: hidden dimensions (book.txt = BvM text)
     python3 scripts/nls_family_count.py 10 30           # PQ_NONEXISTENCE §4: counting over the g = k family
     python3 scripts/hidden_dim_check.py                 # hidden dimensions checked on the 81- and 243-vertex graphs
+    python3 scripts/srg196_design_branch.py             # PQ_NONEXISTENCE §8.1: line-pair moments, design, Krein
+    python3 scripts/srg196_linesum_formula.py           # PQ_NONEXISTENCE §8.1: residual line sums from U-sets
 
 Files: `graphs/` holds the three graphs as 0/1 adjacency matrices; `results/aut_group_sizes.txt`
 the distribution of |Aut| per family; `results/*.csv.gz` one row per graph;
