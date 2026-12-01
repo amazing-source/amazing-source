@@ -538,6 +538,31 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
        lattice, modulo the rows of M, is the discriminant group. Rows of M give norm 156/52 = 3 (the y_u
        themselves); a genuinely new class needs an integral eigenvector whose squared length is not a multiple of
        52.
+     - **Lemma S13 (the 13-part is global; proved).** Let S be the Schur complement of A − 3I on Δ(x) with
+       respect to N[x]. Then M = −4·S.
+       - Reason: the residual Gram of the projected basis vectors E_s e_u is S/(s − r) = −S/13, and M is 52 times
+         it. The analogous identity is verified exactly on the 243-vertex graph (`srg196_subconstituent.py`
+         neighbourhood code; the check shown in the session log).
+       - det(A_{N[x]} − 3I) = −36·4²⁶ is a unit mod 13. So rank₁₃(M) = rank₁₃(A − 3I) − 40.
+       - Hence the 13-part of disc Λ_x is (Z/13)^{49 − dim C₁₃}, where C₁₃ is the 13-ary code (row space of
+         A − 3I). It is the same at every vertex, and 40 ≤ dim C₁₃ ≤ 49.
+     - **Lemma S2 (the 2-part is local to the design; proved).** From M = 12I + 9J − 4A_Δ − Nᵀ(I + B)N:
+
+           M ≡ J − C − L (mod 4),
+
+       where C and L count common neighbours in N(x) and common lines through x.
+       - All invariant factors divide 52, so their 2-adic valuations are ≤ 2. The Smith form over Z/4 therefore
+         determines the 2-part completely.
+       - So the 2-part of disc Λ_x, (Z/2)^{a₁} ⊕ (Z/4)^{a₂}, depends only on the μ-set design at x (blocks
+         A(u) ⊂ N(x)), not on adjacency inside Δ(x).
+       - In particular rank₂(J + C + L) equals the number of odd invariant factors, which is ≤ 9.
+     - **Design choice for the completion.** Use a root lattice as the parity partner, as the 266 proof uses D₇.
+       - D₄ works: its spinor classes have norm 1, so t_u = (y_u, s) has norm 4.
+       - If root isolation holds for the marked D₄ (every root of the completion lies in it or is orthogonal to
+         it), then D₄ is a component, and Venkov's theorem fixes the Coxeter number h = 6. That leaves only the
+         Niemeier root systems D₄⁶ and A₅⁴D₄.
+       - The obstacle to check: norm-1 vectors of Λ (sums over unbalanced outer lines) could pair with a spinor
+         to form mixed roots. Next step: prove root isolation, or choose the partner that guarantees it.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
