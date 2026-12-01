@@ -94,7 +94,9 @@ Status labels as in CODE99.md: **proved**, **observed** (computation), **cited**
   - Such designs exist; the necessary conditions are sufficient for block size 4 (Hanani).
   - The analogue of Case A gives intersection numbers (x₀, x₁, x₂) = (30, 40, 6) with x₃ = x₄ = 0, so no
     contradiction appears at this level.
-  - Whether a 99-graph contains a 22-coclique is open. The split "22-coclique / none" is a new handle (§8).
+  - Whether a 99-graph contains a 22-coclique is open. This case is not new: the separate C1 program
+    (repository amazing-source/conway99-c1, notes 171–172, "the Q-lattice route for α = 22") studied it. There
+    the lattice genus gives no contradiction.
 
 ## 2. Milošević: star complements
 
@@ -349,13 +351,24 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
      ℝ⁹ with a combinatorially prescribed Gram matrix. Every residual has squared norm 49/208.
    - Two routes: a Bondarenko–Radchenko analysis with 9 extra dimensions, or Milošević's computer method with
      gap 9.
+   - *Relation to the C2 proof* (repository amazing-source/conway99-c2-aws, `lemma/PROOF_C2`). That proof shows a
+     99-graph has no involution.
+     - The involution makes the odd vertex vectors a rank-22 frame inside an odd unimodular lattice of rank 24.
+       By Borcherds' classification there are 156 such lattices, and each is excluded.
+     - So the symmetry is what brings the problem down to a classifiable lattice.
+     - For srg(196,39,2,9) no symmetry is needed. The residuals have rational Gram entries, so after scaling
+       they span an integral lattice of rank 9, far below rank 24. The C2 toolkit applies directly, in an easier
+       regime.
+     - For a 99-graph without symmetry, the same lattice has rank 30, which is why the C1 case has no finite
+       classification to lean on.
+     - The 156 of Borcherds and the 156 non-neighbours here are a coincidence.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
 4. **Remove condition (1)** from Mohammadian–Tayfeh-Rezaie, and decide the 430-cap in PG(6,4).
 5. **The 99-graph by cocliques.** Case A: a 22-coclique, giving a 2-(22,4,2) design with extra structure: 3
-   block-only triangles at every block, and adjacent blocks meeting in ≤ 1 point. Case B: α ≤ 21, which
-   tightens Lemma 1-type counts.
+   block-only triangles at every block, and adjacent blocks meeting in ≤ 1 point. Case B: α ≤ 21. Case A was
+   already worked on in the C1 program (notes 171–172; see §1).
 6. ~~Read Wilbrink 1984~~: done (§7a).
 
 ## Reproduce
