@@ -1,10 +1,10 @@
 """Order-10 linear program for n3 in srg(2N^2+1, 2N, 1, 2).
 
 Frequencies of order <= 9 are the exact 57-parameter family of order9_exact.py (box-rescaled to u in [0,1]^57).
-Every order-10 type T gets a variable v_T = y_T * 2^43 >= 0.  For every 9-vertex type H the 46 extension
-identities (total, degree, pair) are imposed, multiplied by (n - 9) and by 2^43 so that the coefficients of v
-are the integers (n-9)|Aut T_A|; the right-hand side 10|Aut H| * {n-9, k - deg, c - cn} * 2^43 * y_H(u) is affine in
-u.  Grid domination (Lemma 1.1 of TWIST99.md) is among the consequences.  We minimise and maximise n3.
+Every order-10 type T gets the variable w_T = y_T |Aut T| / 10!  >= 0 (ordered density: the probability that a
+random ordered 10-tuple induces T in a fixed labelling).  In ordered densities the 46 extension identities of a
+9-vertex type H read  sum_A w(T_A) = fac * w(H),  w(H) = y_H |Aut H| / 9!, fac in {1, (k-deg)/(n-9), (c-cn)/(n-9)};
+multiplied by n - 9 the coefficients are integers and every value is <= 1 (no automorphism factors).  Grid domination (Lemma 1.1 of TWIST99.md) is among the consequences.  We minimise and maximise n3.
 Usage: python3 order10_lp.py N exact9.pkl types10.pkl
 """
 import sys, time, pickle
@@ -28,14 +28,14 @@ def main(N, exact9, types10, method='highs-ipm'):
     pos9 = {key: i for i, key in enumerate(allkeys9)}
     keys10 = list(types[10]); i10 = {key: i for i, key in enumerate(keys10)}
     N10 = len(keys10)
-    S10 = 2.0 ** 43
+    from math import factorial
     rows_i, rows_j, rows_v = [], [], []
     rhs = []
     r = 0
     m = 10
     for key, (adj, aut) in types[9].items():
         lst = ext[key]
-        yH = Yu[pos9[key]]
+        yH = Yu[pos9[key]] * (aut / factorial(9))          # ordered density of H, affine in u
         conds = [(None, None, n - 9)]
         for s in range(9):
             conds.append((s, None, k - bin(adj[s]).count('1')))
@@ -50,10 +50,10 @@ def main(N, exact9, types10, method='highs-ipm'):
                     continue
                 if t is not None and not (A >> t) & 1:
                     continue
-                j = i10[k2]; acc[j] = acc.get(j, 0) + (n - 9) * types[10][k2][1]
+                j = i10[k2]; acc[j] = acc.get(j, 0) + (n - 9)
             for j, v in acc.items():
                 rows_i.append(r); rows_j.append(j); rows_v.append(float(v))
-            rhs.append(10 * aut * f * S10 * yH)
+            rhs.append(f * yH)
             r += 1
     A10 = sp.csr_matrix((rows_v, (rows_i, rows_j)), shape=(r, N10))
     B10 = np.array(rhs)                                  # r x (1+P):  A10 v = B10 @ (1, u)
