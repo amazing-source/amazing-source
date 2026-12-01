@@ -76,25 +76,20 @@ def main(mods, chunk=1 << 19):
                     for i in targets[tkeys[ti]]:
                         sols.append((As[i].astype(int), B[r].astype(int)))
     print(f'  {len(sols)} solution pairs (A, B) ({time.time() - t0:.0f}s)', flush=True)
-    seen_forms = {}
-    for a, b in sols:
-        S = np.zeros((2 * n, 2 * n), np.int64)
-        for g in range(n):
-            for h in range(n):
-                d = idx[tuple((y - x) % q for x, y, q in zip(N[g], N[h], mods))]
-                S[g, h] = a[d]; S[n + g, n + h] = -a[d]; S[g, n + h] = b[d]; S[n + h, g] = b[d]
-        if not (S @ S == v1 * np.eye(2 * n, dtype=np.int64)).all():
-            continue
-        c = dc.canon(dc.descendant(S, 0))
-        if c in seen_forms:
-            continue
-        cy = dc.canon(dc.descendant(S, n))
-        if cy in seen_forms:
-            continue
-        seen_forms[c] = True
+    import batch_canon as bc
+    diff = np.array([[idx[tuple((y - x) % q for x, y, q in zip(N[g], N[h], mods))] for h in range(n)]
+                     for g in range(n)])
+
+    def seidel(a, b):
+        MA, MB = a[diff], b[diff]
+        return np.block([[MA, MB], [MB.T, -MA]]).astype(np.int64)
+    classes = bc.classify(lambda i: seidel(*sols[i]), len(sols), (0, n)) if sols else []
+    for k, cl in enumerate(classes, 1):
+        S = seidel(*sols[cl[0]])
+        assert (S @ S == v1 * np.eye(2 * n, dtype=np.int64)).all()
         info = [(dc.is4vc(dc.descendant(S, w)), dc.aut_order(dc.descendant(S, w))) for w in (0, n)]
-        print(f'  two-graph #{len(seen_forms)}: 4VC/|Aut| of descendants at x_0, y_0: {info}', flush=True)
-    print(f'done: {len(seen_forms)} two-graphs up to isomorphism of descendants ({time.time() - t0:.0f}s)', flush=True)
+        print(f'  two-graph #{k} ({len(cl)} solutions): 4VC/|Aut| of descendants at x_0, y_0: {info}', flush=True)
+    print(f'done: {len(classes)} two-graphs up to isomorphism ({time.time() - t0:.0f}s)', flush=True)
 
 
 if __name__ == '__main__':

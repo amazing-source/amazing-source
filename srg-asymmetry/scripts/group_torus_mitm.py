@@ -83,11 +83,12 @@ def main(name, chunk=1 << 18):
                     for i in targets[tkeys[ti]]:
                         matches.append((i, B[r].copy()))
     print(f'  {len(matches)} matches (A, B) with A^2 + BB* = p ({time.time() - t0:.0f}s)', flush=True)
-    found = {}; nsol = 0
+    import batch_canon as bc
+    Ss = []
     for i, b in matches:
         a = As[i]
         MA, MB = matrix(a).astype(float), matrix(b).astype(float)
-        # B D = -A B  <=>  M_B M_D = -M_A M_B ; solve for the function D via its matrix's first row (g = e)
+        # B D = -A B  <=>  M_B M_D = -M_A M_B
         Ds = []
         if abs(np.linalg.det(MB)) > 1e-6:
             MD = -np.linalg.solve(MB, MA @ MB)
@@ -100,20 +101,16 @@ def main(name, chunk=1 << 18):
                     Ds.append(d)
         for d in Ds:
             S = np.block([[matrix(a), matrix(b)], [matrix(b).T, matrix(d)]]).astype(np.int64)
-            if not (S @ S == p * np.eye(2 * m, dtype=np.int64)).all():
-                continue
-            nsol += 1
-            c = dc.canon(dc.descendant(S, e))
-            cy = dc.canon(dc.descendant(S, m + e))
-            if c in found or cy in found:
-                continue
-            found[c] = True; found[cy] = True
-            info = [(dc.is4vc(dc.descendant(S, w)), dc.aut_order(dc.descendant(S, w))) for w in (e, m + e)]
-            print(f'  two-graph #{len(found) // 2 + (len(found) % 2)}: 4VC/|Aut| at x_1, y_1: {info} '
-                  f'({time.time() - t0:.0f}s)', flush=True)
-    ntg = len({k for k in found}) // 2
-    print(f'done: {name}: {nsol} solutions (A, B, D), two-graphs up to descendant isomorphism listed above '
-          f'({time.time() - t0:.0f}s)', flush=True)
+            if (S @ S == p * np.eye(2 * m, dtype=np.int64)).all():
+                Ss.append((a, b.copy(), d))
+    print(f'  {len(Ss)} solutions (A, B, D) ({time.time() - t0:.0f}s)', flush=True)
+    build = lambda t: np.block([[matrix(t[0]), matrix(t[1])], [matrix(t[1]).T, matrix(t[2])]]).astype(np.int64)
+    classes = bc.classify(lambda i: build(Ss[i]), len(Ss), (e, m + e)) if Ss else []
+    for k, cl in enumerate(classes, 1):
+        S = build(Ss[cl[0]])
+        info = [(dc.is4vc(dc.descendant(S, w)), dc.aut_order(dc.descendant(S, w))) for w in (e, m + e)]
+        print(f'  two-graph #{k} ({len(cl)} solutions): 4VC/|Aut| at x_1, y_1: {info}', flush=True)
+    print(f'done: {name}: {len(classes)} two-graphs up to isomorphism ({time.time() - t0:.0f}s)', flush=True)
 
 
 if __name__ == '__main__':
