@@ -1847,6 +1847,33 @@ S_{x,y} = f(x⁻¹y), as for bent two-graphs) gives F = Σ f(g)g ∈ Z[G] with F
 conference matrix. The trivial character gives (Σ_g f(g))² = v − 1, so v − 1 must be a perfect square. For
 prime-order descendants v − 1 = p. (A regular action twisted by switchings is not excluded.)
 
+**Proposition 9.18** (proved). The untwisted form of that mechanism fails for conference two-graphs of
+every order over abelian and dihedral groups. There is no F = Σ f(g)g ∈ Z[G] with f(1) = 0, f(g) = ±1
+otherwise, f(g⁻¹) = f(g) and F² = (v − 1)·1 when |G| = v > 2 and G is abelian or dihedral. So no conference
+two-graph admits a regular abelian or dihedral group acting without switching. Paley two-graphs do contain
+regular dihedral groups (normalizers of nonsplit tori), so these act with switchings.
+
+*Proof.* The trivial character gives v − 1 = q², so q is odd and v = 2m with m odd. A group of order 2m with
+m odd has a normal subgroup N of index 2. The two characters trivial on N give Σ_{N∖1} f ± Σ_{G∖N} f = ±q;
+the first sum is even, so it is 0 and the second is ±q.
+- *Abelian, G = Z₂ × H.* Let F₀, F₁ ∈ Z[H] be the restrictions of F to H and to the other coset. For each
+  character ψ ≠ 1 of H the two extensions to G give ψ(F₀) ± ψ(F₁) = ±q, so exactly one of ψ(F₀), ψ(F₁) is
+  ±q and the other is 0. Parseval for F₁ (m coefficients ±1) gives q² + b·q² = m², with b the number of
+  ψ ≠ 1 with ψ(F₁) = ±q. Hence q | m. But q² = 2m − 1 is coprime to m, so q = 1.
+- *Dihedral, G = D_m.* In a 2-dimensional irrep ρ, the rotation part of F is a scalar cI (F is symmetric)
+  and the reflection part is a traceless symmetric R. Then ρ(F)² = (c² + |R|²)I + 2cR = q²I forces cR = 0,
+  so c ∈ {0, ±q}. Parseval for the rotation part (m − 1 coefficients ±1, total 0) gives 2a·q² = m(m − 1),
+  with a the number of irreps where c = ±q. Since gcd(q², m) = 1, q² must divide m − 1 = (q² − 1)/2, which
+  is impossible for q ≥ 3. ∎
+
+Brute force agrees (no solutions): Z_v for every even v ≤ 30, and D₃, D₅, D₁₃, which include the square
+cases v − 1 = 9 and 25.
+
+What remains of the mechanism is a regular action twisted by switchings, which is how Paley carries its
+dihedral groups. For prime p, every two-graph with a twisted regular dihedral group lies in the
+nonsplit-torus family below (its cyclic subgroup of odd order (p + 1)/2 acts without switching). That family
+was searched completely for p ≤ 53.
+
 **Theorem 9.17** (proved, using Ball's classification of MDS codes over prime fields). Let p ≡ 1 (mod 4) be
 prime and T a conference two-graph on p + 1 points with Seidel matrix S. The rows of S span modulo p a
 self-dual code C_T of length p + 1 and dimension (p + 1)/2. Then T is the Paley two-graph if and only if
