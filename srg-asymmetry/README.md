@@ -251,6 +251,7 @@ invariant.
     40-dimensional subspace, and since it is asymmetric that subspace breaks all of them. There is no
     symmetry to force.
   - The most tractable open cases by hidden dimension are srg(196,39,2,9) (9) and srg(505,84,3,16) (16).
+  - [SRG196_OBJECT.md](SRG196_OBJECT.md): inventory of what the parameters force for the diamond-free srg(196,39,2,9).
   - For the diamond-free srg(196,39,2,9): two disjoint lines are never joined by exactly one edge, and the
     problem splits globally. Either two lines are joined by a perfect matching, or the graph is the block graph
     of a quasi-symmetric 2-(49,13,13) design with intersections 1 and 4. In the design case, the ternary block
