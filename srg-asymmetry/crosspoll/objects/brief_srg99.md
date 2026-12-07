@@ -18,6 +18,12 @@ Exact facts. Use them to test whether a theorem applies and what it says.
   2-designs, not 3-designs.
 - **Lattices.** E_-4 vectors scaled: even integral lattice of rank 44, Gram 27I - 9A + J (norm 28, products -8
   adjacent, 1 non-adjacent). E_3: rank 54, Gram 44I + 11A - 2J (norm 42, products 9, -2).
+  Exactly 27I - 9A + J = 63 E_-4 and 44I + 11A - 2J = 77 E_3 (E = primitive idempotents). So the lattices are
+  sqrt(63) and sqrt(77) times the projections of Z^99, and their discriminant groups have exponent dividing 63 and
+  77 respectively.
+- **Projected Gegenbauer positivity** (first rung of the multipoint method of arXiv:2609.37901 and 2610.20259):
+  passes exactly at every reference configuration whose counts the parameters fix (point, edge, line, non-edge),
+  in both eigenspaces, degrees 1 to 60 (`kpoint_fixed.py`). The rung with unknown counts (SDP) has not been run.
 - **Geometry.** Partial quadrangle PQ(2,6,2): 99 points, 231 lines of 3 points, 7 lines per point; no triangle of
   lines; a point off a line is collinear with at most one of its points; two non-collinear points have exactly
   2 common neighbours. As a hypergraph: 3-uniform, linear, 7-regular, triangle-free ((6,3)-free).

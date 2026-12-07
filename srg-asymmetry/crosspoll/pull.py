@@ -70,6 +70,7 @@ KNOWN = {k: R(v) for k, v in {
     'design': r'(blocks?|replication|concurrence|efficiency|association|partially balanced)',
     'sft': r'(entropy|zeta function|periodic points|bowen-franks|flow equivalen|conjugac)',
     'tropical': r'(gonality|treewidth|rank of divisors|jacobian|chip-firing|riemann-roch)',
+    'channel': r'(lov[aá]sz|theta|confusability|zero-error)',
 }.items()}
 UNKNOWN = {k: R(v) for k, v in {
     'graph': r'(automorphism|symmetr|independent sets?|independence number|chromatic|colou?ring|partition|equitable'
@@ -102,6 +103,7 @@ UNKNOWN = {k: R(v) for k, v in {
     'design': r'(resolvab|automorphism|existence|nonexistence|optimal|derived design|residual design)',
     'sft': r'(conjugac|flow equivalen|shift equivalen|realiz)',
     'tropical': r'(gonality|treewidth|rank of divisors)',
+    'channel': r'(shannon capacity|zero-error capacity|independence number|capacity|strong product)',
 }.items()}
 KIND = [(3, R(r'\b(there (?:is|are|exists?) no|do(?:es)? not exist|cannot|can not|impossible|non-?existence|never'
               r'|no such)\b')),

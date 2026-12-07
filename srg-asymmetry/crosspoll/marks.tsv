@@ -61,3 +61,24 @@ subshift	sft	vertex shift of A
 topological markov chain	sft	vertex shift of A
 divisor	tropical	divisors on the graph; Jacobian = critical group
 chip configuration	tropical	chip-firing on the graph
+vertex	graph	statements "for every vertex v" of a graph theorem
+vertex v	graph	statements about a vertex of a graph
+edge	graph	statements about edges of a graph
+edge e	graph	statements about an edge of a graph
+node	graph	network nodes
+network	graph	the graph as a network
+partition	graph	vertex partitions (equitable partitions, colourings)
+cycle	graph	cycles of the graph
+adjacency matrix	matrix	adjacency matrix A
+projection	matrix	the primitive idempotents E_i are orthogonal projections
+frame	pointset	eigenspace vectors form a tight frame
+subspace	pointset	eigenspaces
+metric space	metric	the graph metric (distances 1, 2)
+compact metric space	metric	finite metric space of the graph
+poset	pq	incidence poset of the partial quadrangle (points below lines); face poset of the clique complex
+face	complex	faces of the clique / independence complex
+ideal	complex	edge ideal of the graph = Stanley-Reisner ideal of its independence complex
+orbit	group	orbits of automorphisms
+representation	algebra	representations of the Bose-Mesner / Terwilliger algebra, of Aut(graph)
+character	group	characters of Aut(graph)
+channel	channel	a channel whose confusability graph is the 99-graph: zero-error capacity between alpha and theta = 22
