@@ -1,0 +1,38 @@
+# The object: a strongly regular graph srg(99,14,1,2) (Conway's 99-graph problem; existence open)
+
+Exact facts. Use them to test whether a theorem applies and what it says.
+
+- **Graph.** 99 vertices, 14-regular, 693 edges. Adjacent vertices have exactly 1 common neighbour (every edge lies in
+  exactly one triangle: "locally linear"); non-adjacent vertices have exactly 2. Diameter 2, girth 3, clique number 3,
+  no K4, no diamond (K4 minus an edge), contains 4-cycles (2079 of them) and claws. 231 triangles.
+  Local graph (neighbourhood of a vertex) = 7 disjoint edges (7K2). Second subconstituent: 84 vertices, 12-regular.
+  Complement: srg(99,84,71,72).
+- **Identity.** A^2 + A - 12I = 2J (A adjacency, J all-ones).
+- **Spectra.** Adjacency 14^1, 3^54, (-4)^44. Seidel S = J - I - 2A: 70^1, (-7)^54, 7^44, and S^2 = 49(I + J).
+  Laplacian 0^1, 11^54, 18^44. Random walk A/14: 1, 3/14, -2/7. Ramanujan (|3|, |-4| <= 2 sqrt 13).
+  Energy 352. Wiener index 9009. Spanning trees = critical (sandpile) group order = 2^44 3^86 11^53.
+- **Bounds.** Independence number <= 22 (Hoffman = Lovasz theta = 22), chromatic number >= 5. Krein conditions and
+  absolute bound hold (not tight).
+- **Point sets.** Eigenspace E_3: 99 unit vectors in R^54 with cosines 3/14 (adjacent), -1/21 (non-adjacent).
+  Eigenspace E_-4: 99 unit vectors in R^44 with cosines -2/7, 1/28. Both are two-distance sets and spherical
+  2-designs, not 3-designs.
+- **Lattices.** E_-4 vectors scaled: even integral lattice of rank 44, Gram 27I - 9A + J (norm 28, products -8
+  adjacent, 1 non-adjacent). E_3: rank 54, Gram 44I + 11A - 2J (norm 42, products 9, -2).
+- **Geometry.** Partial quadrangle PQ(2,6,2): 99 points, 231 lines of 3 points, 7 lines per point; no triangle of
+  lines; a point off a line is collinear with at most one of its points; two non-collinear points have exactly
+  2 common neighbours. As a hypergraph: 3-uniform, linear, 7-regular, triangle-free ((6,3)-free).
+- **Symmetry.** Every automorphism of prime order has order 2 or 3 (Behbahani-Lam 2011). Hence not vertex-transitive,
+  not edge-transitive, not a Cayley graph.
+- **Codes.** Primes dividing eigenvalue differences (7, 11, 18): 2, 3, 7, 11; p-ranks of A + cI are the open
+  quantities.
+- **Quantum.** Graph state on 99 qubits, stabilizer generators X_v Z_{N(v)} of weight 15.
+- **Incidence (Levi) graph** of the partial quadrangle: bipartite, 99 points of degree 7 + 231 lines of degree 3,
+  girth 8 (no 4- or 6-cycles), spectrum ±sqrt21, ±sqrt10 (x54), ±sqrt3 (x44), 0 (x132). Its incidence matrix N
+  (99 x 231) has N N^T = A + 7I: a column-weight-3, row-weight-7 LDPC parity-check matrix with Tanner graph of girth 8.
+- **Line-intersection graph** (lines adjacent when they meet): 231 vertices, 18-regular, spectrum 18, 7^54, 0^44,
+  (-3)^132; the 7 lines through a point form Delsarte cliques (1 + 18/3 = 7).
+- **Neighbourhood design**: 99 blocks N(x) of size 14; two points lie together in 1 block (adjacent) or 2 blocks
+  (non-adjacent): a two-class partially balanced incomplete block design.
+- **Symbolic dynamics**: vertex shift of A, entropy log 14, zeta function 1/det(I - tA), |det(I - A)| = 13 2^54 5^44.
+- **Unknown (what a theorem could constrain):** existence; the automorphism group; independence and chromatic
+  numbers; p-ranks; critical group structure; counts of induced subgraphs not fixed by the parameters.

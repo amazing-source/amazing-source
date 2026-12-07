@@ -1,0 +1,136 @@
+{
+ "parameters": {
+  "v": 196,
+  "k": 39,
+  "lambda": 2,
+  "mu": 9
+ },
+ "identity": "A^2 = 39I + 2A + 9(J - I - A), i.e. A^2 + 7A - 30I = 9J",
+ "adjacency spectrum": {
+  "39": 1,
+  "3": 147,
+  "-10": 48
+ },
+ "complement": [
+  196,
+  156,
+  125,
+  120
+ ],
+ "edges": 3822,
+ "triangles": 2548,
+ "seidel spectrum (S = J - I - 2A)": {
+  "117": 1,
+  "-7": 147,
+  "19": 48
+ },
+ "laplacian spectrum": {
+  "0": 1,
+  "36": 147,
+  "49": 48
+ },
+ "spanning trees = critical group order": {
+  "factored": {
+   "2": 292,
+   "3": 294,
+   "7": 94
+  }
+ },
+ "two-distance sets": [
+  {
+   "eigenvalue": 3,
+   "dimension": 147,
+   "points": 196,
+   "cosines": [
+    "1/13",
+    "-1/39"
+   ],
+   "absolute bound m(m+3)/2": 11025,
+   "relative bound (when it applies)": null
+  },
+  {
+   "eigenvalue": -10,
+   "dimension": 48,
+   "points": 196,
+   "cosines": [
+    "-10/39",
+    "3/52"
+   ],
+   "absolute bound m(m+3)/2": 1224,
+   "relative bound (when it applies)": null
+  }
+ ],
+ "lattices": [
+  {
+   "eigenvalue": 3,
+   "rank": 147,
+   "gram": "39I + 3A + -1(J - I - A)",
+   "norm": 39,
+   "products": [
+    3,
+    -1
+   ]
+  },
+  {
+   "eigenvalue": -10,
+   "rank": 48,
+   "gram": "156I + -40A + 9(J - I - A)",
+   "norm": 156,
+   "products": [
+    -40,
+    9
+   ]
+  }
+ ],
+ "bounds": {
+  "Hoffman independence = Lovasz theta": "40",
+  "clique 1 - k/s": "49/10",
+  "Krein 1": [
+   -72,
+   3402
+  ],
+  "Krein 2": [
+   279,
+   464
+  ]
+ },
+ "primes": {
+  "r - s": {
+   "13": 1
+  },
+  "k - r": {
+   "2": 2,
+   "3": 2
+  },
+  "k - s": {
+   "7": 2
+  },
+  "v": {
+   "2": 2,
+   "7": 2
+  }
+ },
+ "partial quadrangle": {
+  "(s,t,mu)": [
+   3,
+   12,
+   9
+  ],
+  "points": 196,
+  "lines": 637,
+  "points per line": 4,
+  "lines per point": 13,
+  "local graph": "13 disjoint K_3",
+  "note": "lines = maximal cliques; holds when every edge lies in a unique (lam+2)-clique (automatic for lam = 1)"
+ },
+ "second subconstituent": {
+  "vertices": 156,
+  "degree": 30
+ },
+ "known": [
+  "diamond-free case = PQ(3,12,9): prime-order automorphisms only 2, 3 and fixed-point-free 7",
+  "no Frobenius group of order 21 (scripts/srg196_f21.py)",
+  "design branch: antipodal distance-regular 13-cover of K_49",
+  "rank condition: rank_2[1 + D] <= 9 at every vertex (SRG196_LEADS.md section 0)"
+ ]
+}

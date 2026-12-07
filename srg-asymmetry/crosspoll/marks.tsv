@@ -1,0 +1,63 @@
+# object type (from heads.tsv, the corpus's own list)	form	how the graph is one
+graph	graph	the graph itself
+connected graph	graph	the graph itself
+simple graph	graph	the graph itself
+finite simple graph	graph	the graph itself
+finite graph	graph	the graph itself
+n-vertex graph	graph	the graph itself
+regular graph	graph	the graph itself (k-regular)
+k-regular graph	graph	the graph itself
+d-regular graph	graph	the graph itself
+strongly regular graph	graph	the graph itself
+distance-regular graph	graph	diameter-2 distance-regular graph
+subgraph	graph	its induced subgraphs (local graph, second subconstituent)
+clique	graph	its lines are the maximal cliques
+triangle	graph	every edge in exactly lambda triangles
+matching	graph	the local graph of srg99 is a perfect matching 7K2
+matrix	matrix	adjacency A, Seidel S = J - I - 2A, Laplacian L, idempotents E_i
+operator	matrix	A as an operator on R^v
+eigenvalue	matrix	three eigenvalues
+spectrum	matrix	three eigenvalues
+kernel	matrix	kernels of A - theta I are the eigenspaces
+finite set	pointset	the v unit vectors of an eigenspace: a two-distance set
+finite subset	pointset	the v unit vectors of an eigenspace: a two-distance set
+configuration	pointset	eigenspace vectors (two-distance set) or the partial quadrangle as incidence configuration
+vector	pointset	eigenspace vectors
+vector space	pointset	the eigenspaces E_r, E_s
+finite-dimensional vector space	pointset	the eigenspaces E_r, E_s
+lattice	lattice	integral lattices spanned by the scaled eigenspace vectors (forms.py)
+code	code	row spaces of A + cI over F_p, p dividing eigenvalue differences
+hypergraph	pq	lines: a linear uniform hypergraph (3-uniform for srg99), no triangles
+line	pq	lines of the partial quadrangle
+arrangement	pq	the v hyperplanes orthogonal to the eigenspace vectors, or the line arrangement
+simplicial complex	complex	clique complex (vertices, edges, lines)
+matroid	matroid	vector matroid of the eigenspace vectors; cycle matroid of the graph
+polynomial	polynomial	characteristic, matching, independence, chromatic polynomials
+state	quantum	graph state |G> of A; normalized idempotent E_i as a mixed state
+pure state	quantum	graph state |G>
+unitary	quantum	continuous-time quantum walk exp(-itA)
+probability measure	walk	simple random walk on the graph, uniform stationary measure
+distribution	walk	random-walk distributions
+probability distribution	walk	random-walk distributions
+metric	metric	the graph metric: a two-distance metric space
+abelian group	abelian	critical (sandpile) group, order 2^44 3^86 11^53 for srg99; lattice discriminant groups
+finite abelian group	abelian	critical (sandpile) group; lattice discriminant groups
+automorphism	group	Aut(graph): prime orders 2, 3 (srg99); 2, 3, fixed-point-free 7 (srg196)
+finite group	group	Aut(graph)
+permutation	group	automorphisms
+subgroup	group	subgroups of Aut(graph)
+algebra	algebra	Bose-Mesner algebra (dimension 3), Terwilliger algebra
+finite-dimensional algebra	algebra	Bose-Mesner algebra, Terwilliger algebra
+bipartite graph	incidence	point-line incidence (Levi) graph: 330 vertices, degrees 7 and 3, girth 8; Tanner graph of an LDPC code
+tanner graph	incidence	Levi graph of the partial quadrangle
+ldpc code	incidence	parity-check matrix = point-line incidence matrix N (99 x 231), N N^T = A + 7I
+parity-check matrix	incidence	point-line incidence matrix N
+incidence matrix	incidence	point-line incidence matrix N
+design	design	neighbourhood design: 99 blocks N(x) of size 14; pairs together in 1 or 2 blocks (a 2-class PBIB design)
+block design	design	neighbourhood design
+incomplete block design	design	neighbourhood design
+shift of finite type	sft	vertex shift of A: entropy log 14, zeta 1/det(I - tA), |det(I - A)| = 13 2^54 5^44
+subshift	sft	vertex shift of A
+topological markov chain	sft	vertex shift of A
+divisor	tropical	divisors on the graph; Jacobian = critical group
+chip configuration	tropical	chip-firing on the graph
