@@ -87,13 +87,61 @@ both).
 
 - Control srg(243,22,1,2): feasible, as it must be.
 - **srg(99,14,1,2): feasible.** 162 blocks (degrees 0 to 8, both eigenspaces), margin 0 within solver precision
-  (SCS and Clarabel agree). The prism count can take its whole combinatorial range, 0 to 1,386 prisms (12 per line,
-  the most the structure allows), so this rung puts no constraint on it.
+  (SCS and Clarabel agree). Under this rung's conditions alone, the prism count can take its whole combinatorial
+  range, 0 to 1,386 prisms (12 per line, the most the structure allows).
+- This free count is not new to the repo: prisms = 1386 - n3/3, where n3 is the total twist of `TWIST99.md`. The
+  counting work there is stronger than this rung: flag and spectral SDPs on 8-vertex counts give n3 >= 943, and
+  nonnegativity of the 9-vertex counts gives n3 >= 1600, i.e. at most 852 prisms. Its upper end, n3 = 4158 (no prisms
+  at all), has never been cut. So the right test of the transferred method is to add its blocks to that machinery
+  (`scripts/gegen_blocks.py`).
 - The method of 2609.37901 stops at this level (six points), so that paper's level of the method does not rule the
   graph out either. 2610.20259 goes one level further (counts through order 7).
 
-## Next rung
+## The method inside the repo's counting SDP (`scripts/gegen_blocks.py`)
 
-5-vertex references (7-point configurations, 32 x 32 blocks, the level of 2610.20259). The free counts at order 7
-become SDP variables alongside the prism count. `kpoint3.counts` already solves the extension equations at any
-level; what remains is the order-7 enumeration (graph canonical forms on 7 vertices) and the larger blocks.
+The rungs above use only what the method itself supplies. The fair test adds its blocks to the strongest existing
+machinery, the local-counting SDPs of `TWIST99.md`. For every root of 1 to M - 2 vertices, both eigenspaces and
+degrees 1 to 6, `gegen_blocks.py` builds the projected Gegenbauer block over one-vertex extensions. Its entries are
+fixed combinations of M-vertex counts, so the free counts of the existing parametrization become the SDP variables.
+This contains the next rungs of the method (references of 5, 6 and, at order 9, 7 vertices).
+
+Checks:
+- Projection formulas against real eigenvectors of the 3x3 grid: maximum difference 9e-16 (`gegen_blocks.py check 2`).
+- End to end (`test_gegen_blocks.py`): every block computed directly from the grid's eigenvectors (sum over
+  labelled roots and pairs of outside vertices) equals the count-based block at the grid's true densities.
+  66 blocks at order 8, relative difference 7e-15. Every configuration the code declares impossible (1198 types)
+  is absent from the grid.
+
+Results (total twist n3; prisms = 1386 - n3/3):
+
+| graph | constraints | without Gegenbauer | with Gegenbauer |
+|---|---|---|---|
+| srg(99,14,1,2) | order 8: flag + spectral blocks; 1188 Gegenbauer blocks | 942.21 .. 4158 | 942.21 .. 4158 |
+| srg(9,4,1,2), exists | same | 0 .. 0 | 0 .. 0 |
+| srg(243,22,1,2), exists | same | 0 .. 26730 | 0 .. 26730 |
+| srg(99,14,1,2) | order 9: all counts >= 0 + order-8 blocks; 3684 Gegenbauer blocks (roots up to 7 vertices) | 1599.23 .. 4158 | 1599.23 .. 4158 |
+| srg(9,4,1,2) | same | 0 .. 0 | 0 .. 0 |
+| srg(243,22,1,2) | same | 0 .. 26730 | 0 .. 26730 |
+
+Nothing moves, at order 8 or at order 9. At order 8 a diagnostic confirms the blocks really were in the program
+(1184 of 1188 not identically zero) and that at both optima of the SDP without them every block is already
+positive semidefinite (smallest eigenvalue 0 up to rounding): they are satisfied automatically. At order 9 the
+lower end is the exact value 20790/13 of `TWIST99.md` Theorem 4, which comes from positivity of the counts alone;
+an earlier run with the order-9 standard and spectral blocks also gave [1599.23, 4158]. So for the 99-graph the
+transferred method, at every level up to references of 7 vertices, is implied by what the counting machinery
+already had. This fits the regime noted above: the method's successes (351, 405, ... vertices) sit close to the
+absolute bound of their eigenspace, and the 99-graph sits far from it (99 points in dimension 44, bound 1034).
+
+Two cheaper relatives were also checked, exactly, at every degree up to 80. The 231 line vectors (sum of the three
+point vectors of a line) form a spherical code whose angle distribution is fixed by the prism count. In the -4
+eigenspace (cosines 1/4, 0, -1/4, -1/2) only degree 3 bites: n3 >= 693, the known bound. Adding the point
+vectors (a 2 x 2 positivity condition per degree) gives n3 >= 704.75. The 3-eigenspace gives nothing. Neither
+touches the prism-free end n3 = 4158.
+
+## Round 2 of the route search
+
+The corpus grew to 118,735 reduced papers. `routes.py` on the full corpus finds 576 papers with a nonexistence
+result about a finite object, 55 of them new. All 55 were read. Most are stray "there is no ..." sentences in
+physics, computer science and biology papers. The few about mathematical objects concern infinite tilings (no l2
+eigenfunctions), a mapping-class complex, the known nonexistence of the AME(4,2) and AME(7,2) quantum states, and
+side remarks in numerical analysis, optimization and probability papers. None transfers.

@@ -26,8 +26,12 @@ Exact facts. Use them to test whether a theorem applies and what it says.
   in both eigenspaces, degrees 1 to 60 (`kpoint_fixed.py`). Second rung: all four 3-vertex reference types, degrees
   0 to 12, both eigenspaces, passes exactly (`kpoint3.py`); the parameters fix every 5-vertex induced-subgraph count.
   Third rung, all 4-vertex references, one SDP over both eigenspaces (`kpoint4.py`): feasible. The only 6-vertex
-  count the parameters leave free is the number of induced triangular prisms, and every value from 0 to 1,386 is
-  allowed.
+  count the parameters leave free is the number of induced triangular prisms (= 1386 - n3/3, n3 = total twist of
+  TWIST99.md); this rung alone allows every value from 0 to 1,386, weaker than the known n3 >= 1600 (<= 852 prisms).
+  Added to the repo's local-counting programs (`scripts/gegen_blocks.py`; roots of up to 6 vertices at order 8, up
+  to 7 at order 9, degrees 1 to 6, both eigenspaces): no change. n3 stays in [942.21, 4158] at order 8 and in
+  [1599.23, 4158] at order 9. Line-vector Delsarte bounds (all degrees, with or without the point vectors) give at
+  most n3 >= 704.75 (`line_delsarte.py`).
 - **Geometry.** Partial quadrangle PQ(2,6,2): 99 points, 231 lines of 3 points, 7 lines per point; no triangle of
   lines; a point off a line is collinear with at most one of its points; two non-collinear points have exactly
   2 common neighbours. As a hypergraph: 3-uniform, linear, 7-regular, triangle-free ((6,3)-free).

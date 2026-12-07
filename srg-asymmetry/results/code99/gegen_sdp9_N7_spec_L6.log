@@ -1,0 +1,9 @@
+N = 7 (n = 99, k = 14), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (1s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+N = 7, order 9: 57 parameters, 6534 types, 366 order-8 operators (89s)
+  pair counts for 307 roots (51s)
+  r: eigenvalue 3, dimension 54: 1842 blocks, 0 dependent roots, 0 impossible flags
+  s: eigenvalue -4, dimension 44: 1842 blocks, 0 dependent roots, 0 impossible flags
+  0 types forced to density 0 by impossible flags (68s)
+  LP9 + order-8 blocks: {'min': ('converged', np.float64(1599.2307692307695)), 'max': ('converged', np.float64(4158.0))} (265s)
+  LP9 + order-8 blocks + Gegenbauer: {'min': ('converged', np.float64(1599.2307692307695)), 'max': ('converged', np.float64(4158.0))} (683s)

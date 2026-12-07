@@ -21,6 +21,8 @@ Pair theorems from every field with every form of one object, and keep only the 
 7. `routes.py`: every result in the corpus that proves a finite object does not exist, any field, tagged by
    technique. Each is screened for whether its technique transfers (NO / MAYBE / YES).
 8. `kpoint_fixed.py`, `kpoint3.py`, `kpoint4.py`: the first transferred technique (projected Gegenbauer
-   positivity), at every reference configuration of up to 4 vertices (see `RESULTS.md`).
+   positivity), at every reference configuration of up to 4 vertices. `../scripts/gegen_blocks.py` adds it to the
+   repo's order-8 and order-9 counting programs (checked end to end by `../scripts/test_gegen_blocks.py`), and
+   `line_delsarte.py` applies the plain Delsarte version to the line vectors (see `RESULTS.md`).
 
 Results of round 1: `RESULTS.md`.
