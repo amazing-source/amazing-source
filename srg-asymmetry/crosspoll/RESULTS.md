@@ -150,7 +150,7 @@ configurations and 244,306 identities among them. The answer is no:
 | srg(243,22,1,2), exists | 0 .. 26730 | 0 .. 26730 |
 
 With every configuration that contains an induced prism set to zero, the 99-graph program is feasible, and every
-remaining count is strictly positive (each at least 2.4e-5 of its upper bound). After a least-squares polish
+count not forced to zero is strictly positive (each 10-vertex count at least 2.4e-5 of its upper bound). After a least-squares polish
 every identity holds to about 1e-13. The repo's earlier order-10 scripts had reported the program infeasible even
 for the 243-vertex graph, which exists. That was numerical: HiGHS drops matrix entries below 1e-9, and their
 entries spanned 21 orders of magnitude. So nothing built from counts of configurations on at most 10 vertices,

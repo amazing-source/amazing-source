@@ -63,8 +63,8 @@ points of the two opposite lines are adjacent. Otherwise the 4-cycle is a *twist
    (the 3×3 grid), as it must (§6).
 6. **Order 10 changes neither end** (observed, floating point). Adding all 42 430 order-10 frequencies with their
    244 306 identities, all required nonnegative, leaves n₃ in [20790/13, 4158]. With every configuration that
-   contains an induced prism set to zero the program is still feasible, and every remaining frequency is
-   strictly positive. So counts of configurations on at most 10 vertices, with positivity, cannot exclude a
+   contains an induced prism set to zero the program is still feasible, and every frequency not forced to zero
+   is strictly positive. So counts of configurations on at most 10 vertices, with positivity, cannot exclude a
    prism-free 99-graph (§7).
 
 Status labels as in CODE99.md: **proved**, **observed** (computation), **cited**.

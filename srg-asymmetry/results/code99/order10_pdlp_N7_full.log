@@ -1,0 +1,14 @@
+N = 7 (n = 99, k = 14), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (0s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+N = 7: 244306 identity rows, 42430 order-10 types, 57 parameters (21s)
+  LP: 212705 rows, 42482 columns, 7484195 nonzeros, entries [1.1e-08, 1.0e+00] (5s)
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+  min: PDLP status Optimal (1204s)
+    PDLP point: n3 = 1599.230758160; order-10 densities / bound: min -7.65e-17, smallest positive 1.11e-16, zero 3005, negative 1; order-<=9 densities / max: min -2.8e-10; identities: worst residual / max parent density 2.8e-10
+    polish: 3011 densities set to 0, 206386 rows held, LSQR stop 5 after 10466 iterations, correction norm 1.8e-07 (max 5.5e-09), scaled residual 2.8e-09 -> 1.3e-15
+    polished point: n3 = 1599.230769231; order-10 densities / bound: min 0.00e+00, smallest positive 1.82e-04, zero 3011, negative 0; order-<=9 densities / max: min -3.6e-16; identities: worst residual / max parent density 3.9e-15
+  max: PDLP status Optimal (82s)
+    PDLP point: n3 = 4158.000000000; order-10 densities / bound: min -9.99e-16, smallest positive 3.72e-04, zero 1283, negative 4; order-<=9 densities / max: min -1.3e-16; identities: worst residual / max parent density 3.5e-10
+    polish: 1287 densities set to 0, 206328 rows held, LSQR stop 5 after 18209 iterations, correction norm 9.1e-10 (max 4.4e-10), scaled residual 2.9e-11 -> 1.1e-15
+    polished point: n3 = 4158.000000000; order-10 densities / bound: min 0.00e+00, smallest positive 3.72e-04, zero 1287, negative 0; order-<=9 densities / max: min -1.3e-16; identities: worst residual / max parent density 3.0e-15
