@@ -61,13 +61,29 @@ a non-edge pair. The non-edge pair also comes in a split version, with the one f
 - **srg(99,14,1,2) passes every configuration, in both eigenspaces (R^54 and R^44), for Gegenbauer degrees 1 to 60.**
   The two open members 6273 and 494019 pass too (degrees 1 to 24). So this rung does not rule the graph out.
 
+## Second rung: every 3-vertex reference (`kpoint3.py`)
+
+Reference sets of 3 vertices (all four types: triangle, path, edge plus a point, three independent points). Each
+pair of outside vertices gives a 5-vertex configuration, with 8 adjacency profiles per outside vertex. The counts of 5-vertex
+configurations come from the srg extension equations, solved exactly. **For lambda = 1, mu = 2 those equations
+fix every 5-vertex count.** So this rung is also exact: one rational 8 x 8 matrix per reference type and degree,
+decided by its principal minors.
+
+- Control: srg(243,22,1,2) passes all 52 blocks (degrees 0 to 12, both eigenspaces), as it must.
+- **srg(99,14,1,2) passes all 52 blocks in both eigenspaces.** Degrees 0 to 2 are singular, for structural reasons
+  (the profile counts satisfy linear identities, and the point sets are 2-designs); degrees 3 and up are strictly
+  positive. The margin at a 3-point independent reference is about 0.1% of the block scale at degrees 4 to 6, the
+  thinnest of the four types.
+- A first floating-point attempt put this through an SDP solver and reported the existing 243-vertex graph as
+  infeasible. Cancellation in the entries caused that, and the control caught it; the exact version replaces it.
+
 ## Next rung
 
-The strength of 2609.37901 and 2610.20259 comes from reference sets whose counts are not fixed: those counts become
-SDP variables tied together by the extension equations, and an exact dual certificate shows infeasibility. The
-99-graph suits this better than most parameter sets. Every induced subgraph has no K4 and no diamond, every edge
-lies in exactly one triangle, and every non-adjacent pair has exactly two common neighbours. Together these leave
-far fewer subgraph types than the general case (the -3 papers needed 1,252 types up to order 7).
-Plan: enumerate the labelled types up to order 6 to 7 that are compatible with lambda = 1, mu = 2, write the
-extension equations, build the kernel matrices for reference sets of 2 to 4 vertices, solve the SDP numerically
-and, if it is infeasible, round to a rational certificate.
+Free counts appear only with 4-vertex references (6-point configurations, matrices of order up to 16). That is the
+level at which 2609.37901 found its certificates. The 6-vertex counts become SDP variables tied together by
+the extension equations, and an exact dual certificate would show infeasibility. The 99-graph suits this better than
+most parameter sets: no K4, no diamond, every edge in exactly one triangle and every non-adjacent pair with exactly
+two common neighbours leave far fewer types than the general case (the -3 papers needed 1,252 types up to order 7).
+Plan: extend `kpoint3.py` to level 6 (it already solves the extension equations at any level), build the 16 x 16
+kernel blocks for the 4-vertex reference types, compute the entries exactly, scale them before handing them to the solver, and run
+every step on the 243-vertex control first.
