@@ -1,0 +1,14 @@
+N = 11 (n = 243, k = 22), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (0s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+N = 11: 244306 identity rows, 42430 order-10 types, 57 parameters (23s)
+  LP: 212752 rows, 42487 columns, 7493650 nonzeros, entries [6.5e-11, 1.0e+00] (5s)
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+  min: PDLP status Optimal (71s)
+    PDLP point: n3 = 0.000000000; order-10 densities / bound: min -1.01e-13, smallest positive 5.63e-15, zero 17242, negative 11; order-<=9 densities / max: min -2.5e-13; identities: worst residual / max parent density 2.7e-07
+    polish: 17255 densities set to 0, 207844 rows held, LSQR stop 5 after 10926 iterations, correction norm 1.8e-06 (max 8.9e-07), scaled residual 2.8e-08 -> 2.4e-15
+    polished point: n3 = 0.000000000; order-10 densities / bound: min 0.00e+00, smallest positive 7.52e-03, zero 17255, negative 0; order-<=9 densities / max: min -7.9e-15; identities: worst residual / max parent density 7.9e-15
+  max: PDLP status Optimal (290s)
+    PDLP point: n3 = 26730.000000000; order-10 densities / bound: min -1.01e-13, smallest positive 5.55e-17, zero 1282, negative 2; order-<=9 densities / max: min -2.0e-15; identities: worst residual / max parent density 6.3e-11
+# Stopped by hand during the polish of the maximum point (LSQR still running after 50 minutes). The control needs
+# only the PDLP point above: n3 = 26730 with every identity holding to 6e-11. The minimum (n3 = 0) was polished.
