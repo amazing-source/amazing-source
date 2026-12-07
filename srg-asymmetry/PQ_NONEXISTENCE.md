@@ -686,6 +686,40 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
             whose 2-line is m both have total size n₄(m) = 39 − 3s(m).
           - *Partners and the T-graph.* Each partner line of C partitions T(C) into four parts of size
             13 − s(C), and each part induces exactly one T-edge.
+       9. **Automorphisms (proved; `srg196_automorphisms.py`).** Every automorphism of prime order p has
+          p ∈ {2, 3, 7}, and every automorphism of order 7 fixes no vertex. So |Aut Γ| = 2^a 3^b 7^c.
+          - *The tool.* For a vertex x and u, w ∈ Δ(x), project the E₋₁₀ vectors of u and w orthogonally to
+            those of N[x], and scale by 52. The Gram matrix is
+            M_uw = 9 − 4[u ~ w] − C_uw − L_uw, with M_uu = 3. Here C_uw and L_uw count common points of N(x)
+            and common lines through x. This is checked exactly, using only the induced subgraph on
+            N[x] ∪ {u, w}.
+            - M is positive semidefinite of rank 48 − 39 = 9, so |M_uw| ≤ 3.
+            - If g fixes x, the projected vectors satisfy r_{gu} = g·r_u. So every ⟨g⟩-orbit O ⊆ Δ(x) has
+              χ_Oᵀ M χ_O ≥ 0.
+            - The 9-dimensional span of the r_u is a rational ⟨g⟩-module, so it is trivial when p ≥ 11.
+          - *p ≥ 17.* A fixed vertex exists (p ∤ 196). Its 13 lines are fixed, so N(x) is fixed pointwise.
+            Then u ≠ gu would give M_{u,gu} = 9 − 4a − 9 − 9 < −3.
+          - *p = 13.* There is exactly one fixed vertex x, and g cycles its lines. The module is trivial, so
+            M(u, gᵏu) = 3 for k = 1,…,12, i.e. C_k + L_k = 6 (with a_k = 0, since L_k ≥ 5).
+            - Σ_k L_k = 9·8 = 72 forces every L_k = 6, and then every C_k = 0.
+            - But Σ_k C_k counts ordered pairs of distinct lines in S(u) carrying the same point label. That is
+              Σ_a n_a(n_a − 1) ≥ 18, since 9 points get 3 labels.
+          - *p = 11.* A fixed vertex exists (196 ≡ 9). Its lines split as 11 + 1 + 1, so no u ∈ Δ(x) is fixed
+            (9 is not a sum of orbit sizes). But 11 ∤ 156.
+          - *p = 5* (196 ≡ 1, so a fixed vertex exists).
+            - Lines 5 + 8·1: exhaustive search over the 715 line sets and 3⁹ point choices finds no moved u
+              satisfying |M_k| ≤ 3, the λ-condition and Σ_k M_k ≥ −3. So all of Δ(x) would be fixed. That is
+              impossible: a moved point v of N(x) would share all 36 of its blocks with gv, not 8.
+            - Lines 5 + 5 + 3: no u can be fixed, and 5 ∤ 156.
+          - *p = 7 with a fixed vertex.* Lines 7 + 6·1. Every moved u has Σ_k M_k ≤ −18 < −3, so Δ(x) would be
+            fixed pointwise, which is impossible as above.
+          - *p = 7 without fixed vertices.* There are 28 orbits, and each induces Cay(Z₇, D_O).
+            - The trace of g on E₋₁₀ is (36 − a₁)/13 with a₁ = 7·#{O : 1 ∈ D_O}, so a₁ ∈ {49, 140}.
+            - a₁ = 140 would make the fixed space of g on E₋₁₀ zero. Then every orbit sum would vanish, forcing
+              210 − 49|D_O| = 0. So a₁ = 49, and the same holds for g² and g³.
+            - Since N(v) = 13K₃ forbids |D_O| ∈ {4, 6}, exactly 7 orbits are heptagons with D = {±j} for each
+              j = 1, 2, 3, and 7 orbits are cocliques. The orbit matrix B satisfies B² = 30I − 7B + 63J, with
+              spectrum 39¹ 3²¹ (−10)⁶.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
@@ -703,3 +737,4 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
     python3 scripts/srg196_design_branch.py           # §8.1 line-pair moments, the design, Krein conditions
     python3 scripts/srg196_linesum_formula.py         # §8.1 residual line sums as class functions
     gcc -O2 -o bb scripts/srg196_base_blocks.c && ./bb 0 && ./bb 1   # §8.1 no point-regular group (0 found)
+    python3 scripts/srg196_automorphisms.py           # §8.1 item 9: residual Gram exactly; prime orders 5, 7, 11, 13

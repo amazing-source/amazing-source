@@ -53,17 +53,23 @@ The tools that apply:
 Target: classify every local structure satisfying lead 0, then test each against the remaining local equations
 (SRG196_OBJECT.md §7).
 
-## 3. Automorphisms of order 13 reduce to 5 codes (proved reduction; computation running)
+## 3. Automorphisms: only orders 2, 3 and fixed-point-free 7 survive (proved)
 
-- **Why the reduction holds.** Since 196 ≡ 1 (mod 13), an automorphism of order 13 fixes a vertex x and cycles the
-  13 lines through x, so x is its only fixed vertex. The local code is then shift-invariant, and
-  F₂[x]/(x¹³ − 1) = F₂ × F₄₀₉₆. Lead 0 forces the span into L ⊕ constants, where L is one of 65 totally isotropic
-  F₄₀₉₆-lines.
-- **Cases.** Up to equivalence these form 5 classes, whose codes have 5070, 5070, 715, 5304 and 5408 weight-9 words.
-- **The test.** Each class is an integer program: choose 12 shift-orbits of weight-9 words with the GDD counts (36
-  per point; 8 per pair of points on different lines). If all 5 are infeasible, no diamond-free srg(196,39,2,9)
-  has an automorphism of order 13. A feasible class would give a symmetric local structure.
-- **Script.** `scripts/srg196_order13.py` (to be added with the result).
+- **Result.** Every automorphism of prime order p has p ∈ {2, 3, 7}, and those of order 7 fix no vertex. Proof
+  in PQ_NONEXISTENCE.md §8.1 item 9; checks in `scripts/srg196_automorphisms.py`.
+- **How it was found.** The rank condition (lead 0) reduced order 13 to 5 cyclic codes, and one integer program
+  came back feasible. But its solution repeated a block, which the residual lattice forbids.
+  - Pushing the lattice further settled the case outright. The residual Gram M at a fixed vertex is a rank-9
+    rational module of the stabiliser, so an element of order 13 acts trivially on it.
+  - Then M = 3 along each orbit, which contradicts pigeonhole.
+  - The same Gram matrix, through orbit sums χ_Oᵀ M χ_O ≥ 0 and divisibility of 156, excludes 5, 11 and
+    order 7 with a fixed point.
+- **What is left.**
+  - *Order 7 without fixed points:* 21 heptagon orbits, 7 coclique orbits, orbit-matrix spectrum
+    39¹ 3²¹ (−10)⁶. This is a finite orbit-matrix enumeration.
+  - *Orders 2 and 3.* There, points on a fixed line can move, so the counting needs more cases.
+- **Why it matters.** Any construction must be nearly asymmetric (a {2,3,7}-group). Nonexistence must be proved
+  without symmetry assumptions, by global or lattice arguments.
 
 ## 4. The design branch is an antipodal distance-regular cover (proved)
 

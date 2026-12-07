@@ -112,16 +112,21 @@ y) is an additional condition.
 Everything in §§3–5 is a consequence of this system. §5 is the strongest constraint found so far that involves T
 alone.
 
-## 7a. Reductions that are ready to compute
+## 7a. Automorphisms (proved) and reductions that are ready to compute
 
-- **Automorphisms of order 13.** Since 196 ≡ 1 (mod 13), such an automorphism g fixes a vertex x. If g fixed
-  the 13 lines through x, it would fix N(x) pointwise and, by connectivity, everything. So g cycles them, and x
-  is its only fixed vertex.
-  - The local code at x is then shift-invariant. F₂[x]/(x¹³ − 1) = F₂ × F₄₀₉₆ (ord₁₃ 2 = 12), and §5 forces the
-    span into L ⊕ (constants), where L is one of the 65 totally isotropic F₄₀₉₆-lines.
-  - Up to equivalence there are 5 cases, with 5070, 5070, 715, 5304 and 5408 weight-9 words.
-  - Each case is an integer program over shift-orbits of weight-9 words (12 orbits with the GDD counts).
-    Infeasibility in all 5 would exclude order-13 automorphisms.
+- **Automorphisms (proved, PQ_NONEXISTENCE.md §8.1 item 9).** Every automorphism of prime order has order 2, 3
+  or 7, and those of order 7 fix no vertex. So |Aut Γ| = 2^a 3^b 7^c.
+  - *The tool is the residual Gram at a fixed vertex x.* M_uw = 9 − 4[u ~ w] − C_uw − L_uw with M_uu = 3. It is
+    positive semidefinite of rank 9 (checked exactly) and invariant under the stabiliser of x.
+  - *Order 13.* A 9-dimensional rational representation of Z₁₃ is trivial, so the residual vectors are constant
+    on orbits. That forces C + L = 6 along each orbit, which contradicts pigeonhole on the 3 point labels.
+  - *Order 11.* No vertex of Δ(x) can be fixed, but 11 ∤ 156.
+  - *Orders 5 and 7 with a fixed vertex.* The orbit sums χ_Oᵀ M χ_O ≥ 0 fail for every moved vertex (exhaustive
+    check), and Δ(x) cannot be fixed pointwise. For order 5, the other line pattern fails because 5 ∤ 156.
+  - *Fixed-point-free order 7* is not excluded. The character and local conditions force 21 heptagon orbits
+    (7 for each of D = {±1}, {±2}, {±3}) and 7 coclique orbits. The orbit matrix has spectrum 39¹ 3²¹ (−10)⁶.
+  - Earlier remark: the rank condition of §5 alone reduces order 13 to 5 cyclic codes. An integer program over
+    them is feasible, but its solution repeats a block. The lattice argument above settles the case outright.
 - **The design branch as a distance-regular graph.** Without prisms, the line graph is an antipodal
   distance-regular 13-cover of K₄₉ with intersection array {48,36,1;1,3,48}. Its classes are the antipodal
   fibres. Conversely, a distance-regular line graph forces n₄ = 0.
