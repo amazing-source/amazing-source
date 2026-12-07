@@ -1,4 +1,8 @@
-"""Order-10 LP for n3 by Benders feasibility cuts (exact model of order10_lp.py, solved in pieces).
+"""SUPERSEDED by order10_pdlp.py. With default HiGHS settings this formulation reports the LP infeasible even for
+N = 11 (where the 243-vertex graph is a solution): its entries span ~21 orders of magnitude and HiGHS drops entries
+below small_matrix_value = 1e-9. See TWIST99.md section 7.
+
+Order-10 LP for n3 by Benders feasibility cuts (exact model of order10_lp.py, solved in pieces).
 
 Master: min n3(u) over the order-9 family (u in [0,1]^57, y_T(u) >= 0) and the order-10 variables of a working
 set of 9-vertex types W (their 46 identities each), plus accumulated cuts.

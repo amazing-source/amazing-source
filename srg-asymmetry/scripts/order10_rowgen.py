@@ -1,4 +1,8 @@
-"""Order-10 LP by row generation: every subset of the order-10 identities gives a valid relaxation.
+"""SUPERSEDED by order10_pdlp.py. With default HiGHS settings this formulation reports the LP infeasible even for
+N = 11 (where the 243-vertex graph is a solution): its entries span ~21 orders of magnitude and HiGHS drops entries
+below small_matrix_value = 1e-9. See TWIST99.md section 7.
+
+Order-10 LP by row generation: every subset of the order-10 identities gives a valid relaxation.
 
 Same model as order10_lp.py (ordered densities, rigorous per-variable scaling), but only the 46 identities of
 the 9-vertex types H in a working set are imposed.  Start: the 9-vertex types of the order-9 certificate and the

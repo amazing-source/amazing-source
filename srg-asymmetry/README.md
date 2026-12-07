@@ -204,6 +204,9 @@ invariant.
       99-graph has at least 1600 twisted quadrilaterals: at least 5/13 of the transport slots twist. This is
       verified rigorously, in exact integer arithmetic, and the same computation allows zero twist for the
       243-vertex graph.
+    - Order 10 (42 430 more frequencies, 244 306 identities, solved with a first-order LP method and
+      polished to 10⁻¹⁵) changes neither end. The upper end, a 99-graph with no induced prism, survives every
+      count of configurations on at most 10 vertices.
   - [SYMMETRY99.md](SYMMETRY99.md): where the symmetry of (1,2)-geometries comes from.
     - G₁₄₇ is the q = 7 member of a family T(q), one for every odd prime power q. Every twist gives the
       same graph, and the transport at every edge is multiplication by 4 on the parabola parameter.

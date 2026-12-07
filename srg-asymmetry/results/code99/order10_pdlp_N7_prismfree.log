@@ -1,0 +1,11 @@
+N = 7 (n = 99, k = 14), orders 1..8: types per order {1: 1, 2: 2, 3: 4, 4: 9, 5: 21, 6: 62, 7: 208, 8: 916} (0s)
+  7869 equations, 1223 unknowns, rank 1214, consistent: True, free parameters: 9
+N = 7: 244306 identity rows, 42430 order-10 types, 57 parameters (22s)
+  prismfree: 156 forbidden types of order <= 9, 1287 of order 10
+  LP: 208704 rows, 41195 columns, 7368090 nonzeros, entries [1.1e-08, 1.0e+00] (6s)
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+  feasibility: PDLP status Optimal (114s)
+    PDLP point: n3 = 4158.000000000; order-10 densities / bound: min 2.36e-05, smallest positive 2.36e-05, zero 0, negative 0; order-<=9 densities / max: min 1.6e-04, forbidden types max |value| 1.3e-16; identities: worst residual / max parent density 6.3e-13
+    polish: 0 densities set to 0, 202327 rows held, LSQR stop 5 after 16934 iterations, correction norm 1.4e-11 (max 3.9e-12), scaled residual 6.1e-13 -> 1.6e-15
+    polished point: n3 = 4158.000000000; order-10 densities / bound: min 2.36e-05, smallest positive 2.36e-05, zero 0, negative 0; order-<=9 densities / max: min 1.6e-04, forbidden types max |value| 1.3e-16; identities: worst residual / max parent density 2.4e-15

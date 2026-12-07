@@ -61,6 +61,11 @@ points of the two opposite lines are adjacent. Otherwise the 4-cycle is a *twist
    At least 5/13 of the transport slots twist; there are at most 852 prisms and at least 210 886 hexagons.
    The same computation allows n₃ = 0 for N = 11 (the flat 243-vertex graph) and forces n₃ = 0 for N = 2
    (the 3×3 grid), as it must (§6).
+6. **Order 10 changes neither end** (observed, floating point). Adding all 42 430 order-10 frequencies with their
+   244 306 identities, all required nonnegative, leaves n₃ in [20790/13, 4158]. With every configuration that
+   contains an induced prism set to zero the program is still feasible, and every remaining frequency is
+   strictly positive. So counts of configurations on at most 10 vertices, with positivity, cannot exclude a
+   prism-free 99-graph (§7).
 
 Status labels as in CODE99.md: **proved**, **observed** (computation), **cited**.
 
@@ -403,6 +408,57 @@ The bound is a quantitative form of Theorem 1, from configurations of only 9 ver
 transport slots of a 99-graph can be flat. The maximum is still 4158, so order 9 does not exclude a
 prism-free 99-graph.
 
+## 7. Order 10
+
+The order-10 program adds one variable for each of the 42 430 types on 10 vertices: its ordered density w_T ≥ 0,
+the probability that a random ordered 10-tuple induces T in a fixed labelling. Every 9-vertex type H gives 46
+extension identities. Take S to be empty, a vertex s, or a pair {s, t} of H. The extensions whose tenth vertex is
+adjacent to all of S have total density fac_S · w(H), where fac_S is
+- 1 for S empty,
+- (k − deg_H s)/(n − 9) for S = {s},
+- (c − |N_H(s) ∩ N_H(t)|)/(n − 9) for S = {s, t}, with c = 1 for an edge and 2 for a non-edge.
+
+That gives 244 306 identities on the 57-parameter order-9 family. `scripts/order10_pdlp.py` minimizes and
+maximizes n₃ subject to all of them, with every frequency of order ≤ 10 nonnegative.
+
+- **Numerics.** The first attempts (`order10_lp.py`, `order10_rowgen.py`, `order10_benders.py`) reported the
+  program infeasible, even for N = 11, where the flat 243-vertex graph is a solution. The cause was numerical:
+  their matrix entries spanned about 21 orders of magnitude, and HiGHS drops entries below its
+  small_matrix_value, 10⁻⁹ by default.
+  - Scaling each w_T by an upper bound that follows from the identities and w ≥ 0, namely
+    s_T = min over parents (H, A) of max w(H) · min_{S ⊆ A, |S| ≤ 2} fac_S, and normalizing every row brings the
+    entries into [10⁻¹¹, 1].
+  - At this size (about 213 000 rows, 42 482 columns, 7.5 million nonzeros) simplex and interior point stall.
+    PDLP, the first-order method in HiGHS, solves each program in 15 seconds to 20 minutes.
+- **Checks.** Each PDLP point is polished. Densities below 10⁻⁹ of their bound are set to zero, and LSQR finds
+  the minimum-norm correction that makes every identity and every active order-9 constraint hold. Raw and
+  polished points are then checked in the original units, independently of the solver: each identity against
+  the largest value its parent's density can take, and each frequency against its bound.
+
+| N | order 9 (§6) | order 10 |
+|---|---|---|
+| 7 | [20790/13, 4158] = [1599.2308, 4158] | [1599.2308, 4158] |
+| 11 (control: the flat 243-vertex graph) | [0, 26730] | [0, 26730] |
+
+- **Minimum.** The order-10 program contains the order-9 one, so its minimum is at least 20790/13. PDLP stops
+  at n₃ = 1599.230758. The polished point has 3011 order-10 densities at zero, the rest at least 1.8·10⁻⁴ of
+  their bounds, and every identity holding to 4·10⁻¹⁵. It sits at n₃ = 1599.230769231, which is 20790/13 to
+  ten digits. So order 10 does not raise the bound of Theorem 4.
+- **Maximum: the prism-free face is feasible.** Set to zero every type that contains an induced prism (156 types
+  of order ≤ 9, 1287 of order 10). The program stays feasible. On the polished point:
+  - every identity holds to 2·10⁻¹⁵ of its parent's largest density;
+  - each of the 41 138 order-10 frequencies not forced to zero is at least 2.4·10⁻⁵ of its bound;
+  - each remaining frequency of order ≤ 9 is at least 1.6·10⁻⁴ of its maximum.
+
+  This is a floating-point solution, not an exact one. But no inequality is close to tight, and the polish
+  closed the identities from 6·10⁻¹³ to 2·10⁻¹⁵ while moving the point by about 10⁻¹¹. Rounding cannot
+  explain the feasibility.
+- **Control.** For N = 11 the flat face (every type containing an induced twisted quadrilateral set to zero) is
+  feasible, as it must be.
+
+So counts of configurations on at most 10 vertices, with positivity alone, do not exclude a prism-free 99-graph.
+The order-10 semidefinite blocks were not added; at orders 8 and 9 such blocks never moved the maximum.
+
 ## Reproduce
 
     python3 scripts/local_counting.py 7 8                 # §2: LP range of n3 (log: local_counting.log)
@@ -421,3 +477,4 @@ prism-free 99-graph.
     python3 scripts/test_identities_rook.py               # §6: all identities of order <= 9 on the 3x3 grid
     python3 scripts/certify_lp9.py 7 out.pkl min          # §6: Theorem 4 certificate (also N = 2, 11 controls)
     python3 scripts/verify_lp9.py 7 out.pkl results/code99/lp9_certificate_7_min.json   # §6: rigorous check
+    python3 scripts/order10_pdlp.py 7 out.pkl types10.pkl full   # §7: order-10 range (also prismfree; N = 11: full, flat)

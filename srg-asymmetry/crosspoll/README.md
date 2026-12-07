@@ -24,5 +24,6 @@ Pair theorems from every field with every form of one object, and keep only the 
    positivity), at every reference configuration of up to 4 vertices. `../scripts/gegen_blocks.py` adds it to the
    repo's order-8 and order-9 counting programs (checked end to end by `../scripts/test_gegen_blocks.py`), and
    `line_delsarte.py` applies the plain Delsarte version to the line vectors (see `RESULTS.md`).
+   `../scripts/order10_pdlp.py` then takes the counting machinery itself one level up (order 10).
 
 Results of round 1: `RESULTS.md`.

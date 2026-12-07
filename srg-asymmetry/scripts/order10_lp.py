@@ -1,4 +1,8 @@
-"""Order-10 linear program for n3 in srg(2N^2+1, 2N, 1, 2).
+"""SUPERSEDED by order10_pdlp.py. With default HiGHS settings this formulation reports the LP infeasible even for
+N = 11 (where the 243-vertex graph is a solution): its entries span ~21 orders of magnitude and HiGHS drops entries
+below small_matrix_value = 1e-9. See TWIST99.md section 7.
+
+Order-10 linear program for n3 in srg(2N^2+1, 2N, 1, 2).
 
 Frequencies of order <= 9 are the exact 57-parameter family of order9_exact.py (box-rescaled to u in [0,1]^57).
 Every order-10 type T gets the variable w_T = y_T |Aut T| / 10!  >= 0 (ordered density: the probability that a

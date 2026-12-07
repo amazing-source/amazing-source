@@ -138,6 +138,24 @@ eigenspace (cosines 1/4, 0, -1/4, -1/2) only degree 3 bites: n3 >= 693, the know
 vectors (a 2 x 2 positivity condition per degree) gives n3 >= 704.75. The 3-eigenspace gives nothing. Neither
 touches the prism-free end n3 = 4158.
 
+## One level up: the order-10 linear program (`scripts/order10_pdlp.py`, `TWIST99.md` §7)
+
+Since the transferred method adds nothing the counting machinery lacks, the remaining question at this scale was
+whether the machinery itself, one level up, cuts the prism-free end. Order 10 adds the 42,430 counts of 10-vertex
+configurations and 244,306 identities among them. The answer is no:
+
+| graph | order 9 | order 10 |
+|---|---|---|
+| srg(99,14,1,2) | 1599.23 .. 4158 | 1599.23 .. 4158 |
+| srg(243,22,1,2), exists | 0 .. 26730 | 0 .. 26730 |
+
+With every configuration that contains an induced prism set to zero, the 99-graph program is feasible, and every
+remaining count is strictly positive (each at least 2.4e-5 of its upper bound). After a least-squares polish
+every identity holds to about 1e-13. The repo's earlier order-10 scripts had reported the program infeasible even
+for the 243-vertex graph, which exists. That was numerical: HiGHS drops matrix entries below 1e-9, and their
+entries spanned 21 orders of magnitude. So nothing built from counts of configurations on at most 10 vertices,
+with positivity, excludes a prism-free 99-graph. What remains needs a non-local ingredient.
+
 ## Round 2 of the route search
 
 The download finished at 124,118 reduced papers. `routes.py` on the full corpus finds 584 papers with a
