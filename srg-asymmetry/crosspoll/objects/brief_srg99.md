@@ -25,7 +25,9 @@ Exact facts. Use them to test whether a theorem applies and what it says.
   passes exactly at every reference configuration whose counts the parameters fix (point, edge, line, non-edge),
   in both eigenspaces, degrees 1 to 60 (`kpoint_fixed.py`). Second rung: all four 3-vertex reference types, degrees
   0 to 12, both eigenspaces, passes exactly (`kpoint3.py`); the parameters fix every 5-vertex induced-subgraph count.
-  Free counts (a real SDP) start with 4-vertex references; not yet run.
+  Third rung, all 4-vertex references, one SDP over both eigenspaces (`kpoint4.py`): feasible. The only 6-vertex
+  count the parameters leave free is the number of induced triangular prisms, and every value from 0 to 1,386 is
+  allowed.
 - **Geometry.** Partial quadrangle PQ(2,6,2): 99 points, 231 lines of 3 points, 7 lines per point; no triangle of
   lines; a point off a line is collinear with at most one of its points; two non-collinear points have exactly
   2 common neighbours. As a hypergraph: 3-uniform, linear, 7-regular, triangle-free ((6,3)-free).

@@ -77,13 +77,23 @@ decided by its principal minors.
 - A first floating-point attempt put this through an SDP solver and reported the existing 243-vertex graph as
   infeasible. Cancellation in the entries caused that, and the control caught it; the exact version replaces it.
 
+## Third rung: every 4-vertex reference (`kpoint4.py`)
+
+Reference sets of 4 vertices (all nine allowed types), two outside vertices: 6-vertex configurations, 16 x 16
+blocks. The extension equations leave **exactly one 6-vertex count free: the number of induced triangular prisms**
+(two disjoint lines joined by a perfect matching). Everything else up to 6 vertices is fixed by the parameters.
+Block entries are formed exactly, then scaled, and both eigenspaces go into one SDP (the same counts must satisfy
+both).
+
+- Control srg(243,22,1,2): feasible, as it must be.
+- **srg(99,14,1,2): feasible.** 162 blocks (degrees 0 to 8, both eigenspaces), margin 0 within solver precision
+  (SCS and Clarabel agree). The prism count can take its whole combinatorial range, 0 to 1,386 prisms (12 per line,
+  the most the structure allows), so this rung puts no constraint on it.
+- The method of 2609.37901 stops at this level (six points), so that paper's level of the method does not rule the
+  graph out either. 2610.20259 goes one level further (counts through order 7).
+
 ## Next rung
 
-Free counts appear only with 4-vertex references (6-point configurations, matrices of order up to 16). That is the
-level at which 2609.37901 found its certificates. The 6-vertex counts become SDP variables tied together by
-the extension equations, and an exact dual certificate would show infeasibility. The 99-graph suits this better than
-most parameter sets: no K4, no diamond, every edge in exactly one triangle and every non-adjacent pair with exactly
-two common neighbours leave far fewer types than the general case (the -3 papers needed 1,252 types up to order 7).
-Plan: extend `kpoint3.py` to level 6 (it already solves the extension equations at any level), build the 16 x 16
-kernel blocks for the 4-vertex reference types, compute the entries exactly, scale them before handing them to the solver, and run
-every step on the 243-vertex control first.
+5-vertex references (7-point configurations, 32 x 32 blocks, the level of 2610.20259). The free counts at order 7
+become SDP variables alongside the prism count. `kpoint3.counts` already solves the extension equations at any
+level; what remains is the order-7 enumeration (graph canonical forms on 7 vertices) and the larger blocks.
