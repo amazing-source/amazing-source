@@ -140,8 +140,8 @@ touches the prism-free end n3 = 4158.
 
 ## Round 2 of the route search
 
-The corpus grew to 118,735 reduced papers. `routes.py` on the full corpus finds 576 papers with a nonexistence
-result about a finite object, 55 of them new. All 55 were read. Most are stray "there is no ..." sentences in
-physics, computer science and biology papers. The few about mathematical objects concern infinite tilings (no l2
+The download finished at 124,118 reduced papers. `routes.py` on the full corpus finds 584 papers with a
+nonexistence result about a finite object, 63 of them new. All 63 were read. Most are stray "there is no ..."
+sentences in physics, computer science and biology papers. The few about mathematical objects concern infinite tilings (no l2
 eigenfunctions), a mapping-class complex, the known nonexistence of the AME(4,2) and AME(7,2) quantum states, and
-side remarks in numerical analysis, optimization and probability papers. None transfers.
+side remarks in numerical analysis, optimization, probability, dynamics and tiling papers. None transfers.
