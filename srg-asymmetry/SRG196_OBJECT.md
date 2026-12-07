@@ -125,6 +125,8 @@ alone.
     check), and Δ(x) cannot be fixed pointwise. For order 5, the other line pattern fails because 5 ∤ 156.
   - *Fixed-point-free order 7* is not excluded. The character and local conditions force 21 heptagon orbits
     (7 for each of D = {±1}, {±2}, {±3}) and 7 coclique orbits. The orbit matrix has spectrum 39¹ 3²¹ (−10)⁶.
+  - *No Frobenius group of order 21* (proved, `scripts/srg196_f21.py`). No element of order 3 acts on an element
+    g of order 7 as g ↦ g². What survives for order 7 is g alone, D₇ or Z₂₁.
   - Earlier remark: the rank condition of §5 alone reduces order 13 to 5 cyclic codes. An integer program over
     them is feasible, but its solution repeats a block. The lattice argument above settles the case outright.
 - **The design branch as a distance-regular graph.** Without prisms, the line graph is an antipodal

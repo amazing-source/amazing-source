@@ -720,6 +720,39 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
             - Since N(v) = 13K₃ forbids |D_O| ∈ {4, 6}, exactly 7 orbits are heptagons with D = {±j} for each
               j = 1, 2, 3, and 7 orbits are cocliques. The orbit matrix B satisfies B² = 30I − 7B + 63J, with
               spectrum 39¹ 3²¹ (−10)⁶.
+          - *No group of order 21 of Frobenius type (proved; `srg196_f21.py`).* No element of order 3
+            normalises ⟨g⟩ while acting on it as g ↦ g².
+            - *Orbit sums.* Put h_O = √13 · Σ_{v∈O} E₋₁₀e_v. Their Gram matrix is H = 9J + 21I − 7B = 91·(a rank-6
+              projection). So the 28 vectors h_O lie in V = Fix_g(E₋₁₀), which has dimension 6.
+              - Norms are 16 (heptagon) and 30 (coclique), every product is ≡ 2 (mod 7), and Σ h_O = 0.
+              - They form a tight frame, Σ h_O h_Oᵀ = 91·I.
+              - Cauchy–Schwarz gives B ≤ 3, 4, 5 for heptagon–heptagon, heptagon–coclique and coclique–coclique
+                pairs.
+            - *The element of order 3.* Call it h. It permutes the orbits by π, and after choosing representatives
+              h(O, t) = (πO, 2t).
+              - An h-fixed orbit must be a coclique, and h fixes exactly one of its vertices. So the number K of
+                fixed orbits is 1, 4 or 7.
+              - On V, h acts as a rotation R with R h_O = h_{πO}. Its fixed space F = Fix(E₋₁₀) under the whole
+                group has dimension (42 + 14t)/21, where t = tr(h | E₋₁₀) = (36 + 3K − a₁(h))/13. Hence
+                t ∈ {−3, 0, 3} and dim F ∈ {0, 2, 4}.
+            - *t = −3.* F = 0, but each h-fixed orbit sum lies in F and has norm 30.
+            - *t = 0, K = 1.* Write the F-part of each π-cycle c as f_c = (α_c, γ_c) in the frame of h₀.
+              - Σ h = 0 and the frame equation give Σ B(O₀, c) = 13, Σ B(O₀, c)² = 31 and Σ b_c = 13.
+              - Moreover 3⟨f_c, f_c′⟩ is an integer, so all γ_c² must lie in one rational square class. No
+                assignment does this.
+            - *t = 0, K = 4 or 7.* Three norm-30 vectors with products in {9, 2, −12, −19} never lie in a plane.
+            - *t = 3.* Here F has dimension 4, and its complement is one complex line on which R multiplies by
+              e^{2πi/3}.
+              - The three orbit-matrix entries between two π-cycles therefore have differences d₁, d₂ with
+                d₁² − d₁d₂ + d₂² = n. Here n = (1 + b)(1 + b′), (1 + b)(3 + b′) or (3 + b)(3 + b′) (b counts edges
+                between orbits of the same cycle), and n must be a norm of the Eisenstein integers.
+              - This fixes the b's: K = 1 gives all b = 0; K = 4 gives one heptagon cycle with b = 2 and the
+                coclique cycle with b′ = 1; K = 7 gives three heptagon cycles with b = 2.
+              - An exhaustive search of the 4-dimensional F-part (fixed-orbit sums and the f_c, all products
+                prescribed, tight frame, zero sum) finds no configuration. It never places more than 8 of the
+                10, 12 or 14 vectors.
+            - *What remains for order 7.* Groups with no element of order 3 acting on ⟨g⟩ as g ↦ g². For example
+              ⟨g⟩ alone, the dihedral group D₇ and cyclic Z₂₁ are not yet excluded.
 2. **srg(505,84,3,16), diamond-free (PQ(4,20,16))**: 420 residuals in ℝ¹⁶.
 3. **The g = k conjecture for λ ≥ 3** (§5.5). Start with λ = 3 (q = 5), where the only member predicted to
    exist is the ovoid graph srg(625,104,3,20).
@@ -738,3 +771,4 @@ handle on the 99-graph was symmetry, and there was nothing tight to exploit.
     python3 scripts/srg196_linesum_formula.py         # §8.1 residual line sums as class functions
     gcc -O2 -o bb scripts/srg196_base_blocks.c && ./bb 0 && ./bb 1   # §8.1 no point-regular group (0 found)
     python3 scripts/srg196_automorphisms.py           # §8.1 item 9: residual Gram exactly; prime orders 5, 7, 11, 13
+    python3 scripts/srg196_f21.py                     # §8.1 item 9: no Frobenius group of order 21 (about 1 minute)

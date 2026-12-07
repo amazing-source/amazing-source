@@ -1,0 +1,101 @@
+# papers (arXiv, 2026-09-01..2026-12-07) whose title+abstract match >= 2 problem-specific notions of kw.py
+# notions	id	matched	primary category	title
+5	2610.08893	srg,equiang,frame,hadam,reg2	cs.DM	A symmetric conference matrix of order 86
+5	2611.00126	srg,drg,seidel,orbmat,clique	math.CO	Graphs with three distinct distance eigenvalues, one of which is zero
+4	2609.02218	srg,scheme,latin,hadam	math.CO	Neumaier graphs of coherent rank five
+4	2610.05420	srg,drg,scheme,cover	math.CO	Four class association scheme double covers of strongly regular graphs
+4	2610.09900	scheme,delsarte,cc,design	math.CO	Quantizing Delsarte Theory
+4	2610.21263	krein,sphcode,delsarte,interl	math.CO	The Rate of the Delsarte Bound for Binary Codes and Spheres
+4	2610.21724	srg,gq,scheme,gdd	math.CO	Graphs with three eigenvalues from group divisible designs
+4	2611.07407	srg,drg,design,cover	math.CO	The Higman-Sims graph and a geometric construction of the Steiner system $S(3,6,22)$
+3	2609.06312	drg,cc,hoff	math.CO	On some k-fold generalizations of Lovász theta and their sandwich theorems
+3	2609.08319	srg,krein,qsd	math.CO	Nonexistence of a Strongly Regular Graph with Parameters (266,45,0,9): A Certificate-Free Lean Proof
+3	2609.09225	scheme,orbmat,latin	math.HO	Perfect Combinatorial Structures in Coding Theory and Cryptography
+3	2609.10330	srg,latin,design	math.CO	The VC-dimension of strongly regular graphs
+3	2609.17481	orbmat,hoff,interl	math.CO	Kemeny's constant via matrix compression and eigenvalue interlacing
+3	2609.20678	scheme,delsarte,theta	math.CO	Schrijver-Delsarte rigidity in association schemes and undecidability of quantum graph homomorphism
+3	2609.25282	srg,scheme,wl	math.CO	An infinite family of intransitive directed strongly regular graphs with rank 6 Weisfeiler--Leman closure
+3	2609.34845	sphcode,equiang,hoff	math.CO	Optimization hierarchies for extremal geometry through complete positivity
+3	2610.04815	srg,hoff,moore	cs.DM	Less is Moore
+3	2610.34598	srg,scheme,sphdes	math.CO	Dual near-factorizations and Schur products in association schemes
+3	2610.36620	srg,drg,terw	math.CO	Diameter Bounds and Finiteness of Graphs from Local Intersection Data
+3	2611.16256	twowt,latin,design	math.CO	$(r,s)$-Designs in the Nonbinary Johnson Scheme: Constructions and Linear Codes
+3	2611.17855	latin,hadam,cover	math.CO	On configurations that are nearly generalised polygons
+3	2611.23077	drg,pds,cover	math.CO	Divisible design graphs from a construction of antipodal distance-regular graphs based on Ree groups and Suzuki groups
+3	2611.34855	equiang,theta,hadam	math.CO	Real equiangular lines in dimensions 18-20 and sharp fixed-angle bounds
+3	2612.00830	sphdes,sphcode,delsarte	math.CO	The linear programming exponent of spherical designs
+2	2609.00215	srg,twodist	math.FA	Hom--Lie Algebras and Explicit MSS Partition Bounds for $(6,3)$ Biangular Frames
+2	2609.06747	drg,terw	math.CO	Punctured adjacency-degree algebras of Cartesian products
+2	2609.08735	equiang,hadam	math.CO	Orthogonal signed graphs of degree 5
+2	2609.10751	cover,lines	math.AG	The Reye geometry inside the 64 lines of the Schur quartic
+2	2609.11006	latin,design	math.CO	Counting Near-Spanning Matchings in Latin Squares and Steiner Triple Systems
+2	2609.11796	hadam,cover	quant-ph	Absolutely Maximally Entangled States for Odd Prime Power Local Dimension
+2	2609.13075	equiang,frame	quant-ph	Certification of Absolutely Entangled Sets in the Prepare-and-Measure Scenario
+2	2609.13965	scheme,latin	math.CO	Orbit span of a design and some saturation theorems in commutative Schurian association schemes
+2	2609.14332	pds,lines	math.NT	Character sums on an oriented singer conic and explicit Ramanujan double covers
+2	2609.16412	srg,wl	cs.SI	On the Expressive Power of Implicit Line-Graph Higher-Order Weisfeiler--Leman
+2	2609.20030	hadam,design	math.CO	Switching graphs and designs
+2	2609.21591	theta,cover	cs.IT	New lower bounds for kissing numbers in dimensions $25$--$31$
+2	2609.23975	scheme,delsarte	math.CO	Sudoku Analogues of Baranyai's Theorem
+2	2609.24168	equiang,frame	math.OA	A complete characterization of eventually entanglement breaking unital quantum channels
+2	2609.25086	scheme,theta	math.CO	The unique extremal threemodular lattice of rank 26, the generalized hexagon $(2,8)$, and the tight Cayley-plane $5$-design
+2	2609.25353	design,lines	math.RA	On the Peirce spectral rigidity of decorated incidence algebras
+2	2609.26240	delsarte,clique	math.CO	First Subconstituents of Orthogonal Graphs in Even Characteristic:Automorphisms, Cliques, Cores, and Binary Triple Transitivity
+2	2609.29422	equiang,frame	math.FA	From Sidelnikov-Welch bounds to projection constants
+2	2609.30175	latin,hadam	quant-ph	Trading Circuit Depth for Pulse Sparsity in Chromatic Dynamical Decoupling
+2	2609.32072	sphdes,delsarte	math.CA	Sharp Bernstein--Nikolskii inequalities for polynomials and entire functions of exponential type
+2	2609.33938	cc,wl	math.GR	Finite-color reconstruction of groups and coherent configurations
+2	2609.34197	equiang,frame	math.OC	Regular simplex tensors: optimization landscape, conjecture proof, and beyond
+2	2609.37901	srg,twodist	math.CO	Nonexistence of strongly regular graphs via multipoint spherical semidefinite bounds
+2	2610.01273	srg,gq	math.CO	A unified framework for existing and new constructions of Neumaier graphs
+2	2610.03729	cc,wl	math.CO	All polyhedral graphs with at most 16 vertices are Schurian: a computational verification
+2	2610.05302	equiang,frame	math.FA	Incoherent filter banks
+2	2610.07721	equiang,frame	math.ST	Exact Calibration and Sharp Risk Geometry for Volume-Sampled Ridge Regression
+2	2610.08480	orbmat,twowt	cs.IT	Graph-Based Linear Codes Associated with the Finite Ring $\mathbb{F}_p[x]/\langle x^4 \rangle$
+2	2610.08664	theta,tern	cs.IT	Algorithms for Sampling Self-Orthogonal and Totally Self-Orthogonal Codes in Odd Characteristic
+2	2610.10017	srg,hadam	quant-ph	Moment Methods for Uniform Average Mixing on Strongly Regular Graphs
+2	2610.10233	latin,design	math.CO	Nonlinear lower-tail large deviations at criticality
+2	2610.13852	drg,delsarte	math.CO	Clique and chromatic numbers of graph powers: spectral bounds and anticodes
+2	2610.19974	scheme,krein	math.CO	Trivariate $P$- and $Q$-polynomial structures for interior shells of the Grassmann scheme
+2	2610.22923	equiang,frame	hep-th	Asymmetric multiscalar fixed points from equiangular tight frames
+2	2610.24022	snf,hadam	math.CA	Fuglede's conjecture holds in $\mathbb{F}_2^7$
+2	2610.24408	pds,hadam	math.CO	A Recursive Construction of Perfect $K^n\times K^n$ Arrays over $K$ Roots of Unity
+2	2610.24844	equiang,frame	cs.LG	An Impossibility Result for ETF Target Geometry, and an Equinorm Remedy for Imbalanced Analytic Continual Learning
+2	2610.30525	disc,tern	hep-th	TQFT gravity dual to the orbifold groupoid of Narain code CFTs over $\mathbb{Z}_4$
+2	2610.33976	seidel,hadam	math.CO	Explicit weighing matrices $W(n,k)$ for all $n \equiv 0 \pmod 4$ with $4 \le n \le 108$, and all $1 \le k \le n$
+2	2610.36460	equiang,frame	cs.CV	Full Collapse Is Suboptimal: Controlled Partial Neural Collapse for Long-Tailed Recognition
+2	2610.40367	twodist,theta	math.CO	Johnson optimality and uniqueness for distance ratio $1:\sqrt{2}$
+2	2610.40519	theta,disc	math.NT	Petersson-rigid lattices of signature (2,1) and their harmonic weak Maass forms
+2	2611.03682	theta,cover	math.MG	New lower bounds for kissing numbers in dimensions 32-35 and 37-39
+2	2611.05762	drg,design	cs.DM	Classifying K-Geodetic Graphs Via Combinatorial Designs and Distance-regularity
+2	2611.05980	srg,cc	math.CO	Coherent configuration on 3-uniform hypergraph over strongly regular graph
+2	2611.06148	hadam,cover	math.MG	Hadamard configurations and sharp cubic-period bounds for stealth in dimensions 10, 11, and 12
+2	2611.08709	krein,sphcode	cs.IT	Levenshtein-type bounds for $(a,b)$-avoiding spherical codes
+2	2611.08717	pds,theta	math.NT	Composite witness sieves, Kneser--Plancherel containers, and the exponent $5/7$ for the Erdős--Straus conjecture
+2	2611.10493	eucrep,cover	math.OC	Geometric Stochastic Dynamics and Fokker-Planck Equation on $\mathsf{T}\mathbb S^2$
+2	2611.10702	sphdes,cover	math.MG	Optimal rational spherical designs on the circle
+2	2611.14475	srg,lines	math.FA	Explicit restricted isometries with $k=m^{2/3-o(1)}$
+2	2611.17678	qsd,tern	math.CO	Nonexistence of a quasi-symmetric $2$-$(33,15,35)$ design
+2	2611.19749	theta,tern	cs.IT	Gaussian mass inequalities for lattices
+2	2611.19809	hadam,design	quant-ph	No complete set of mutually unbiased bases in C^6 without Fourier vanishing
+2	2611.21664	srg,hoff	math.CO	Co-edge-regular graphs with two $λ$-values and four distinct eigenvalues
+2	2611.22185	theta,design	math.CO	On Threshold Probabilities for the Stability of the Independence Number of a Random Subgraph
+2	2611.23315	twowt,hoff	math.GM	Duality modulo products for finite multiple $T$-values
+2	2611.23767	drg,twodist	math.CO	A Lower Bound for the Chromatic Number of Ball-Packing Graphs
+2	2611.24153	theta,tern	math.NT	Cyclic Self-Dual Codes over Rings and Unimodular Lattices
+2	2611.24322	srg,hadam	math.CO	Power projections, Gram structures, and finite-field lifting of Butson Hadamard matrices
+2	2611.28894	equiang,frame	q-bio.NC	Topological Neural Collapse
+2	2611.29304	theta,tern	math.CO	Optimal odd unimodular lattices in dimensions $49$ through $59$
+2	2611.29803	pds,cover	math.CA	The dimensions of curly and dipolar Besicovitch-Kakeya sets
+2	2611.29819	theta,moore	math.CO	General bounds for metric dimension of diameter-two graphs with applications
+2	2611.34267	srg,scheme	cs.IT	Several classes of few-weight linear codes based on Weil sums
+2	2611.35070	equiang,frame	stat.ML	The Geometry of Multiclass Classification: From Primal-Dual Probability Coordinates to Euclidean Realization
+2	2611.35480	terw,orbmat	math.CO	On $Q$-Polynomial Graphs and Entrywise Closure of Their Adjacency Algebras
+2	2611.36235	srg,pds	math.CO	Auxiliary matrices and decompositions of affine divisible design graphs
+2	2611.36993	srg,drg	math.CO	Combinatorial criteria for diagonality in magnitude homology
+2	2611.38846	scheme,delsarte	cs.IT	Codes in multivariate $P$-polynomial association schemes
+2	2611.39247	drg,cover	math.CO	Cores and endomorphisms of distance-regular graphs of small diameter
+2	2611.39547	srg,latin	math.CO	Strongly regular graphs on 1296 vertices and two infinite families
+2	2611.40682	equiang,frame	quant-ph	Probe Geometry and the Cost of Quantum Gate Certification
+2	2612.00648	scheme,delsarte	math.CO	A new characterization of designs and an associated LP bound
+2	2612.02788	cc,wl	cs.DM	The Weisfeiler--Leman Dimension of Planar Graphs is Two

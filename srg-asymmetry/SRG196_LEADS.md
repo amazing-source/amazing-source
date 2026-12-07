@@ -64,9 +64,22 @@ Target: classify every local structure satisfying lead 0, then test each against
   - Then M = 3 along each orbit, which contradicts pigeonhole.
   - The same Gram matrix, through orbit sums χ_Oᵀ M χ_O ≥ 0 and divisibility of 156, excludes 5, 11 and
     order 7 with a fixed point.
+- **New: no group of order 21 of Frobenius type (proved; `scripts/srg196_f21.py`).** No element of order 3
+  normalises an element g of order 7 while acting on it as g ↦ g².
+  - *Where the idea came from.* The symmetric conference matrix of order 86 (arXiv:2610.08893) was built by
+    imposing a group of order 21 with 7×7 circulant blocks. That is exactly the symmetry our theorem leaves open.
+  - *An exact solver run (CP-SAT, 882 edge variables) did not finish,* but the structure settles the question
+    instead:
+    - The 28 orbit sums of g are integer vectors in a 6-dimensional space: norms 16 and 30, all products
+      ≡ 2 (mod 7), a tight frame.
+    - The element of order 3 rotates this space. In every case either a square-class argument kills it, or three
+      vectors are forced into a plane, or the Eisenstein-integer shape of the products fixes everything and an
+      exhaustive search of the remaining 4-dimensional part finds nothing.
 - **What is left.**
-  - *Order 7 without fixed points:* 21 heptagon orbits, 7 coclique orbits, orbit-matrix spectrum
-    39¹ 3²¹ (−10)⁶. This is a finite orbit-matrix enumeration.
+  - *Order 7 without fixed points*, with no normalising element of order 3 acting as g ↦ g². That covers g alone,
+    the dihedral group D₇ and cyclic Z₂₁. There are 21 heptagon orbits, 7 coclique orbits and orbit-matrix
+    spectrum 39¹ 3²¹ (−10)⁶. The orbit sums give the same 6-dimensional integral tight frame (28 vectors) as
+    above. Classifying that frame is the next step.
   - *Orders 2 and 3.* There, points on a fixed line can move, so the counting needs more cases.
 - **Why it matters.** Any construction must be nearly asymmetric (a {2,3,7}-group). Nonexistence must be proved
   without symmetry assumptions, by global or lattice arguments.
@@ -83,6 +96,31 @@ Conversely, a distance-regular line graph forces n₄ = 0.
 - **Krein parameters.** Checked: none vanish except those forced by antipodality.
 - **Open.** The status of the (49,13,3)-cover in the literature is not established. A citation to a 2026 paper
   on covers could not be verified.
+
+## The September–December 2026 arXiv reading (all 130,340 papers)
+
+- **Method** (tools in [corpus/](corpus/README.md)).
+  - Every paper from 1 September to 7 December 2026 was downloaded with its abstract.
+  - All 23,730 titles in the relevant categories were read.
+  - Every abstract was searched for 60 notions native to this graph or to a method that could act on it. 927
+    papers match one notion and 99 match two or more (`corpus/reading_list.tsv`).
+  - About 50 of the closest abstracts were read in full. An embedding map of all papers (600 topics, 45 probes)
+    was used as a cross-check.
+- **Result.** No paper in the window treats srg(196,39,2,9), PQ(3,12,9) or partial quadrangles with these
+  parameters. Nothing found settles the problem.
+- **The one lead acted on.** arXiv:2610.08893 (conference matrix of order 86 from a group of order 21) led to the
+  Frobenius order-21 theorem in §3.
+- **Worth knowing, not directly usable:**
+  - arXiv:2610.21724: graphs with three eigenvalues built from group divisible designs, with a 156-vertex example
+    from a generalised quadrangle. Our local structure is a GDD, but their constructions are different.
+  - arXiv:2611.17855: signing a biplane is written as an affine system over F₂, then settled exhaustively for
+    4 ≤ s ≤ 14. This is the same style as the rank condition (§0).
+  - arXiv:2609.36725: discriminant groups and Gauss sums rule out tight spherical 5-designs. Same family as the
+    lattice-completion tools below; applies to Λ_Γ (even, rank 48).
+  - arXiv:2610.05420, 2611.07407: double covers of strongly regular graphs through 4-class schemes. Our design
+    branch is a cover of K₄₉, not of an SRG.
+  - arXiv:2611.41200, 2612.00830, 2612.03094: LP bounds and classifications for spherical designs. Not applicable
+    at our sizes; the residual configuration (156 points in S⁸) is far from tight.
 
 ## Other tools seen in the September–December 2026 arXiv skim
 
