@@ -76,8 +76,15 @@ for the number of lines through x on which u and w see different points. Then:
 and over Z/4 the Smith form of J − C − L has at most 9 nonzero invariant factors.
 
 - **Coordinates.** Identify the 3 points of each line with F₄*, so u ↦ t_u ∈ F₄¹³ of weight 9. Then D_uw ≡ Tr h(t_u, t_w)
-  (mod 2), where h is the standard Hermitian form. The condition says the F₂-span of the t_u has symplectic rank
-  at most 10, out of 26.
+  (mod 2), where h is the standard Hermitian form. Write [1 + D] = J + S with S alternating over F₂. If 1 = Sy,
+  then J + S = S(I + yyᵀS), and det(I + yyᵀS) = 1 + yᵀSy = 1. So rank(J + S) ∈ {rank S, rank S + 1}.
+  Since rank S is even, the condition says exactly that the F₂-span of the t_u has symplectic rank at most 8, out
+  of 26, and dimension at most 17.
+- **Quantum-code form.** Write the points of each line as X, Y, Z. Then t_u is a weight-9 Pauli operator on 13
+  qubits, and D_uw is odd exactly when two of them anticommute. So the 156 Paulis generate a group with at most 4
+  gauge qubits.
+- **Strength (computed).** Three exact local structures with Z₁₃ × Z₃ symmetry were found by integer
+  programming. All three have rank₂[1 + D] = 27, so the condition excludes them.
 - **What is automatic and what is not.** The incidence counts (36, 8, 108, 72, all ≡ 0 mod 4) force [1 + D]² ≡ 0 (mod 2)
   and (J − C − L)² ≡ 0 (mod 4). They do not force the rank bound.
 - **Test.** The F₄ quadratic-residue code [13,7] satisfies the condition: rank 3 over all 5070 weight-9 words.
@@ -104,6 +111,26 @@ y) is an additional condition.
 
 Everything in §§3–5 is a consequence of this system. §5 is the strongest constraint found so far that involves T
 alone.
+
+## 7a. Reductions that are ready to compute
+
+- **Automorphisms of order 13.** Since 196 ≡ 1 (mod 13), such an automorphism g fixes a vertex x. If g fixed
+  the 13 lines through x, it would fix N(x) pointwise and, by connectivity, everything. So g cycles them, and x
+  is its only fixed vertex.
+  - The local code at x is then shift-invariant. F₂[x]/(x¹³ − 1) = F₂ × F₄₀₉₆ (ord₁₃ 2 = 12), and §5 forces the
+    span into L ⊕ (constants), where L is one of the 65 totally isotropic F₄₀₉₆-lines.
+  - Up to equivalence there are 5 cases, with 5070, 5070, 715, 5304 and 5408 weight-9 words.
+  - Each case is an integer program over shift-orbits of weight-9 words (12 orbits with the GDD counts).
+    Infeasibility in all 5 would exclude order-13 automorphisms.
+- **The design branch as a distance-regular graph.** Without prisms, the line graph is an antipodal
+  distance-regular 13-cover of K₄₉ with intersection array {48,36,1;1,3,48}. Its classes are the antipodal
+  fibres. Conversely, a distance-regular line graph forces n₄ = 0.
+- **Multipoint spherical bounds** (Liao–Yu arXiv:2609.37901; Liao–Wang–Yu–Cai arXiv:2610.20259).
+  - In E₋₁₀, 196 is exactly the 2-point LP bound for the cosines {3/52, −10/39}. So any multipoint bound below
+    196 excludes every srg(196,39,2,9).
+  - The 3-point level is not below 196: checked in exact arithmetic for degrees up to 40.
+  - The 4-point level is the first that can bite. For the diamond-free case it has no free parameters, since all
+    4-vertex counts are fixed.
 
 ## 8. Already tried, all inconclusive
 
