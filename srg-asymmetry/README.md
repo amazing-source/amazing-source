@@ -207,6 +207,9 @@ invariant.
     - Order 10 (42 430 more frequencies, 244 306 identities, solved with a first-order LP method and
       polished to 10⁻¹⁵) changes neither end. The upper end, a 99-graph with no induced prism, survives every
       count of configurations on at most 10 vertices.
+    - Prior work: the order-9 bound (as P ≤ 11088/13), the order-9 blocks, the projected Gegenbauer bounds and
+      the exact order-10 program were all in the owner's earlier record before these notes (see the note at
+      the top of TWIST99.md). Here, order 10 adds only an independent floating-point cross-check.
   - [SYMMETRY99.md](SYMMETRY99.md): where the symmetry of (1,2)-geometries comes from.
     - G₁₄₇ is the q = 7 member of a family T(q), one for every odd prime power q. Every twist gives the
       same graph, and the transport at every edge is multiplication by 4 on the parabola parameter.

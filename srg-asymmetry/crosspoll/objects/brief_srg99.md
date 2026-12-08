@@ -33,7 +33,10 @@ Exact facts. Use them to test whether a theorem applies and what it says.
   [1599.23, 4158] at order 9. Line-vector Delsarte bounds (all degrees, with or without the point vectors) give at
   most n3 >= 704.75 (`line_delsarte.py`). The order-10 linear program (all 42,430 ten-vertex counts nonnegative,
   `scripts/order10_pdlp.py`) leaves [1599.23, 4158] unchanged; the prism-free end is feasible there with every
-  allowed count strictly positive.
+  allowed count strictly positive. All of this bullet repeats the owner's earlier record (index of
+  27 November: S034-74, S034-96, S008-65, C6). That record closes relaxations of every kind as a class
+  (counting, LP, SDP, Gegenbauer, Delsarte, Lasserre, theta, genus): a fractional or lattice witness passes
+  them all. Search that index before running another.
 - **Geometry.** Partial quadrangle PQ(2,6,2): 99 points, 231 lines of 3 points, 7 lines per point; no triangle of
   lines; a point off a line is collinear with at most one of its points; two non-collinear points have exactly
   2 common neighbours. As a hypergraph: 3-uniform, linear, 7-regular, triangle-free ((6,3)-free).

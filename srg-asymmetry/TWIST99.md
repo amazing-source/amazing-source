@@ -2,6 +2,23 @@
 
 Working notes, 30 November 2026. They continue CODE99.md §7–§8 and SYMMETRY99.md.
 
+**Prior work (checked on 8 December 2026 against the owner's index of the earlier work, 27 November).** The
+counting results below repeat that record. In its terms P, the number of induced prisms, is 1386 − n₃/3.
+- Theorem 4 (n₃ ≥ 20790/13) is P ≤ 11088/13 ≈ 852.92, certified exactly on 18 October (index item S008-65).
+  The record already restates it as n₃ ≥ 1600 (S014-10). Results 3 and 4 below are weaker. Result 2 is the
+  record's P ≤ 1386 at order 8 (P4).
+- Order-9 flag blocks change nothing (S034-96, 19 October). Delsarte and projected Gegenbauer bounds on point and
+  line vectors give at most P ≤ 1151 (S034-74, 19 October), which is stronger than §5.1.
+- The order-10 program of §7 was solved exactly in the record (C6, P8, 26–27 November). Eliminating the types
+  with a vertex of degree ≤ 2 left 549 parameters, and the maximum P = 852.9231 took 71 s. The floating-point
+  trap of §7 was found there first: a floating order-10 LP excluded a real srg(243), with row scales up to
+  7·10²¹ (S034-98, 19 October). A floating order-10 run at P = 0 was used on 9 October (S073-86).
+- Grids as perfect codes (9 classes of 10) are item G2. The second half of Theorem 1 follows from P ≤ 852.
+
+What the record lacks: §7 is a second, independent program for the order-10 maximum. It is floating point, so it
+corroborates the result but does not certify it. It also states explicitly that the prism-free face is feasible
+at order 10.
+
 **Setting.** An srg(2N²+1, 2N, 1, 2) is a (1,2)-geometry of diameter 2 with N lines per point. The feasible
 cases are N = 2, 7, 11, 56, 497 (9, 99, 243, 6273 and 494019 vertices). The graphs on 9 and 243 vertices
 exist; the others are open. N = 7 is Conway's 99-graph.
@@ -380,6 +397,7 @@ parameters of the exact order-8 solution.
   `scripts/test_blocks9.py`.
 
 **Theorem 4** (computer-assisted, verified exactly). Every srg(99,14,1,2) has n₃ ≥ 20790/13, hence n₃ ≥ 1600.
+(Known before: it is the record's P ≤ 11088/13 of 18 October. See the prior-work note at the top.)
 
 The proof is a linear program: minimize n₃ over the 57-parameter family subject to y_T ≥ 0 for all 6534
 types of order ≤ 9. Its exact dual is an identity of affine functions
@@ -409,6 +427,9 @@ transport slots of a 99-graph can be flat. The maximum is still 4158, so order 9
 prism-free 99-graph.
 
 ## 7. Order 10
+
+This section repeats the record's exact order-10 computation (C6, P8) with an independent floating-point
+program. See the prior-work note at the top.
 
 The order-10 program adds one variable for each of the 42 430 types on 10 vertices: its ordered density w_T ≥ 0,
 the probability that a random ordered 10-tuple induces T in a fixed labelling. Every 9-vertex type H gives 46

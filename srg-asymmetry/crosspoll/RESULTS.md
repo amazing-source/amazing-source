@@ -48,6 +48,22 @@ lacks, or they repeat a test already known to pass. 9 were marked "maybe"; my ve
 | 2611.17855 | regular antipodal planes, signed biplanes | no: those are (s+1)-regular bipartite graphs; the Levi graph of PQ(2,6,2) has degrees 7 and 3 |
 | 2611.05489 | qudit graph-state codes | no: not a nonexistence argument for graphs |
 
+## Prior work (checked 8 December 2026)
+
+The owner's index of the earlier work (27 November) already holds route 1 and the order-10 program.
+- The transferred method was reimplemented on the 99-graph on 19 October (item S034-74, "projected Gegenbauer
+  positivity, Liao-Wang-Yu-Cai reimplemented"). References of 1 to 4 vertices, in both eigenspaces, up to
+  degree 40, give no constraint on the prism count P. Vertices plus lines give only P ≤ 1151, which matches
+  n3 ≥ 704.75, the line-Delsarte value found below. Order-9 flag blocks change nothing (S034-96).
+- The order-10 program was solved exactly on 26–27 November (C6, P8: 42,430 types, 549 parameters, maximum
+  P = 852.9231). The floating-point failure on the 243-vertex control was found on 19 October (S034-98: row
+  scales up to 7e21).
+
+So the sections from here to the end of the order-10 section repeat the record. They add only a second,
+floating-point program for the order-10 maximum and an explicit statement that the prism-free face is
+feasible at order 10. The route screen checked the arXiv corpus but not the project's own record. It must
+check both.
+
 ## First rung of the transferred method, run exactly (`kpoint_fixed.py`)
 
 For reference configurations where the parameters fix every pair count, the matrices of the method are exact
