@@ -228,9 +228,13 @@ entry 5 (F6).
   - For the other, take the all-ones vector minus four lines from the other four classes.
   - With the lines in general position, every entry outside the special row lies in {−1, 0, 1, 2}, and the
     diagonal is zero. The many zeros in those rows are where the missing 24 went.
-- *Why it cannot be tuned to ±1.* A 99-graph has at most 3 automorphisms (THREE_AND_SEVEN.md, refereed), so
-  it cannot have the 49 translations. Reaching entries ±1 means leaving this shape for one with at most three
-  symmetries, where the equations no longer collapse to a few numbers.
+- *Why it cannot be tuned to ±1.* A 99-graph is asymmetric. This is the owner's theorem (the 2026 preprint
+  cited after Corollary 1 of FOUR_VERTEX.md); the refereed bound of at most 3 automorphisms already excludes
+  the 49 translations.
+  - So a graph sits at the opposite extreme from this construction. The construction has 98 symmetries (the
+    translations and the swap of the two halves), and a graph has none.
+  - The symmetry is what collapses the equations to a few numbers. Reaching entries ±1 means giving it up
+    completely, not adjusting it.
 
 **What is known for n = 99** (F1, F3, F5, F6, F7).
 
