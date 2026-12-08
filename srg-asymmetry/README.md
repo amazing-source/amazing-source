@@ -305,6 +305,17 @@ invariant.
     two graphs with the 99-graph's local eigenvalues 3 and −4. Its square is 49(I + J) on each block and −7J across.
     The same construction gives T(5) beside the 3 × 3 grid on 19 points. These are the only such two-piece unions
     in the pinned slots.
+- [FREY_SEARCH.md](FREY_SEARCH.md): is there a "Frey object" for the 99-graph, an arithmetic object that a
+  classification theorem would force into an empty space? None was found.
+  - Inventory: the mod-7 code, the self-dual Z/49 code, the lattice (1/7)(SZ⁹⁹ + 49Z⁹⁹), the eigenlattices and
+    their theta series, and the Hecke data at 7. Each is either the same for every graph (the lattice is always
+    A₉₉^[10], MOD7_CODE.md Remark 3.7), or lives in a space with no usable classification.
+  - New reformulations: Z⁹⁹ and A₉₉^[10] are Kneser neighbours at 7 of index 7^g, and a 99-graph is a 7-frame in
+    A₉₉^[10] with a symmetric 0/±1 pattern against a star.
+  - The one purely arithmetic test that could fail: a regular simplex in Z⁹⁹ with squared edge 98. It is open in
+    the 2026 simplex literature, a heuristic count predicts about 10⁵⁰⁹ of them, and none is invariant under a
+    regular group of order 99 (exact Fourier classification). Squared edge 50 exists (Paley II); 2 does not.
+  - A scan of 130,340 arXiv records (Sep–Dec 2026) found no theorem that applies.
 
 ## The asymmetry computation
 

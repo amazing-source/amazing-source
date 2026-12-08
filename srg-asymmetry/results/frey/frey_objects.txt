@@ -1,0 +1,54 @@
+F1. The canonical lattice A_99^[10]
+  [PASS] least |x|^2 for x in Z^4 with sum t is (4 - r) q^2 + r (q + 1)^2, t = 4q + r (brute force, |t| <= 6)
+  [PASS] glue classes k = 1..9 of A_99^[10] have minima k(10 - k) = 9, 16, 21, 24, 25, 24, 21, 16, 9  ([9, 16, 21, 24, 25, 24, 21, 16, 9])
+  [PASS] A_99 has Gram I + J with det 100 (exact elimination); the order-10 glue is integral (10a * 10b / 100 is an integer); index 10 gives det 100 / 10^2 = 1: unimodular; class k = 1 has odd minimum 9: odd
+  [PASS] Z/100 has exactly one subgroup of order 10, so A_99 has exactly one integral overlattice of index 10
+  [PASS] no vector of norm 1 (class 0 has minimum 2, the others >= 9); the norm-2 vectors are the 100 * 99 = 9900 roots e_a - e_b of A_99; so A_99 is not a sublattice of Z^99 (Z^99 would be that overlattice)
+  [PASS] n + 1 = s^2, s = 2..12: A_n^[s] has norm-1 vectors only for s = 2 (A_3^[2] = Z^3); for s = 3 it is A_8^[3] = E_8 (class minima 2, 2)  (s with norm-1 vectors: [2])
+
+F2. The construction on srg(50,28,15,16) (it works) and on the mod-7 impostor (it does not)
+  [PASS] S = D C D (C the Paley conference matrix of order 50, D = diag(-1, 1 - 2*1_T)) is the Seidel matrix of srg(50,28,15,16), and S^2 = 49 I
+  [PASS] R = S/7: the Gram matrix of R Z^50 is S^T S / 49 = I, and R(S e_i) = S^2 e_i / 7 = 7 e_i, so Lambda = R Z^50 + 7 Z^50 = R Z^50 is Z^50 with the frame of 100 norm-1 vectors +-R e_i
+  [PASS] Z/49 code D = rowspace(S) mod 49: self-orthogonal, Smith exponents 0^16 1^18 2^16, |D| = 7^50 = 49^25: self-dual of type 49^16 7^18 (g = rank_7 S = 16)  (rank_7 = 16, |D| = 7^50)
+  [PASS] impostor (srg(50,28,15,16) beside Paley(49), no edges between): S^2 = [[49(I+J), -7J], [-7J, 49(I+J)]], zero mod 7, not mod 49
+  [PASS] so (1/7) S Z^99 has Gram entries -1/7 on the 2 * 50 * 49 cross pairs: Lambda is not integral, and the Z/49 code of the rows of S is not self-orthogonal. The canonical lattice exists exactly when S^2 = 0 mod 49  (4900 entries of S^2 not divisible by 49)
+
+F3. Pseudo-simplices: 5 A_99 inside Z^99 from a Hadamard matrix of order 100
+  [PASS] Jacobsthal-bordered conference matrix of order 50: symmetric, C^2 = 49 I
+  [PASS] Paley II: H = C (x) [[1,1],[1,-1]] + I (x) [[1,-1],[-1,-1]] is a Hadamard matrix of order 100
+  [PASS] normalized core H': N = (J - H')/2 is a 0/1 matrix with N^T N = 25(I + J) and N 1 = N^T 1 = 50 * 1 (a symmetric 2-(99,50,25) design): the columns and 0 form a regular 99-simplex in Z^99 with squared edge 50
+  [PASS] the divisibility lemma does not apply at m = 5 (5 divides s = 10), yet N 1 = 50 * 1 = 0 (mod 10) here
+
+F4. The divisibility lemma V 1 = 0 (mod primes of s) on small cases
+  [PASS] n = 3, m = 1, 3, 5, 7, 9, 11: every V with V^T V = m^2 (I + J) has V 1 = 0 (mod 2) (exhaustive)  (2496 solutions)
+  [PASS] n = 8, m = 1: no 8 roots of Z^8 with Gram I + J (exhaustive clique search over the 112 vectors of norm 2)
+  [PASS] n = 8, m = 2: every one of 300 random solutions of V^T V = 4 (I + J) has V 1 = 0 (mod 3)  (300 distinct solutions in 420 attempts)
+
+F5. No V with V^T V = 49 (I + J) is invariant under a regular group of order 99
+  [PASS] in Z[w]: (3 + w)^2 = 8 + 5w and (2 - w)^2 = 3 - 5w have norm 49, 3 + w has norm 7, and their sum is 11
+  [PASS] 7 has order 10 modulo 11 (so 3 + w and 2 - w stay prime in Q(zeta_33)), and 7^3 = 343 has order 10 modulo 11 (so the primes of Z[zeta_9] over 7 stay prime in Q(zeta_99))
+  [PASS] the 330 elements X of Z[w][C11] with X X* = 49 (monomials, and u(H - pi^2 y^b), u(H - pibar^2 y^b)): distinct, and each satisfies X X* = 49 exactly
+  [PASS] G = (Z/3)^2 x C11, control V V* = 49: solutions exist (meet in the middle over the 330^4 choices)  (729 solutions)
+  [PASS] G = (Z/3)^2 x C11, target V V* = 49 + 49 G: no solution  (0 solutions)
+  [PASS] Z[zeta_9]: pi_9 of norm 343 generates a prime over 7; pi_9 pibar_9 = 7 eps with eps a unit; alpha = pi_9^2 / eps satisfies alpha alphabar = 49  (pi_9 = (-2, -2, 0, 1, 1, 0), eps = (2, 1, -1, 0, 0, -1))
+  [PASS] the elements X of Z[zeta_9][C11] with X X* = 49: 54 values at the trivial character, 990 elements in all, each with X X* = 49 exactly
+  [PASS] G = Z/99 (= Z/9 x C11), control V V* = 49: solutions exist  (81 solutions)
+  [PASS] G = Z/99, target V V* = 49 + 49 G: no solution  (0 solutions)
+  [PASS] Sylow: the numbers of Sylow 3- and 11-subgroups of a group of order 99 can only be 1, so every such group is (order 9) x (order 11), abelian: Z/99 or (Z/3)^2 x C11, the two cases above. No regular group of order 99 acts on a solution V  ({3: [1], 11: [1]})
+
+F6. The 1 + 49 + 49 ansatz with blocks a I + b J + c Q (Q the Seidel matrix of Paley(49))
+  [PASS] Q^2 = 49 I - J, Q J = 0, Q symmetric: <I, J, Q> is a commutative algebra
+  [PASS] control (target 49 I): the ansatz finds solutions (e.g. 7 I)  (12 column blocks, 80 solutions)
+  [PASS] target 49 (I + J): column blocks exist but no full solution; every column block has |beta| <= 7 and |b| <= 1, inside the searched box, so the search is exhaustive  (48 column blocks, 0 solutions)
+
+F7. Modular-form dimensions and a heuristic count
+  [PASS] dimension formula reproduces dim M_12(SL_2 Z) = 2, M_24(SL_2 Z) = 3, M_4(Gamma_0(2)) = 2, M_8(Gamma_0(2)) = 3, M_4(Gamma_0(7)) = 3, M_4(Gamma_0(11)) = 4, M_6(Gamma_0(11)) = 6  ({(1, 12): 2, (1, 24): 3, (2, 4): 2, (2, 8): 3, (7, 4): 3, (11, 4): 4, (11, 6): 6})
+  [PASS] for N = 7 it is 1 + 2 floor(k/3) for every even k from 4 to 40
+  [INFO] theta series of the rank-52 and rank-64 level-7 gluings lie in M_26(Gamma_0(7)) and M_32(Gamma_0(7)), of dimensions 17 and 21; that of Lambda_s (rank 44, even, level dividing 63, square determinant) in M_22(Gamma_0(63)), of dimension 172
+  [INFO] Siegel main term of the mass of the genus of I_99: about 10^1334; |O(Z^99)| = 2^99 99! = 10^185.8
+  [INFO] m = 1: unimodular overlattices of m A_99: 10^0; expected number isometric to Z^99 about 10^-1520 (heuristic; 2-adic factors ignored)
+  [INFO] m = 3: unimodular overlattices of m A_99: 10^1146; expected number isometric to Z^99 about 10^-374 (heuristic; 2-adic factors ignored)
+  [INFO] m = 7: unimodular overlattices of m A_99: 10^2029; expected number isometric to Z^99 about 10^509 (heuristic; 2-adic factors ignored)
+  [INFO] for comparison: 5 A_99 is in Z^99 (F3) and A_99 is not (F1), consistent with the heuristic signs
+
+ALL CHECKS PASS
