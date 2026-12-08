@@ -45,9 +45,15 @@ identities modulo the prime 1073741741, on 91 charts. Each identity is checked b
   The record closes sum-of-squares as a class.
 - **Correction: a large prime is not an escape.** At a fixed degree, a certificate modulo p exists exactly when one
   exists over Q, for all but finitely many primes. The rank of an integer matrix drops only at primes dividing its
-  minors. The record (S006-16, 24 September) ran sum-of-squares at degrees 2 and 3 in this same frame, symmetrised
-  under W(B7), and found it feasible at m = 7. So the large-prime test is predetermined at those degrees. The MUB10
-  prime was only a device for computing over Q.
+  minors. The MUB10 prime was only a device for computing over Q.
+- **Second correction (after the test).** This bullet first said the large-prime case was predetermined at degrees
+  2 and 3 by the record's moment relaxation (S006-16, 24 September: degree 2 and 3 "with triangles", symmetrised
+  under W(B7), feasible at m = 7). It is not.
+  - The record does not show that relaxation contains every degree-3 product of the frame axioms, and its source
+    note is not in the recovered text.
+  - At degree 3 it refutes m = 3 and m = 4, while the Nullstellensatz refutes only m = 3. So it has constraints this
+    system lacks, but not necessarily all of this system's products.
+  - The large-prime case was therefore run as well (`ns/RESULTS.md`).
 - **Only small primes differ from Q.**
   - There the system becomes counts modulo p: weaker, but still sound.
   - The record says three things about parity: the only mechanism that ever killed a family was a parity argument
@@ -60,15 +66,26 @@ identities modulo the prime 1073741741, on 91 charts. Each identity is checked b
 **Status in the record.** This is route (d) of the owner's record (item S034-57). It is marked open and has never been
 run. The unknown is the degree a certificate needs.
 
-## The next test (it can fail)
+## The test (run 8 December 2026)
 
-- **Computation.** Degree-bounded polynomial calculus modulo a prime above 101: a Macaulay matrix, solved by exact
-  linear algebra mod p, with no floating point.
-- **System.** The frame-fixed system: the vertex star is fixed and the unknowns are the edges among the 84. The test
-  grows the part of the 84 that is constrained.
-- **Outcomes.** Both are real results; neither is UNKNOWN.
-  - A certificate at degree d, checked by exact arithmetic.
-  - An explicit degree-d pseudo-solution mod p. This kills route (d) at that degree.
-- **Controls.**
-  - srg(9,4,1,2) and srg(243,22,1,2) exist, so any certificate for them is a bug.
-  - A small parameter set known not to exist, such as srg(21,10,4,5), must eventually be refuted.
+Full results, certificates, costs and commands are in `ns/RESULTS.md`.
+
+- **What was run.** The degree-d Nullstellensatz on the frame-fixed system: the vertex star is fixed, and the unknowns
+  are the edges among the far vertices. It was solved exactly mod p after averaging over the frame group, which is
+  valid when p does not divide its order. Both answers are certificates. A refutation is expanded over the group and
+  checked to equal 1. A non-refutation is an explicit pseudo-solution, checked on every equation after rebuilding the
+  system from scratch.
+- **Controls, from the same family srg(2m^2+1, 2m, 1, 2).**
+  - The 9-vertex graph (m = 2) exists, and it is never refuted.
+  - The impossible 19-vertex case (m = 3) is refuted at degree 3 at every prime tried, with a checked certificate.
+  - The impossible 33-vertex case (m = 4) is **not** refuted at degree 3 (five primes, certified). Degree 3 does not
+    see an eigenvalue obstruction.
+- **The 99-graph (m = 7).**
+  - No refutation at degrees 1 and 2.
+  - At degree 3, no refutation modulo 11, certified by a pseudo-solution that satisfies all 65,145 equations exactly.
+  - The large-prime run (p = 101) is in progress.
+- **Verdict.**
+  - Route (d) is dead at degree 3.
+  - Degree 4 at m = 7 has 18,024,897 orbit unknowns, and degree 5 has 8.9 × 10^9.
+  - The deciding experiment is degree 4 on the 33-vertex case, with 644,741 unknowns. If it fails there, the route is
+    dead at every affordable degree. If it succeeds, the 99-graph at degree 4 is a compute job.
