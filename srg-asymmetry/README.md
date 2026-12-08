@@ -218,7 +218,8 @@ invariant.
       neighbourhood an arc, the arc is a conic, and the conic's symmetry passes to the whole geometry.
     - A 99-graph cannot use this mechanism: it is not 3-colourable.
     - Every (1,2)-geometry found, including a complete census for two and three lines per point, is
-      vertex-transitive and centrally symmetric at every vertex.
+      vertex-transitive and centrally symmetric at every vertex. *Corrected 8 December:* six of the eight
+      known srg(243, 22, 1, 2) (the owner's earlier work) are not vertex-transitive (THREE_AND_SEVEN.md).
     - A 99-graph can be neither, and its code characterises automorphisms (π(C) ⊆ C^⊥) without producing
       any.
 - *Where it is blind.* On partial quadrangles the condition holds automatically. These include
@@ -257,6 +258,17 @@ invariant.
     40-dimensional subspace, and since it is asymmetric that subspace breaks all of them. There is no
     symmetry to force.
   - The most tractable open cases by hidden dimension are srg(196,39,2,9) (9) and srg(505,84,3,16) (16).
+- [THREE_AND_SEVEN.md](THREE_AND_SEVEN.md): why the λ = 1, μ = 2 members on 9 and 243 vertices exist while 99,
+  6273 and 494019 are open.
+  - A member is open exactly when 7 divides the valency. 7 never divides v, and 9 always does.
+  - Mod-7 selection rule: an equitable partition of an open member into sub-members can only use 3 × 3 grids. A
+    grid partition of 6273 would give srg(697,108,9,18), which is open in Brouwer's table.
+  - The eight known srg(243,22,1,2) are mostly twisted, non-linear and inhomogeneous. This corrects
+    PARTIAL_QUADRANGLES.md §3 and §7 and SYMMETRY99.md §3.
+  - Every (1,2)-geometry is finite (at most 15123 points for 7 lines per point).
+  - The triangle-and-square complex of a 243-graph has fundamental group Z₃⁶, Z₃ or 1, exactly according to
+    whether it is BvLS, another graph with a regular spread, or one without. A regular spread provably forces a
+    triple cover.
   - [SRG196_OBJECT.md](SRG196_OBJECT.md): inventory of what the parameters force for the diamond-free srg(196,39,2,9).
   - [SRG196_LEADS.md](SRG196_LEADS.md): the leads worth keeping (rank condition, multipoint bounds, Pauli form, automorphisms including the order-21 exclusion, the cover), and the result of reading all 130,340 arXiv papers from September to December 2026.
   - [corpus/](corpus/README.md): the tools that fetch and search that arXiv window.

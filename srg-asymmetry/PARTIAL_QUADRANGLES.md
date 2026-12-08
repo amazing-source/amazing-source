@@ -8,6 +8,11 @@ and the computations below.
 - [CAMERON_PQ_1975.md](CAMERON_PQ_1975.md): Cameron's paper, read in full.
 - [PQ_NONEXISTENCE.md](PQ_NONEXISTENCE.md): the successful nonexistence proofs, Calderbank's classification of
   linear representations, and the hidden-dimension measure of difficulty. It sharpens §3 and §5 below.
+- [THREE_AND_SEVEN.md](THREE_AND_SEVEN.md) (8 December): **corrects §3 and §7 below.**
+  - The owner's earlier work contains seven more srg(243, 22, 1, 2). They are twisted, hence not linear
+    representations, and six of them are not vertex-transitive.
+  - So "3/7 = linear/non-linear" describes the known constructions, not the members.
+  - The conjecture in §7 item 4 is false as stated.
 
 ## 1. Definition
 
@@ -80,6 +85,11 @@ representations, and Bremner–Calderbank–Hanlon–Morton–Wolfskill (1983) s
 The only linear partial quadrangles with lines of size 3 are 9, 81, 243 and 729. Among them, μ = 2 holds exactly
 for 9 and 243. So the 3/7 split is precisely "linear / not linear", and the linear side is a theorem, not just
 the known examples.
+
+> **Correction (8 December, THREE_AND_SEVEN.md §2, §9).** This is true of linear *constructions*, not of the
+> members. At v = 243 there are seven non-linear members besides the linear one (the owner's earlier work). The
+> accurate statement is that each 3-member is linear or was built from 3-adic data, while a 7-member can have no
+> linear relative at all.
 
 The other known construction, from generalized quadrangles, cannot produce μ = 2 with s = 2:
 - deleting a point-perp from GQ(s, s²) gives PQ(s − 1, s², s² − s), which has μ ≥ 6 once s − 1 ≥ 2;
@@ -165,6 +175,11 @@ The 1975 paper has about 32 citations in zbMATH. Partial quadrangles are mostly 
    from one, or a linear representation. For s = 1 this fails (Gewirtz, M22, Higman–Sims, Hoffman–Singleton are
    sporadic), so the conjecture is specifically about s ≥ 2. It would imply that the 99-graph, 6273, 494019,
    507, 400, 364, 232 and 196 all do not exist.
+   - **False as stated** (THREE_AND_SEVEN.md §9). The seven twisted srg(243, 22, 1, 2) of the owner's earlier
+     work are partial quadrangles PQ(2, 10, 2). None of them is a generalized quadrangle, derived from one, or a
+     linear representation.
+   - A repaired form ("… or obtained from a linear representation by switching") would still exclude the open
+     λ = 1, μ = 2 members, whose v are not powers of 3. But it is ad hoc.
    - By Calderbank's classification, the linear representations are a short explicit list (PQ_NONEXISTENCE §5).
    - The conjecture is proved in one family: the g = k family with λ = 1 (Bondarenko–Radchenko), and with λ = 2
      under an extra hypothesis (Mohammadian–Tayfeh-Rezaie).

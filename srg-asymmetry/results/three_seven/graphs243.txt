@@ -1,0 +1,27 @@
+BvLS (built here from the ternary Golay code): srg(243,22,1,2) verified; 891 lines; 1485 grids (per vertex [(55, 243)]); non-flat flags 0 (per vertex [(0, 243)])
+    regular spread: yes, quotient srg(81, {20}, {1}, {6})
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 648), (9, 81)]
+bvls243.edges: srg(243,22,1,2) verified; 891 lines; 1485 grids (per vertex [(55, 243)]); non-flat flags 0 (per vertex [(0, 243)])
+    regular spread: yes, quotient srg(81, {20}, {1}, {6})
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 648), (9, 81)]
+gamma3_aut864.edges: srg(243,22,1,2) verified; 891 lines; 621 grids (per vertex [(23, 243)]); non-flat flags 4752 (per vertex [(19, 108), (20, 135)])
+    regular spread: yes, quotient srg(81, {20}, {1}, {6})
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 648), (9, 81)]
+gamma4_aut3888.edges: srg(243,22,1,2) verified; 891 lines; 837 grids (per vertex [(31, 243)]); non-flat flags 3888 (per vertex [(14, 162), (20, 81)])
+    regular spread: yes, quotient srg(81, {20}, {1}, {6})
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 648), (9, 81)]
+new243_trade_aut108.edges: srg(243,22,1,2) verified; 891 lines; 459 grids (per vertex [(17, 243)]); non-flat flags 5346 (per vertex [(22, 243)])
+    regular spread: none (SAT solver: unsatisfiable; no proof certificate kept)
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 540), (3, 162), (9, 27)]
+new243_trade_aut108_b.edges: srg(243,22,1,2) verified; 891 lines; 513 grids (per vertex [(19, 243)]); non-flat flags 5076 (per vertex [(20, 108), (21, 54), (22, 81)])
+    regular spread: none (SAT solver: unsatisfiable; no proof certificate kept)
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 648), (9, 81)]
+new243_trade_aut162.edges: srg(243,22,1,2) verified; 891 lines; 459 grids (per vertex [(17, 243)]); non-flat flags 5346 (per vertex [(22, 243)])
+    regular spread: none (SAT solver: unsatisfiable; no proof certificate kept)
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 540), (3, 162), (9, 27)]
+new243_tricayley_Z3x4_grids25.edges: srg(243,22,1,2) verified; 891 lines; 675 grids (per vertex [(25, 243)]); non-flat flags 5346 (per vertex [(22, 243)])
+    regular spread: none (SAT solver: unsatisfiable; no proof certificate kept)
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 648), (9, 81)]
+twin243.edges: srg(243,22,1,2) verified; 891 lines; 405 grids (per vertex [(13, 180), (19, 60), (55, 3)]); non-flat flags 4680 (per vertex [(0, 3), (18, 60), (20, 180)])
+    regular spread: yes, quotient srg(81, {20}, {1}, {6})
+    grid partition: yes, quotient srg(27, {18}, {9}, {18}); lines inside grids 162; lines per quotient triangle (t: count) [(0, 648), (9, 81)]

@@ -80,10 +80,12 @@ Full results, certificates, costs and commands are in `ns/RESULTS.md`.
   - The impossible 19-vertex case (m = 3) is refuted at degree 3 at every prime tried, with a checked certificate.
   - The impossible 33-vertex case (m = 4) is **not** refuted at degree 3 (five primes, certified). Degree 3 does not
     see an eigenvalue obstruction.
+  - The impossible 51-vertex case (m = 5) is not refuted at degree 3 either (p = 11, certified).
 - **The 99-graph (m = 7).**
   - No refutation at degrees 1 and 2.
   - At degree 3, no refutation modulo 11, certified by a pseudo-solution that satisfies all 65,145 equations exactly.
-  - The large-prime run (p = 101) is in progress.
+  - At degree 3, no refutation modulo 101 either, certified the same way. At this prime a refutation would have been
+    a proof of non-existence.
 - **Verdict.**
   - Route (d) is dead at degree 3.
   - Degree 4 at m = 7 has 18,024,897 orbit unknowns, and degree 5 has 8.9 × 10^9.

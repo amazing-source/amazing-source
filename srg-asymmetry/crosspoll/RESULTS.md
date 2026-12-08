@@ -189,7 +189,8 @@ to the method. The verdict is in `methods/VERDICT.md`, and one card per paper is
   are exact, and they are complete: a certificate exists if and only if the graph does not. This is route (d) of the
   owner's record, which had never been run.
 - **Test run the same day (`methods/ns/RESULTS.md`).** The 99-graph has no such certificate at degree 3 modulo 11,
-  certified by an explicit solution of all 65,145 equations. The large-prime run (p = 101) is in progress.
+  certified by an explicit solution of all 65,145 equations. It has none modulo 101 either, the prime at which a
+  refutation would have been a proof (certified the same way).
   - The controls behave. The 9-vertex graph is never refuted, and the impossible 19-vertex case is refuted at degree 3
     with a checked identity.
   - The impossible 33-vertex case is not refuted at degree 3, so degree 3 is blind even to an eigenvalue obstruction.

@@ -1,0 +1,12 @@
+Lemma 4.1 bound, m=2: at most 11 points (layers <= [1, 4, 4, 2]); 3^m = 9
+Lemma 4.1 bound, m=3: at most 51 points (layers <= [1, 6, 12, 16, 12, 4]); 3^m = 27
+Lemma 4.1 bound, m=7: at most 15123 points (layers <= [1, 14, 84, 336, 924, 1848, 2772, 3168, 2772, 1848, 924, 336, 84, 12]); 3^m = 2187
+Lemma 4.1 bound, m=11: at most 3992297 points (layers <= [1, 22, 220, 1466, 6963, 25066, 71020, 162331, 304370, 473464, 615503, 671457, 615502, 473463, 304369, 162330, 71019, 25065, 6962, 1465, 219, 20]); 3^m = 177147
+H(3,3)  (1,2)-geometry: True  m= 3  n=  27  3^m=      27  layers=[1, 6, 12, 8]  min c_i=[0, 1, 2, 3]  min alpha_i=[0, 1, 2, 3]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True
+H(4,3)  (1,2)-geometry: True  m= 4  n=  81  3^m=      81  layers=[1, 8, 24, 32, 16]  min c_i=[0, 1, 2, 3, 4]  min alpha_i=[0, 1, 2, 3, 4]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True
+H(5,3)  (1,2)-geometry: True  m= 5  n= 243  3^m=     243  layers=[1, 10, 40, 80, 80, 32]  min c_i=[0, 1, 2, 3, 4, 5]  min alpha_i=[0, 1, 2, 3, 4, 5]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True
+T(5)    (1,2)-geometry: True  m= 5  n=  75  3^m=     243  layers=[1, 10, 40, 22, 2]  min c_i=[0, 1, 2, 6, 10]  min alpha_i=[0, 1, 2, 4, 5]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True
+T(7)    (1,2)-geometry: True  m= 7  n= 147  3^m=    2187  layers=[1, 14, 84, 48]  min c_i=[0, 1, 2, 7]  min alpha_i=[0, 1, 2, 7]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True
+T(11)   (1,2)-geometry: True  m=11  n= 363  3^m=  177147  layers=[1, 22, 220, 120]  min c_i=[0, 1, 2, 11]  min alpha_i=[0, 1, 2, 11]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True
+T(13)   (1,2)-geometry: True  m=13  n= 507  3^m= 1594323  layers=[1, 26, 312, 162, 6]  min c_i=[0, 1, 2, 18, 26]  min alpha_i=[0, 1, 2, 12, 13]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True
+BvLS    (1,2)-geometry: True  m=11  n= 243  3^m=  177147  layers=[1, 22, 220]  min c_i=[0, 1, 2]  min alpha_i=[0, 1, 2]  c_i>=i: True  alpha_i>=i: True  n<=3^m: True

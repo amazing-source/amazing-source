@@ -1,0 +1,34 @@
+H(2,3)                             (1,2)-geometry: True  n=     9  N= 2  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+H(3,3)                             (1,2)-geometry: True  n=    27  N= 3  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+H(4,3)                             (1,2)-geometry: True  n=    81  N= 4  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+dodecahedral (N=3, diameter 3)     (1,2)-geometry: True  n=    20  N= 3  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+T(5)                               (1,2)-geometry: True  n=    75  N= 5  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+T(7) = G147                        (1,2)-geometry: True  n=   147  N= 7  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+BvLS                               (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 6, 0, 0, 0]  pi_1 != 1
+   BvLS: regular spread, matchings are translations after relabelling; spread cocycle vanishes on all 14256 2-cells: True; is a coboundary: False  => H^1(K;F_3) != 0
+   BvLS: Z_3^6 cover, 177147 vertices, layers from one vertex [1, 22, 220, 1320, 5280, 14784, 29568, 42240, 42240, 28160, 11264, 2048]
+   BvLS: distance-regular with the intersection array of H(11,3) around one vertex of every fibre: True  => the cover is H(11,3) (Egawa)
+gamma3_aut864.edges                (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 1, 0, 0, 0]  pi_1 != 1
+   gamma3_aut864.edges: regular spread, matchings are translations after relabelling; spread cocycle vanishes on all 14256 2-cells: True; is a coboundary: False  => H^1(K;F_3) != 0
+   gamma3_aut864.edges: G minus its spread edges: (1,2)-geometry with 10 lines per point: True; layers [1, 20, 180, 40, 2]; pi_1 = 1 (certified)
+   gamma3_aut864.edges: Z_3^1 cover, 729 vertices, layers from one vertex [1, 22, 220, 400, 82, 4]
+   gamma3_aut864.edges: the cover is a (1,2)-geometry: True; pi_1 = 1 (certified), so pi_1 = Z_3^1 and this cover is the universal cover
+gamma4_aut3888.edges               (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 1, 0, 0, 0]  pi_1 != 1
+   gamma4_aut3888.edges: regular spread, matchings are translations after relabelling; spread cocycle vanishes on all 14256 2-cells: True; is a coboundary: False  => H^1(K;F_3) != 0
+   gamma4_aut3888.edges: G minus its spread edges: (1,2)-geometry with 10 lines per point: True; layers [1, 20, 180, 40, 2]; pi_1 = 1 (certified)
+   gamma4_aut3888.edges: Z_3^1 cover, 729 vertices, layers from one vertex [1, 22, 220, 400, 82, 4]
+   gamma4_aut3888.edges: the cover is a (1,2)-geometry: True; pi_1 = 1 (certified), so pi_1 = Z_3^1 and this cover is the universal cover
+new243_trade_aut108.edges          (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+   new243_trade_aut108.edges: no regular spread
+new243_trade_aut108_b.edges        (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+   new243_trade_aut108_b.edges: no regular spread
+new243_trade_aut162.edges          (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+   new243_trade_aut162.edges: no regular spread
+new243_tricayley_Z3x4_grids25.edges (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 0, 0, 0, 0]  pi_1 = 1 (certified)
+   new243_tricayley_Z3x4_grids25.edges: no regular spread
+twin243.edges                      (1,2)-geometry: True  n=   243  N=11  dim H1(K;F_p), p=2,3,5,7,32749: [0, 1, 0, 0, 0]  pi_1 != 1
+   twin243.edges: regular spread, matchings are translations after relabelling; spread cocycle vanishes on all 14256 2-cells: True; is a coboundary: False  => H^1(K;F_3) != 0
+   twin243.edges: G minus its spread edges: (1,2)-geometry with 10 lines per point: True; layers [1, 20, 180, 40, 2]; pi_1 = 1 (certified)
+   twin243.edges: Z_3^1 cover, 729 vertices, layers from one vertex [1, 22, 220, 400, 82, 4]
+   twin243.edges: the cover is a (1,2)-geometry: True; pi_1 = 1 (certified), so pi_1 = Z_3^1 and this cover is the universal cover
+EXIT 0

@@ -43,9 +43,9 @@ degree d also holds at every higher degree.
 | 2 | srg(9,4,1,2) | yes (3×3 rook's graph) | no refutation | no refutation | no refutation (p = 5, 7, 11, 101) |
 | 3 | srg(19,6,1,2) | no: irrational eigenvalues | no refutation (full system, p = 2, 3, 5, 7, 11, 13, 101) | **refuted** (p = 5, 7, 11, 13, 101) | refuted |
 | 4 | srg(33,8,1,2) | no: multiplicity 88/5 | no refutation | **no refutation** (p = 5, 7, 11, 13, 101), certified at 11 and 101 | not run |
-| 5 | srg(51,10,1,2) | no: irrational eigenvalues | no refutation (p = 7, 11, 13, 101, 10^6+3) | running (p = 11) | not run |
-| 6 | srg(73,12,1,2) | no: irrational eigenvalues | — | queued (p = 11) | not run |
-| 7 | srg(99,14,1,2) | **open** | no refutation (p = 11, 13, 101, 10^6+3; rank 194 of 270 at every p) | **no refutation mod 11, certified**; p = 101 running | not run |
+| 5 | srg(51,10,1,2) | no: irrational eigenvalues | no refutation (p = 7, 11, 13, 101, 10^6+3) | **no refutation** (p = 11, certified) | not run |
+| 6 | srg(73,12,1,2) | no: irrational eigenvalues | — | running (p = 11) | not run |
+| 7 | srg(99,14,1,2) | **open** | no refutation (p = 11, 13, 101, 10^6+3; rank 194 of 270 at every p) | **no refutation mod 11 and mod 101, certified** | not run |
 
 **The 99-graph at degree 3, mod 11.**
 - **System.** 65,145 rows and 47,226 orbit unknowns.
@@ -57,6 +57,16 @@ degree d also holds at every higher degree.
   special structure for these parameters: 11 divides v = 99 and k − r = 11, and it divides the denominator 77 of the
   eigenspace projector E_3.
 
+**The 99-graph at degree 3, mod 101.**
+- **Solve.** The same 13,608 unknowns were removed by structured elimination. The dense core, 51,537 × 33,615, has
+  rank 23,497, the same as mod 11. It took 2,816 s.
+- **Certificate.** `certs/pseudo_m7_d3_p101.json.gz` has 17,791 nonzero orbit values, with L(1) = 1. It kills all
+  65,145 rows. It was checked by the solver and by `check_pseudo.py` from a fresh rebuild.
+- **Why 101.** It is the smallest prime at which the 0/1 solutions mod p are exactly the graphs. A refutation here
+  would have proved that the 99-graph does not exist, and there is none at degree 3.
+- **Over Q.** A refutation over Q would reduce to one mod p at every prime where the rank of the system does not
+  drop. The ranks agree at 11 and 101. That is consistent with no refutation over Q either, but does not prove it.
+
 **Controls.**
 - **The 9-vertex graph exists.** It is never refuted, so the code does not produce false proofs.
 - **19 vertices: real proofs are found.** A degree-3 certificate exists at every prime tried. At p = 11 and p = 101
@@ -65,6 +75,9 @@ degree d also holds at every higher degree.
 - **33 vertices: degree 3 is blind to a one-line eigenvalue obstruction.** This graph is excluded because its
   multiplicity would be 88/5, yet at degree 3 it passes at five primes, with an explicit certificate. The 99-graph
   passes every eigenvalue condition, so degree 3 was never likely to see an obstruction there.
+- **51 vertices: the same blindness.** srg(51,10,1,2) is excluded by its irrational eigenvalues. It is still not
+  refuted at degree 3 mod 11 (46,900 rows; `certs/pseudo_m5_d3_p11.json.gz`, 22,087 nonzero values, checked by
+  `check_pseudo.py`).
 
 ## Cost of going higher
 
@@ -96,7 +109,7 @@ hold.
 - At degree 3 that relaxation refutes m = 3 and m = 4. The Nullstellensatz at degree 3 refutes only m = 3. So the
   relaxation has constraints this system lacks (positivity), but it is not shown to contain every degree-3 product
   of the frame axioms.
-- The large-prime run at m = 7 was therefore made: the result will be added here when it finishes.
+- The large-prime run at m = 7 was therefore made. It finds no refutation either (above).
 
 ## Reproduce
 
@@ -106,6 +119,9 @@ python3 -I build.py $D 7 3                       # cache/sys_m7_d3.pkl (about 4 
 python3 -I run3.py $D m7_d3 11 5e6 400           # solve; writes cache/pseudo_m7_d3_p11.pkl (about 50 minutes, 8 GB)
 python3 -I export_pseudo.py $D m7_d3 11 certs/pseudo_m7_d3_p11.json.gz
 python3 -I check_pseudo.py certs/pseudo_m7_d3_p11.json.gz   # independent rebuild and exact check
+python3 -I run3.py $D m7_d3 101 5e6 400          # the same at p = 101 (about 47 minutes)
+python3 -I export_pseudo.py $D m7_d3 101 certs/pseudo_m7_d3_p101.json.gz
+python3 -I check_pseudo.py certs/pseudo_m7_d3_p101.json.gz
 python3 -I cert.py . 3 3 101                     # 19-vertex refutation, unfolded over B_3 and checked
 python3 -I burnside.py . 2,3,4,5,6,7 4           # orbit counts
 ```
