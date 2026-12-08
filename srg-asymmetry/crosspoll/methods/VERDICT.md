@@ -80,7 +80,7 @@ Full results, certificates, costs and commands are in `ns/RESULTS.md`.
   - The impossible 19-vertex case (m = 3) is refuted at degree 3 at every prime tried, with a checked certificate.
   - The impossible 33-vertex case (m = 4) is **not** refuted at degree 3 (five primes, certified). Degree 3 does not
     see an eigenvalue obstruction.
-  - The impossible 51-vertex case (m = 5) is not refuted at degree 3 either (p = 11, certified).
+  - The impossible 51- and 73-vertex cases (m = 5, 6) are not refuted at degree 3 either (p = 11, certified).
 - **The 99-graph (m = 7).**
   - No refutation at degrees 1 and 2.
   - At degree 3, no refutation modulo 11, certified by a pseudo-solution that satisfies all 65,145 equations exactly.

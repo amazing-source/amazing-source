@@ -564,9 +564,9 @@ prime.
 The symmetric Nullstellensatz test of `crosspoll/methods/ns/` ran through the night:
 - m = 7, degree 3, modulo 101: **no refutation**. This is the prime at which a refutation would have been a
   proof. The certificate kills all 65145 rows and was re-checked from a fresh rebuild of the system.
-- m = 5, degree 3, modulo 11: no refutation, although srg(51, 10, 1, 2) is excluded by its eigenvalues. So
-  degree 3 is blind there too, as it is at 33 vertices.
-- m = 6, degree 3, modulo 11: running at the time of writing.
+- m = 5 and m = 6, degree 3, modulo 11: no refutation, although srg(51, 10, 1, 2) and srg(73, 12, 1, 2) are
+  excluded by their eigenvalues. So degree 3 is blind there too, as it is at 33 vertices. In the whole family it
+  refutes only the 19-vertex case.
 
 Details and certificates are in `crosspoll/methods/ns/RESULTS.md`.
 

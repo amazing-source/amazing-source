@@ -44,7 +44,7 @@ degree d also holds at every higher degree.
 | 3 | srg(19,6,1,2) | no: irrational eigenvalues | no refutation (full system, p = 2, 3, 5, 7, 11, 13, 101) | **refuted** (p = 5, 7, 11, 13, 101) | refuted |
 | 4 | srg(33,8,1,2) | no: multiplicity 88/5 | no refutation | **no refutation** (p = 5, 7, 11, 13, 101), certified at 11 and 101 | not run |
 | 5 | srg(51,10,1,2) | no: irrational eigenvalues | no refutation (p = 7, 11, 13, 101, 10^6+3) | **no refutation** (p = 11, certified) | not run |
-| 6 | srg(73,12,1,2) | no: irrational eigenvalues | — | running (p = 11) | not run |
+| 6 | srg(73,12,1,2) | no: irrational eigenvalues | — | **no refutation** (p = 11, certified) | not run |
 | 7 | srg(99,14,1,2) | **open** | no refutation (p = 11, 13, 101, 10^6+3; rank 194 of 270 at every p) | **no refutation mod 11 and mod 101, certified** | not run |
 
 **The 99-graph at degree 3, mod 11.**
@@ -75,9 +75,12 @@ degree d also holds at every higher degree.
 - **33 vertices: degree 3 is blind to a one-line eigenvalue obstruction.** This graph is excluded because its
   multiplicity would be 88/5, yet at degree 3 it passes at five primes, with an explicit certificate. The 99-graph
   passes every eigenvalue condition, so degree 3 was never likely to see an obstruction there.
-- **51 vertices: the same blindness.** srg(51,10,1,2) is excluded by its irrational eigenvalues. It is still not
-  refuted at degree 3 mod 11 (46,900 rows; `certs/pseudo_m5_d3_p11.json.gz`, 22,087 nonzero values, checked by
-  `check_pseudo.py`).
+- **51 and 73 vertices: the same blindness.** srg(51,10,1,2) and srg(73,12,1,2) are excluded by their irrational
+  eigenvalues, and neither is refuted at degree 3 mod 11. Both certificates were checked by `check_pseudo.py`:
+  - m = 5: 46,900 rows; `certs/pseudo_m5_d3_p11.json.gz`, 22,087 nonzero values;
+  - m = 6: 60,947 rows, core rank 21,333, 2,229 s; `certs/pseudo_m6_d3_p11.json.gz`, 14,717 nonzero values.
+
+  So degree 3 refutes only m = 3 in the whole family. It fails at every m from 4 to 7, impossible or open.
 
 ## Cost of going higher
 
