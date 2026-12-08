@@ -2204,8 +2204,9 @@ coincidence. That is the core of how the two coexist.
 **Is Conjecture S provable?**
 - *In full it is at least as hard as Conway's problem.* The 99-graph satisfies the condition automatically
   (λ = 1, μ = 2) and is rigid at every prime (§9.12 at 7, Theorem 9.8(a) elsewhere). So Conjecture S implies it
-  has a non-trivial automorphism. Since any 99-graph is now known to be asymmetric, Conjecture S implies that
-  no 99-graph exists. It likewise implies that a Moore graph of valency 57 is not asymmetric, which is open.
+  has a non-trivial automorphism. A 99-graph has at most 3 automorphisms (refereed; Corollary 1(b)), and an
+  unrefereed 2026 preprint argues that it has none. If that is right, Conjecture S implies that no 99-graph
+  exists. It likewise implies that a Moore graph of valency 57 is not asymmetric, which is open.
   Conjecture S is therefore a strictly stronger statement than these problems, not an easier route to them.
 - *Its partial-quadrangle case has no mechanism.* There the condition is automatic, and Conjecture S reduces to
   "rigid at every prime implies symmetric". Rigidity alone does not imply symmetry: thousands of asymmetric

@@ -341,9 +341,11 @@ seems to be impossible."
   hand and partly by "6 hours on a pocket calculator".
 - He also writes down the orbit matrix of a hypothetical automorphism of order 10 fixing a 3×3 grid.
 
-Everything here is superseded by the asymmetry of every 99-graph (FOUR_VERTEX §9.15). Its interest for these notes
-is historical, together with the attribution of the fixed-point bound. It also fits §7: in 1984, as now, the only
-handle on the 99-graph was symmetry, and there was nothing tight to exploit.
+Later refereed work leaves only groups of order 1, 2 and 3 (Behbahani–Lam; Makhnev–Minakova; Crnković–Maksimović;
+collected in FOUR_VERTEX.md Corollary 1(b)), and an unrefereed 2026 preprint argues for the trivial group. What
+survives here is the fixed-point information for orders 2 and 3, the attribution of the fixed-point bound, and the
+history. It also fits §7: in 1984 the only handle on the 99-graph was symmetry, and there was nothing tight to
+exploit.
 
 ## 8. Directions
 
