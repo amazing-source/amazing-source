@@ -40,10 +40,22 @@ identities modulo the prime 1073741741, on 91 charts. Each identity is checked b
   certificate therefore exists precisely in the non-existence case.
 - **Checkability.** The certificate is exact, finite algebra, so a proof assistant can check it line by line.
 
-**Why this is not one of the closed relaxations.**
-- Over Q, low-degree polynomial calculus is dominated by sum-of-squares (Berkholz, STACS 2018), and the record closes
-  sum-of-squares as a class.
-- Modulo p the two are incomparable. Polynomial calculus mod p can count modulo p, and a fractional witness cannot see that.
+**Why this is not one of the closed relaxations (corrected the same day, before the test).**
+- **Over Q.** Low-degree polynomial calculus is dominated by sum-of-squares: degree d by degree 2d (Berkholz, STACS 2018).
+  The record closes sum-of-squares as a class.
+- **Correction: a large prime is not an escape.** At a fixed degree, a certificate modulo p exists exactly when one
+  exists over Q, for all but finitely many primes. The rank of an integer matrix drops only at primes dividing its
+  minors. The record (S006-16, 24 September) ran sum-of-squares at degrees 2 and 3 in this same frame, symmetrised
+  under W(B7), and found it feasible at m = 7. So the large-prime test is predetermined at those degrees. The MUB10
+  prime was only a device for computing over Q.
+- **Only small primes differ from Q.**
+  - There the system becomes counts modulo p: weaker, but still sound.
+  - The record says three things about parity: the only mechanism that ever killed a family was a parity argument
+    (allsib by H^1(M_7; Z_2) = 0, and the star lemma); sum-of-squares is blind to parity (N19, N20); and SAT solvers
+    are exponentially bad at it.
+  - But p = 2, 3, 5, 7 divide |W(B7)| = 2^11·3^2·5·7, so at those primes the frame symmetry cannot be averaged away.
+  - p = 11 is the one special prime where it can be: 11 divides v = 99 and k − r, and it appears in the denominator
+    of the eigenspace projector E_3.
 
 **Status in the record.** This is route (d) of the owner's record (item S034-57). It is marked open and has never been
 run. The unknown is the degree a certificate needs.
