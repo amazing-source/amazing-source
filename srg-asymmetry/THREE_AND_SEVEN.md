@@ -472,7 +472,9 @@ Zinoviev–Leontiev 1973). The trivial case is a single word, whose ball must be
 
 With Makhnev's theorem (a grid-full member is covered by H(m, 3)), this is a second explanation of why an anchor
 exists only at 9 and 243. An anchor is a folding of the cube by a perfect code, and perfect ternary 2-codes exist
-only in lengths 2 and 11.
+only in lengths 2 and 11. That the graphs on 9 and 243 points are coset graphs of perfect ternary codes was
+observed in the earlier work *(earlier work)*. What is new is that every member, twisted or not, is a perfect
+code in every one of its covers.
 
 For the open members, Proposition 5.5 restates existence. A 99-graph is a simply connected (1,2)-geometry X with
 7 lines per point, divided by a group of order n ≤ 152 that acts freely and whose orbits are perfect 2-codes in
@@ -536,7 +538,9 @@ X. For n = 1 this is empty: Γ is its own universal cover. For n > 1, X would be
    switchings at 243? For 99 the relevant tools already exist *(earlier work)*: grids are perfect codes, the Gram
    matrix of grids has rank at most 54, and at most 11 grids are pairwise disjoint.
 2. Does srg(697, 108, 9, 18) exist?
-3. Is π₁(K(Γ)) ≠ 1 equivalent to having a regular spread, at 243 and in general? This holds for 8 of 8 graphs.
+3. Is π₁(K(Γ)) ≠ 1 equivalent to having a regular spread for srg(243, 22, 1, 2)? This holds for 8 of 8 graphs.
+   (By Theorem 3.1 a regular spread has quotient srg(v/3, 2m − 2, 1, 6), which is feasible only at 9 and 243. At
+   9 the grid has a regular spread and is simply connected, so the equivalence is special to 243.)
 4. Conjecture 4.4 (3^m), via αᵢ ≥ i.
 5. Which simply connected (1,2)-geometries with 7 lines per point carry a free group action whose orbits are
    perfect 2-codes (Proposition 5.5)? A 99-graph is either simply connected or arises this way, with at most
