@@ -316,6 +316,8 @@ invariant.
     one explicitly from Paley(49): V = [[0, 5·1ᵀ, 5·1ᵀ], [1, 4I + A, A − 3I], [1, A − 3I, 4I + A]] has
     VᵀV = 49(I + J). The 2026 simplex literature had left this case open. The same formula works in dimension
     2p² + 1 whenever p² + 1 = 2β² (p = 7, 41, 239, …).
+  - Theorem 4.4: any solution with entries in {0, ±1} is a 99-graph, with symmetry and zero diagonal forced (a
+    parity argument). So the 99-graph problem is exactly: shrink the entries of such a simplex from 5 to 1.
   - None of the 32 solutions of this 1 + 49 + 49 ansatz is a Seidel matrix. None is invariant under a regular
     group of order 99 (exact Fourier classification). Squared edge 50 exists (Paley II); 2 does not.
   - Correction: the first version reported this ansatz as empty, because its search missed half-integral

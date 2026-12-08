@@ -41,6 +41,7 @@ F6. The 1 + 49 + 49 ansatz: blocks x0 I + x1 A + x2 B in the Bose-Mesner algebra
   [PASS] control (target 49 I): the ansatz finds solutions (e.g. 7 I)  (12 column blocks, 80 solutions)
   [PASS] target 49 (I + J): the ansatz has solutions (exhaustive over the integral algebra)  (80 column blocks, 32 solutions)
   [PASS] none of these solutions is a Seidel matrix (symmetric, 0 on the diagonal, +-1 elsewhere), consistent with the known fact that a 99-graph has no automorphism of order 7  (0)
+  [INFO] largest entry of each solution: [5] (Theorem 4.4: entries in {0, +-1} would be a 99-graph)
   [PASS] explicit solution V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]] (A = Paley(49)): V^T V = 49 (I + J), and 0 with the 99 columns of V is a regular 99-simplex in Z^99 with squared edge 98  (squared edges [98])
   [PASS] the same formula works for any srg(49, 24, 11, 12): yes for the net graph L_4(7); no for L_3(7) (degree 18)
   [PASS] the block 4I + A is (7/2) I + (1/2) J - (1/2) Q: half-integral in the basis I, J, Q, which is why the earlier version of this search (integer a I + b J + c Q only) wrongly reported no solution
@@ -59,6 +60,7 @@ F7. Modular-form dimensions and a heuristic count
 F8. The same formula in dimension n = 2p^2 + 1 whenever p^2 + 1 = 2 beta^2 (p = 1, 7, 41, 239, ...)
   [PASS] odd p < 300 with (p^2 + 1)/2 a square: exactly 1, 7, 41, 239 (for any other p the border entry beta is not an integer, so the formula gives nothing)  ([1, 7, 41, 239])
   [PASS] p = 1: V = [[0,1,1],[1,1,0],[1,0,1]] has V^T V = I + J (A_3 inside Z^3)
+  [PASS] Theorem 4.4 at p = 1, exhaustive: every V in {0, +-1}^(3x3) with V^T V = I + J has one zero per row and column and becomes a symmetric Seidel matrix after moving the zeros to the diagonal and fixing row signs  (48 solutions, 48 graphs)
   [PASS] p = 7, n = 99, beta = 5: Paley(49) is a conference graph (D^2 = 12 - D + 12 G in the group ring, exact), and M0 = 4 I + A, M1 = A - 3 I satisfy M0^2 + M1^2 = 49 I + 24 J, 2 M0 M1 = 24 J, column sums 49: so V^T V = 49 (I + J), a regular 99-simplex in Z^99 with squared edge 98
   [PASS] p = 41, n = 3363, beta = 29: Paley(1681) is a conference graph (D^2 = 420 - D + 420 G in the group ring, exact), and M0 = 21 I + A, M1 = A - 20 I satisfy M0^2 + M1^2 = 1681 I + 840 J, 2 M0 M1 = 840 J, column sums 1681: so V^T V = 1681 (I + J), a regular 3363-simplex in Z^3363 with squared edge 3362
   [PASS] p = 239, n = 114243, beta = 169: Paley(57121) is a conference graph (D^2 = 14280 - D + 14280 G in the group ring, exact), and M0 = 120 I + A, M1 = A - 119 I satisfy M0^2 + M1^2 = 57121 I + 28560 J, 2 M0 M1 = 28560 J, column sums 57121: so V^T V = 57121 (I + J), a regular 114243-simplex in Z^114243 with squared edge 114242

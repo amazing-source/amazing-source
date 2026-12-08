@@ -663,6 +663,8 @@ def part_F6():
               and set(s[6]) <= pm]
     check('none of these solutions is a Seidel matrix (symmetric, 0 on the diagonal, +-1 elsewhere), consistent with '
           'the known fact that a 99-graph has no automorphism of order 7', len(seidel) == 0, f'{len(seidel)}')
+    info(f'largest entry of each solution: {sorted({max(abs(v) for v in (*s[:5], *s[5], *s[6], *s[7], *s[8])) for s in st})} '
+         '(Theorem 4.4: entries in {0, +-1} would be a 99-graph)')
     target = 49 * (np.eye(99, dtype=np.int64) + np.ones((99, 99), dtype=np.int64))
     V = seven_simplex(A)
     P = np.hstack([np.zeros((99, 1), dtype=np.int64), V])
@@ -759,6 +761,21 @@ def part_F8():
     V1 = np.array([[0, 1, 1], [1, 1, 0], [1, 0, 1]], dtype=np.int64)
     check('p = 1: V = [[0,1,1],[1,1,0],[1,0,1]] has V^T V = I + J (A_3 inside Z^3)',
           np.array_equal(V1.T @ V1, np.eye(3, dtype=np.int64) + 1))
+    T3, sols3, graphs3 = np.eye(3, dtype=np.int64) + 1, 0, 0
+    for vals in itertools.product((-1, 0, 1), repeat=9):
+        V = np.array(vals, dtype=np.int64).reshape(3, 3)
+        if not np.array_equal(V.T @ V, T3):
+            continue
+        sols3 += 1
+        zr, zc = np.nonzero(V == 0)
+        if sorted(zr.tolist()) == [0, 1, 2] and sorted(zc.tolist()) == [0, 1, 2]:
+            P = np.zeros((3, 3), dtype=np.int64)
+            P[zc, zr] = 1                                                        # move each zero to the diagonal
+            C = np.diag(np.sign((V @ P).sum(1))) @ (V @ P)
+            graphs3 += int(np.array_equal(C, C.T) and not np.diag(C).any())
+    check('Theorem 4.4 at p = 1, exhaustive: every V in {0, +-1}^(3x3) with V^T V = I + J has one zero per row and '
+          'column and becomes a symmetric Seidel matrix after moving the zeros to the diagonal and fixing row signs',
+          sols3 > 0 and graphs3 == sols3, f'{sols3} solutions, {graphs3} graphs')
     for p in (7, 41, 239):
         beta, N = math.isqrt((p * p + 1) // 2), p * p
         r = next(r for r in range(2, p) if pow(r, (p - 1) // 2, p) == p - 1)     # F_{p^2} = F_p[sqrt r]

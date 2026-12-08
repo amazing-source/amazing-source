@@ -185,6 +185,34 @@ squared edge 2p². For p = 7 (β = 5, x = 4, y = 3) this is a regular 99-simplex
 By Theorem 4.1 this also gives, for p = 7, an explicit 7-frame in A₉₉^[10] and an explicit self-dual Z/49 code
 whose Construction-A lattice is A₉₉^[10]. Here t = V**1**/10 = (49, 5, …, 5).
 
+**Theorem 4.4** (new as far as we know; proved, elementary). Let V be a 99 × 99 matrix with entries in {0, ±1}
+and VᵀV = 49(I + J). Then V has exactly one zero in each row and in each column. After permuting columns and
+negating rows, V is the Seidel matrix of an srg(99, 14, 1, 2).
+
+So symmetry need not be assumed. A 99-graph exists if and only if Z⁹⁹ contains a regular simplex with squared
+edge 98 whose edge vectors from one vertex have all coordinates in {0, ±1}. Theorem 4.3 gives such simplices with
+coordinates up to 5.
+
+*Proof.*
+
+- The columns have norm 98, so each column has exactly one zero.
+- By Lemma 4.2, t = V**1**/10 is integral, and VVᵀ = 49I + ttᵀ. Row i has at most 99 nonzero entries, so
+  49 + t_i² ≤ 99 and t_i² ≤ 49. But Σ t_i² = |V**1**|²/100 = 49·99, so every t_i² = 49. Each row therefore has
+  exactly one zero, and row sum ±70.
+- A column permutation keeps VᵀV = 49(I + J). Use one to move the zeros to the diagonal, then negate the rows
+  with sum −70. Now V = J − I − 2N, where N is a 0/1 matrix with zero diagonal and row sums 14.
+- Now VVᵀ = 49(I + J) = VᵀV, and Vᵀ(V**1**) = 4900·**1** gives column sums 70. So N also has column sums 14.
+- Expanding VᵀV = 49(I + J) gives 2NᵀN + N + Nᵀ = 24I + 4J. Off the diagonal, N_ij + N_ji = 4 − 2(NᵀN)_ij is
+  even, so N_ij = N_ji.
+- So N is a 14-regular graph and V is its Seidel matrix. The argument of Proposition 3.3 makes the graph
+  srg(99, 14, 1, 2). ∎
+
+The same argument works in dimension 2p² + 1 for every p with p² + 1 = 2β². The exhaustive check at p = 1
+(n = 3) is in F8.
+
+What is left is the size of the entries. In the 1 + 49 + 49 ansatz every one of the 32 solutions has largest
+entry 5 (F6).
+
 **What is known for n = 99** (F1, F3, F5, F6, F7).
 
 | m | squared edge | status |
@@ -303,6 +331,8 @@ and forces an empty space, (b) templates, and (c) near misses.
     automatic divisibility.
   - Theorem 4.3: an explicit regular simplex with squared edge 2p² in Z^(2p²+1) whenever p² + 1 = 2β², built
     from any conference graph on p² vertices. For p = 7 it settles the case the 2026 simplex papers leave open.
+  - Theorem 4.4: a solution with entries in {0, ±1} is automatically a 99-graph. Symmetry and the position of
+    the zeros are forced, so the problem is exactly the size of the entries.
   - The exhaustive classification F5 (no solution with a regular group of order 99), and the exhaustive search F6
     (32 solutions, none of them a Seidel matrix).
   - The heuristic counts.
