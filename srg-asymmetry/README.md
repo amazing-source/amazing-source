@@ -292,6 +292,19 @@ invariant.
     CODE99.md hold with 2m in place of 14.
   - At 3 the bordered Seidel matrix squares to zero mod 9; at 7 the matrix itself does, mod 49. The smallest member
     of each world (the 3 × 3 grid, the 99-graph) is rigid under its congruence.
+- [TWO_PHENOMENA.md](TWO_PHENOMENA.md): the 3-world and the 7-world side by side, digit by digit.
+  - One congruence for both: S² ≡ (49/32)J (mod p²). Because 7² + 2⁵ = 3⁴ it is S² ≡ 0 at 7 and S² ≡ −J at 3, so
+    the 7-world's frame is the member itself and the 3-world's is the member plus an isolated point.
+  - The congruence pins every entry only at n = p² + 1 and n = 2p² + 1. The 9-graph sits in the first slot at 3,
+    the 99-graph in the second at 7; 243, 6273 and 494019 in neither (the eight 243-graphs have codes of seven
+    dimensions).
+  - At order 10 the first digit already forces the conference matrix, because over F₃ every nonzero number is ±1:
+    the frame must be the elliptic quadric. At 7 the conference matrix of order 50 is that quadric's Gram matrix
+    cubed entrywise (rank 16, not 4).
+  - The mod-7 non-member on 99 points is, after switching, srg(50,28,15,16) beside Paley(49) with no edges between:
+    two graphs with the 99-graph's local eigenvalues 3 and −4. Its square is 49(I + J) on each block and −7J across.
+    The same construction gives T(5) beside the 3 × 3 grid on 19 points. These are the only such two-piece unions
+    in the pinned slots.
 
 ## The asymmetry computation
 

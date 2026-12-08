@@ -1,0 +1,85 @@
+A. One congruence at every special prime
+  [PASS] m = 2 (v = 9, d = 3): 32c = d^4 - 18d^2 + 49, 32(v - 1) = (d^2 + 7)^2, and c = 49/32, v = 49/32 + 1 modulo p^2 for each special p   (mod 9: c = 8, v = 0)
+  [PASS] m = 7 (v = 99, d = 7): 32c = d^4 - 18d^2 + 49, 32(v - 1) = (d^2 + 7)^2, and c = 49/32, v = 49/32 + 1 modulo p^2 for each special p   (mod 49: c = 0, v = 1)
+  [PASS] m = 11 (v = 243, d = 9): 32c = d^4 - 18d^2 + 49, 32(v - 1) = (d^2 + 7)^2, and c = 49/32, v = 49/32 + 1 modulo p^2 for each special p   (mod 9: c = 8, v = 0)
+  [PASS] m = 56 (v = 6273, d = 21): 32c = d^4 - 18d^2 + 49, 32(v - 1) = (d^2 + 7)^2, and c = 49/32, v = 49/32 + 1 modulo p^2 for each special p   (mod 9: c = 8, v = 0; mod 49: c = 0, v = 1)
+  [PASS] m = 497 (v = 494019, d = 63): 32c = d^4 - 18d^2 + 49, 32(v - 1) = (d^2 + 7)^2, and c = 49/32, v = 49/32 + 1 modulo p^2 for each special p   (mod 9: c = 8, v = 0; mod 49: c = 0, v = 1)
+  [PASS] 49/32 = 0 (mod 49) and 49/32 = -1 (mod 81), because 7^2 + 2^5 = 3^4
+  [PASS] so modulo p^2: S^2 = 0 at p = 7 and S^2 = -J at p = 3; when 9 | d even S^2 = -J (mod 81)
+  [PASS] 3 x 3 grid: S^2 = -J (mod 9)
+  [PASS] BvLS: S^2 = -J (mod 81)
+  [PASS] bvls243.edges: S^2 = -J (mod 81)
+  [PASS] gamma3_aut864.edges: S^2 = -J (mod 81)
+  [PASS] gamma4_aut3888.edges: S^2 = -J (mod 81)
+  [PASS] new243_trade_aut108.edges: S^2 = -J (mod 81)
+  [PASS] new243_trade_aut108_b.edges: S^2 = -J (mod 81)
+  [PASS] new243_trade_aut162.edges: S^2 = -J (mod 81)
+  [PASS] new243_tricayley_Z3x4_grids25.edges: S^2 = -J (mod 81)
+  [PASS] twin243.edges: S^2 = -J (mod 81)
+  [PASS] negative control: BvLS at the non-special prime 7 has S^2 = 81 I + 161 J = 32 I + 14 J (mod 49), not 0
+  [PASS] at p = 3 the all-ones vector j lies in the code (row space of S mod 3), for all 10 graphs tested
+  [PASS] at p = 7 it cannot: j.j = v = 1 (mod 7) for every open member, while the code is totally isotropic
+B. The two pinned orders
+  [PASS] for n = 1 + k p^2 the congruence fixes |(S^2)_ij| exactly when k = 1 (value 0) or k = 2 (value p^2)   (p=3: pinned k=[1, 2], 2(p^2+1) square: False; p=5: pinned k=[1, 2], 2(p^2+1) square: False; p=7: pinned k=[1, 2], 2(p^2+1) square: True)
+  [PASS] slot 2 needs 2(p^2 + 1) to be a square: among p = 3, 5, 7, 11, 13, 41 only p = 7 (100) and p = 41 (3364)
+  [PASS] the members in pinned slots are exactly 9 (bordered, n = 10 = 3^2 + 1, slot 1) and 99 (n = 99 = 2*7^2 + 1, slot 2); 243, 6273, 494019 are unpinned at every special prime   ((v, p, n, k): [(9, 3, 10, 1), (99, 7, 99, 2), (243, 3, 244, 27), (6273, 3, 6274, 697), (6273, 7, 6273, 128), (494019, 3, 494020, 54891), (494019, 7, 494019, 10082)])
+C. Order 10: the first digit already fixes the smallest 3-world member
+  [PASS] Seidel matrices of order 10 with S^2 = 0 (mod 3), point 0 isolated: exactly 5040 = 10!/720 labelled solutions, every one a 3 x 3 grid (so S^2 = 9 I)   (5040 solutions)
+  [PASS] control: with only the degree condition the same search finds non-regular graphs   (first 2000 graphs found, 2000 non-regular)
+  [PASS] the elliptic quadric Q-(3,3): 10 points, pairwise non-orthogonal, spanning a 4-space of elliptic type
+  [PASS] the hyperbolic quadric Q+(3,3): 16 points, at most 4 pairwise non-orthogonal
+  [PASS] a conic of PG(2,3) has 4 points
+  [PASS] the standard form on F_3^10 is elliptic, so its Witt index is 4 and a self-orthogonal code has dimension at most 4
+  [PASS] the conference matrix of order 10 has frame dimension 4, elliptic   ((4, 2, 'elliptic'))
+  [PASS] order 50, p = 7, Cayley descendants: among all 2^24 symmetric connection sets on Z_7^2 and on Z_49, those whose bordered Seidel matrix has S^2 = 0 (mod 7) are exactly the 70 nets of 4 of the 8 directions of AG(2,7), all conference (S^2 = 49 I); none on Z_49   (Z7^2: 70 (all conference: True); Z49: 0)
+D. Why F_3 is different: the quadratic character
+  [PASS] p = 3: Q-(3,3) has rank 4 (elliptic); its Gram matrix to the entrywise power 1 is the Paley conference matrix of order 10 up to sign and switching; that matrix has p-rank 4 = ((p+1)/2)^2
+  [PASS] p = 7: Q-(3,7) has rank 4 (elliptic); its Gram matrix to the entrywise power 3 is the Paley conference matrix of order 50 up to sign and switching; that matrix has p-rank 16 = ((p+1)/2)^2
+  [PASS] p = 11: Q-(3,11) has rank 4 (elliptic); its Gram matrix to the entrywise power 5 is the Paley conference matrix of order 122 up to sign and switching; that matrix has p-rank 36 = ((p+1)/2)^2
+  [PASS] rank bound: C(h+3,3) - C(h+1,3) = (h+1)^2 (degree-h forms on the quadric); it equals the Witt index (p^2 -+ 1)/2 of F_p^(p^2+1) only at p = 3, since (p - 3)(p + 1) = 0 there: only at 3 is the conference code a maximal self-orthogonal code   ({3: (True, True), 7: (True, False), 11: (True, False), 19: (True, False), 23: (True, False)})
+  [PASS] the elliptic quadric Q-(3,p) can be rescaled to a +-1 Gram matrix at p = 3 (every nonzero element of F_3 is +-1) and cannot at p = 7 or p = 11 (the phases in F_p^*/{+-1} admit no correction)   ({3: True, 7: False, 11: False})
+  [PASS] control: a rescaled +-1 matrix is recognised as rescalable
+E. The same construction at 3 and at 7: slot 1, and a glued impostor in slot 2
+  [PASS] p = 3: Paley(9) is srg(9,4,1,2) with Q^2 = 9 I - J; with one more point, C^2 = 9 I (the conference matrix of order 10, slot 1)
+  [PASS] p = 3: a = (-1, 1 - 2*1_T), T = one line of F_9 in a square direction, has C a = -3 a; switching C by a gives srg(10, 6, 3, 4), T(5), the complement of the Petersen graph
+  [PASS] p = 3: [[C, a j^T], [j a^T, Q]] (order 19 = 2*9 + 1) is switching equivalent to the Seidel matrix of the disjoint union srg(10, 6, 3, 4) + Paley(9), whose square is [[9(I + J), -3J], [-3J, 9(I + J)]]: zero mod 3, not mod 9
+  [PASS] p = 3: so the impostor has the local eigenvalues 1, -2 of a slot-2 member on a subspace of codimension 2: (A - 1I)(A + 2I) = 4 J + 2 J (blockwise), rank 2
+  [PASS] p = 3: the impostor's frame over F_3 has dimension rank(piece 1) + rank(piece 2) = 4 + 4 = 2((p+1)/2)^2, type hyperbolic   ((8, 1, 'hyperbolic'))
+  [PASS] p = 7: Paley(49) is srg(49,24,11,12) with Q^2 = 49 I - J; with one more point, C^2 = 49 I (the conference matrix of order 50, slot 1)
+  [PASS] p = 7: a = (-1, 1 - 2*1_T), T = 3 parallel lines of F_49 in a square direction, has C a = -7 a; switching C by a gives srg(50, 28, 15, 16), the complement of srg(50,21,8,9)
+  [PASS] p = 7: [[C, a j^T], [j a^T, Q]] (order 99 = 2*49 + 1) is switching equivalent to the Seidel matrix of the disjoint union srg(50, 28, 15, 16) + Paley(49), whose square is [[49(I + J), -7J], [-7J, 49(I + J)]]: zero mod 7, not mod 49
+  [PASS] p = 7: so the impostor has the local eigenvalues 3, -4 of a slot-2 member on a subspace of codimension 2: (A - 3I)(A + 4I) = 16 J + 12 J (blockwise), rank 2
+  [PASS] p = 7: the impostor's frame over F_7 has dimension rank(piece 1) + rank(piece 2) = 16 + 16 = 2((p+1)/2)^2, type hyperbolic   ((32, 2, 'hyperbolic'))
+  [PASS] p = 11: Paley(121) is srg(121,60,29,30) with Q^2 = 121 I - J; with one more point, C^2 = 121 I (the conference matrix of order 122, slot 1)
+  [PASS] p = 11: a = (-1, 1 - 2*1_T), T = 5 parallel lines of F_121 in a square direction, has C a = -11 a; switching C by a gives srg(122, 66, 35, 36), a regular graph in the conference two-graph of order 122
+  [PASS] p = 11: [[C, a j^T], [j a^T, Q]] (order 243 = 2*121 + 1) is switching equivalent to the Seidel matrix of the disjoint union srg(122, 66, 35, 36) + Paley(121), whose square is [[121(I + J), -11J], [-11J, 121(I + J)]]: zero mod 11, not mod 121
+  [PASS] p = 11: so the impostor has the local eigenvalues 5, -6 of a slot-2 member on a subspace of codimension 2: (A - 5I)(A + 6I) = 36 J + 30 J (blockwise), rank 2
+  [PASS] p = 11: the impostor's frame over F_11 has dimension rank(piece 1) + rank(piece 2) = 36 + 36 = 2((p+1)/2)^2, type hyperbolic   ((72, 1, 'hyperbolic'))
+  [PASS] at p = 3 slot 2 is empty at the second digit: order 19 pins (S^2)_ij = +-9, and then sigma^2 = 2*9*10 = 180 would have to be a square (MOD7_CODE.md Remark 3.4)
+  [PASS] the only member that is a conference graph (k = (v - 1)/2) is the grid: 2m = m^2 forces m = 2
+F. Shapes of the defect S^2 - d^2 I
+  [PASS] 3 x 3 grid, bordered: B^2 - 9 I = 0 (rank 0; a regular two-graph)
+  [PASS] BvLS, bordered: B^2 - 81 I = 162 e e^T + 198 (e j^T + j e^T) + 162 j j^T on span{e_inf, (0, j)}, rank 2 (162^2 != 198^2); B acts there by [[0, 243], [1, 198]]
+  [PASS] so B has eigenvalues +-9 and the two irrational roots of x^2 - 198 x - 243 (discriminant 40176, not a square)
+  [PASS] the Paley example on 99 points: S^2 - 49 I = 49 uu^T + 49 ww^T - 7 (uw^T + wu^T) with u = (a, 0), w = (0, j): rank 2
+  [PASS] for a member S^2 - d^2 I = c J has rank 1, for all five parameter sets (c != 0)
+  [PASS] bordered 3-world members: the defect has coefficient matrix [[2(m-2)^2, 2m(m-2)], [2m(m-2), 2(m-2)^2]] with determinant -16(m-2)^2(m-1): rank 0 for the grid, rank 2 for 243, 6273, 494019, with the two extra eigenvalues of B irrational (discriminant 4((m-1)^4 + 4m))   (m=2: det=0, disc=36 (square); m=11: det=-12960, disc=40176)
+  [PASS] a disjoint union of two regular graphs whose Seidel matrices have eigenvalues +-p on j-perp: in slot 1 the only split is 1 + p^2 (a point and a conference graph: the conference matrix itself); in slot 2 it is (p^2 + 1) + p^2 (the impostor above), plus 1 + 2p^2 when 2p^2 - 1 is a square (p = 5: the Hoffman-Singleton graph)   (p=3: slot 1 [(1, 9)], slot 2 [(9, 10)]; p=5: slot 1 [(1, 25)], slot 2 [(1, 50), (25, 26)]; p=7: slot 1 [(1, 49)], slot 2 [(49, 50)])
+G. Frames over F_3 of the known 243-graphs (the unpinned member of the 3-world)
+  [PASS] BvLS (built here from the Golay code): frame of the bordered two-graph has dimension 67   ((67, 1, 'odd dimension'))
+    bvls243.edges: srg(243,22,1,2); frame dimension 67, odd dimension
+    gamma3_aut864.edges: srg(243,22,1,2); frame dimension 90, elliptic
+    gamma4_aut3888.edges: srg(243,22,1,2); frame dimension 81, odd dimension
+    new243_trade_aut108.edges: srg(243,22,1,2); frame dimension 94, elliptic
+    new243_trade_aut108_b.edges: srg(243,22,1,2); frame dimension 90, elliptic
+    new243_trade_aut162.edges: srg(243,22,1,2); frame dimension 95, odd dimension
+    new243_tricayley_Z3x4_grids25.edges: srg(243,22,1,2); frame dimension 84, hyperbolic
+    twin243.edges: srg(243,22,1,2); frame dimension 86, elliptic
+  [PASS] the 8 graphs are srg(243,22,1,2) with frames of 7 different dimensions   ([67, 81, 84, 86, 90, 90, 94, 95])
+H. The 3-row as exact dilations (Cayley quotients)
+  [PASS] BvLS onto 3 cells: 55 quotients equal 4 I + 9 A(K3) (functional of weight 9), the other 66 equal 4 I + 6 J (weight 6). So A = 4 I + 9 A(K3) holds exactly as a quotient: 243 is the line dilated by 9   ({('4I + 6J', 6): 66, ('4I + 9 A(K3)', 9): 55})
+  [PASS] BvLS onto 9 cells: a quotient equal to I + 3 A(grid) + J exists (243 is the grid dilated by 3, up to J)
+  [PASS] the grid onto 3 cells: 2 A(K3) = I + 3 A(K3) - J by the diagonal subgroup, and I + J by the rows
+  [PASS] a 99-graph onto 3 equal cells: the only symmetric quotient with row sums 14 and eigenvalues in {14, 3, -4} is [[2,6,6],[6,2,6],[6,6,2]] = 3 I + 7 A(K3) - J, the dilation of the line by 7 (the partition itself is the earlier work's case (B); whether a 99-graph has one is not known)   ([((2, 6, 6), (6, 2, 6), (6, 6, 2))])
+
+all checks PASS
