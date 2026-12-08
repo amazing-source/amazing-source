@@ -79,7 +79,9 @@ Status labels as in CODE99.md: **proved**, **observed** (exact computation), **c
 5. **Partial quadrangles are small crystals (new, proved).** Every (1,2)-geometry with m lines per point is
    finite. For m = 7 it has at most 15123 points, so the universal cover of a putative 99-graph is at most 152
    times bigger than the graph. Conjecturally the ternary cube H(m, 3), with 3^m points, is the largest such
-   geometry (§4).
+   geometry (§4). The number of points of a member, 2m² + 1, is exactly the size of a ball of radius 2 in the
+   ternary cube. A member is such a ball closed up on itself, and it sits as a perfect 2-error-correcting code in
+   each of its covers (Proposition 5.5, new, proved and checked).
 6. **So why 3 and not 7?** What the 3-world has, and the 7-world provably cannot have, is an *anchor*. That
    is a member that is grid-full, linear and symmetric: a folding of the ternary cube by a ternary code. The
    seven other 243-graphs were all found from 3-adic data (earlier work):
@@ -92,6 +94,10 @@ Status labels as in CODE99.md: **proved**, **observed** (exact computation), **c
    - grid-full forces v to be a power of 3 (Makhnev);
    - linear forces r − s to be a power of 3 (Delsarte, Calderbank);
    - symmetry is excluded for the 99-graph.
+
+   Underneath: every member is a perfect error-correcting code inside each of its covers (Proposition 5.5). For
+   an anchor the cover is the ternary cube, and the only perfect ternary codes that fit are the trivial one and
+   the Golay code, at 9 and 243 (Corollary 5.6).
 
    A 7-member would have to exist with no relative to grow from (§6). The only structure it is known to have
    is 7-adic, and that structure is uniform over the three open members: the mod-7 collapse of the
@@ -426,6 +432,53 @@ For the twin, Γ₃ and Γ₄, π₁ = Z₃, so their universal cover is Γ′ �
 (1,2)-geometry with 10 lines per point on 243 points, of diameter 4 (layers 1, 20, 180, 40, 2). These are new
 examples of (1,2)-geometries.
 
+**Proposition 5.5** (every member is a perfect code in each of its covers; proved). Let Γ be a member, let
+X → Γ be a connected covering of K(Γ), and let F be the fibre over a point x. Then the balls of radius 2 around
+the points of F partition X. So F is a perfect 2-error-correcting code in X: distinct points of F are at distance
+at least 5. Also |X| = v·|F|.
+
+*Proof.*
+1. Every closed walk of length at most 4 in Γ bounds in K(Γ).
+   - A closed walk of length 2 is a backtrack.
+   - A closed walk of length 3 is a triangle, hence a line.
+   - A closed walk x–y–z–w of length 4 on four distinct points is a 4-cycle. It has no chord, since a chord xz
+     would put the edge xz in two lines. So x and z are at distance 2, and the walk is a square of K(Γ).
+   - Walks of length 4 with a repeated point reduce to the cases above.
+
+   So such a walk lifts to a closed walk in X.
+2. Let z̃ ∈ X. Γ has diameter 2, so a path of length at most 2 from the image of z̃ to x lifts to a path from z̃
+   to a point of F.
+3. Let f, f′ ∈ F both lie within distance 2 of z̃. The walk f → z̃ → f′ has length at most 4 and maps to a
+   closed walk at x. That walk bounds, so its lift is closed, and f = f′. ∎
+
+`scripts/three_seven_perfect.py` (output `results/three_seven/perfect_codes.txt`) checks the conclusion on the
+four covers built above, for the fibres over three points each. Every vertex of the cover is counted once per
+fibre point within distance 2, so the test could fail.
+- In H(11, 3), the cover of BvLS, the fibres have 729 words, and their balls of radius 2 partition the cube.
+- In the 729-point covers of the twin, Γ₃ and Γ₄, the fibres have 3 points.
+
+A ball of radius 2 in a (1,2)-geometry has 1 + 2m + 2m(m − 1) = 2m² + 1 points. This is also the size of a
+ball of radius 2 in the ternary cube H(m, 3). So the family's v = 2m² + 1 has a meaning: a member is a single
+such ball, closed up on itself.
+
+**Corollary 5.6** (proved, using the classification of perfect codes). Suppose the universal cover of a member
+is the ternary cube H(m, 3). Then m = 2 or m = 11. For m = 11 the fibres are ternary codes of length 11 with 729
+words and minimum distance 5, which are the parameters of the ternary Golay code. Such a code is unique up to
+equivalence (Delsarte–Goethals 1975).
+
+*Proof.* By Proposition 5.5 a fibre is a perfect 2-error-correcting code in H(m, 3). Over a three-letter
+alphabet such a code is either trivial or has the parameters of the ternary Golay code (Tietäväinen 1973;
+Zinoviev–Leontiev 1973). The trivial case is a single word, whose ball must be all of H(m, 3), so m ≤ 2. ∎
+
+With Makhnev's theorem (a grid-full member is covered by H(m, 3)), this is a second explanation of why an anchor
+exists only at 9 and 243. An anchor is a folding of the cube by a perfect code, and perfect ternary 2-codes exist
+only in lengths 2 and 11.
+
+For the open members, Proposition 5.5 restates existence. A 99-graph is a simply connected (1,2)-geometry X with
+7 lines per point, divided by a group of order n ≤ 152 that acts freely and whose orbits are perfect 2-codes in
+X. For n = 1 this is empty: Γ is its own universal cover. For n > 1, X would be a twisted cube that contains the
+99-graph as a perfect code.
+
 **What this says about 3 and 7.**
 - The mechanism of Proposition 5.3 needs a regular spread, and the open members have none (Corollary 3.4).
 - Simply connected members exist (the four spread-free 243-graphs). So a putative 99-graph may well be its own
@@ -434,13 +487,17 @@ examples of (1,2)-geometries.
 - On the positive side, for m = 7 we now know two simply connected (1,2)-geometries, T(7) with 147 points and
   H(7, 3) with 2187 points. Neither covers a 99-graph: 99 divides neither 147 nor 2187. A 99-graph's universal
   cover would be a third one, with 99n points for some n ≤ 152.
+- The only perfect groups of order at most 152 are 1, A₅ and SL(2, 5). So π₁ of a 99-graph is trivial, A₅ or
+  SL(2, 5), or it has a quotient Z_p with p ≤ 151. In the last case H¹(K; F_p) ≠ 0 and there is a regular Z_p
+  cover with 99p points. Under Conjecture 4.4, n ≤ 22, so π₁ is trivial or p ≤ 19.
 
 ## 6. Why 3 works and 7 does not: synthesis
 
 **What the 3-world has.**
 - An anchor: a member that is grid-full (every pair of lines at a point spans a grid), linear (a Cayley graph on
   F₃ⁿ whose lines are cosets) and highly symmetric. It is a folding of the ternary cube H(m, 3) by a ternary code:
-  trivial for 9, Golay for 243. Over F₃ the triangles come for free, since x, x + h, x + 2h is always a line.
+  trivial for 9, Golay for 243. By Corollary 5.6 these are the only perfect codes that can occur. Over F₃ the
+  triangles come for free, since x, x + h, x + 2h is always a line.
   That is why the prime 3, the size of a line, is the natural home of the family.
 - A cloud of relatives built from 3-adic data *(earlier work)*: BvLS switched at a line, covers of the
   Brouwer–Haemers graph, graphs with a semiregular Z₃⁴, and trades. They lose flatness, symmetry, spreads and even
@@ -481,6 +538,9 @@ examples of (1,2)-geometries.
 2. Does srg(697, 108, 9, 18) exist?
 3. Is π₁(K(Γ)) ≠ 1 equivalent to having a regular spread, at 243 and in general? This holds for 8 of 8 graphs.
 4. Conjecture 4.4 (3^m), via αᵢ ≥ i.
+5. Which simply connected (1,2)-geometries with 7 lines per point carry a free group action whose orbits are
+   perfect 2-codes (Proposition 5.5)? A 99-graph is either simply connected or arises this way, with at most
+   15123 points upstairs.
 
 ## 7. "Can an srg(v, k, 1, 2) be divisible by 7?"
 
@@ -538,6 +598,7 @@ Details and certificates are in `crosspoll/methods/ns/RESULTS.md`.
     python3 -I scripts/three_seven_243.py [edge lists]          # §2: the 243-graphs (BvLS built in)
     python3 -I scripts/three_seven_layers.py                    # §4: Lemma 4.1, bound B(m), alpha_i
     python3 -I scripts/three_seven_homology.py [edge lists]     # §5: H_1, pi_1 certificates, covers, spreads
+    python3 -I scripts/three_seven_perfect.py [edge lists]      # §5: Proposition 5.5 on the covers
 
 The seven edge lists other than BvLS come from the owner's earlier work and are not in this repository. Each
 script takes them as command-line arguments, reads them as data ("u w" per line) and verifies the parameters

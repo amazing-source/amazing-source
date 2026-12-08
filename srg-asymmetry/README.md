@@ -258,6 +258,13 @@ invariant.
     40-dimensional subspace, and since it is asymmetric that subspace breaks all of them. There is no
     symmetry to force.
   - The most tractable open cases by hidden dimension are srg(196,39,2,9) (9) and srg(505,84,3,16) (16).
+  - [SRG196_OBJECT.md](SRG196_OBJECT.md): inventory of what the parameters force for the diamond-free srg(196,39,2,9).
+  - [SRG196_LEADS.md](SRG196_LEADS.md): the leads worth keeping (rank condition, multipoint bounds, Pauli form, automorphisms including the order-21 exclusion, the cover), and the result of reading all 130,340 arXiv papers from September to December 2026.
+  - [corpus/](corpus/README.md): the tools that fetch and search that arXiv window.
+  - For the diamond-free srg(196,39,2,9): two disjoint lines are never joined by exactly one edge, and the
+    problem splits globally. Either two lines are joined by a perfect matching, or the graph is the block graph
+    of a quasi-symmetric 2-(49,13,13) design with intersections 1 and 4. In the design case, the ternary block
+    code has dimension 25 and the even lattice (Z^196_0, 3I − A) has determinant 49.
 - [THREE_AND_SEVEN.md](THREE_AND_SEVEN.md): why the λ = 1, μ = 2 members on 9 and 243 vertices exist while 99,
   6273 and 494019 are open.
   - A member is open exactly when 7 divides the valency. 7 never divides v, and 9 always does.
@@ -269,13 +276,8 @@ invariant.
   - The triangle-and-square complex of a 243-graph has fundamental group Z₃⁶, Z₃ or 1, exactly according to
     whether it is BvLS, another graph with a regular spread, or one without. A regular spread provably forces a
     triple cover.
-  - [SRG196_OBJECT.md](SRG196_OBJECT.md): inventory of what the parameters force for the diamond-free srg(196,39,2,9).
-  - [SRG196_LEADS.md](SRG196_LEADS.md): the leads worth keeping (rank condition, multipoint bounds, Pauli form, automorphisms including the order-21 exclusion, the cover), and the result of reading all 130,340 arXiv papers from September to December 2026.
-  - [corpus/](corpus/README.md): the tools that fetch and search that arXiv window.
-  - For the diamond-free srg(196,39,2,9): two disjoint lines are never joined by exactly one edge, and the
-    problem splits globally. Either two lines are joined by a perfect matching, or the graph is the block graph
-    of a quasi-symmetric 2-(49,13,13) design with intersections 1 and 4. In the design case, the ternary block
-    code has dimension 25 and the even lattice (Z^196_0, 3I − A) has determinant 49.
+  - Every member is a perfect 2-error-correcting code in each of its covers. With the classification of perfect
+    codes, this is why a member covered by the ternary cube exists only at 9 and 243 (the Golay code).
 
 ## The asymmetry computation
 
