@@ -36,10 +36,14 @@ F5. No V with V^T V = 49 (I + J) is invariant under a regular group of order 99
   [PASS] G = Z/99, target V V* = 49 + 49 G: no solution  (0 solutions)
   [PASS] Sylow: the numbers of Sylow 3- and 11-subgroups of a group of order 99 can only be 1, so every such group is (order 9) x (order 11), abelian: Z/99 or (Z/3)^2 x C11, the two cases above. No regular group of order 99 acts on a solution V  ({3: [1], 11: [1]})
 
-F6. The 1 + 49 + 49 ansatz with blocks a I + b J + c Q (Q the Seidel matrix of Paley(49))
-  [PASS] Q^2 = 49 I - J, Q J = 0, Q symmetric: <I, J, Q> is a commutative algebra
+F6. The 1 + 49 + 49 ansatz: blocks x0 I + x1 A + x2 B in the Bose-Mesner algebra of Paley(49)
+  [PASS] Paley(49): A^2 = 24I + 11A + 12B, AB = 12A + 12B, B^2 = 24I + 12A + 11B; the integer matrices of the algebra are exactly x0 I + x1 A + x2 B with x in Z^3
   [PASS] control (target 49 I): the ansatz finds solutions (e.g. 7 I)  (12 column blocks, 80 solutions)
-  [PASS] target 49 (I + J): column blocks exist but no full solution; every column block has |beta| <= 7 and |b| <= 1, inside the searched box, so the search is exhaustive  (48 column blocks, 0 solutions)
+  [PASS] target 49 (I + J): the ansatz has solutions (exhaustive over the integral algebra)  (80 column blocks, 32 solutions)
+  [PASS] none of these solutions is a Seidel matrix (symmetric, 0 on the diagonal, +-1 elsewhere), consistent with the known fact that a 99-graph has no automorphism of order 7  (0)
+  [PASS] explicit solution V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]] (A = Paley(49)): V^T V = 49 (I + J), and 0 with the 99 columns of V is a regular 99-simplex in Z^99 with squared edge 98  (squared edges [98])
+  [PASS] the same formula works for any srg(49, 24, 11, 12): yes for the net graph L_4(7); no for L_3(7) (degree 18)
+  [PASS] the block 4I + A is (7/2) I + (1/2) J - (1/2) Q: half-integral in the basis I, J, Q, which is why the earlier version of this search (integer a I + b J + c Q only) wrongly reported no solution
 
 F7. Modular-form dimensions and a heuristic count
   [PASS] dimension formula reproduces dim M_12(SL_2 Z) = 2, M_24(SL_2 Z) = 3, M_4(Gamma_0(2)) = 2, M_8(Gamma_0(2)) = 3, M_4(Gamma_0(7)) = 3, M_4(Gamma_0(11)) = 4, M_6(Gamma_0(11)) = 6  ({(1, 12): 2, (1, 24): 3, (2, 4): 2, (2, 8): 3, (7, 4): 3, (11, 4): 4, (11, 6): 6})
@@ -50,5 +54,13 @@ F7. Modular-form dimensions and a heuristic count
   [INFO] m = 3: unimodular overlattices of m A_99: 10^1146; expected number isometric to Z^99 about 10^-374 (heuristic; 2-adic factors ignored)
   [INFO] m = 7: unimodular overlattices of m A_99: 10^2029; expected number isometric to Z^99 about 10^509 (heuristic; 2-adic factors ignored)
   [INFO] for comparison: 5 A_99 is in Z^99 (F3) and A_99 is not (F1), consistent with the heuristic signs
+  [INFO] and 7 A_99 is in Z^99 (F6, F8), as the estimate 10^509 predicts
+
+F8. The same formula in dimension n = 2p^2 + 1 whenever p^2 + 1 = 2 beta^2 (p = 1, 7, 41, 239, ...)
+  [PASS] odd p < 300 with (p^2 + 1)/2 a square: exactly 1, 7, 41, 239 (for any other p the border entry beta is not an integer, so the formula gives nothing)  ([1, 7, 41, 239])
+  [PASS] p = 1: V = [[0,1,1],[1,1,0],[1,0,1]] has V^T V = I + J (A_3 inside Z^3)
+  [PASS] p = 7, n = 99, beta = 5: Paley(49) is a conference graph (D^2 = 12 - D + 12 G in the group ring, exact), and M0 = 4 I + A, M1 = A - 3 I satisfy M0^2 + M1^2 = 49 I + 24 J, 2 M0 M1 = 24 J, column sums 49: so V^T V = 49 (I + J), a regular 99-simplex in Z^99 with squared edge 98
+  [PASS] p = 41, n = 3363, beta = 29: Paley(1681) is a conference graph (D^2 = 420 - D + 420 G in the group ring, exact), and M0 = 21 I + A, M1 = A - 20 I satisfy M0^2 + M1^2 = 1681 I + 840 J, 2 M0 M1 = 840 J, column sums 1681: so V^T V = 1681 (I + J), a regular 3363-simplex in Z^3363 with squared edge 3362
+  [PASS] p = 239, n = 114243, beta = 169: Paley(57121) is a conference graph (D^2 = 14280 - D + 14280 G in the group ring, exact), and M0 = 120 I + A, M1 = A - 119 I satisfy M0^2 + M1^2 = 57121 I + 28560 J, 2 M0 M1 = 28560 J, column sums 57121: so V^T V = 57121 (I + J), a regular 114243-simplex in Z^114243 with squared edge 114242
 
 ALL CHECKS PASS

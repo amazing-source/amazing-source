@@ -18,15 +18,18 @@ linear programs from the owner's earlier work (not in this repository) are cited
   - classifying it would need a Hecke or automorphic computation in rank 99, which is out of reach.
 - **The literature scan found nothing.** We read 130,340 arXiv records from 1 Sep to 7 Dec 2026. No paper
   classifies any of these objects tightly enough (§5).
-- **One purely arithmetic condition could, in principle, fail** (§4).
+- **The one purely arithmetic condition holds, by an explicit construction** (§4, Theorem 4.3).
   - A 99-graph gives a regular simplex with 100 vertices in Z⁹⁹ and squared edge 98 = 2·7². Equivalently, Z⁹⁹
-    contains a copy of 7A₉₉.
-  - Whether such a simplex exists is open. A 2026 preprint on edge lengths of lattice simplices leaves exactly
-    this integral question open.
-  - We prove that no such simplex is invariant under a regular group of order 99. A heuristic count predicts
-    about 10⁵⁰⁹ copies, so failure is very unlikely.
-  - If it did fail, no 99-graph would exist. Proving failure would be a statement about one lattice class among
-    roughly 10¹³³⁴ in its genus. That is the kind of statement no current method reaches.
+    contains a copy of 7A₉₉. A 2026 preprint on edge lengths of lattice simplices leaves exactly this integral
+    question open.
+  - It exists. With A the adjacency matrix of Paley(49), the matrix
+    V = [[0, 5·**1**ᵀ, 5·**1**ᵀ], [**1**, 4I + A, A − 3I], [**1**, A − 3I, 4I + A]] satisfies VᵀV = 49(I + J). The same
+    formula works in dimension 2p² + 1 whenever p² + 1 = 2β² (p = 7, 41, 239, …).
+  - So this condition excludes nothing. Any non-existence proof must use more than VᵀV = 49(I + J): the symmetry
+    of S, its zero diagonal, or its ±1 entries.
+  - *Correction.* The first version of this note said the 1 + 49 + 49 Paley ansatz has no solution. That search
+    used only integer combinations of I, J and the Seidel matrix Q, which misses A = (J − I − Q)/2. The corrected,
+    exhaustive search finds 32 solutions, and none of them is a Seidel matrix (F6).
 - **Why the difficulty survives the transfer.** Fermat's proof worked because level lowering sent the Frey curve
   to weight 2 and level 2, where there are no cusp forms. Here the levels (7, 63, 77) and weights (22 to 32) are
   fixed by the parameters. The spaces have dimensions 17 to 172, and the theta-series linear programs in the
@@ -62,7 +65,7 @@ spanned by the rows of S, of dimension g.
 | Eigenlattices L_s, L_r and Λ_s = √63 L_s^*, Λ_r = √77 L_r^* | ranks 44, 54; disc L_s ≅ Z/9 ⊕ (Z/7)^g, disc L_r ≅ Z/11 ⊕ (Z/7)^g (CODE99 Thms 3.1, 3.2) | yes | genera with astronomically many classes | theta series live in large spaces (below); the earlier linear programs were feasible |
 | Theta series | θ(Λ_s) ∈ M₂₂(Γ₀(63)), dim 172; level-7 gluings give M₂₆(Γ₀(7)) and M₃₂(Γ₀(7)), dims 17 and 21 | yes | spaces known; values not forced | the earlier work's level-7, cubic, harmonic and Jacobi-form tests were all feasible |
 | Hecke data at 7 | Z⁹⁹ and A₉₉^[10] are neighbours at 7, of index 7^g each way, sharing 7A₉₉ (Prop. 3.2) | yes (the position) | no: genus of I₉₉ has mass ≈ 10¹³³⁴ (Siegel main term, F7) | exact reformulation, no classification |
-| Regular simplex with edge 7√2 in Z⁹⁹ | necessary condition (Thm 4.1) | yes | integral question open in the literature | the only test that could fail outright; expected to hold |
+| Regular simplex with edge 7√2 in Z⁹⁹ | necessary condition (Thm 4.1) | no: it exists (Thm 4.3) | settled here; open in the literature | holds, so it excludes nothing |
 
 Two remarks on the first rows.
 
@@ -161,6 +164,27 @@ n + 1 = s², and gcd(m, s) = 1. Then V**1** ≡ 0 modulo every prime ℓ dividin
 For n = 99 this gives V**1** ≡ 0 (mod 10) whenever gcd(m, 10) = 1. So the condition V**1** ≡ 0 (mod 10), which
 one might add, is automatic.
 
+**Theorem 4.3** (new; proved, checked in F6 and F8). Let p be odd with p² + 1 = 2β² (p = 1, 7, 41, 239, …) and
+put n = 2p² + 1. Let A be the adjacency matrix of any conference graph on p² vertices, that is, an
+srg(p², (p² − 1)/2, (p² − 5)/4, (p² − 1)/4) such as Paley(p²). With x = (p + 1)/2 and y = (p − 1)/2, the integer
+matrix
+
+    V = [[0, β·1ᵀ, β·1ᵀ], [1, xI + A, A − yI], [1, A − yI, xI + A]]
+
+satisfies VᵀV = p²(I + J). So Zⁿ contains pA_n: the origin and the n columns of V form a regular n-simplex with
+squared edge 2p². For p = 7 (β = 5, x = 4, y = 3) this is a regular 99-simplex in Z⁹⁹ with squared edge 98.
+
+*Proof.* Put κ = (p² − 1)/4. The conference graph satisfies A² = κI − A + κJ, and xy = κ, x − y = 1.
+
+- 2(xI + A)(A − yI) = 2(A − κI + A²) = 2κJ.
+- (xI + A)² + (A − yI)² = (x² + y²)I + 2A + 2A² = (1 + 4κ)I + 2κJ = p²I + 2κJ.
+- So the Gram matrix of the last 2p² columns is β²J + p²I + 2κJ = p²(I + J), because β² + 2κ = p². The
+  cross blocks give β²J + 2κJ = p²J in the same way.
+- The first column has norm 2p² and meets every other column in x − y + (p² − 1) = p². ∎
+
+By Theorem 4.1 this also gives, for p = 7, an explicit 7-frame in A₉₉^[10] and an explicit self-dual Z/49 code
+whose Construction-A lattice is A₉₉^[10]. Here t = V**1**/10 = (49, 5, …, 5).
+
 **What is known for n = 99** (F1, F3, F5, F6, F7).
 
 | m | squared edge | status |
@@ -168,7 +192,7 @@ one might add, is automatic.
 | 1 | 2 | impossible: Z⁹⁹ would be the index-10 overlattice of A₉₉, which has no norm-1 vector (F1) |
 | 3 | 18 | open; the heuristic count is 10⁻³⁷⁴ |
 | 5 | 50 | exists: a Paley II Hadamard matrix of order 100 gives a symmetric 2-(99, 50, 25) design N with N^T N = 25(I + J) (F3) |
-| 7 | 98 | open; implied by a 99-graph; the heuristic count is 10⁵⁰⁹ |
+| 7 | 98 | exists (Theorem 4.3, from Paley(49)); also implied by a 99-graph; the heuristic count is 10⁵⁰⁹ |
 
 - **Literature.** Schoenberg (1937) showed that Z^d contains regular d-simplices exactly in three cases:
   - d even and d + 1 a square;
@@ -178,7 +202,7 @@ one might add, is automatic.
   The 2026 preprints arXiv:2605.12268 and arXiv:2611.14845 determine the squared edges up to rational squares.
   For d = 99 the answer is the class 2(Q^×)², which contains both 50 and 98. The first says explicitly that the
   exact integral classification "requires additional arithmetic within each square class, which we do not
-  pursue here". So, as far as we found, whether 98 is a squared edge in Z⁹⁹ is open. A 99-graph would settle it.
+  pursue here". As far as we found, whether 98 is a squared edge in Z⁹⁹ was open. Theorem 4.3 settles it: it is.
 - **The heuristic (F7).** It counts the expected number of copies of Z⁹⁹ among the unimodular overlattices of
   mA₉₉. Take the number of such overlattices (Lagrangians modulo m², exact). Divide by the Siegel main term of
   the mass of the genus of I₉₉ and by |O(Z⁹⁹)|. This is an order-of-magnitude estimate, not a theorem.
@@ -187,20 +211,26 @@ one might add, is automatic.
   - For a prime m ≠ 2, 5 the overlattice count is about m^2401 (the largest term, k = 49, has exponent k(98 − k) = 49²),
     so the estimate is about m^2401/10^1520 and crosses 1 near m ≈ 4.3.
   - m = 5 is outside the formula's range, because 5 divides 100. A copy does exist there (F3), on the side of
-    the threshold the estimate predicts.
-- **Exact negative searches (F5, F6).**
+    the threshold the estimate predicts. At m = 7 a copy exists (Theorem 4.3), as predicted.
+- **Exact searches (F5, F6).**
   - *Regular groups.* No V with V^T V = 49(I + J) is invariant under a regular action of a group of order 99.
     Both such groups are abelian, Z/99 and (Z/3)² × Z/11. The proof is a complete Fourier classification. The
     trivial character forces aug(V) = 7(H − 1) on the Z/11 quotient. Each nontrivial character value is an
     element X of a cyclotomic group ring with X X* = 49. There are 330 of these over Z[ω] and 990 over Z[ζ₉],
     classified by the primes over 7, which stay prime up the tower. Integrality at 3 then leaves no solution;
     meet-in-the-middle over 330⁴ choices for (Z/3)² × Z/11. The same code finds solutions of V V* = 49 (control).
-  - *Paley ansatz.* Split 99 = 1 + 49 + 49 with blocks in the Paley algebra ⟨I, J, Q⟩ of F₄₉. This ansatz has
-    48 admissible column blocks and no solution. The coefficient ranges are forced, so the search is exhaustive.
-    The control, target 49I, has solutions.
-- **Why this is not a Frey object.** The condition is necessary and is expected to hold, so it most likely
-  excludes nothing. Even if it fails, proving that is a class-number statement about Z⁹⁹ inside the genus of
-  I₉₉, the kind of statement no current method reaches.
+  - *The 1 + 49 + 49 ansatz.* Split 99 = 1 + 49 + 49 and take the blocks in the Bose–Mesner algebra of
+    Paley(49). Its integer matrices are exactly x₀I + x₁A + x₂B, with B the complement of A. Column norms force
+    |x₁|, |x₂| ≤ 2 and |x₀| ≤ 9, so the search is exhaustive.
+    - It finds 32 solutions of VᵀV = 49(I + J), Theorem 4.3 among them.
+    - None of them is a Seidel matrix. This agrees with Behbahani–Lam: a 99-graph has no automorphism of order 7.
+    - The control, target 49I, has 80 solutions.
+  - *Correction.* The first version of this note reported no solution for this ansatz. That search allowed only
+    integer combinations aI + bJ + cQ, with Q the Seidel matrix of Paley(49). This misses A = (J − I − Q)/2 and
+    every block of Theorem 4.3; for instance 4I + A = (7/2)I + (1/2)J − (1/2)Q.
+- **Why this is not a Frey object.** The condition holds (Theorem 4.3), so it excludes nothing. Every
+  consequence (a) to (e) of Theorem 4.1 is satisfiable. A non-existence proof has to use the symmetry of S, its
+  zero diagonal or its ±1 entries.
 
 ## 5. The literature scan (1 Sep to 7 Dec 2026)
 
@@ -248,8 +278,7 @@ and forces an empty space, (b) templates, and (c) near misses.
 
 ## 6. What would change the picture
 
-- **A proof that 98 is not a squared edge of a regular simplex in Z⁹⁹.** That would exclude the 99-graph. The
-  heuristic says it is false. A proof would also need tools for single classes in huge genera.
+- **Not the simplex.** Theorem 4.3 shows that 98 is a squared edge in Z⁹⁹, so this route is closed.
 - **A classification of 7-frames in A₉₉^[10] with a symmetric 0/±1 pattern against a star** (Proposition 3.3).
   This is the problem itself in other clothes.
 - **A new attached object with a small invariant space.** For example, a level-lowering phenomenon that moves
@@ -264,22 +293,25 @@ and forces an empty space, (b) templates, and (c) near misses.
   - CODE99.md: Theorems 3.1, 3.2 and 7.4.
   - TWO_PHENOMENA.md: the impostor as srg(50, 28, 15, 16) beside Paley(49).
   - Classical: glue theory for A_n, Construction A and the mass formula (Conway–Sloane); Kneser neighbours; the
-    Paley II Hadamard construction; Schoenberg's theorem on lattice simplices.
+    Paley II Hadamard construction; Schoenberg's theorem on lattice simplices; Behbahani–Lam (2011) on
+    automorphisms of a 99-graph.
   - The preprints listed in §4 and §5.
 - **New here, as far as we know.**
   - Proposition 3.2: Z⁹⁹ and A₉₉^[10] as 7^g-neighbours through C^⊥.
   - Proposition 3.3: the frame reformulation.
   - Theorem 4.1 and Lemma 4.2: the pseudo-graph equivalences, the Lorentzian model w^⊥ ≅ A₉₉^[10], and
     automatic divisibility.
-  - The observation that a 99-graph would decide a case the 2026 simplex papers leave open.
-  - The exhaustive negative results F5 and F6.
+  - Theorem 4.3: an explicit regular simplex with squared edge 2p² in Z^(2p²+1) whenever p² + 1 = 2β², built
+    from any conference graph on p² vertices. For p = 7 it settles the case the 2026 simplex papers leave open.
+  - The exhaustive classification F5 (no solution with a regular group of order 99), and the exhaustive search F6
+    (32 solutions, none of them a Seidel matrix).
   - The heuristic counts.
   - The class minima k(10 − k), which make "no norm-1 vector, exactly the A₉₉ roots" explicit.
   - The inventory and the scan.
 
 ## Reproduce
 
-    python3 -I scripts/frey_objects.py     # F1-F7, about 2 s
+    python3 -I scripts/frey_objects.py     # F1-F8, about 3 s
 
 The output is in `results/frey/frey_objects.txt`.
 
@@ -293,5 +325,6 @@ The output is in `results/frey/frey_objects.txt`.
 J. H. Conway, N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, ch. 4 (A_n and its glue), ch. 7
 (Construction A), ch. 16 (mass formula). I. J. Schoenberg, *Regular simplices and quadratic forms*, J. London
 Math. Soc. 12 (1937). arXiv:2605.12268, *Squared edge lengths of regular simplices with rational vertices*.
-arXiv:2611.14845, *Equilateral simplices over general fields*. The arXiv papers listed in §5. CODE99.md,
+arXiv:2611.14845, *Equilateral simplices over general fields*. M. Behbahani, C. Lam, *Strongly regular graphs
+with non-trivial automorphisms*, Discrete Math. 311 (2011). The arXiv papers listed in §5. CODE99.md,
 MOD7_CODE.md and TWO_PHENOMENA.md in this directory.

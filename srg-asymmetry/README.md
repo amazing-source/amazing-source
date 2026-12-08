@@ -312,9 +312,14 @@ invariant.
     A₉₉^[10], MOD7_CODE.md Remark 3.7), or lives in a space with no usable classification.
   - New reformulations: Z⁹⁹ and A₉₉^[10] are Kneser neighbours at 7 of index 7^g, and a 99-graph is a 7-frame in
     A₉₉^[10] with a symmetric 0/±1 pattern against a star.
-  - The one purely arithmetic test that could fail: a regular simplex in Z⁹⁹ with squared edge 98. It is open in
-    the 2026 simplex literature, a heuristic count predicts about 10⁵⁰⁹ of them, and none is invariant under a
-    regular group of order 99 (exact Fourier classification). Squared edge 50 exists (Paley II); 2 does not.
+  - The one purely arithmetic test, a regular simplex in Z⁹⁹ with squared edge 98, passes. Theorem 4.3 builds
+    one explicitly from Paley(49): V = [[0, 5·1ᵀ, 5·1ᵀ], [1, 4I + A, A − 3I], [1, A − 3I, 4I + A]] has
+    VᵀV = 49(I + J). The 2026 simplex literature had left this case open. The same formula works in dimension
+    2p² + 1 whenever p² + 1 = 2β² (p = 7, 41, 239, …).
+  - None of the 32 solutions of this 1 + 49 + 49 ansatz is a Seidel matrix. None is invariant under a regular
+    group of order 99 (exact Fourier classification). Squared edge 50 exists (Paley II); 2 does not.
+  - Correction: the first version reported this ansatz as empty, because its search missed half-integral
+    combinations of I, J, Q.
   - A scan of 130,340 arXiv records (Sep–Dec 2026) found no theorem that applies.
 
 ## The asymmetry computation

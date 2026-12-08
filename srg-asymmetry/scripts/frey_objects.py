@@ -21,10 +21,16 @@ fractions; numpy int64 products whose entries stay below 10^5).
       solutions at n = 8, m = 2.
   F5. No integer V with V^T V = 49 (I + J) is invariant under a regular action of a group of order 99. Both such
       groups are abelian. Complete Fourier classification over each, with positive controls (target V V* = 49).
-  F6. The 1 + 49 + 49 ansatz with blocks in the Paley algebra <I, J, Q> of F_49 has no solution of
-      V^T V = 49 (I + J). The search is exhaustive (the coefficient ranges are forced), with a positive control.
+  F6. The 1 + 49 + 49 ansatz with blocks x0 I + x1 A + x2 B in the Bose-Mesner algebra of Paley(49) (A its
+      adjacency matrix, B that of the complement). It has solutions of V^T V = 49 (I + J), for example
+      V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]]: a regular 99-simplex in Z^99 with squared
+      edge 98, i.e. 7 A_99 inside Z^99. The search is exhaustive over the integral algebra; none of its solutions
+      is a Seidel matrix. (An earlier version searched only integer combinations of I, J, Q, which misses A.)
   F7. Dimension formula checks for M_k(Gamma_0(N)), then INFO: the spaces holding the theta series, and the
       heuristic count of copies of Z^99 among the unimodular overlattices of m A_99 (Siegel main term).
+  F8. The F6 formula in dimension n = 2p^2 + 1 when p^2 + 1 = 2 beta^2 (p = 1, 7, 41, 239): border beta, blocks
+      ((p+1)/2) I + A and A - ((p-1)/2) I with A = Paley(p^2), gives V^T V = p^2 (I + J). Checked by exact
+      group-ring arithmetic on (Z/p)^2 for p = 7, 41, 239 (n = 99, 3363, 114243).
 
 Usage: python3 -I frey_objects.py        (about two minutes; writes nothing, prints the report)
 """
@@ -580,60 +586,100 @@ def part_F5():
 
 # ---------------------------------------------------------------- F6: Paley 1 + 49 + 49 ansatz
 
+def latin_square_graph(classes):
+    """Adjacency of the net graph on AG(2,7) whose lines are those of the given parallel classes (0..7)."""
+    dirs = [(1, s) for s in range(7)] + [(0, 1)]
+    D = {((t * dirs[c][0]) % 7, (t * dirs[c][1]) % 7) for c in classes for t in range(1, 7)}
+    pts = [(a, b) for a in range(7) for b in range(7)]
+    return np.array([[int(((y[0] - x[0]) % 7, (y[1] - x[1]) % 7) in D) for y in pts] for x in pts], dtype=np.int64)
+
+
+def seven_simplex(A):
+    """V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]] for a 49-vertex adjacency matrix A."""
+    I49, one = np.eye(49, dtype=np.int64), np.ones((49, 1), dtype=np.int64)
+    return np.vstack([np.hstack([np.zeros((1, 1), dtype=np.int64), 5 * one.T, 5 * one.T]),
+                      np.hstack([one, 4 * I49 + A, A - 3 * I49]),
+                      np.hstack([one, A - 3 * I49, 4 * I49 + A])])
+
+
 def part_F6():
-    print('F6. The 1 + 49 + 49 ansatz with blocks a I + b J + c Q (Q the Seidel matrix of Paley(49))')
+    print('F6. The 1 + 49 + 49 ansatz: blocks x0 I + x1 A + x2 B in the Bose-Mesner algebra of Paley(49)')
     Q, _ = paley49_seidel()
     I49, J49 = np.eye(49, dtype=np.int64), np.ones((49, 49), dtype=np.int64)
-    one = np.ones(49, dtype=np.int64)
-    check('Q^2 = 49 I - J, Q J = 0, Q symmetric: <I, J, Q> is a commutative algebra',
-          (Q @ Q == 49 * I49 - J49).all() and not (Q @ one).any() and (Q == Q.T).all())
+    A = (J49 - I49 - Q) // 2
+    B = J49 - I49 - A
+    check('Paley(49): A^2 = 24I + 11A + 12B, AB = 12A + 12B, B^2 = 24I + 12A + 11B; the integer matrices of the '
+          'algebra are exactly x0 I + x1 A + x2 B with x in Z^3',
+          (A @ A == 24 * I49 + 11 * A + 12 * B).all() and (A @ B == 12 * A + 12 * B).all()
+          and (B @ B == 24 * I49 + 12 * A + 11 * B).all())
 
-    def amul(x, y):
-        a, b, c = x
-        A, B, C = y
-        return (a * A + 49 * c * C, a * B + A * b + 49 * b * B - c * C, a * C + A * c)
+    def mul(x, y):
+        return (x[0] * y[0] + 24 * x[1] * y[1] + 24 * x[2] * y[2],
+                x[0] * y[1] + x[1] * y[0] + 11 * x[1] * y[1] + 12 * (x[1] * y[2] + x[2] * y[1]) + 12 * x[2] * y[2],
+                x[0] * y[2] + x[2] * y[0] + 12 * x[1] * y[1] + 12 * (x[1] * y[2] + x[2] * y[1]) + 11 * x[2] * y[2])
 
-    def aadd(x, y):
+    def add(x, y):
         return tuple(p + q for p, q in zip(x, y))
 
-    blocks = [(a, b, c) for a in range(-7, 8) for b in range(-3, 4) for c in (-1, 0, 1)]
+    def cs(x):                                       # column sum
+        return x[0] + 24 * x[1] + 24 * x[2]
 
-    def search(diag_t, cross_t, corner_t, edge_t):
+    def search(t):
+        """All V = [[al, be 1^T, ga 1^T], [de 1, X11, X12], [ep 1, X21, X22]] with V^T V = 49 I + t J.
+        Every column has norm 49 + t, so x0^2 + 24 x1^2 + 24 x2^2 <= 49 + t: the enumeration is complete."""
+        nmax = 49 + t
+        els = [(a, b, c) for a in range(-10, 11) for b in range(-2, 3) for c in range(-2, 3)
+               if a * a + 24 * b * b + 24 * c * c <= nmax]
         cols = []
-        for X1 in blocks:
-            for X2 in blocks:
-                I_ = X1[0] ** 2 + 49 * X1[2] ** 2 + X2[0] ** 2 + 49 * X2[2] ** 2
-                if I_ != diag_t[0]:
-                    continue
-                s = aadd(amul(X1, X1), amul(X2, X2))
-                for beta in range(-8, 9):
-                    if (s[0], s[1] + beta * beta, s[2]) == diag_t:
-                        cols.append((beta, X1, X2))
-        inside = all(abs(b) <= 7 and abs(X1[1]) <= 1 and abs(X2[1]) <= 1 for b, X1, X2 in cols)
-        sols = 0
+        for X1 in els:
+            for X2 in els:
+                for be in range(-10, 11):
+                    if (X1[0] ** 2 + 24 * X1[1] ** 2 + 24 * X1[2] ** 2 + X2[0] ** 2 + 24 * X2[1] ** 2
+                            + 24 * X2[2] ** 2 + be * be != nmax):
+                        continue
+                    if add(mul(X1, X1), mul(X2, X2)) == (49 + t - be * be, t - be * be, t - be * be):
+                        cols.append((be, X1, X2))
+        corners = [(al, de, ep) for al in range(-10, 11) for de in range(-1, 2) for ep in range(-1, 2)
+                   if al * al + 49 * de * de + 49 * ep * ep == nmax]
+        sols = []
         for (be, X11, X21) in cols:
             for (ga, X12, X22) in cols:
-                s = aadd(amul(X11, X12), amul(X21, X22))
-                if (s[0], s[1] + be * ga, s[2]) != cross_t:
+                if add(mul(X11, X12), mul(X21, X22)) != (t - be * ga,) * 3:
                     continue
-                for al in range(-10, 11):
-                    for de in range(-1, 2):
-                        for ep in range(-1, 2):
-                            if al * al + 49 * de * de + 49 * ep * ep != corner_t:
-                                continue
-                            if al * be + de * (X11[0] + 49 * X11[1]) + ep * (X21[0] + 49 * X21[1]) != edge_t:
-                                continue
-                            if al * ga + de * (X12[0] + 49 * X12[1]) + ep * (X22[0] + 49 * X22[1]) != edge_t:
-                                continue
-                            sols += 1
-        return len(cols), inside, sols
+                for al, de, ep in corners:
+                    if (al * be + de * cs(X11) + ep * cs(X21) == t and al * ga + de * cs(X12) + ep * cs(X22) == t):
+                        sols.append((al, be, ga, de, ep, X11, X12, X21, X22))
+        return len(cols), sols
 
-    nc, insc, sc = search((49, 0, 0), (0, 0, 0), 49, 0)
-    check('control (target 49 I): the ansatz finds solutions (e.g. 7 I)', sc > 0, f'{nc} column blocks, {sc} solutions')
-    nt, inst, st = search((49, 49, 0), (0, 49, 0), 98, 49)
-    check('target 49 (I + J): column blocks exist but no full solution; every column block has |beta| <= 7 and |b| <= 1, '
-          'inside the searched box, so the search is exhaustive', st == 0 and inst and nt > 0,
-          f'{nt} column blocks, {st} solutions')
+    nc, sc = search(0)
+    check('control (target 49 I): the ansatz finds solutions (e.g. 7 I)', len(sc) > 0,
+          f'{nc} column blocks, {len(sc)} solutions')
+    nt, st = search(49)
+    check('target 49 (I + J): the ansatz has solutions (exhaustive over the integral algebra)', len(st) > 0,
+          f'{nt} column blocks, {len(st)} solutions')
+    pm = {-1, 1}
+    seidel = [s for s in st if s[0] == 0 and s[1] == s[3] and s[2] == s[4] and {s[1], s[2]} <= pm
+              and s[6] == s[7] and s[5][0] == 0 and s[8][0] == 0 and {s[5][1], s[5][2], s[8][1], s[8][2]} <= pm
+              and set(s[6]) <= pm]
+    check('none of these solutions is a Seidel matrix (symmetric, 0 on the diagonal, +-1 elsewhere), consistent with '
+          'the known fact that a 99-graph has no automorphism of order 7', len(seidel) == 0, f'{len(seidel)}')
+    target = 49 * (np.eye(99, dtype=np.int64) + np.ones((99, 99), dtype=np.int64))
+    V = seven_simplex(A)
+    P = np.hstack([np.zeros((99, 1), dtype=np.int64), V])
+    G = P.T @ P
+    d2 = {int(G[i, i] + G[j, j] - 2 * G[i, j]) for i in range(100) for j in range(i + 1, 100)}
+    check('explicit solution V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]] (A = Paley(49)): '
+          'V^T V = 49 (I + J), and 0 with the 99 columns of V is a regular 99-simplex in Z^99 with squared edge 98',
+          np.array_equal(V.T @ V, target) and d2 == {98}, f'squared edges {sorted(d2)}')
+    ok4 = np.array_equal(seven_simplex(latin_square_graph([0, 1, 2, 3])).T @ seven_simplex(latin_square_graph([0, 1, 2, 3])), target)
+    ok3 = np.array_equal(seven_simplex(latin_square_graph([0, 1, 2])).T @ seven_simplex(latin_square_graph([0, 1, 2])), target)
+    check('the same formula works for any srg(49, 24, 11, 12): yes for the net graph L_4(7); no for L_3(7) (degree 18)',
+          ok4 and not ok3)
+    half = Fraction(7, 2), Fraction(1, 2), Fraction(-1, 2)
+    check('the block 4I + A is (7/2) I + (1/2) J - (1/2) Q: half-integral in the basis I, J, Q, which is why the '
+          'earlier version of this search (integer a I + b J + c Q only) wrongly reported no solution',
+          all(4 * I49[i, j] + A[i, j] == half[0] * I49[i, j] + half[1] * J49[i, j] + half[2] * Q[i, j]
+              for i in range(49) for j in range(49)))
 
 
 # ---------------------------------------------------------------- F7
@@ -700,10 +746,48 @@ def part_F7():
         info(f'm = {m}: unimodular overlattices of m A_99: 10^{lov:.0f}; expected number isometric to Z^99 about '
              f'10^{lov - logmass - logO:.0f} (heuristic; 2-adic factors ignored)')
     info('for comparison: 5 A_99 is in Z^99 (F3) and A_99 is not (F1), consistent with the heuristic signs')
+    info('and 7 A_99 is in Z^99 (F6, F8), as the estimate 10^509 predicts')
+
+
+# ---------------------------------------------------------------- F8: the family n = 2p^2 + 1
+
+def part_F8():
+    print('F8. The same formula in dimension n = 2p^2 + 1 whenever p^2 + 1 = 2 beta^2 (p = 1, 7, 41, 239, ...)')
+    pell = [p for p in range(1, 300, 2) if math.isqrt((p * p + 1) // 2) ** 2 * 2 == p * p + 1]
+    check('odd p < 300 with (p^2 + 1)/2 a square: exactly 1, 7, 41, 239 (for any other p the border entry beta is '
+          'not an integer, so the formula gives nothing)', pell == [1, 7, 41, 239], f'{pell}')
+    V1 = np.array([[0, 1, 1], [1, 1, 0], [1, 0, 1]], dtype=np.int64)
+    check('p = 1: V = [[0,1,1],[1,1,0],[1,0,1]] has V^T V = I + J (A_3 inside Z^3)',
+          np.array_equal(V1.T @ V1, np.eye(3, dtype=np.int64) + 1))
+    for p in (7, 41, 239):
+        beta, N = math.isqrt((p * p + 1) // 2), p * p
+        r = next(r for r in range(2, p) if pow(r, (p - 1) // 2, p) == p - 1)     # F_{p^2} = F_p[sqrt r]
+        D = np.zeros((p, p), dtype=np.int64)                                     # nonzero squares, (u, v) = u + v sqrt r
+        for a in range(p):
+            for b in range(p):
+                if a or b:
+                    D[(a * a + r * b * b) % p, (2 * a * b) % p] = 1
+        D2 = np.zeros_like(D)                                                    # D * D in Z[(Z/p)^2], exact
+        for s0, s1 in zip(*np.nonzero(D)):
+            D2 += np.roll(D, (s0, s1), axis=(0, 1))
+        e = np.zeros_like(D)
+        e[0, 0] = 1
+        G, kappa, x, y = np.ones_like(D), (N - 1) // 4, (p + 1) // 2, (p - 1) // 2
+        neg = (-np.arange(p)) % p
+        conf = (np.array_equal(D, D[np.ix_(neg, neg)]) and D.sum() == (N - 1) // 2
+                and np.array_equal(D2, kappa * e - D + kappa * G))
+        M0sq_plus_M1sq = (x * x + y * y) * e + 2 * (x - y) * D + 2 * D2           # M0 = x e + D, M1 = D - y e
+        two_M0M1 = 2 * (-x * y * e + (x - y) * D + D2)
+        ok = (np.array_equal(M0sq_plus_M1sq, N * e + (N - beta * beta) * G)
+              and np.array_equal(two_M0M1, (N - beta * beta) * G) and (x + D.sum()) + (D.sum() - y) == N)
+        check(f'p = {p}, n = {2 * N + 1}, beta = {beta}: Paley({N}) is a conference graph (D^2 = {kappa} - D + {kappa} G '
+              f'in the group ring, exact), and M0 = {x} I + A, M1 = A - {y} I satisfy M0^2 + M1^2 = {N} I + '
+              f'{N - beta * beta} J, 2 M0 M1 = {N - beta * beta} J, column sums {N}: so V^T V = {N} (I + J), a regular '
+              f'{2 * N + 1}-simplex in Z^{2 * N + 1} with squared edge {2 * N}', conf and ok)
 
 
 def main():
-    for part in (part_F1, part_F2, part_F3, part_F4, part_F5, part_F6, part_F7):
+    for part in (part_F1, part_F2, part_F3, part_F4, part_F5, part_F6, part_F7, part_F8):
         part()
         print()
     print(f'{"ALL CHECKS PASS" if not FAILS else f"{len(FAILS)} FAILURES"}')
