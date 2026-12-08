@@ -272,12 +272,15 @@ invariant.
     grid partition of 6273 would give srg(697,108,9,18), which is open in Brouwer's table.
   - The eight known srg(243,22,1,2) are mostly twisted, non-linear and inhomogeneous. This corrects
     PARTIAL_QUADRANGLES.md §3 and §7 and SYMMETRY99.md §3.
-  - Every (1,2)-geometry is finite (at most 15123 points for 7 lines per point).
+  - A (1,2)-geometry with m lines per point has at most 3^m points, with equality only for the ternary cube.
+    The bound and its Lean proof for m = 7 are from the owner's earlier work. Here: an exact check of the
+    recursion for every m ≤ 60 and m = 100, 200, 497, and the equality case.
   - The triangle-and-square complex of a 243-graph has fundamental group Z₃⁶, Z₃ or 1, exactly according to
-    whether it is BvLS, another graph with a regular spread, or one without. A regular spread provably forces a
-    triple cover.
-  - Every member is a perfect 2-error-correcting code in each of its covers. With the classification of perfect
-    codes, this is why a member covered by the ternary cube exists only at 9 and 243 (the Golay code).
+    whether it is BvLS, another graph with a regular spread, or one without. A regular spread forces a triple
+    cover. Both are from the earlier work, re-verified here. New: the 729-point covers are products Γ′ × K₃, with
+    Γ′ a simply connected geometry with 10 lines per point.
+  - Every member is a perfect 2-error-correcting code in each of its covers (earlier work). By sphere packing,
+    this is why a member covered by the ternary cube exists only at 9 and 243 (the Golay code).
 
 ## The asymmetry computation
 

@@ -26,7 +26,20 @@ cited here, are marked *(earlier work)*:
 - four 243-graphs have no regular spread, and |Aut| of four of them;
 - Makhnev's theorem: grid-full members are covered by the ternary cube, so v is a power of 3;
 - H₁ = 0 for two diameter-3 twisted geometries. This killed the covering-and-divisibility route ("F2′")
-  outside diameter 2 and left it open for strongly regular graphs.
+  outside diameter 2 and left it open for strongly regular graphs;
+- the "unfolding" (universal cover of the triangle-and-square complex, §5) and its size: at most 3⁷ = 2187
+  points for 7 lines per point (Lean), the bound 3^m stated for m lines, a fundamental group of order at most 22
+  and solvable, so a 99-graph is simply connected or has a cyclic cover of prime order p ≤ 19 (p ≤ 17 by a later
+  linear programme, not refereed);
+- the fibre of a cover is a perfect 2-error-correcting code (the ball of radius 2 lifts bijectively), and the
+  sphere-packing reason why a folded ternary cube occurs only at 9 and 243;
+- the exact fundamental groups of the eight 243-graphs, the three 729-point unfoldings, "a regular spread gives a
+  triple cover" with its non-coboundary proof, and the open converse.
+
+This last group (§4 and most of §5) was first written up here without the credit, from a check of the index that
+missed the unfolding notes. It was found and corrected the next day: what §4 and §5 now claim as new is only
+Theorem 4.2 for general m with its equality case, Proposition 5.4, the rows T(5) and T(7), and the
+identification of the fibre code in Corollary 5.6.
 
 Status labels as in CODE99.md: **proved**, **observed** (exact computation), **cited**.
 
@@ -65,23 +78,26 @@ Status labels as in CODE99.md: **proved**, **observed** (exact computation), **c
    Asymmetry and non-linearity are therefore not what separates 3 from 7. PARTIAL_QUADRANGLES.md §7's
    conjecture (every partial quadrangle with s ≥ 2 is a generalized quadrangle, comes from one, or is linear)
    is false. SYMMETRY99.md's Observation 3.2 (every (1,2)-geometry is homogeneous) fails as well (§2, §9).
-4. **The topology of the 3-world (new, proved and observed).** Fill every line with a triangle and every
-   4-cycle with a square. The fundamental group of the resulting complex splits the eight 243-graphs exactly
-   along "has a regular spread":
-   - BvLS has fundamental group Z₃⁶, and its universal cover is the ternary cube H(11, 3) (verified);
-   - the twin, Γ₃ and Γ₄ have fundamental group Z₃. Each universal cover has 729 points and is a product
-     Γ′ × (a line), where Γ′ is the graph with its spread removed;
-   - the four spread-free graphs are simply connected (certified).
+4. **The topology of the 3-world (earlier work, re-verified; one new piece).** Fill every line with a triangle
+   and every 4-cycle with a square. The fundamental group of the resulting complex splits the eight 243-graphs
+   exactly along "has a regular spread" *(earlier work)*:
+   - BvLS has fundamental group Z₃⁶, and its universal cover is the ternary cube H(11, 3);
+   - the twin, Γ₃ and Γ₄ have fundamental group Z₃, with 729-point universal covers;
+   - the four spread-free graphs are simply connected.
 
-   One direction is a theorem: a regular spread forces a triple cover (Proposition 5.3). Simply connected
-   members therefore exist, and no covering argument with divisibility, like Makhnev's for grid-full members,
-   can exclude a 99-graph (§5).
-5. **Partial quadrangles are small crystals (new, proved).** Every (1,2)-geometry with m lines per point is
-   finite. For m = 7 it has at most 15123 points, so the universal cover of a putative 99-graph is at most 152
-   times bigger than the graph. Conjecturally the ternary cube H(m, 3), with 3^m points, is the largest such
-   geometry (§4). The number of points of a member, 2m² + 1, is exactly the size of a ball of radius 2 in the
-   ternary cube. A member is such a ball closed up on itself, and it sits as a perfect 2-error-correcting code in
-   each of its covers (Proposition 5.5, new, proved and checked).
+   One direction is a theorem: a regular spread forces a triple cover (Proposition 5.3, earlier work). This
+   note re-verifies all of it with independent code. New here: each 729-point cover is a product Γ′ × (a line),
+   where Γ′, the graph with its spread lines removed, is itself a simply connected geometry of the same kind
+   with 10 lines per point (Proposition 5.4). Since simply connected members exist, no covering argument with
+   divisibility, like Makhnev's for grid-full members, can exclude a 99-graph (§5).
+5. **Partial quadrangles are small crystals (earlier work; completed here).** The earlier work proved that such
+   a geometry with 7 lines per point has at most 3⁷ = 2187 points, the size of the ternary cube H(7, 3). So the
+   universal cover of a putative 99-graph is at most 22 times bigger than the graph, and a 99-graph is either
+   simply connected or has a cyclic cover of prime order at most 19 (17 by a later computation). New here: the
+   same recursion gives exactly 3^m for every m up to 60 and for m = 100, 200, 497. Its optimum is unique, so
+   the ternary cube is the only geometry that reaches the bound (Theorem 4.2). The number of points of a member,
+   2m² + 1, is the size of a ball of radius 2 in the ternary cube. A member is such a ball closed up on itself,
+   and it sits as a perfect 2-error-correcting code in each of its covers (Proposition 5.5, earlier work).
 6. **So why 3 and not 7?** What the 3-world has, and the 7-world provably cannot have, is an *anchor*. That
    is a member that is grid-full, linear and symmetric: a folding of the ternary cube by a ternary code. The
    seven other 243-graphs were all found from 3-adic data (earlier work):
@@ -95,9 +111,9 @@ Status labels as in CODE99.md: **proved**, **observed** (exact computation), **c
    - linear forces r − s to be a power of 3 (Delsarte, Calderbank);
    - symmetry is excluded for the 99-graph.
 
-   Underneath: every member is a perfect error-correcting code inside each of its covers (Proposition 5.5). For
-   an anchor the cover is the ternary cube, and the only perfect ternary codes that fit are the trivial one and
-   the Golay code, at 9 and 243 (Corollary 5.6).
+   Underneath *(earlier work)*: every member is a perfect error-correcting code inside each of its covers
+   (Proposition 5.5). For an anchor the cover is the ternary cube, and sphere packing allows that only at 9 and
+   243, where the code is trivial or the Golay code (Corollary 5.6).
 
    A 7-member would have to exist with no relative to grow from (§6). The only structure it is known to have
    is 7-adic, and that structure is uniform over the three open members: the mod-7 collapse of the
@@ -281,43 +297,59 @@ be woven irregularly. That is the mixed regime of the earlier 11-grid fabric ana
 open. (The all-anti regime gives a projective plane of order 10 with a polarity and is excluded by Lam; the
 all-isomorphism regime is contradictory *(earlier work)*.)
 
-## 4. (1,2)-geometries are finite
+## 4. (1,2)-geometries are finite and small
 
 A *(1,2)-geometry* with m lines per point is a connected graph in which every edge lies in exactly one triangle,
 every point is on m triangles, and two points at distance 2 have exactly two common neighbours (SYMMETRY99.md).
 The members of the family are the (1,2)-geometries of diameter 2. Fix a base point and write Gᵢ for the points
-at distance i.
+at distance i, the *level* i. For a point y write c(y), a(y), b(y) for its numbers of neighbours one level down,
+at the same level and one level up.
 
-**Lemma 4.1** (proved). Every point at distance i ≥ 1 has at least i neighbours at distance i − 1.
+**What the earlier work proved** *(earlier work: the unfolding notes of 26 and 27 November 2026; Lean for
+m = 7)*.
+- *Sliding bijection.* For an edge y–z with third point t, the neighbours of y other than z, t correspond
+  bijectively to the neighbours of z other than y, t: each v goes to the second common neighbour of v and z.
+- *Pointwise inequality.* If z is one level above y, then c(z) − b(z) ≥ c(y) − b(y) + 3. So c ≥ level,
+  c(z) ≥ c(y) + 1 along every up-edge, and b ≤ c + 2m − 3·level.
+- *Size bound.* With 7 lines per point there are at most 3⁷ = 2187 points (Lean, `card_le_of_connected`; the
+  ternary cube H(7, 3) attains it). The proof counts each point with weight 1/c along each of its down-edges.
+- *Consequences for a 99-graph.* Its universal cover (§5) has 99n ≤ 2187 points, so n = |π₁| ≤ 22. Every group
+  of order at most 22 is solvable. So a 99-graph is simply connected, or it has a connected cyclic cover of
+  prime order p ≤ 19. A linear programme with further lemmas lowers this to n ≤ 18 and p ≤ 17 (certified
+  arithmetic, hand lemmas, not refereed).
 
-*Proof.* Induction on i. The case i = 1 is clear. Let y ∈ Gᵢ, i ≥ 2, and let z be a neighbour of y in Gᵢ₋₁. By
-induction z has neighbours w₁, …, w_{i−1} ∈ G_{i−2}.
-- Each w_j is at distance 2 from y, so y and w_j have a second common neighbour u_j ≠ z, and u_j ∈ G_{i−1}.
-- If u_j = u_l with j ≠ l, then z and u_j are not adjacent. Otherwise {y, z, u_j} would be a line, and w_j,
-  adjacent to two of its points, would lie on it.
-- So z and u_j are at distance 2 with three common neighbours y, w_j, w_l. Contradiction.
+An earlier version of this section proved only c ≥ level and a count of at most 15123 points for m = 7. Both
+are weaker rediscoveries of the items above and are withdrawn.
 
-Hence z, u₁, …, u_{i−1} are i distinct neighbours of y in G_{i−1}. ∎
+**Theorem 4.2** (proved for 2 ≤ m ≤ 60 and m = 100, 200, 497). A (1,2)-geometry with m lines per point has at
+most 3^m points, with equality only for H(m, 3). The bound is the earlier work's (stated there for every m,
+proved in Lean for m = 7). The computation for general m and the equality case are new.
 
-**Proposition 4.2** (proved). A (1,2)-geometry with m lines per point is finite.
-- Its diameter is at most 2m.
-- |G₁| = 2m and |G₂| = 2m(m − 1).
-- |G_{i+1}| ≤ ⌊|G_i|(2m − i)/(i + 1)⌋ for i ≥ 2.
+*Proof.* The pointwise inequality uses only the local rules, so it holds for every m. Call a type (i, c)
+(level i, c down-neighbours) admissible when i ≤ c ≤ 2m and bmax(i, c) ≥ 0, where
 
-Summing, at most B(m) points, with B(2) = 11, B(3) = 51, **B(7) = 15123** and B(11) = 3 992 297.
+    bmax(i, c) = min(2m − c, c + 2m − 3i),
+    val(i, c)  = 1 + bmax(i, c) · max { val(i + 1, c′)/c′ : c′ ≥ c + 1, (i + 1, c′) admissible },
 
-*Proof.* A point of Gᵢ has at least i back-neighbours, hence at most 2m − i forward ones. Count the edges between
-Gᵢ and Gᵢ₊₁ from both sides. ∎
+and val(i, c) = 1 when no type above is admissible.
+1. *The count.* Give each point z the share s(z) = 1 + Σ s(w)/c(w), summed over its up-neighbours w. Each
+   point is counted exactly once in the share of the base point, because the weights along the up-paths
+   leading to it add up to 1. By downward induction on the level, s(y) ≤ val(type of y). So the number of points
+   is at most 1 + 2m · val(1, 1).
+2. *The value.* `scripts/three_seven_size.py` computes val in exact rational arithmetic. In every case listed,
+   1 + 2m · val(1, 1) = 3^m. At every level, val(i + 1, c′)/c′ is strictly decreasing in c′, so each maximum is
+   attained only at the smallest admissible c′.
+3. *Equality.* With 3^m points every inequality of the count is tight. By induction on the level, a point of
+   type (i, i) then has b = bmax(i, i) = 2m − 2i, and each of its up-neighbours has type (i + 1, i + 1). So
+   every point at distance i has c = i, a = i and b = 2m − 2i, from every base point. The graph is
+   distance-regular with the intersection array of H(m, 3), and by Egawa's theorem (1981) it is H(m, 3). ∎
 
-**Corollary 4.3** (proved). The universal cover of the triangle-and-square complex of a 99-graph (§5) is a
-(1,2)-geometry with 7 lines per point and at most 15123 points. So its fundamental group has order at most 152.
-For a 243-graph the bound is 16429.
+Step 3 uses the strict decrease found in step 2, which is why the theorem is stated for the values of m that
+were run. They include every member of the family. A proof of the recursion for all m is not written.
 
-**Conjecture 4.4.** Every (1,2)-geometry with m lines per point has at most 3^m points, with equality only for
-H(m, 3). Let αᵢ be the least number of lines through a point of Gᵢ that meet Gᵢ₋₁. The conjecture follows from
-αᵢ ≥ i, by the same count, because H(m, 3) attains it.
-
-`scripts/three_seven_layers.py` (output `results/three_seven/layers.txt`) checks the lemma and αᵢ ≥ i on the
+A stronger, line-wise form also holds in every geometry tested. Let αᵢ be the least number of lines through a
+point of Gᵢ that meet Gᵢ₋₁. Then αᵢ ≥ i would give b ≤ 2m − 2i directly. It is not needed for Theorem 4.2.
+`scripts/three_seven_layers.py` (output `results/three_seven/layers.txt`) checks c ≥ level and αᵢ ≥ i on the
 following geometries. Both hold in every case.
 
 | geometry | m | points | layers | min cᵢ | min αᵢ |
@@ -329,15 +361,14 @@ following geometries. Both hold in every case.
 | T(13) | 13 | 507 | 1, 26, 312, 162, 6 | 0, 1, 2, 18, 26 | 0, 1, 2, 12, 13 |
 | BvLS | 11 | 243 | 1, 22, 220 | 0, 1, 2 | 0, 1, 2 |
 
-Under Conjecture 4.4 the fundamental group of a 99-graph's complex has order at most 22.
-
 ## 5. The triangle-and-square complex
 
 Let K(Γ) be the 2-complex with the points and edges of Γ, a triangle on every line and a square on every
 4-cycle. In a (1,2)-geometry every 4-cycle x–y–z–w joins two points at distance 2 through their two common
-neighbours.
+neighbours. The complex, its universal cover (the "unfolding") and most of this section are in the earlier
+work's notes *(earlier work)*; what is new is marked.
 
-**Lemma 5.1** (proved). Every covering of K(Γ) is again a (1,2)-geometry with the same m.
+**Lemma 5.1** (proved; earlier work). Every covering of K(Γ) is again a (1,2)-geometry with the same m.
 
 *Proof.* The covering map is injective on the star of every point, and 2-cells lift. A line lifts to a
 triangle, and every triangle upstairs maps to a line, so every edge upstairs lies in exactly one triangle.
@@ -348,7 +379,7 @@ of y.
 - Their square through y lifts along x̃ỹz̃ and supplies a second common neighbour.
 - A third common neighbour would map to a third common neighbour of x and z. ∎
 
-So π₁(K(Γ)) is finite (Corollary 4.3), and Γ is a quotient of a simply connected (1,2)-geometry by a group of
+So π₁(K(Γ)) is finite (§4), and Γ is a quotient of a simply connected (1,2)-geometry by a group of
 that order acting freely. Makhnev's theorem says that for a grid-full member this geometry is H(m, 3), so
 v | 3^m and v = 3^n. That is one proof that a 99-graph is twisted *(earlier work, cited: Makhnev 1988)*. The
 earlier "F2′" route hoped for a similar divisibility contradiction for twisted members. It was killed outside
@@ -364,9 +395,12 @@ work)*.
   The script then certifies that cover simply connected, or, when it has 3^m points, checks that it is
   distance-regular with the intersection array of H(m, 3), which characterises H(m, 3) (Egawa 1981).
 
-Output: `results/three_seven/homology.txt`.
+Output: `results/three_seven/homology.txt`. The earlier work did the same computation with its own tool
+(generators the non-tree edges, relators the 2-cells, generators removed by short relators, then Smith normal
+form). The script here is an independent re-implementation.
 
-**Observation 5.2** (observed; exact, every claim certified as described).
+**Observation 5.2** (observed; exact, every claim certified as described; the rows with m = 11 are earlier
+work, re-verified).
 
 | geometry | m | points | dim H₁(F₂, F₃, F₅, F₇, F₃₂₇₄₉) | π₁ | universal cover |
 |---|---|---|---|---|---|
@@ -378,18 +412,24 @@ Output: `results/three_seven/homology.txt`.
 | twin243, gamma3, gamma4 | 11 | 243 | 0, 1, 0, 0, 0 | **Z₃** | 729 points, layers 1, 22, 220, 400, 82, 4 (certified simply connected) |
 | the four spread-free graphs | 11 | 243 | 0 | **1 (certified)** | itself |
 
-The earlier work had found H₁ = 0 over F₂, F₃, F₅, F₇ and Q for two twisted diameter-3 examples. The recovered
-record does not say which ones they were. The certificates of simple connectivity, and every row with m = 11,
-are new.
+The earlier work had found H₁ = 0 over F₂, F₃, F₅, F₇ and Q for the twisted examples on 20 and 39 points, then
+the exact fundamental groups of all eight 243-graphs, and it built the three 729-point covers (simply connected,
+layers 1, 22, 220, 400, 82, 4) *(earlier work)*. Every m = 11 row above agrees with it. The rows T(5) and T(7) are
+new.
 
 So within the 3-world, BvLS is the only one of the eight that is a folding of the ternary cube. Three more fold
 a 729-point geometry, and four fold nothing. The split coincides with the existence of a regular spread, and one
-direction of that is a theorem.
+direction of that is a theorem *(earlier work)*.
 
-**Proposition 5.3** (proved). Let Γ = srg(243, 22, 1, 2) have a regular spread S whose matchings can be made
+**Proposition 5.3** (proved; earlier work, "S2"). Let Γ = srg(243, 22, 1, 2) have a regular spread S whose matchings can be made
 translations: the points of each spread line can be labelled by Z₃ so that every matching between adjacent
 spread lines is x ↦ x + a. Then H¹(K(Γ); F₃) ≠ 0. So K(Γ) has a connected triple cover, and π₁(K(Γ)) maps
 onto Z₃.
+
+The earlier work states this with the order-3 symmetry t that rotates every spread line, which is the same
+hypothesis. Its cocycle is +1 on v → t(v) and 0 elsewhere, and it proves that the cocycle is not a coboundary
+whenever v > 3(k − 1), i.e. for every member except the grid. The proof below is a second one, through the
+quotient; item 2 is used again in Proposition 5.4.
 
 *Proof.* Put h = 0 on the edges of spread lines and h = a on the edges of the matching from one spread line to
 another.
@@ -412,7 +452,7 @@ The script checks the hypothesis on all four spread graphs (the matchings become
 relabelling). It also verifies the conclusion directly: the explicit cocycle vanishes on all 14256 2-cells and
 is not a coboundary.
 
-**Proposition 5.4** (proved). In the situation of Proposition 5.3, let Γ′ be Γ with the edges of the spread
+**Proposition 5.4** (proved; new). In the situation of Proposition 5.3, let Γ′ be Γ with the edges of the spread
 lines removed.
 1. Γ′ is a (1,2)-geometry with 10 lines per point.
 2. The triple cover defined by h is Γ′ □ K₃ (Cartesian product with a line).
@@ -428,11 +468,13 @@ lines removed.
    edges (L, i, t) – (L′, i + a, t + a) and spread edges (L, i, t) – (L, j, t). In the coordinates ((L, t), i − t),
    the matching edges keep i − t and act as Γ′ on (L, t), and the spread edges change only i − t. ∎
 
-For the twin, Γ₃ and Γ₄, π₁ = Z₃, so their universal cover is Γ′ □ K₃. In particular Γ′ is a *simply connected*
-(1,2)-geometry with 10 lines per point on 243 points, of diameter 4 (layers 1, 20, 180, 40, 2). These are new
-examples of (1,2)-geometries.
+For the twin, Γ₃ and Γ₄, π₁ = Z₃, so their universal cover is Γ′ □ K₃. The complex of a Cartesian product is
+the 2-skeleton of the product of the two complexes, so π₁(Γ′) = π₁(Γ′ □ K₃) = 1. In particular Γ′ is a *simply
+connected* (1,2)-geometry with 10 lines per point on 243 points, of diameter 4 (layers 1, 20, 180, 40, 2). These
+are new examples of (1,2)-geometries. (The earlier work built the three covers but did not identify them as
+products.)
 
-**Proposition 5.5** (every member is a perfect code in each of its covers; proved). Let Γ be a member, let
+**Proposition 5.5** (every member is a perfect code in each of its covers; proved; earlier work). Let Γ be a member, let
 X → Γ be a connected covering of K(Γ), and let F be the fibre over a point x. Then the balls of radius 2 around
 the points of F partition X. So F is a perfect 2-error-correcting code in X: distinct points of F are at distance
 at least 5. Also |X| = v·|F|.
@@ -451,6 +493,10 @@ at least 5. Also |X| = v·|F|.
 3. Let f, f′ ∈ F both lie within distance 2 of z̃. The walk f → z̃ → f′ has length at most 4 and maps to a
    closed walk at x. That walk bounds, so its lift is closed, and f = f′. ∎
 
+The earlier work states this for the universal cover: the ball of radius 2 around a lift of x maps bijectively
+onto Γ, so the deck orbit of the lift is a perfect 2-error-correcting code. The form above, for any connected
+cover, has the same proof.
+
 `scripts/three_seven_perfect.py` (output `results/three_seven/perfect_codes.txt`) checks the conclusion on the
 four covers built above, for the fibres over three points each. Every vertex of the cover is counted once per
 fibre point within distance 2, so the test could fail.
@@ -461,7 +507,8 @@ A ball of radius 2 in a (1,2)-geometry has 1 + 2m + 2m(m − 1) = 2m² + 1 point
 ball of radius 2 in the ternary cube H(m, 3). So the family's v = 2m² + 1 has a meaning: a member is a single
 such ball, closed up on itself.
 
-**Corollary 5.6** (proved, using the classification of perfect codes). Suppose the universal cover of a member
+**Corollary 5.6** (proved; the divisibility is earlier work, the identification of the code uses the classification
+of perfect codes). Suppose the universal cover of a member
 is the ternary cube H(m, 3). Then m = 2 or m = 11. For m = 11 the fibres are ternary codes of length 11 with 729
 words and minimum distance 5, which are the parameters of the ternary Golay code. Such a code is unique up to
 equivalence (Delsarte–Goethals 1975).
@@ -472,26 +519,26 @@ Zinoviev–Leontiev 1973). The trivial case is a single word, whose ball must be
 
 With Makhnev's theorem (a grid-full member is covered by H(m, 3)), this is a second explanation of why an anchor
 exists only at 9 and 243. An anchor is a folding of the cube by a perfect code, and perfect ternary 2-codes exist
-only in lengths 2 and 11. That the graphs on 9 and 243 points are coset graphs of perfect ternary codes was
-observed in the earlier work *(earlier work)*. What is new is that every member, twisted or not, is a perfect
-code in every one of its covers.
+only in lengths 2 and 11. The earlier work had both halves: a folded ternary cube is a perfect code, so
+1 + 2m² must divide 3^m, which leaves m = 2 and 11 *(earlier work)*.
 
-For the open members, Proposition 5.5 restates existence. A 99-graph is a simply connected (1,2)-geometry X with
-7 lines per point, divided by a group of order n ≤ 152 that acts freely and whose orbits are perfect 2-codes in
-X. For n = 1 this is empty: Γ is its own universal cover. For n > 1, X would be a twisted cube that contains the
+For the open members, Proposition 5.5 restates existence *(earlier work)*. A 99-graph is a simply connected
+(1,2)-geometry X with 7 lines per point, divided by a group of order n ≤ 22 (n ≤ 18 by the later linear
+programme) that acts freely and whose orbits are perfect 2-codes in X. For n = 1 this is empty: Γ is its own universal cover. For n > 1, X would be a twisted cube that contains the
 99-graph as a perfect code.
 
 **What this says about 3 and 7.**
-- The mechanism of Proposition 5.3 needs a regular spread, and the open members have none (Corollary 3.4).
-- Simply connected members exist (the four spread-free 243-graphs). So a putative 99-graph may well be its own
-  universal cover, and no divisibility argument through covers can exclude it. The F2′ route is now dead in
+- The mechanism of Proposition 5.3 needs a regular spread, and the open members have none (Corollary 3.4;
+  earlier work).
+- Simply connected members exist (the four spread-free 243-graphs, earlier work). So a putative 99-graph may well
+  be its own universal cover, and no divisibility argument through covers can exclude it. The F2′ route is dead in
   diameter 2 as well.
-- On the positive side, for m = 7 we now know two simply connected (1,2)-geometries, T(7) with 147 points and
-  H(7, 3) with 2187 points. Neither covers a 99-graph: 99 divides neither 147 nor 2187. A 99-graph's universal
-  cover would be a third one, with 99n points for some n ≤ 152.
-- The only perfect groups of order at most 152 are 1, A₅ and SL(2, 5). So π₁ of a 99-graph is trivial, A₅ or
-  SL(2, 5), or it has a quotient Z_p with p ≤ 151. In the last case H¹(K; F_p) ≠ 0 and there is a regular Z_p
-  cover with 99p points. Under Conjecture 4.4, n ≤ 22, so π₁ is trivial or p ≤ 19.
+- For m = 7 two simply connected (1,2)-geometries are known: T(7) with 147 points (certified here) and H(7, 3)
+  with 2187 points. Neither covers a 99-graph: 99 divides neither 147 nor 2187. A 99-graph's universal cover
+  would be a third one, with 99n points for some n ≤ 22.
+- Every group of order at most 22 is solvable. So π₁ of a 99-graph is trivial or maps onto Z_p with p ≤ 19, and
+  then H¹(K; F_p) ≠ 0 and there is a regular Z_p cover with 99p points *(earlier work; p ≤ 17 by the later linear
+  programme, not refereed)*.
 
 ## 6. Why 3 works and 7 does not: synthesis
 
@@ -538,13 +585,16 @@ X. For n = 1 this is empty: Γ is its own universal cover. For n > 1, X would be
    switchings at 243? For 99 the relevant tools already exist *(earlier work)*: grids are perfect codes, the Gram
    matrix of grids has rank at most 54, and at most 11 grids are pairwise disjoint.
 2. Does srg(697, 108, 9, 18) exist?
-3. Is π₁(K(Γ)) ≠ 1 equivalent to having a regular spread for srg(243, 22, 1, 2)? This holds for 8 of 8 graphs.
-   (By Theorem 3.1 a regular spread has quotient srg(v/3, 2m − 2, 1, 6), which is feasible only at 9 and 243. At
-   9 the grid has a regular spread and is simply connected, so the equivalence is special to 243.)
-4. Conjecture 4.4 (3^m), via αᵢ ≥ i.
-5. Which simply connected (1,2)-geometries with 7 lines per point carry a free group action whose orbits are
-   perfect 2-codes (Proposition 5.5)? A 99-graph is either simply connected or arises this way, with at most
-   15123 points upstairs.
+3. Is π₁(K(Γ)) ≠ 1 equivalent to having a regular spread for srg(243, 22, 1, 2)? This holds for 8 of 8 graphs,
+   and it is open in the earlier work too. (By Theorem 3.1 a regular spread has quotient
+   srg(v/3, 2m − 2, 1, 6), which is feasible only at 9 and 243. At 9 the grid has a regular spread and is simply
+   connected, so the equivalence is special to 243.)
+4. *(The earlier work's open problem.)* Which of the primes 2, 3, 5, 7, 11, 13, 17 can be the order of a cyclic
+   cover of a 99-graph? Equivalently (Proposition 5.5): which simply connected (1,2)-geometries with 7 lines per
+   point carry a free action of a group of order n ≤ 18 whose orbits are perfect 2-codes? A 99-graph is either
+   simply connected or arises this way.
+5. Prove the recursion of Theorem 4.2 for every m, or prove αᵢ ≥ i, which would give the bound by a one-line
+   count.
 
 ## 7. "Can an srg(v, k, 1, 2) be divisible by 7?"
 
@@ -600,7 +650,9 @@ Details and certificates are in `crosspoll/methods/ns/RESULTS.md`.
 
     python3 -I scripts/three_seven_quotients.py                 # §1, §3: family, quotient rule, mod-7 rule
     python3 -I scripts/three_seven_243.py [edge lists]          # §2: the 243-graphs (BvLS built in)
-    python3 -I scripts/three_seven_layers.py                    # §4: Lemma 4.1, bound B(m), alpha_i
+    python3 -I scripts/three_seven_size.py                      # §4: Theorem 4.2 (the 3^m recursion, exact)
+    python3 -I scripts/three_seven_layers.py                    # §4: layers, c >= level, alpha_i (its crude
+                                                                #     bound B(m) is superseded by Theorem 4.2)
     python3 -I scripts/three_seven_homology.py [edge lists]     # §5: H_1, pi_1 certificates, covers, spreads
     python3 -I scripts/three_seven_perfect.py [edge lists]      # §5: Proposition 5.5 on the covers
 
