@@ -46,8 +46,9 @@ Status labels as in CODE99.md: **proved**, **observed** (computation), **cited**
    - Its neighbourhood structure is as symmetric as possible: 645 120 local symmetries, and the reflection
      exists as a permutation for free.
    - But it determines the graph only up to a hidden 40-dimensional subspace of a 70-dimensional space.
-   - Since every 99-graph is asymmetric, that subspace must break every one of those symmetries.
-   - Bondarenko–Radchenko kill graphs by forcing symmetry; the 99-graph provably has none to force.
+   - A 99-graph has at most 3 automorphisms (Behbahani–Lam; Makhnev–Minakova; Crnković–Maksimović), so that
+     subspace is fixed by at most 3 of those symmetries.
+   - Bondarenko–Radchenko kill graphs by forcing symmetry; the 99-graph has almost none to force.
 4. **One family, three papers, one Diophantine equation** (§5).
    - The g = k family contains Cameron's Theorem 5 (λ = 0), Bondarenko–Radchenko (λ = 1) and
      Mohammadian–Tayfeh-Rezaie (λ = 2).
@@ -298,15 +299,16 @@ existence needs.
     and σ_x is one of its elements.
   - Their easy half, that nothing is hidden, fails as badly as it can. K = ker N has dimension 70 and the hidden
     subspace R has dimension 40 (with R_s of dimension 30).
-  - Lemma 9(d): Aut(Γ)_x is exactly the subgroup of Z₂ ≀ S₇ preserving R. Any 99-graph is asymmetric
-    (FOUR_VERTEX §9.15), so R is moved by every non-identity element of a group of order 645 120.
-  - Central reflections in particular are never automorphisms (SYMMETRY99 Proposition 4.2 gives the exact
-    condition).
+  - Lemma 9(d): Aut(Γ)_x is exactly the subgroup of Z₂ ≀ S₇ preserving R. Any 99-graph has |Aut(Γ)| ≤ 3
+    (refereed results collected in FOUR_VERTEX.md Corollary 1(b)), so at most 3 elements of a group of order
+    645 120 preserve R.
+  - Central reflections in particular: at most one of them is an automorphism, since two distinct involutions
+    would generate a group of order at least 4 (SYMMETRY99 Proposition 4.2 gives the exact condition).
 - **Mohammadian–Tayfeh-Rezaie.** Their identity needs g = k. For the 99-graph g = 44 and k = 14.
 
 So the methods that killed partial quadrangles all prove nonexistence by forcing structure out of tightness: a
-design, a symmetry, a vector space. The 99-graph has no tightness beyond its grids, and its one canonical symmetry
-candidate is provably not an automorphism. This is the same wall as Conjecture S. A proof for the 99-graph must
+design, a symmetry, a vector space. The 99-graph has no tightness beyond its grids, and of its canonical symmetry
+candidates (the 99 central reflections) at most one can be an automorphism. This is the same wall as Conjecture S. A proof for the 99-graph must
 either force a symmetry that the asymmetry theorem then contradicts, which is Conjecture S, or extract a
 contradiction from inequalities alone, which is what the flag-algebra bounds of TWIST99 approximate.
 

@@ -213,6 +213,10 @@ The y_v can be taken to span a space of dimension g = dim C_Γ, which is then el
   because S² = Yᵀ(Σ y yᵀ)Y = 0. S is symmetric, so its columns are balanced. Apply Theorem 2.1.
 - (⇒) Take the space GF(7)^99 / ker S with the form induced by S. ∎
 
+*Credit* (added 8 December). The direction (⇒), with the bound g ≤ 44, is the case p = 7 of Theorem 4.6 (parts (c)
+and (d)) of Greaves–Iverson–Jasper–Mixon, *Frames over finite fields*, arXiv:2012.13642. MOD7_CODE.md places this
+note's code in their framework and extends it to 6273 and 494019.
+
 In this model:
 - C_Γ is the evaluation code z ↦ (y_v·z)_v, and the weight of a codeword is 99 − |{v : y_v ⊥ z}|;
 - the points y_v are pairwise non-orthogonal isotropic points: a partial ovoid of the elliptic quadric

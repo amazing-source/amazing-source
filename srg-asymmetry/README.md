@@ -254,9 +254,9 @@ invariant.
   - Calderbank's case (5) is exactly the family of graphs whose valency equals a multiplicity. Cameron's
     classification problem for linear representations is solved at the level of parameters, with one open
     case, a 430-cap in PG(6,4). The linear (1,2)-graphs are exactly 9 and 243.
-  - The 99-graph is the opposite extreme. Its local structure has 645 120 symmetries, it hides a
-    40-dimensional subspace, and since it is asymmetric that subspace breaks all of them. There is no
-    symmetry to force.
+  - The 99-graph is the opposite extreme. Its local structure has 645 120 symmetries, and it hides a
+    40-dimensional subspace. Since a 99-graph has at most 3 automorphisms, that subspace breaks all but at
+    most 3 of them. There is almost no symmetry to force.
   - The most tractable open cases by hidden dimension are srg(196,39,2,9) (9) and srg(505,84,3,16) (16).
   - [SRG196_OBJECT.md](SRG196_OBJECT.md): inventory of what the parameters force for the diamond-free srg(196,39,2,9).
   - [SRG196_LEADS.md](SRG196_LEADS.md): the leads worth keeping (rank condition, multipoint bounds, Pauli form, automorphisms including the order-21 exclusion, the cover), and the result of reading all 130,340 arXiv papers from September to December 2026.
@@ -281,6 +281,17 @@ invariant.
     Γ′ a simply connected geometry with 10 lines per point.
   - Every member is a perfect 2-error-correcting code in each of its covers (earlier work). By sphere packing,
     this is why a member covered by the ternary cube exists only at 9 and 243 (the Golay code).
+- [MOD7_CODE.md](MOD7_CODE.md): the 7-adic side of the three open members (99, 6273, 494019).
+  - For 99, existence is a congruence modulo 49. Any Seidel matrix of order 99 with S² ≡ 0 (mod 49) comes from a
+    99-graph, with no assumption on valencies. Equivalently, a 99-graph exists exactly when some two-graph on 99
+    points has every pair in 24 or 73 triples. The proof is elementary.
+  - Modulo 7 alone this fails. An explicit Seidel matrix of order 99, built from the Paley graph on 49 points, has
+    S² ≡ 0 (mod 7) and λ ≡ 1, μ ≡ 2 (mod 7) after switching, but no regular graph in its switching class.
+  - For all three open members, a 2m-regular graph is a member exactly when S² ≡ 0 (mod 7); the core of this is
+    Theorem 4.5 of Greaves–Iverson–Jasper–Mixon. The local structure and the fractional reconstruction theorem of
+    CODE99.md hold with 2m in place of 14.
+  - At 3 the bordered Seidel matrix squares to zero mod 9; at 7 the matrix itself does, mod 49. The smallest member
+    of each world (the 3 × 3 grid, the 99-graph) is rigid under its congruence.
 
 ## The asymmetry computation
 

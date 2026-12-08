@@ -130,9 +130,11 @@ templates. Several of the open ones (99, 196, 232, 364) are rigid at every prime
    absolute bound).
 3. *Rigidity.* Most open cases are rigid at every prime: there is no code with freedom to build them from or to
    deform.
-4. *Symmetry.* Automorphisms are forced to be small. The 99-graph has none (Wilbrink: no order 11;
-   Behbahani–Lam: only 2 or 3; Crnković–Maksimović: no groups of order 6 or 9; and now none of order 2 or 3).
-   A Moore graph of valency 57 has |Aut| ≤ 375 (Mačaj–Širáň). So group-based constructions do not apply.
+4. *Symmetry.* Automorphisms are forced to be small. A 99-graph has at most 3 (Wilbrink: no order 11;
+   Behbahani–Lam: only primes 2 and 3; Makhnev–Minakova: the order divides 2·3³·7·11; Crnković–Maksimović: no
+   groups of order 6 or 9). An unrefereed 2026 preprint
+   argues that it has none, conditional on companion manuscripts; that is not established. A Moore graph of
+   valency 57 has |Aut| ≤ 375 (Mačaj–Širáň). So group-based constructions do not apply.
 
 Every construction method is excluded structurally, and every standard obstruction is blind. The successful
 nonexistence proofs in this regime were ad hoc: Wilbrink–Brouwer for (57, 14, 1, 4), a rigid, template-free
@@ -145,8 +147,8 @@ open cases.
    - The 99-graph is determined by its local structure only up to a hidden 40-dimensional subspace of a
      70-dimensional space.
    - Its only tight configurations are 3×3 grids and, if they exist, Hoffman 22-cocliques.
-   - Bondarenko–Radchenko kill graphs by forcing a local symmetry to extend. A 99-graph is asymmetric, so it
-     has no symmetry to force.
+   - Bondarenko–Radchenko kill graphs by forcing a local symmetry to extend. A 99-graph has at most 3
+     automorphisms, so there is almost no symmetry to force.
 
 ## 6. How much they are studied
 

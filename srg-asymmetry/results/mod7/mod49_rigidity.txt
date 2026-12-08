@@ -1,0 +1,53 @@
+Mod 7 versus mod 49 for two-graphs on 99 points: exact checks
+
+E1. A mod-7 two-graph on 99 points that is not a member
+  [PASS] Paley(49): Q symmetric Seidel matrix, Q j = 0, Q^2 = 49 I - J  (24 nonzero squares in F_49)
+  [PASS] conference matrix S1 of order 50: S1^2 = 49 I
+  [PASS] T = three parallel lines of a square direction (21 points): 9 neighbours in T off T, 12 on T  (off T [9], on T [12])
+  [PASS] a = (-1, 1 - 2*1_T) is a +-1 eigenvector of S1 for -7: S1 a = -7 a (so S1 a = 0 mod 7)
+  [PASS] S is a Seidel matrix of order 99
+  [PASS] S^2 = 0 (mod 7): every entry
+  [PASS] S^2 != 0 (mod 49): the failures are exactly the 2 * 50 * 49 cross pairs, with entries +-7  (4900 entries)
+  [PASS] two-graph form: every pair lies in a number of triples = 3 (mod 7)  (pairs (ordered) per number of triples {24: 2226, 52: 4900, 73: 2576})
+     off-diagonal values of S^2: {-49: 1232, -7: 2744, 7: 2156, 49: 3570}
+  [PASS] x = (a, -(1 - 2*1_T)) is a +-1 vector with S x = 0 (mod 7)
+  [PASS] the switched graph has valencies 28 (21 vertices), 56 (50), 77 (28): all = 0 (mod 7), not regular  ({28: 21, 56: 50, 77: 28})
+  [PASS] every adjacent pair has = 1 and every non-adjacent pair = 2 (mod 7) common neighbours: a (99,14,1,2)-SRG_7  (lambda values [15, 43, 64], mu values [16, 44, 65])
+  [PASS] switching invariance: the switched Seidel matrix still has S^2 = 0 (mod 7) and != 0 (mod 49)
+  [PASS] det(S - 70 I) and det(S + 70 I) are nonzero (mod 1000003): no graph in the class is 14- or 84-regular  (695868, 321888)
+  [PASS] spectrum: S u1 = -7 u1 + 50 u2, S u2 = 49 u1, and S^2 - 49 I = X Y^T exactly; so S has eigenvalues +-7 (97 of them) and the two roots of x^2 + 7x - 2450, which are irrational  (discriminant 9849 is not a square)
+     a k-regular graph in the class would need the even integer 98 - 2k as an eigenvalue of S, with a +-1
+     eigenvector; the only integer eigenvalues are +-7, so no graph in the switching class is regular
+  [PASS] as a (0,1,0)-frame over F_7 it has dimension 32, even and inside the window 26..44 of a 99-graph (CODE99 Theorems 3.1, 7.4), so the GIJM condition at p = 7 (dimension <= 44) is met  (dimension 32)
+  [PASS] its frame space is hyperbolic, whereas a 99-graph's is elliptic (CODE99 Theorem 3.2): the type tells it apart  (basic determinant 2 mod 7, hyperbolic)
+
+E2. Coherence lemma: 2I + E positive semidefinite forces E ~ J - I (n >= 4)
+  [PASS] n = 3: both representatives are PSD (J - I and the triangle)  (2 of 2)
+  [PASS] n = 4: only E = J - I gives a PSD 2I + E  (1 of 8 representatives)
+  [PASS] n = 5: only E = J - I gives a PSD 2I + E  (1 of 64 representatives)
+  [PASS] n = 6: only E = J - I gives a PSD 2I + E  (1 of 1024 representatives)
+  [PASS] n = 7: only E = J - I gives a PSD 2I + E  (1 of 32768 representatives)
+  [PASS] incoherent triple: |c_x - c_u - c_w|^2 = 0 exactly (so a fourth vector would meet c_x in 0 or +-2)
+
+E3. General form at n = 7, q = 3: no Seidel matrix of order 7 has S^2 = 0 (mod 3)
+  [PASS] none of the 32768 representatives has S^2 = 0 (mod 3) (S^2 = 0 mod 3 is switching invariant)  (0 found; |off-diagonal| values seen {1: 860160, 3: 430080, 5: 86016})
+  [PASS] positive control for the same detector: the bordered Paley(9) (order 10) has S^2 = 0 (mod 3)
+
+E4. The parallel at 3: the bordered Paley(9)
+  [PASS] Paley(9) is srg(9,4,1,2)
+  [PASS] bordered B (order 10): B^2 = 9 I, hence B^2 = 0 (mod 9)
+     (order 10: off-diagonal entries of B^2 are sums of 8 terms +-1, even and at most 8 in absolute value,
+      so B^2 = 0 (mod 9) forces B^2 = 9 I: a conference two-graph, whose descendants are srg(9,4,1,2))
+
+E5. Sizes n = 2p^2 + 1 at which S^2 = p^2 (I + J) can have integral solutions
+  [PASS] 2(p^2 + 1) is a square for p = 1, 7, 41, 239, 1393, 8119, 47321 (p < 10^5) and no other odd p  ([1, 7, 41, 239, 1393, 8119, 47321])
+     p = 7 gives n = 99 (the 99-graph); p = 41 gives n = 3363 (srg(3363, 492, 71, 72) or its complement)
+  [PASS] p = 41: sigma^2 = 2q(q + 1) with sigma = 2378, giving srg(3363, 492, 71, 72); multiplicities integral, Krein conditions and absolute bound hold  (multiplicities 1710, 1652)
+  [PASS] 6273: S^2 = 441 I + 5831 J for a member; 3 * 5831 > 6271, so S^2 = 441 I (mod 5831) pins every entry to +-5831; 6048^2 = 441 + 5831 * 6273; 5831 = 7^3 * 17
+
+E6. Robustness: the same construction over all its choices (nets, second block, T, sign at infinity)
+  [PASS] every 4 of the 8 directions of AG(2,7) give a net Seidel matrix Q with Q j = 0 and Q^2 = 49 I - J  (70 nets)
+  [PASS] fast frame routine agrees with the exact one on a sample
+  [PASS] 2240 choices give S^2 = 0 (mod 7) and != 0 (mod 49); all have frame dimension 32 and hyperbolic type  ({(32, 'hyperbolic'): 2240})
+
+SUMMARY: all checks PASS

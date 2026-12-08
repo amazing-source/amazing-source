@@ -1,0 +1,128 @@
+Uniform mod-7 theory of srg(2m^2+1, 2m, 1, 2): exact checks
+
+A. Arithmetic of the family
+   m       v     k   d    r     s        f        g    v mod 686   c = v-4k+2l+2mu
+   1          3     2   1    0    -1        0        2           3   1
+   2          9     4   3    1    -2        4        4           9   -1
+   7         99    14   7    3    -4       54       44          99   49
+   11       243    22   9    4    -5      132      110         243   161
+   56      6273   112  21   10   -11     3280     2992          99   5831
+   497   494019   994  63   31   -32   250914   243104          99   490049
+  [PASS] multiplicities integral for all six m (d | 63)
+  [PASS] 7 | m exactly when 7 | d
+  [PASS] m = 7 (mod 49) and v = 99 (mod 686) exactly when 7 | m  (m=1: v mod 686 = 3, m=2: v mod 686 = 9, m=7: v mod 686 = 99, m=11: v mod 686 = 243, m=56: v mod 686 = 99, m=497: v mod 686 = 99)
+  [PASS] v = 1 (mod 49) whenever 7 | m
+  [PASS] m=7: (e, n) = (1, 1); S^2 = 49 I + 49 J = 49(1 I + 1 J)
+  [PASS] m=7: S^2/49 invertible over Z_7 (eigenvalues e^2 = 1 on j-perp and 2 on j, mod 7)
+  [PASS] m=56: (e, n) = (3, 8); S^2 = 441 I + 5831 J = 49(9 I + 119 J)
+  [PASS] m=56: S^2/49 invertible over Z_7 (eigenvalues e^2 = 2 on j-perp and 2 on j, mod 7)
+  [PASS] m=497: (e, n) = (9, 71); S^2 = 3969 I + 490049 J = 49(81 I + 10001 J)
+  [PASS] m=497: S^2/49 invertible over Z_7 (eigenvalues e^2 = 4 on j-perp and 2 on j, mod 7)
+   GIJM theorems by prime (n = number of frame vectors; (a,b,c) mod p; dimension statement)
+     m=2    p=3  Thm 4.4: n = v+1 = 10, (a,b,c) = (0,1,0), d <= min(f+1,g+1) = 5   [special prime]
+     m=2    p=5  Thm 4.4: n = v+1 = 10, (a,b,c) = (3,1,1), d = g+1 = 5
+     m=2    p=7  Thm 4.4: n = v+1 = 10, (a,b,c) = (3,1,6), d = g+1 = 5
+     m=7    p=5  Thm 4.4: n = v+1 = 100, (a,b,c) = (2,1,4), d = g+1 = 45
+     m=7    p=7  Thm 4.6: n = v = 99, (a,b,c) = (0,1,0), d <= g = 44   [special prime]
+     m=11   p=3  Thm 4.4: n = v+1 = 244, (a,b,c) = (0,1,0), d <= min(f+1,g+1) = 111   [special prime]
+     m=11   p=7  Thm 4.6: n = v = 243, (a,b,c) = (2,1,4), d = g+1 = 111
+     m=56   p=3  Thm 4.4: n = v+1 = 6274, (a,b,c) = (0,1,0), d <= min(f+1,g+1) = 2993   [special prime]
+     m=56   p=7  Thm 4.6: n = v = 6273, (a,b,c) = (0,1,0), d <= g = 2992   [special prime]
+     m=497  p=3  Thm 4.4: n = v+1 = 494020, (a,b,c) = (0,1,0), d <= min(f+1,g+1) = 243105   [special prime]
+     m=497  p=5  Thm 4.4: n = v+1 = 494020, (a,b,c) = (3,1,1), d = g+1 = 243105
+     m=497  p=7  Thm 4.6: n = v = 494019, (a,b,c) = (0,1,0), d <= g = 243104   [special prime]
+  [PASS] reproduces GIJM Example 5.5: 99-graph at p = 5 gives a (2,1,4)-ETF, n = 100, d = 45
+     m=1    S^2 = 0 mod 7: False  bordered B^2 = 0 mod 3: False
+     m=2    S^2 = 0 mod 7: False  bordered B^2 = 0 mod 3: True
+     m=7    S^2 = 0 mod 7: True   bordered B^2 = 0 mod 3: False
+     m=11   S^2 = 0 mod 7: False  bordered B^2 = 0 mod 3: True
+     m=56   S^2 = 0 mod 7: True   bordered B^2 = 0 mod 3: True
+     m=497  S^2 = 0 mod 7: True   bordered B^2 = 0 mod 3: True
+  [PASS] S^2 = 0 (mod 7) exactly for m = 7, 56, 497
+  [PASS] bordered B^2 = 0 (mod 3) exactly for m = 2, 11, 56, 497
+  [PASS] bordered B^2 != 0 (mod 7) for the open members (v = 1 mod 7: the border does not vanish)
+
+B. Spectral dilation: member(d) = ((t-1)/2) I + t Y, Y with the eigenvalues of member(d/t)
+     v=9       = dilation by t=3   (centre 1) of v=3    :  Y^2 + Y - 0 I = (2/9) J   ok
+     v=99      = dilation by t=7   (centre 3) of v=3    :  Y^2 + Y - 0 I = (2/49) J   ok
+     v=243     = dilation by t=9   (centre 4) of v=3    :  Y^2 + Y - 0 I = (2/81) J   ok
+     v=243     = dilation by t=3   (centre 1) of v=9    :  Y^2 + Y - 2 I = (2/9) J   ok
+     v=6273    = dilation by t=21  (centre 10) of v=3    :  Y^2 + Y - 0 I = (2/441) J   ok
+     v=6273    = dilation by t=7   (centre 3) of v=9    :  Y^2 + Y - 2 I = (2/49) J   ok
+     v=6273    = dilation by t=3   (centre 1) of v=99   :  Y^2 + Y - 12 I = (2/9) J   ok
+     v=494019  = dilation by t=63  (centre 31) of v=3    :  Y^2 + Y - 0 I = (2/3969) J   ok
+     v=494019  = dilation by t=21  (centre 10) of v=9    :  Y^2 + Y - 2 I = (2/441) J   ok
+     v=494019  = dilation by t=9   (centre 4) of v=99   :  Y^2 + Y - 12 I = (2/81) J   ok
+     v=494019  = dilation by t=7   (centre 3) of v=243  :  Y^2 + Y - 20 I = (2/49) J   ok
+     v=494019  = dilation by t=3   (centre 1) of v=6273 :  Y^2 + Y - 110 I = (2/9) J   ok
+  [PASS] all 14 dilation identities (pairs d' | d among divisors of 63)
+
+C. Graph-free local structure modulo 7
+  [PASS] m=7: T (5I + 4P + 3J) = I mod 7
+  [PASS] m=7: det T = (2m-3)(-3)^(m-1) = 4 mod 7 (elimination: rank 14, det 4)
+     m=7: the 2m-space spanned by N[v] is elliptic (discriminant (-1)^m det = 3 is a non-square mod 7)
+  [PASS] m=7: relation 4 y_v + sum y_x = 0 (values at v, N(v), distance 2: [0, 0, 0])
+  [PASS] m=7: distinguished codewords are isotropic (norm 0 mod 7)
+  [PASS] m=7: every distance-2 vertex projects with norm 2 (residual norm 5) [84 labels]
+  [PASS] m=7: w0.w0' = 4 + 6 alpha + 2 beta mod 7 on all 3486 pairs checked
+     m=7: classes (alpha,beta): value mod 7, pairs (1, 1): 5, 84, (1, 0): 3, 840, (0, 2): 1, 42, (0, 1): 6, 840, (0, 0): 4, 1680
+  [PASS] m=7: class counts equal the closed forms {(1, 1): 84, (1, 0): 840, (0, 2): 42, (0, 1): 840, (0, 0): 1680}
+  [PASS] m=7: w.w' = |B n B'| + 12m - 3a + 9v - 18 exactly; constant = 5 mod 7; w.w' = 0 iff |B n B'| = 2 + 3a (21 (a, overlap mod 7) cases)
+  [PASS] m=7: Gerzon gives g7 >= 14 = 2m; local structure gives g7 >= 2m+1 = 15; upper bounds g = 44 < m^2 = 49
+  [PASS] m=56: T (5I + 4P + 3J) = I mod 7
+  [PASS] m=56: det T = (2m-3)(-3)^(m-1) = 2 mod 7 (elimination: rank 112, det 2)
+     m=56: the 2m-space spanned by N[v] is hyperbolic (discriminant (-1)^m det = 2 is a square mod 7)
+  [PASS] m=56: relation 4 y_v + sum y_x = 0 (values at v, N(v), distance 2: [0, 0, 0])
+  [PASS] m=56: distinguished codewords are isotropic (norm 0 mod 7)
+  [PASS] m=56: every distance-2 vertex projects with norm 2 (residual norm 5) [6160 labels]
+  [PASS] m=56: w0.w0' = 4 + 6 alpha + 2 beta mod 7 on all 18969720 pairs checked
+     m=56: classes (alpha,beta): value mod 7, pairs (1, 1): 5, 6160, (1, 0): 3, 665280, (0, 2): 1, 3080, (0, 1): 6, 665280, (0, 0): 4, 17629920
+  [PASS] m=56: class counts equal the closed forms {(1, 1): 6160, (1, 0): 665280, (0, 2): 3080, (0, 1): 665280, (0, 0): 17629920}
+  [PASS] m=56: w.w' = |B n B'| + 12m - 3a + 9v - 18 exactly; constant = 5 mod 7; w.w' = 0 iff |B n B'| = 2 + 3a (21 (a, overlap mod 7) cases)
+  [PASS] m=56: Gerzon gives g7 >= 112 = 2m; local structure gives g7 >= 2m+1 = 113; upper bounds g = 2992 < m^2 = 3136
+  [PASS] m=497: T (5I + 4P + 3J) = I mod 7
+  [PASS] m=497: det T = (2m-3)(-3)^(m-1) = 2 mod 7 (elimination: rank 994, det 2)
+     m=497: the 2m-space spanned by N[v] is elliptic (discriminant (-1)^m det = 5 is a non-square mod 7)
+  [PASS] m=497: relation 4 y_v + sum y_x = 0 (values at v, N(v), distance 2: [0, 0, 0])
+  [PASS] m=497: distinguished codewords are isotropic (norm 0 mod 7)
+  [PASS] m=497: every distance-2 vertex projects with norm 2 (residual norm 5) [2696 labels]
+  [PASS] m=497: w0.w0' = 4 + 6 alpha + 2 beta mod 7 on all 3632860 pairs checked
+     m=497: classes (alpha,beta): value mod 7, pairs (1, 1): 5, 904, (1, 0): 3, 15522, (0, 2): 1, 305, (0, 1): 6, 15682, (0, 0): 4, 3600447
+  [PASS] m=497: w.w' = |B n B'| + 12m - 3a + 9v - 18 exactly; constant = 5 mod 7; w.w' = 0 iff |B n B'| = 2 + 3a (21 (a, overlap mod 7) cases)
+  [PASS] m=497: Gerzon gives g7 >= 994 = 2m; local structure gives g7 >= 2m+1 = 995; upper bounds g = 243104 < m^2 = 247009
+  [PASS] m=2: T (5I + 4P + 3J) != I mod 7   [negative control]
+  [PASS] m=2: det T = (2m-3)(-3)^(m-1) = 4 mod 7 (elimination: rank 4, det 4)
+  [PASS] m=2: relation fails   [negative control] (values [3, 4, 4])
+  [PASS] m=2: distinguished codewords not isotropic   [negative control] (norm 2 mod 7)
+  [PASS] m=11: T (5I + 4P + 3J) != I mod 7   [negative control]
+  [PASS] m=11: det T = (2m-3)(-3)^(m-1) = 6 mod 7 (elimination: rank 22, det 6)
+  [PASS] m=11: relation fails   [negative control] (values [6, 1, 1])
+  [PASS] m=11: distinguished codewords not isotropic   [negative control] (norm 1 mod 7)
+
+D. Real graphs
+  [PASS] Paley(9): srg(9, {4}, {1}, {2})
+  [PASS] Paley(9): S^2 = 9 I + -1 J exactly
+  [PASS] Paley(9): S^2 != 0 mod 7   [negative control]
+  [PASS] Paley(9): S^2 = -J mod 3 (unbordered, 3 | v)
+  [PASS] Paley(9): bordered B^2 = 0 mod 9 (hence mod 3): a (0,1,0)-ETF of 10 vectors over F_3
+  [PASS] Paley(9): descendant at a vertex has degrees {3: 4, 4: 4} = formula {3: 4, 4: 4}
+  [PASS] BvLS: srg(243, {22}, {1}, {2})
+  [PASS] BvLS: S^2 = 81 I + 161 J exactly
+  [PASS] BvLS: S^2 != 0 mod 7   [negative control]
+  [PASS] BvLS: S^2 = -J mod 3 (unbordered, 3 | v)
+  [PASS] BvLS: bordered B^2 = 0 mod 9 (hence mod 3): a (0,1,0)-ETF of 244 vectors over F_3
+  [PASS] BvLS: descendant at a vertex has degrees {201: 22, 40: 220} = formula {201: 22, 40: 220}
+  [PASS] Petersen: S^2 = 9I
+  [PASS] Petersen: Smith form over Z [1, 1, 1, 1, 3, 3, 9, 9, 9, 9]: 3-adic pattern 1^4 3^2 9^4 with #1 = #9 = rank_3 S = 4
+  [PASS] Petersen: the Z/9 row module has 59049 = 3^10 elements and is self-orthogonal: self-dual
+  [PASS] Petersen: (A - I)^2 = J mod 3; rank_3(A - I) = 5 = g + 1, rank_3((A - I)^2) = 1
+  [PASS] Petersen two-graph descendant: srg(9, {4}, {1}, {2}); mod-3 prediction k = (n'-1)/2 = 1, lambda = (n'-1)/4 - 1 = 1, mu = (n'-1)/4 = 2
+  [PASS] G147: 147 vertices, valency {14}, layers (14, 84, 48)
+  [PASS] G147: local inverse T^-1 = 5I + 4P + 3J mod 7 at the identity
+  [PASS] G147: the relation 4e_v + 1_N(v) is killed by S at all 99 vertices of the 2-ball
+  [PASS] G147: the relation fails at every distance-3 vertex (values mod 7: {4: 48})
+  [PASS] G147: distance-2 labels are pairs on distinct lines; projections have norm 2
+  [PASS] G147: product classes {(1, 0): 840, (1, 1): 84, (0, 0): 1680, (0, 1): 840, (0, 2): 42} = closed forms, values 4 + 6 alpha + 2 beta
+  [PASS] random 14-regular graphs on 99 vertices: S^2 != 0 mod 7 (nonzero entries: [6598, 6650, 6632, 6604, 6452])
+
+SUMMARY: all checks PASS

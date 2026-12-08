@@ -98,29 +98,34 @@ Status labels as in CODE99.md: **proved**, **observed** (exact computation), **c
    the ternary cube is the only geometry that reaches the bound (Theorem 4.2). The number of points of a member,
    2m² + 1, is the size of a ball of radius 2 in the ternary cube. A member is such a ball closed up on itself,
    and it sits as a perfect 2-error-correcting code in each of its covers (Proposition 5.5, earlier work).
-6. **So why 3 and not 7?** What the 3-world has, and the 7-world provably cannot have, is an *anchor*. That
-   is a member that is grid-full, linear and symmetric: a folding of the ternary cube by a ternary code. The
-   seven other 243-graphs were all found from 3-adic data (earlier work):
+6. **So why 3 and not 7?** What the 3-world has is an *anchor*: a member that is grid-full, linear and
+   symmetric, a folding of the ternary cube by a ternary code. The seven other 243-graphs were all found from
+   3-adic data (earlier work):
    - switching the anchor at a line;
    - covers of the ternary Brouwer–Haemers graph;
    - a semiregular group Z₃⁴;
    - trades.
 
-   All of them keep the anchor's partition into grids. The 7-world cannot have an anchor:
+   All of them keep the anchor's partition into grids. No open member can be an anchor of this kind (proved,
+   from cited theorems):
    - grid-full forces v to be a power of 3 (Makhnev);
    - linear forces r − s to be a power of 3 (Delsarte, Calderbank);
-   - symmetry is excluded for the 99-graph.
+   - and for the 99-graph, symmetry is limited: its automorphism group has order at most 3 (Behbahani–Lam;
+     Makhnev–Minakova; Crnković–Maksimović).
+
+   This rules out the 3-world's *kind* of anchor, not anchors in general. Whether a 7-member has some other
+   structure to grow from is not known. That question is the open problem itself.
 
    Underneath *(earlier work)*: every member is a perfect error-correcting code inside each of its covers
    (Proposition 5.5). For an anchor the cover is the ternary cube, and sphere packing allows that only at 9 and
    243, where the code is trivial or the Golay code (Corollary 5.6).
 
-   A 7-member would have to exist with no relative to grow from (§6). The only structure it is known to have
-   is 7-adic, and that structure is uniform over the three open members: the mod-7 collapse of the
-   eigenvalues, the GF(7) code, the selection rule of item 2.
+   So a 7-member cannot grow from a 3-world anchor (§6). The only structure it is *known* to have is 7-adic.
+   That structure is uniform over the three open members: the mod-7 collapse of the eigenvalues, the GF(7)
+   code, and the selection rule of item 2. [MOD7_CODE.md](MOD7_CODE.md) develops it.
 7. **Not solved.** Neither existence nor non-existence follows. The fog is thinner in a precise sense. We now
-   know what the dividing line is *not*: symmetry, linearity, homogeneity, simple connectivity. And we know what
-   the 7-world forbids. The sharpest open questions this leaves are in §6.
+   know what the dividing line is *not*: symmetry, linearity, homogeneity, simple connectivity. We also know
+   which of the 3-world's structures the 7-world excludes. The sharpest open questions this leaves are in §6.
 
 ---
 
@@ -552,17 +557,24 @@ programme) that acts freely and whose orbits are perfect 2-codes in X. For n = 1
   Brouwer–Haemers graph, graphs with a semiregular Z₃⁴, and trades. They lose flatness, symmetry, spreads and even
   the ternary cover, but they keep the equitable grid partition with quotient K₉,₉,₉ (Observation 2.1).
 
-**What the 7-world cannot have.**
-- No anchor.
+**What the 7-world is known not to have.**
+- No anchor of the 3-world kind.
   - A grid-full member must have v = 3ⁿ (Makhnev).
   - A linear member must have r − s a power of 3 (Delsarte; Calderbank's classification, PARTIAL_QUADRANGLES.md
     §3).
-  - A 99-graph has no non-trivial automorphism (PARTIAL_QUADRANGLES.md §5).
   - None of the open v is a power of 3.
-- No cloud. A 99-graph has no non-trivial automorphism, so no group can be used to build it. Without a symmetric
-  member there is also nothing to make local moves from: the "asymmetric orphan" observation *(earlier work)*.
+  - A 99-graph has at most 3 automorphisms (refereed: Behbahani–Lam 2011, Makhnev–Minakova 2004,
+    Crnković–Maksimović 2020). An
+    unrefereed 2026 preprint argues that it has none, conditional on companion manuscripts (FOUR_VERTEX.md,
+    after Corollary 1).
+- No cloud built from a group. A group of order at most 3 cannot be used to build a 99-graph. Without a symmetric
+  member there is also no known starting point for local moves: the "asymmetric orphan" observation
+  *(earlier work)*.
 - No regular assembly from lines or from 243-blocks (Corollary 3.4), and no Latin-square weaving of grids at 99
   (Remark 3.6).
+
+**What is not excluded.** An anchor of some other kind: a structure, not of the 3-world type, from which a
+7-member could be built. Nothing above rules one out. Finding one or excluding every one is the open problem.
 
 **What the two worlds share.**
 - The 3 × 3 grid. It fits numerically everywhere (9 | v). It is the only sub-member allowed as an equitable cell
@@ -577,8 +589,9 @@ programme) that acts freely and whose orbits are perfect 2-codes in X. For n = 1
    - 494019 reduces to srg(54891, 990, 9, 18).
 2. *The 7-adic structure.* It is uniform over the three open members: (A − 3I)² ≡ 2J (mod 7), v ≡ 1 (mod 49),
    the GF(7) code of CODE99.md, and Proposition 3.2. A non-existence proof that works modulo 7 would kill all
-   three at once. Conversely, a construction would have to be 7-adic in nature, since every 3-adic route
-   requires an anchor.
+   three at once. Conversely, a construction cannot start from a 3-world anchor, so the known 3-adic routes do
+   not apply. What a construction could start from is unknown. [MOD7_CODE.md](MOD7_CODE.md) develops the
+   7-adic side.
 
 **The sharpest open questions this leaves.**
 1. Must an srg(v, 2m, 1, 2) contain a partition into disjoint grids? Is there a counterexample among
