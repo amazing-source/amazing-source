@@ -26,13 +26,16 @@ fractions; numpy int64 products whose entries stay below 10^5).
       V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]]: a regular 99-simplex in Z^99 with squared
       edge 98, i.e. 7 A_99 inside Z^99. The search is exhaustive over the integral algebra; none of its solutions
       is a Seidel matrix. (An earlier version searched only integer combinations of I, J, Q, which misses A.)
+      Proposition 4.6(b): the symmetries x -> Dx + c of this simplex include 49 twin swaps, Aut(Paley(49)) and a
+      non-square multiplier that exchanges the origin with the first column (order at least 2^49 * 4704), with
+      controls; its mod-7 code has dimension 16.
   F7. Dimension formula checks for M_k(Gamma_0(N)), then INFO: the spaces holding the theta series, and the
       heuristic count of copies of Z^99 among the unimodular overlattices of m A_99 (Siegel main term).
   F8. The F6 formula in dimension n = 2p^2 + 1 when p^2 + 1 = 2 beta^2 (p = 1, 7, 41, 239): border beta, blocks
       ((p+1)/2) I + A and A - ((p-1)/2) I with A = Paley(p^2), gives V^T V = p^2 (I + J). Checked by exact
       group-ring arithmetic on (Z/p)^2 for p = 7, 41, 239 (n = 99, 3363, 114243).
 
-Usage: python3 -I frey_objects.py        (about two minutes; writes nothing, prints the report)
+Usage: python3 -I frey_objects.py        (about 6 s; writes nothing, prints the report)
 """
 import collections
 import itertools
@@ -604,7 +607,7 @@ def seven_simplex(A):
 
 def part_F6():
     print('F6. The 1 + 49 + 49 ansatz: blocks x0 I + x1 A + x2 B in the Bose-Mesner algebra of Paley(49)')
-    Q, _ = paley49_seidel()
+    Q, elems = paley49_seidel()
     I49, J49 = np.eye(49, dtype=np.int64), np.ones((49, 49), dtype=np.int64)
     A = (J49 - I49 - Q) // 2
     B = J49 - I49 - A
@@ -673,7 +676,92 @@ def part_F6():
     check('explicit solution V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]] (A = Paley(49)): '
           'V^T V = 49 (I + J), and 0 with the 99 columns of V is a regular 99-simplex in Z^99 with squared edge 98',
           np.array_equal(V.T @ V, target) and d2 == {98}, f'squared edges {sorted(d2)}')
-    ok4 = np.array_equal(seven_simplex(latin_square_graph([0, 1, 2, 3])).T @ seven_simplex(latin_square_graph([0, 1, 2, 3])), target)
+    # Proposition 4.6(b): symmetries x -> Px + c (P a signed permutation, c integral) of the simplex of V
+    M = P                                                # the 100 vertices (origin and the columns of V) as columns
+    verts = [tuple(col) for col in M.T.tolist()]
+    where = {x: i for i, x in enumerate(verts)}
+
+    def image(D, c):
+        return [tuple(col) for col in (D @ M + c[:, None]).T.tolist()]
+
+    def symmetric(D, c):
+        return set(image(D, c)) == set(verts)
+
+    def f49(e):
+        return e[0] % 7 + 7 * (e[1] % 7)
+
+    def fmul(x, y):
+        (a, b), (c, d) = elems[x], elems[y]
+        return f49((a * c - b * d, a * d + b * c))
+
+    def fadd(x, y):
+        return f49((elems[x][0] + elems[y][0], elems[x][1] + elems[y][1]))
+
+    def halves(s, sign):                                 # act by s on both halves of F_49, with a sign
+        D = np.zeros((99, 99), dtype=np.int64)
+        D[0, 0] = 1
+        for x in range(49):
+            D[1 + s[x], 1 + x] = D[50 + s[x], 50 + x] = sign
+        return D
+
+    def swap(i, j):
+        D = np.eye(99, dtype=np.int64)
+        D[[i, j]] = D[[j, i]]
+        return D
+
+    def order(x):
+        k, y = 1, x
+        while y != f49((1, 0)):
+            y, k = fmul(y, x), k + 1
+        return k
+
+    def closure(gens):
+        G, todo = {tuple(range(49))}, [tuple(range(49))]
+        while todo:
+            g = todo.pop()
+            for s in gens:
+                h = tuple(s[g[x]] for x in range(49))
+                if h not in G:
+                    G.add(h)
+                    todo.append(h)
+        return len(G)
+
+    zero, v0 = np.zeros(99, dtype=np.int64), V[:, 0]
+    w = next(x for x in range(1, 49) if order(x) == 48)                       # a primitive element of F_49
+    paley = [[fadd(x, f49((1, 0))) for x in range(49)], [fadd(x, f49((0, 1))) for x in range(49)],
+             [fmul(x, fmul(w, w)) for x in range(49)], [f49((elems[x][0], -elems[x][1])) for x in range(49)]]
+    nonsq = [fmul(x, w) for x in range(49)]
+    syms = [(swap(1 + v, 50 + v), zero) for v in range(49)] + [(halves(s, 1), zero) for s in paley] \
+        + [(halves(nonsq, -1), v0)]
+    check('Proposition 4.6(b): the 49 twin swaps (exchange coordinates (1, v) and (2, v)) are symmetries of the '
+          'simplex; rows (1, v) and (2, v) of V differ only in columns (1, v), (2, v), by +-7',
+          all(symmetric(D, c) for D, c in syms[:49])
+          and all(sorted(np.nonzero(V[1 + v] - V[50 + v])[0].tolist()) == [1 + v, 50 + v]
+                  and sorted((V[1 + v] - V[50 + v])[[1 + v, 50 + v]].tolist()) == [-7, 7] for v in range(49)))
+    check('the translations by 1 and i, multiplication by the square w^2 and the Frobenius, acting on both halves, '
+          'are symmetries; they generate Aut(Paley(49)) of order 2352',
+          all(symmetric(D, c) for D, c in syms[49:53]) and closure(paley) == 2352, f'order {closure(paley)}')
+    orbit = {i: {i} for i in range(100)}
+    for D, c in syms:
+        for i, y in enumerate(image(D, c)):
+            j = where[y]
+            if orbit[i] is not orbit[j]:
+                merged = orbit[i] | orbit[j]
+                for k in merged:
+                    orbit[k] = merged
+    sizes = sorted({id(o): len(o) for o in orbit.values()}.values())
+    check('x -> Dx + v0, with D = multiplication by a non-square on F_49 and -1 on both halves, v0 the first column, '
+          'is a symmetry exchanging the origin with v0; with the rest, the action on F_49 is AGammaL(1, 49) of order '
+          '4704, so the symmetry group has order at least 2^49 * 4704; orbits on the 100 vertices have sizes 2 and 98',
+          symmetric(*syms[-1]) and image(*syms[-1])[0] == verts[1] and closure(paley + [nonsq]) == 4704
+          and sizes == [2, 98], f'order >= {2 ** 49 * 4704}, orbit sizes {sizes}')
+    check('controls: multiplication by a non-square without the sign and translation, and the exchange of '
+          'coordinates (1, 0) and (1, 1), are not symmetries',
+          not symmetric(halves(nonsq, 1), zero) and not symmetric(swap(1, 2), zero))
+    check('mod 7 the rows (1, v) and (2, v) of V coincide (x + y = 7), and the mod-7 code of V has dimension 16, '
+          'below the window 26 <= g <= 44 of a 99-graph (CODE99.md)',
+          not ((V[1:50] - V[50:]) % 7).any() and rank_mod(V, 7) == 16, f'rank {rank_mod(V, 7)}')
+    ok4 =np.array_equal(seven_simplex(latin_square_graph([0, 1, 2, 3])).T @ seven_simplex(latin_square_graph([0, 1, 2, 3])), target)
     ok3 = np.array_equal(seven_simplex(latin_square_graph([0, 1, 2])).T @ seven_simplex(latin_square_graph([0, 1, 2])), target)
     check('the same formula works for any srg(49, 24, 11, 12): yes for the net graph L_4(7); no for L_3(7) (degree 18)',
           ok4 and not ok3)

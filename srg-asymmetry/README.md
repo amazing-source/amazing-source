@@ -318,6 +318,9 @@ invariant.
     2p² + 1 whenever p² + 1 = 2β² (p = 7, 41, 239, …).
   - Theorem 4.4: any solution with entries in {0, ±1} is a 99-graph, with symmetry and zero diagonal forced (a
     parity argument). So the 99-graph problem is exactly: shrink the entries of such a simplex from 5 to 1.
+  - Proposition 4.6: the symmetries of a 99-graph's simplex are exactly its automorphisms, while the construction
+    has at least 2⁴⁹·4704 (49 twin swaps, Aut(Paley(49)), and a map exchanging two vertices). Remark 4.7: with the
+    owner's asymmetry theorem, Conjecture S at (99, 14, 1, 2) is equivalent to non-existence.
   - None of the 32 solutions of this 1 + 49 + 49 ansatz is a Seidel matrix. None is invariant under a regular
     group of order 99 (exact Fourier classification). Squared edge 50 exists (Paley II); 2 does not.
   - Correction: the first version reported this ansatz as empty, because its search missed half-integral
