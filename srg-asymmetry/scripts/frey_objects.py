@@ -677,6 +677,43 @@ def part_F6():
     ok3 = np.array_equal(seven_simplex(latin_square_graph([0, 1, 2])).T @ seven_simplex(latin_square_graph([0, 1, 2])), target)
     check('the same formula works for any srg(49, 24, 11, 12): yes for the net graph L_4(7); no for L_3(7) (degree 18)',
           ok4 and not ok3)
+    # Remark 4.5: why the shape cannot reach entries +-1. The special row is constant (be, ga) on the two orbits.
+    corners = [(al, de, ep) for al in range(-10, 11) for de in (-1, 0, 1) for ep in (-1, 0, 1)
+               if al * al + 49 * (de * de + ep * ep) == 98]
+    sq2 = {n: [(a, b) for a in range(-50, 51) for b in range(-50, 51) if a * a + b * b == n] for n in range(0, 2451)}
+    avg = set()
+    for be, ga in itertools.product(range(-7, 8), repeat=2):
+        for (x11, x21), (x12, x22) in itertools.product(sq2[2450 - 49 * be * be], sq2[2450 - 49 * ga * ga]):
+            if 49 * be * ga + x11 * x12 + x21 * x22 == 2401:
+                avg |= {(abs(be), abs(ga)) for al, de, ep in corners
+                        if al * be + de * x11 + ep * x21 == 49 and al * ga + de * x12 + ep * x22 == 49}
+    check('averaged (trivial-character) equations of the 1 + 49 + 49 shape: the special row is constant on each '
+          'orbit, and its two constants can only be (5, 5) or (3, 4) up to order and sign; (1, 1) is impossible',
+          avg == {(5, 5), (3, 4), (4, 3)}, f'{sorted(avg)}')
+    pts = [(a, b) for a in range(7) for b in range(7)]
+    dirs = [(1, s) for s in range(7)] + [(0, 1)]
+    def line(c, o):                                  # the affine line through o in direction c
+        return {((o[0] + s * dirs[c][0]) % 7, (o[1] + s * dirs[c][1]) % 7) for s in range(7)}
+
+    def general(ls, avoid_origin):                   # no three concurrent (and none through 0 if asked)
+        cnt = collections.Counter(q for l in ls for q in l)
+        return max(cnt.values()) <= 2 and not (avoid_origin and cnt[(0, 0)])
+    L0 = next(ls for o in itertools.product(pts[1:], repeat=4)
+              for ls in [[line(c, o[c]) for c in range(4)]] if general(ls, True))
+    L1 = next(ls for o in itertools.product(pts, repeat=4)
+              for ls in [[line(4 + c, o[c]) for c in range(4)]] if general(ls, False))
+    m0 = {q: sum(q in l for l in L0) for q in pts}
+    m1 = {q: 1 - sum(q in l for l in L1) for q in pts}
+    circ = lambda f: np.array([[f[((y[0] - x[0]) % 7, (y[1] - x[1]) % 7)] for y in pts] for x in pts], dtype=np.int64)
+    one = np.ones((49, 1), dtype=np.int64)
+    W = np.vstack([np.hstack([np.zeros((1, 1), dtype=np.int64), 5 * one.T, 5 * one.T]),
+                   np.hstack([one, circ(m0), circ(m1)]), np.hstack([one, circ(m1), circ(m0)])])
+    rows = sorted(set((W * W).sum(1).tolist()))
+    check('lines version (group ring of Z/2 x (Z/7)^2): four lines from four parallel classes minus the other four, '
+          'in general position, give V^T V = 49 (I + J) with zero diagonal and every entry outside the special row in '
+          '{-1, 0, 1, 2}; row norms are 2450 for the special row and 74 for the others (a graph needs 98 for all)',
+          np.array_equal(W.T @ W, target) and not np.diag(W).any()
+          and set(W[1:].flatten().tolist()) <= {-1, 0, 1, 2} and rows == [74, 2450], f'row norms {rows}')
     half = Fraction(7, 2), Fraction(1, 2), Fraction(-1, 2)
     check('the block 4I + A is (7/2) I + (1/2) J - (1/2) Q: half-integral in the basis I, J, Q, which is why the '
           'earlier version of this search (integer a I + b J + c Q only) wrongly reported no solution',

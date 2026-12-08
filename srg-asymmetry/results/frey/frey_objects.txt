@@ -44,6 +44,8 @@ F6. The 1 + 49 + 49 ansatz: blocks x0 I + x1 A + x2 B in the Bose-Mesner algebra
   [INFO] largest entry of each solution: [5] (Theorem 4.4: entries in {0, +-1} would be a 99-graph)
   [PASS] explicit solution V = [[0, 5 1^T, 5 1^T], [1, 4I + A, A - 3I], [1, A - 3I, 4I + A]] (A = Paley(49)): V^T V = 49 (I + J), and 0 with the 99 columns of V is a regular 99-simplex in Z^99 with squared edge 98  (squared edges [98])
   [PASS] the same formula works for any srg(49, 24, 11, 12): yes for the net graph L_4(7); no for L_3(7) (degree 18)
+  [PASS] averaged (trivial-character) equations of the 1 + 49 + 49 shape: the special row is constant on each orbit, and its two constants can only be (5, 5) or (3, 4) up to order and sign; (1, 1) is impossible  ([(3, 4), (4, 3), (5, 5)])
+  [PASS] lines version (group ring of Z/2 x (Z/7)^2): four lines from four parallel classes minus the other four, in general position, give V^T V = 49 (I + J) with zero diagonal and every entry outside the special row in {-1, 0, 1, 2}; row norms are 2450 for the special row and 74 for the others (a graph needs 98 for all)  (row norms [74, 2450])
   [PASS] the block 4I + A is (7/2) I + (1/2) J - (1/2) Q: half-integral in the basis I, J, Q, which is why the earlier version of this search (integer a I + b J + c Q only) wrongly reported no solution
 
 F7. Modular-form dimensions and a heuristic count

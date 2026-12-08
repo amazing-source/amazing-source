@@ -213,6 +213,25 @@ The same argument works in dimension 2p² + 1 for every p with p² + 1 = 2β². 
 What is left is the size of the entries. In the 1 + 49 + 49 ansatz every one of the 32 solutions has largest
 entry 5 (F6).
 
+**Remark 4.5** (why Theorem 4.3 is not a graph; checked in F6).
+
+- *One special vertex.* The 49 translations of F₄₉ move every vertex except the first, so the first row is
+  constant on each 49-point orbit. Its two constants must solve the averaged (trivial-character) equations. Up
+  to order and sign, the only solutions are (5, 5) and (3, 4). A Seidel matrix would need (±1, ±1).
+- *That vertex hoards.* Put t = V**1**/10. The total Σ t_i² = 4851 is the same for every solution, and row i
+  has norm 49 + t_i².
+  - A 99-graph spreads this evenly: t_i² = 49 and norm 98 in every row.
+  - Theorem 4.3 has t = (49, 5, …, 5). The special row has norm 2450 and every other row has norm 74.
+  - So each of the 98 ordinary rows gives up 24, and the special row collects 98·24 = 2352.
+- *Everything else is already small.* Work in the group ring of Z/2 × (Z/7)².
+  - For one block, take four lines of AG(2, 7) from four different parallel classes.
+  - For the other, take the all-ones vector minus four lines from the other four classes.
+  - With the lines in general position, every entry outside the special row lies in {−1, 0, 1, 2}, and the
+    diagonal is zero. The many zeros in those rows are where the missing 24 went.
+- *Why it cannot be tuned to ±1.* A 99-graph has at most 3 automorphisms (THREE_AND_SEVEN.md, refereed), so
+  it cannot have the 49 translations. Reaching entries ±1 means leaving this shape for one with at most three
+  symmetries, where the equations no longer collapse to a few numbers.
+
 **What is known for n = 99** (F1, F3, F5, F6, F7).
 
 | m | squared edge | status |
