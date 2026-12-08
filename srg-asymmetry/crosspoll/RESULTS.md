@@ -179,3 +179,13 @@ nonexistence result about a finite object, 63 of them new. All 63 were read. Mos
 sentences in physics, computer science and biology papers. The few about mathematical objects concern infinite tilings (no l2
 eigenfunctions), a mapping-class complex, the known nonexistence of the AME(4,2) and AME(7,2) quantum states, and
 side remarks in numerical analysis, optimization, probability, dynamics and tiling papers. None transfers.
+
+## Method mining (8 December 2026)
+
+Thirty-three papers from outside combinatorics that settle a finite question by a certified reduction were read down
+to the method. The verdict is in `methods/VERDICT.md`, and one card per paper is in `methods/cards_*.md`.
+
+- **Survives (one trick).** Non-existence certificates written as polynomial identities modulo a prime above 101. These
+  are exact, and they are complete: a certificate exists if and only if the graph does not. This is route (d) of the
+  owner's record, which has never been run. The next test can fail either way.
+- **Killed.** Every other trick, each with its reason in the verdict.
