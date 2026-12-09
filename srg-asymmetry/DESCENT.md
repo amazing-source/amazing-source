@@ -3,15 +3,17 @@
 WHY_SYMMETRIC.md §5 left a walk open: start from a known integer simplex (FREY_SEARCH.md Theorem 4.3) and move by
 integral reflections until the excess reaches 0, which is exactly a 99-graph. Before taking such a walk, we check the
 rope. Which simplices are one step from a graph? This note answers that completely. Part 2 calibrates the walk in the
-50-world. Part 3 shows that this start cannot reach a graph: its first row never changes (Theorem 10.1). Part 4 widens
-the steps from reflections to all 7-neighbour steps, classifies them (13 types), and shows that none of them changes
-the first row at the start. Part 5 reads the frozen row mod 5, completes the list of first steps, and looks at
-second steps and at steps of index 49. Part 6 follows walks of any length. No walk that only goes up, and no walk of
-pair steps, ever changes the first row. Experiments with walks that mix every kind of step suggest that no walk of
+50-world. Part 3 shows that this start cannot reach a graph: its first row never changes (Theorem 10.1). Part 4
+widens the steps from reflections to all 7-neighbour steps, classifies them (13 types), and shows that none of them
+changes the first row at the start. Part 5 reads the frozen row mod 5, completes the list of first steps, and looks
+at second steps and at steps of index 49. Part 6 follows walks of any length. No walk that only goes up, and no walk
+of pair steps, ever changes the first row. Experiments with walks that mix every kind of step suggest that no walk of
 7-neighbour steps does. Part 7 finds a stronger invariant, the shadow of the start, that every up-step keeps. It
 reduces the open case to two linear conditions on each down-step. Part 8 gives the first condition a geometric
 meaning: the start stays below exactly when the frame stays as close to the start as its 7-rank allows, so a
-down-step keeps it below exactly when it moves toward the start.
+down-step keeps it below exactly when it moves toward the start. Part 9 looks for starts without a frozen row. Every
+integral reflection of every simplex keeps the hub mod 10, so a reflection walk reaches a graph only from a start
+whose hub entries are all ≡ ±3 (mod 10). Starts without a frozen row exist, but none known has this property yet.
 
 ## 0. Short answer
 
@@ -1902,6 +1904,286 @@ So, in the language of this part, Conjecture 33.1 says two things about every si
   when it returns to 7-rank 16, and the code I in the start's frame.
 - Standard ingredients: duals of unimodular lattices, the modular law, and Kneser neighbours.
 
+# Part 9. Starts without a frozen row
+
+Parts 3 to 8 show that the start V₀ keeps its first row along every walk tried. This part looks for starts
+without a frozen row, and finds the condition such a start really needs.
+- **Every integral reflection keeps the hub mod 10, up to sign and order.** This holds at every simplex. A graph
+  has hub ±7·𝟏. So a walk of reflections can reach a graph only from a start whose hub entries are all ≡ ±3
+  (mod 10). The frozen row is one way to fail this, not the only one (§41).
+- **Starts without a frozen row exist.** The construction behind V₀ has a family of variants, and two thirds of it
+  has no frozen row. One of them, V₁, has hub (35; 5·𝟏; 7·𝟏), so it still has 50 entries ≡ 5 (mod 10). The same holds
+  for every start with coordinates 1 + 49 + 49 and a group of order 49 acting regularly on each block (§42).
+- **Symmetry is limited.** For hubs ≡ ±3 (mod 10), every symmetry fixes exactly one more vertex than coordinates. No
+  group of order 99 acts regularly on the coordinates of any simplex (§43).
+- **A start with every hub entry ≡ ±3 (mod 10)** is a 100 × 100 integer matrix P with PᵀP = 4900 I, P ≡ 3J (mod 10)
+  and a column −7·𝟏 (§43). None is known yet. V₁ has no 7-neighbour step of small support except reflections (§44).
+
+## 41. The hub mod 10
+
+**Short answer.** At every simplex the hub t is odd, and an integral reflection changes t by a multiple of 10, up to
+a signed permutation. So the classes ±t_j (mod 10) are invariant. In terms of geometry, the circumcenter t/10 is fixed
+mod Z⁹⁹ up to signed permutations.
+
+*Setting.* V is an integer 99 × 99 matrix with VᵀV = 49(I + J). Then VVᵀ = 49I + ttᵀ with t = V𝟏/10, so t_j² is an
+integer and t is integral. Its norm is |t|² = 4851, from the traces. The vertices of the simplex are 0 and the
+columns v_a, and its circumcenter is c = t/10. A reflection s_r (r ∈ Z⁹⁹ primitive, N = |r|²) is *integral* at V
+when s_r V is integral.
+
+**Lemma 41.1** (proved; checked, D10(b)). Every entry of t is odd.
+
+*Proof.* Row j of V has sum 10t_j and sum of squares 49 + t_j². These agree mod 2, so t_j² is odd. ∎
+
+So each t_j is ≡ ±1, ±3 or 5 (mod 10). Write (n₁, n₃, n₅) for the numbers of entries in each class. Since
+|t|² ≡ 1 (mod 5), n₁ − n₃ ≡ 1 (mod 5). V₀ has (1, 0, 98), and a graph has (0, 99, 0).
+
+**Theorem 41.2** (proved; checked, D10(b)). Let s_r be an integral reflection at V. Put g = gcd(N, 2), M = N/g and
+Vᵀr = Mw. Then N ∈ {1, 2, 14, 98}, and:
+- N = 1, 2: s_r is a signed permutation of the rows;
+- N = 14: t·r = 7m with m ∈ {0, ±10, ±20, ±30}, and t′ = t − m r;
+- N = 98: r = v_a − v_b, which swaps columns a and b (t′ = t), or r = ±v_a, which re-bases the simplex at vertex a
+  (t′ = t − 10v_a).
+
+In every case t′ ≡ t (mod 10) up to a signed permutation.
+
+*Proof.*
+- s_r V = V − (2/N) r(Vᵀr)ᵀ is integral exactly when M divides Vᵀr, since r is primitive. From VVᵀ = 49I + ttᵀ and
+  𝟏ᵀVᵀr = 10 t·r:
+  - |w|² = (49N + (t·r)²)/M² and Σw = 10 t·r/M;
+  - so N·D = 4900g², where D = 100|w|² − (Σw)² = |w|² + Σ_{a<b}(w_a − w_b)².
+- D ≥ 99, since w ≠ 0: either w is constant, or at least 98 pairs a < b have w_a ≠ w_b.
+- *4 ∤ N.* If M is even, then VVᵀr = 49r + (t·r)t ≡ 0 (mod 2). Since t is odd, r ≡ 𝟏 (mod 2), and N ≡ 99 is odd,
+  a contradiction.
+- *5 ∤ N.* If 5 | M, then 49r + (t·r)t ≡ 0 (mod 5), so r ≡ λt with λ ≢ 0, and N ≡ λ²|t|² ≡ λ² ≢ 0 (mod 5).
+- So N divides 98, and N ≤ 4900g²/99. For N ∈ {7, 14, 49, 98}, 7 divides t·r; write t·r = 7m for N = 7, 14 and
+  t·r = 49m for N = 49, 98. Then Σw = 10m and |w|² = N + m² resp. N/49 + m². An integer vector w with these
+  values needs |w|² ≡ Σw (mod 2), |w|² ≥ |Σw|, Cauchy–Schwarz, and |w|² at least the least sum of squares of 99
+  integers with sum 10m.
+  - N = 7 (|w|² = 7 + m², m odd) and N = 49 (|w|² = 1 + m², m odd): no m passes.
+  - N = 14 (|w|² = 14 + m², m even): exactly m ∈ {0, ±10, ±20, ±30}. Then t′ = t − (2 t·r/14) r = t − m r.
+  - N = 98 (|w|² = 2 + m², m even): exactly m ∈ {0, ±10}, with w = e_a − e_b or ±(𝟏 + e_a), the only vectors with
+    these values. Since (Vᵀ)⁻¹ = V(I − J/100)/49, r = 49(Vᵀ)⁻¹w is v_a − v_b or ±v_a. Finally t·v_a = 490. ∎
+
+**Corollary 41.3** (proved). The multiset of classes ±t_j (mod 10), so the triple (n₁, n₃, n₅), is the same at the
+two ends of any walk of integral reflections, signed row permutations, column permutations and re-basings. Such a
+walk reaches a graph only from a start with every t_j ≡ ±3 (mod 10). Equivalently, after negating some rows, the
+start's circumcenter is ≡ 0.7·𝟏 (mod Z⁹⁹).
+
+The frozen row of Part 5 is the hub condition t ≡ ±e_j (mod 5), the class (1, 0, 98). Corollary 41.3 explains
+from the hub alone why a reflection walk from V₀ cannot reach a graph, and it rules out every other start whose hub
+has an entry ≡ ±1 or 5 (mod 10).
+
+*Remarks.*
+- No simplex has an integral reflection of norm 7 or 49, so every move has norm 14 (compare Theorem 2.1(a) at a
+  graph and Theorem 10.1 at a frozen row).
+- Theorem 41.2 is about reflections only. Every two integer simplices differ by an orthogonal U = V′V⁻¹ with
+  entries in Z[1/7]:
+  - U⁻¹Z⁹⁹ is a unimodular lattice that contains the vertex lattice Λ = VZ⁹⁹, of index |det V| = 7⁹⁹·10.
+  - 2-adically, Λ is {x : 𝟏·x even}. Its discriminant group is cyclic of order 4, so Z⁹⁹ is its only unimodular
+    overlattice there. 5-adically, Λ is {x : t·x ≡ 0}, with a cyclic discriminant group of order 25 generated by
+    t/5, and again Z⁹⁹ is the only one.
+  - So t′ = Ut with U orthogonal mod 5. A 7-neighbour step that is not a reflection can change the classes.
+
+## 42. Net starts
+
+**Short answer.**
+- V₀ belongs to a family built from the eight parallel classes of AG(2, 7). Two thirds of the family has no frozen
+  row (checked, D10(a), (c)).
+- One member, V₁, has hub (35; 5·𝟏; 7·𝟏), excess 2982 and 7-rank 32. Its first row is (7, 4·𝟏, 3·𝟏).
+- Every hub in the family is (±49; ±5; ±5) (frozen) or (±35; ±5; ±7) up to order of the blocks. Theorem 42.1 shows
+  the same for every simplex with coordinates 1 + 49 + 49 and a group of order 49 acting regularly on each block. So
+  such a start has at least 50 hub entries ≡ 5 (mod 10), and Corollary 41.3 rules it out.
+
+*The construction.*
+- Index the coordinates as 0, then two blocks of 49 indexed by F₇². For each of the 8 directions c, let N_c be the
+  49 × 49 matrix with N_c[x, y] = 1 when y − x lies on the line through 0 in direction c. Then N_c² = 7N_c,
+  N_c N_d = J for c ≠ d, and Σ_c N_c = J + 7I.
+- Take an integer 3 × 3 matrix N₀′ with N₀′ᵀN₀′ = I + uuᵀ, u = (1, 7, 7), and a signed 2 × 2 permutation matrix
+  σ_c for each direction, with Σ_c σ_c ≡ (n_ij)_{i,j=1,2} (mod 7). Put
+
+  V = [[7n₀₀, n₀₁𝟏ᵀ, n₀₂𝟏ᵀ], [n₁₀𝟏, B₁₁, B₁₂], [n₂₀𝟏, B₂₁, B₂₂]],  B_ij = k_ij J + Σ_c σ_c[i, j] N_c,
+
+  where 7k_ij = n_ij − Σ_c σ_c[i, j].
+- V is an integer simplex. The 98 block coordinates split by the characters ψ of F₇².
+  - A nontrivial ψ is trivial on exactly one line through 0, of direction c. There N_d acts by 7δ_cd and J by 0, so
+    V acts by 7σ_c, and (7σ_c)ᵀ(7σ_c) = 49I is what 49(I + J) is there.
+  - On span{e₀, 𝟏₁/7, 𝟏₂/7}, V acts by 7N₀′ and 49(I + J) by 49(I + uuᵀ).
+  - So VᵀV = 49(I + J), and the congruence makes k_ij integral. The hub is t = (7w₀/10; (w₁/10)·𝟏; (w₂/10)·𝟏) with
+    w = N₀′u.
+- V₀ is N₀′ = [[0, 5, 5], [1, 4, 3], [1, 3, 4]], with σ_c = I on the four directions in the Paley graph A of V₀ and
+  σ_c = [[0, −1], [−1, 0]] on the other four. Then w = (70, 50, 50) and t = (49; 5; 5).
+- V₁ cycles the rows: N₀′ = [[1, 4, 3], [1, 3, 4], [0, 5, 5]], so w = (50, 50, 70) and t = (35; 5; 7). Its signs, for
+  the directions (0, 1), (1, 0), (1, 1), …, (1, 6) in this order, are −I three times, diag(−1, 1),
+  [[0, 1], [−1, 0]] three times, and [[0, 1], [1, 0]].
+
+**Census** (checked, D10(c)).
+- The 48 integer N₀′ with N₀′ᵀN₀′ = I + uuᵀ are the signed row permutations of V₀'s. So w is a signed permutation of
+  (70, 50, 50), and the hub depends only on where 70 lands.
+- All 48 are compatible with some choice of signs. 16 give the frozen hub (±49; ±5; ±5). 32 give (±35; ±5; ±7) or
+  (±35; ±7; ±5), with no row ≡ 0 (mod 5), so no frozen row.
+- With σ_c constant on the four directions of A and on the other four (blocks in span{I, J, A}), only the frozen
+  hub occurs. The start of FREY_SEARCH.md lies in this subfamily.
+- 144 random members, three from each block, are integer simplices with the predicted hub.
+
+**Theorem 42.1** (proved; checked, D10(d)). Let V be a simplex with coordinates {0} ∪ B₁ ∪ B₂, |B₁| = |B₂| = 49. Let a
+group G of order 49 act on the coordinates, fixing 0 and acting regularly on B₁ and on B₂, with P_g V P_gᵀ = V for
+every g. Then:
+- V₀₀ ∈ {0, ±7}. Row 0 and column 0 are constant on each block, and every block of V has row sums ≡ 0 (mod 7).
+- The hub is constant on each block. Up to signs and the order of the blocks it is (49; 5·𝟏; 5·𝟏) or
+  (35; 5·𝟏; 7·𝟏).
+
+*Proof.*
+- V and Vᵀ commute with G, so they preserve the fixed space F = span{e₀, 𝟏₁, 𝟏₂}.
+  - In the basis e₀, 𝟏₁/7, 𝟏₂/7, V acts on F by X = [[a, 7b₁, 7b₂], [7d₁, s₁₁, s₁₂], [7d₂, s₂₁, s₂₂]].
+  - Here a = V₀₀, the b_j and d_i are the values of row 0 and column 0 on the blocks, and the s_ij are the block row
+    sums.
+  - 𝟏 is u in this basis. So XᵀX = 49(I + uuᵀ), and Xu = 10(t₀, 7τ₁, 7τ₂).
+- XᵀX ≡ 0 (mod 7). So a ≡ 0, and C = (s_ij) has CᵀC ≡ 0 over F₇. Since −1 is not a square mod 7, x² + y² ≡ 0 forces
+  x ≡ y ≡ 0, so C ≡ 0.
+- Write X = 7Y. Then YᵀY = I + uuᵀ, and Yu = 10(j, τ₁, τ₂) with t₀ = 7j. The first column (a/7, d₁, d₂) of Y has norm
+  2: two entries ±1 and one 0. So a ∈ {0, ±7}.
+- Yu ≡ (a/7, d₁, d₂) (mod 7), so a/7 ≡ 3j and d_i ≡ 3τ_i (mod 7).
+- |t|² = 4851 gives j² + τ₁² + τ₂² = 99, with all three odd (Lemma 41.1).
+  - The entry 0 of (a/7, d₁, d₂) forces its partner to be ≡ 0 (mod 7), so ±7.
+  - The entries ±1 force their partners to be ≡ ±5 (mod 7), so ±5 or ±9.
+  - Only 49 + 25 + 25 = 99 fits. ∎
+
+The translations of F₇² satisfy the hypothesis for every member of the family. So does any odd group acting with
+signs, after negating rows (§43).
+
+## 43. Symmetry, and the form of a ±3 start
+
+**Short answer.**
+- A symmetry of a simplex fixes exactly 1 + tr D vertices, where D is its linear part (Lemma 43.1). For a start
+  with every hub entry ≡ ±3 (mod 10), D has no signs. So every symmetry fixes one more vertex than coordinates, and no
+  group acts regularly on the vertices.
+- No group of order 99 acts regularly on the coordinates of any simplex (Proposition 43.2). Such a simplex would
+  have hub ±7·𝟏, like a graph.
+- A start with every hub entry ≡ ±3 (mod 10) is the same thing as a 100 × 100 integer matrix P with PᵀP = 4900 I,
+  P ≡ 3J (mod 10) and a column −7·𝟏 (Proposition 43.3). A graph gives a symmetric P.
+
+A *symmetry* is a map φ(x) = Dx + b, with D a signed permutation matrix and b ∈ Z⁹⁹, that permutes the 100 vertices.
+
+**Lemma 43.1** (proved; checked, D10(f)).
+- (a) φ fixes exactly 1 + tr D vertices.
+- (b) If every t_j ≡ 7 (mod 10), then D has no signs, so φ fixes exactly one more vertex than coordinates. Negating
+  rows brings any start with every t_j ≡ ±3 (mod 10) to this form.
+
+*Proof.*
+- (a) φ fixes the circumcenter c = t/10, so φ(p) − c = D(p − c).
+  - The functions g_j(p) = (p − c)_j on the vertices sum to 0. Since the vertices form a regular simplex,
+    Σ_p (p − c)(p − c)ᵀ = 49I. So the g_j are an orthogonal basis of the 99-dimensional space of functions with
+    sum 0.
+  - φ sends g_j to ε_j g_π(j), where D has the entry ε_j in position (j, π(j)). So φ acts on this space with trace
+    tr D.
+  - On all functions on the vertices, φ acts by a permutation, with trace the number of fixed vertices. The
+    constants add 1.
+- (b) b = φ(0) is a vertex, so b ∈ Z⁹⁹ and Dc ≡ c (mod Z⁹⁹). With c ≡ 0.7·𝟏, an entry ε_j = −1 would give
+  −0.7 ≡ 0.7 (mod 1). ∎
+
+So for a group of symmetries, the permutation character on the vertices is 1 plus the one on the coordinates. By
+Burnside, the number of vertex orbits is one more than the number of coordinate orbits. A group of odd order can
+always be made unsigned by negating rows, for any hub. D10(f) checks (a) for the 48 translations of F₇² at V₀ and at
+V₁. Each fixes coordinate 0, and two vertices: the origin and the column of index 0.
+
+**Proposition 43.2** (proved by an exhaustive search; checked, D10(e)). No simplex has a group of order 99 acting
+regularly on its coordinates.
+
+*Proof.*
+- The groups of order 99 are Z/99 and Z/3 × Z/3 × Z/11. Both are abelian of odd order, so the action can be taken
+  unsigned.
+- Each g ≠ 1 has tr D_g = 0, so it fixes exactly one vertex (Lemma 43.1). By Burnside there are
+  (100 + 98)/99 = 2 vertex orbits: one fixed vertex and one regular orbit.
+- Re-base at the fixed vertex and label rows and columns by G. Then V_{x,y} = a(y − x) for an integer function a on
+  G. VᵀV = 49(I + J) says χ₀(a) = Σa = ±70 and |χ(a)|² = 49 for every χ ≠ χ₀. So t = ±7·𝟏.
+- Take Σa = 70. For χ of order 11, 7 is inert in Q(ζ₁₁), so χ(a) = ±7ζ^m. After a translation χ(a) = ±7, and
+  χ(a) ≡ Σa (mod 1 − ζ₁₁) gives χ(a) = −7.
+- For χ of order 3, 9, 33 or 99, 7 = ππ̄ splits in Q(ω) and each factor stays prime in Q(ζ_d). So χ(a) is a root of
+  unity times π², π̄² or 7, with π = 3 + 2ω (π² = 5 + 8ω).
+- The search takes these values on one character from each Galois orbit, inverts the Fourier transform, and asks
+  for integer a.
+  - On Z/99 it meets in the middle: 972 × 117 612 combinations.
+  - On Z/3 × Z/3 × Z/11, each of the four lines of F₃² carries an orbit of order 3 and one of order 33. A test mod 11
+    leaves 330 tables per line.
+  - Neither group has a solution. ∎
+
+*Controls* (D10(e)). The inverse transform reproduces 99a exactly. With the data of 7I (Σa = 7, every |χ(a)| = 7), the
+same search finds 7I. It also finds 81 (Z/99) and 729 (Z/3 × Z/3 × Z/11) integer group matrices W with WᵀW = 49I,
+each verified exactly.
+
+**Proposition 43.3** (proved). For a simplex V the following are equivalent.
+- (a) Every t_j ≡ ±3 (mod 10).
+- (b) After negating rows and an integer translation, the 100 vertices are the rows of a 100 × 99 integer matrix R
+  with RᵀR = 49(I + J) and every column sum 70. Then the circumcenter is 0.7·𝟏, and each vertex has 5|p|² = 7 Σp.
+- (c) There is a 100 × 100 integer matrix P with PᵀP = 4900 I, P ≡ 3J (mod 10) and a column −7·𝟏.
+
+Conversely, every such P gives a simplex: drop the column −7·𝟏, and with the rows q_i put p_i = (q_i − q₀)/10.
+
+*Proof.*
+- (a) ⇒ (b). Negate rows so that t ≡ 7·𝟏, and translate by s = (t − 7·𝟏)/10 ∈ Z⁹⁹. The rows of R are the p − s.
+  Since Σ_p (p − c) = 0, Σ_p (p − c)(p − c)ᵀ = 49I and c − s = 0.7·𝟏, RᵀR = 49I + 49J, and the column sums are 70.
+- (b) ⇒ (c). P = (10R − 7J | −7·𝟏). Its first 99 columns satisfy (10R − 7J)ᵀ(10R − 7J) = 4900(I + J) − 9800J + 4900J
+  = 4900I. They are orthogonal to 𝟏, since the column sums of 10R − 7J are 700 − 700.
+- (c) ⇒ (a). PPᵀ = 4900I as well. Without the column −7·𝟏, the rows satisfy |q_i|² = 4851, q_i·q_k = −49 and
+  Σ q_i = 0. Since q_i ≡ 3·𝟏 (mod 10), the p_i are integral with |p_i − p_k|² = (9702 + 98)/100 = 98. The hub is
+  Σ p_i/10 = −q₀ ≡ 7 (mod 10). ∎
+
+For a graph, S′ = J − I − 2A has S′𝟏 = 70·𝟏, its circumcenter is already 0.7·𝟏, and P = 10(0 ⊕ S′) − 7J is symmetric
+with P² = 4900I. Conversely, a symmetric P with a column −7·𝟏 is a symmetric V with t = 7·𝟏. When a row of P is also
+−7·𝟏ᵀ (take it as vertex 0), the simplex has excess 0, so is a graph, exactly when all other entries are 3, −7 or −17.
+
+Every entry of P is nonzero, so P is not a direct sum. A Kronecker product P₁ ⊗ P₂ would need each factor constant
+mod 10. Then a factor of order m has orthogonal columns only if 10 | m, which leaves 10 × 10. There the column norms
+are ≡ 2 (mod 8) with product 4900, so {10, 490}, which needs a Hadamard matrix of order 10, or {50, 98}, which no
+column constant mod 10 has. So P is not a Kronecker product either.
+
+## 44. Experiments (observed)
+
+- **D10** (`descent_unfrozen.py`, results/descent/unfrozen.txt).
+  - *Moves.* The quick moves (reflection vectors among the LLL basis of the reflection lattice and its sums and
+    differences, §8) number 815 at V₀ and 145 at V₁. All have norm 14 and t·r = 0, as Theorem 41.2 allows.
+  - *Step finder.* For 7-neighbour steps that are not reflections, Lee–Brickell information set decoding searches
+    C_V^⊥ (mod 7) for words of weight at most 10, and each word is tested as a step (§14).
+    - At V₀ (dim C_V^⊥ = 83) it finds 184 610 words, among them 35 184 steps of type (2, 2, 2) and 98 of type
+      (4, 6, 0). All keep row 0 and the hub mod 10. This is the control. With p = 2 instead of p = 3 in the decoder it
+      misses both types.
+    - At V₁ (dim C_V^⊥ = 67) it finds 276 words, all of weight 8, and none of them is a step.
+- **Walks from V₁** (`descent_unfrozen.py walk 1 40`, results/descent/unfrozen_walk.txt). This walk always takes
+  the quick move of least excess, or one of the ten best with probability 0.3.
+  - In 40 steps the excess falls from 2982 to 2258, and the 7-rank rises from 32 to 46.
+  - The hub classes stay (0, 49, 50), as Corollary 41.3 says. Row 0 stays (7, 4·𝟏, 3·𝟏), although nothing here
+    forces that.
+  - The decrease slows to a few units per step after step 25. An earlier run of the same kind ended at 2242. Along
+    it, the step finder saw no non-reflection step of weight at most 10.
+
+## 45. What it means for the descent
+
+- **The frozen row was a symptom.** The obstruction is the hub mod 10, and it holds at every simplex: an integral
+  reflection moves the circumcenter t/10 only by integer vectors, up to signed permutations. A start reaches a graph
+  by reflections only if every hub entry is ≡ ±3 (mod 10). V₀ fails at all 99 entries, V₁ at 50. This settles the
+  question of §8: no integral reflection moves the hub from (49, 5, …, 5) toward (±7, …, ±7).
+- **Where such a start cannot come from.** It cannot have the 1 + 49 + 49 net shape with a group of order 49 acting
+  regularly on the blocks (Theorem 42.1), nor a group of order 99 acting regularly on the coordinates (Proposition
+  43.2). Its symmetries all fix a vertex (Lemma 43.1).
+- **What it is.** It is a matrix P = 70·O with O orthogonal, P ≡ 3J (mod 10) and a column −7·𝟏 (Proposition 43.3).
+  A graph is the symmetric case.
+- **The second route.** Steps that are not reflections can change the hub classes, since every two simplices differ
+  by an orthogonal matrix over Z[1/7] (§41). At V₀ none changes row 0 (Parts 4 to 8). At V₁ the finder sees none of
+  weight at most 10, and none along a 40-step walk. So the next search is for P directly, with a symmetry group
+  that Lemma 43.1 and Theorem 42.1 allow, such as a cyclic group of order 11 with nine orbits of coordinates. There
+  the block of row sums can be 7(I + J), which gives hub 7·𝟏 exactly.
+
+## 46. What is new in Part 9
+
+- Lemma 41.1 and Theorem 41.2: the hub is odd, and every integral reflection of every simplex has norm 1, 2, 14 or
+  98 and keeps the hub mod 10 up to sign and order (Corollary 41.3). No simplex has a move of norm 7.
+- The net family of §42: V₀ is one of 48 kinds of member, and 32 kinds have no frozen row, among them V₁. Theorem
+  42.1: every 1 + 49 + 49 start with a regular group of order 49 has at least 50 hub entries ≡ 5 (mod 10).
+- Lemma 43.1 (a symmetry fixes 1 + tr D vertices, with D unsigned in the ±3 class), Proposition 43.2 (no regular
+  group of order 99) and Proposition 43.3 (the ±3 class as 100 × 100 matrices P ≡ 3J (mod 10) with PᵀP = 4900 I).
+- Standard ingredients: Fourier analysis on abelian groups, the splitting of 7 in cyclotomic fields, Burnside's
+  lemma, the discriminant group of D_n, and Lee–Brickell decoding.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
@@ -1918,3 +2200,5 @@ So, in the language of this part, Conjecture 33.1 says two things about every si
     python3 -I scripts/descent_shadow.py break 1 120  # one aimed walk of §33 (seeds 1-3); stops when no step is found
     python3 -I scripts/descent_distance.py       # D9(a)-(f), about 5 minutes (--fast: about 25 seconds)
     python3 -I scripts/descent_distance.py walk 6 200 # one long walk of §38 (seeds 6-8), about 4 minutes
+    python3 -I scripts/descent_unfrozen.py       # D10(a)-(g), about 2.5 minutes (--fast: about 1 minute)
+    python3 -I scripts/descent_unfrozen.py walk 1 40  # the reflection walk from V₁ of §44, about 3 minutes

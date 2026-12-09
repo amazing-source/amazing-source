@@ -1,0 +1,28 @@
+# python3 -I scripts/descent_unfrozen.py   (DESCENT.md Part 9, D10(a)-(g))
+D10: starts without a frozen row (DESCENT.md Part 9)
+  [PASS] D10(a) the net construction reproduces the start V0 exactly
+  [PASS] D10(a) V1 is an integer simplex: V1^T V1 = 49 (I + J)
+  [PASS] D10(a) V1 has hub (35; 5 1; 7 1), excess 2982, 7-rank 32  (row 0 = (7, 4 1, 3 1), entries [-3, -1, 0, 1, 2, 3, 4, 7])
+  [PASS] D10(a) V0 has exactly one row = 0 (mod 5) and V1 has none (no frozen row, Lemma 18.1)  (V0 hub classes (n1, n3, n5) = (1, 0, 98), V1: (0, 49, 50))
+  [INFO] excess: V0 3724, V1 2982; 7-rank: V0 16, V1 32
+  [PASS] D10(b) Theorem 41.2: the filters leave exactly N in {1, 2, 7, 14, 49, 98}
+  [PASS] D10(b) N = 7 and N = 49: no solution (no move of norm 7, no reflection of norm 49)
+  [PASS] D10(b) N = 14: sum w = 10 m and |w|^2 = 14 + m^2 with m in {0, +-10, +-20, +-30} only
+  [PASS] D10(b) N = 98: only (sum w, |w|^2) = (0, 2) and (+-100, 102): column swaps and re-basings
+  [PASS] D10(b) at V1: s_r with r = v_a - v_b swaps columns a and b; r = v_a re-bases at a (t -> t - 10 v_a)
+  [PASS] D10(b) every quick move at V0 has norm 14, t.r in 70 Z and keeps t mod 10  (815 moves, t.r values [0])
+  [PASS] D10(b) every quick move at V1 has norm 14, t.r in 70 Z and keeps t mod 10  (145 moves, t.r values [0])
+  [PASS] D10(b) Lemma 41.1: t is odd in every entry (V0, V1)
+  [PASS] D10(c) 48 trivial blocks N0' (N0'^T N0' = I + (1,7,7)(1,7,7)^T), all compatible with some sign pattern: 16 with hub (+-49; +-5; +-5), 32 with hub (+-35; +-5; +-7) or (+-35; +-7; +-5)  ((35, 5, 7): 16, (35, 7, 5): 16, (49, 5, 5): 16)
+  [PASS] D10(c) the I, J, Q family (sigma constant on the square and on the non-square directions) realizes only the frozen hub  ((35, 5, 7) not: 16, (35, 7, 5) not: 16, (49, 5, 5) realizable: 16)
+  [PASS] D10(c) random members of all 48 blocks are integer simplices with the predicted hub and block row sums divisible by 7  (144 simplices)
+  [PASS] D10(d) over F7, C^T C = 0 for a 2 x 2 matrix C only when C = 0 (all 2401 matrices)
+  [PASS] D10(d) Theorem 42.1: a in {0, +-7}, d = 3 tau (mod 7), t0 = 7j with j^2 + tau1^2 + tau2^2 = 99 leave exactly the hubs (49; 5, 5) and (35; 5, 7), (35; 7, 5) up to signs  ([(35, 5, 7), (35, 7, 5), (49, 5, 5)])
+  [PASS] D10(e) control: the inverse transform by Galois orbits reproduces 99 a on Z/99
+  [PASS] D10(e) control: with the data of 7I both searches find 7I, and every group matrix they return has W^T W = 49 I exactly  (group weighing matrices of weight 49 found: Z/99 81, Z3xZ3xZ11 729)
+  [PASS] D10(e) Proposition 43.2: no integer a with chi(a) = 70, -7 (order 11) and |chi(a)|^2 = 49 otherwise, on Z/99 or on Z/3 x Z/3 x Z/11  (Z/99: 972 x 117612 combinations; Z3xZ3xZ11: 330 tables per line after the mod-11 test)
+  [PASS] D10(f) Lemma 43.1: every translation of AG(2, 7) is an unsigned symmetry of V0 and of V1 and fixes exactly one more vertex than coordinates  (96 symmetries)
+  [PASS] D10(g) control at V0: Lee-Brickell with p = 3 finds (2,2,2) and (4,6,0) steps (all keep row 0 and the hub mod 10)  (dim C_V-perp 83, 184610 words; (2, 2, 2): 35184, (4, 6, 0): 98)
+  [PASS] D10(g) at V1 the same finder sees words of C_V-perp of weight <= 10 but no 7-neighbour step  (dim C_V-perp 67, 276 words: ('no type', 8): 276)
+  [PASS] D10(g) reflection walk from V1: t odd, every quick move has t.r in 70 Z, the hub classes and row 0 never change  (40 steps, excess 2982 -> 2262, 7-rank 32 -> 46 (range 32-46), hub classes (0, 49, 50))
+ALL CHECKS PASS  (147s)

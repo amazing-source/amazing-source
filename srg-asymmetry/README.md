@@ -408,6 +408,18 @@ invariant.
       builds a totally isotropic code I, and a down-step keeps the start below exactly when its word lies in I
       (Proposition 37.4).
     - The identity d = r − 16 holds at all 780 simplices of the walks tried, up to distance 12 from the start.
+  - Part 9, starts without a frozen row:
+    - At every simplex the hub t = V𝟏/10 is odd, and every integral reflection has norm 1, 2, 14 or 98 and keeps
+      t mod 10 up to sign and order (Theorem 41.2). So a reflection walk reaches a graph, whose hub is ±7·𝟏, only
+      from a start with every hub entry ≡ ±3 (mod 10). The frozen row is one way to fail this.
+    - The construction of the start belongs to a family built from the parallel classes of AG(2, 7). Two thirds of
+      it has no frozen row, for example V₁ with hub (35; 5·𝟏; 7·𝟏). But every 1 + 49 + 49 start with a regular group
+      of order 49 has at least 50 hub entries ≡ 5 (mod 10) (Theorem 42.1).
+    - In the ±3 class every symmetry fixes one more vertex than coordinates (Lemma 43.1). No group of order 99 acts
+      regularly on the coordinates of any simplex (Proposition 43.2, by character sums over Z[ζ₉₉]).
+    - A ±3 start is a 100 × 100 integer matrix P with PᵀP = 4900 I, P ≡ 3J (mod 10) and a column −7·𝟏, and a graph
+      gives a symmetric one (Proposition 43.3). None is known yet. At V₁ a decoder finds no non-reflection step of
+      weight at most 10, and reflection walks from V₁ stall near excess 2250.
 
 ## The asymmetry computation
 
