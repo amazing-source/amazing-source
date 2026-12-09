@@ -1,0 +1,15 @@
+D8(a), (b), (d), (e). Lemmas 30.1, 31.1, 31.3, Propositions 32.1, 32.2, and observed, along mixed walks
+  [PASS] D8(a) (H) by the syndrome test agrees with "G_h lies in C_V" at every simplex, and dim G_h = 16  (321 simplices)
+  [PASS] D8(a) control: with the homes of two coordinates swapped, both tests fail  (320 of 320)
+  [PASS] D8(b) transport: g'_q - V' y_q is a multiple of lambda at every step, for all 49 q  (320 steps; at 138 of the 177 up-steps some multiple is nonzero for the y_q chosen)
+  [PASS] D8(b) control: with the homes of two new rows swapped, it is not  (320 of 320)
+  [PASS] D8(d)(a) at every down-step: the start stays below exactly when the word lies in B  (143 down-steps)
+  [PASS] D8(d)(a) the same rule with later simplices as references (both answers occur)  (22 tests, the rule agreed in all 22)
+  [PASS] D8(d)(b) (H) after a down-step exactly when every phi_q vanishes  (143 of 143)
+  [PASS] D8(d)(c) reflections: phi_q = -rho_v . y_q at every step; at down-steps rho_v kills ker V and pi_v(v) = 1  (145 reflection steps, 68 of them down)
+  [PASS] D8(d)(s) no selection: every word found by the down-step search that gives a step has v_0 = 0 and the shape of Lemma 25.2  (1174 words)
+  [PASS] D8(e) observed: (S) and the start below at every simplex of the mixed walks  (320 simplices; g_q = V n_q (mod 7) for every q at 41 of them (176s))
+D8(c). Theorem 31.4: up-walks keep the start below, (S), and C_V = B + G_h
+  [PASS] D8(c) along up-walks: the start below, (S), C_V = B + G_h (dimensions r - 16 and 16), and lambda in B'  (94 up-steps (30s))
+ALL CHECKS PASS  (206s)
+exit 0

@@ -388,6 +388,16 @@ invariant.
       down-step comes from the start's kernel.
     - Long walks that mix every kind of step never broke the structure, also in the steps the theorems do not
       cover. Conjecture 27.1: it holds on the whole 7-step component of the start.
+  - Part 7, the shadow of the start:
+    - The home structure says that the code of V mod 7 contains a fixed 16-dimensional code: the start's code,
+      written onto the homes (Lemma 30.1).
+    - While the start lies below, the map V̄y ↦ V̄₀y sends the code onto the start's. A stronger property (S), that it
+      sends each home vector to the start's, survives every up-step. Then the code splits as B ⊕ G_h: the kernel B
+      of that map, which the walk builds, and the home code (Theorem 31.4).
+    - A down-step keeps the start below exactly when its word lies in B, and keeps the structure exactly when 49
+      numbers vanish. For a reflection they are the values of one functional on the home code. So Conjecture 27.1
+      reduces to two linear conditions on each down-step (Corollary 32.3).
+    - 920 more simplices on mixed walks, and walks aimed at breaking it, all have (S) (Conjecture 33.1).
 
 ## The asymmetry computation
 

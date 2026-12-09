@@ -8,7 +8,8 @@ the steps from reflections to all 7-neighbour steps, classifies them (13 types),
 the first row at the start. Part 5 reads the frozen row mod 5, completes the list of first steps, and looks at
 second steps and at steps of index 49. Part 6 follows walks of any length. No walk that only goes up, and no walk of
 pair steps, ever changes the first row. Experiments with walks that mix every kind of step suggest that no walk of
-7-neighbour steps does.
+7-neighbour steps does. Part 7 finds a stronger invariant, the shadow of the start, that every up-step keeps. It
+reduces the open case to two linear conditions on each down-step.
 
 ## 0. Short answer
 
@@ -1413,6 +1414,263 @@ component would then change row 0.
 - Lemmas 26.1 and 26.2 and Theorem 26.3: the vectors γ_q lie in Λ, and pair walks keep (H) in both directions.
 - Standard ingredients: Kneser neighbours, duals of unimodular lattices, Serre's bound, and Rigato's N₇(4) = 24.
 
+# Part 7. The shadow of the start
+
+Part 6 left one gap: (H) after a down-step that is not a pair step. This part finds a stronger invariant that
+up-steps keep, and reduces the gap to two linear conditions on each down-step.
+- (H) says that C_V contains the *home code* G_h, a copy of the start's code written onto the homes (§30).
+- While the start lies below V, the map V̄y ↦ V̄₀y sends C_V onto the start's code. Property (S) says that it sends
+  each home vector to the start's. Up-steps keep (S), and then C_V = B ⊕ G_h (§31).
+- A down-step keeps the start below exactly when its word lies in B. It keeps (H) exactly when it keeps (S), exactly
+  when 49 numbers φ_q vanish. For a reflection, the φ_q are the values of one functional on G_h (§32).
+- Experiments find (S) at every simplex of every walk, also on walks aimed at breaking it (§33).
+
+## 30. The home code
+
+**Short answer.** (H) says that the 49 vectors ḡ_q = g_q mod 7 lie in C_V. They span a code G_h of dimension 16: the
+code col(Q̄), written onto the homes (Lemma 30.1). At the start G_{h₀} = C_{V₀}.
+
+*Setting.* Keep the notation of §24 and §25. For a home structure h on V, the *home code* G_h ⊆ F₇⁹⁹ is the span of
+the ḡ_q, in the frame of V.
+
+**Lemma 30.1** (proved; checked, D8(a)).
+- (H) holds exactly when G_h ⊆ C_V.
+- G_h = {(−3Σa; ε_i(Q̄a)_{h(i)}) : a ∈ F₇⁴⁹}. In words: a word s = Q̄a of col(Q̄) is written on the 98 coordinates,
+  s_p on both coordinates at p with the signs ε_i, and coordinate 0 carries −3Σa, which s determines. So G_h has
+  dimension 16, for every home structure.
+- At the start, G_{h₀} = C_{V₀}.
+
+*Proof.*
+- The first bullet is the definition of (H) in §25: g_q·x ≡ 0 for every x ∈ L_V says ḡ_q ∈ (C_V^⊥)^⊥ = C_V.
+- Since −1 is a square in F₄₉, Q is symmetric, and Σ_q a_q g_q = Σ_p (Qa)_p f_p − 3(Σa)e₀. Coordinate i ≥ 1 of the
+  first sum is ε_i(Qa)_{h(i)}.
+- From Q̄² ≡ −J, **1** = Q̄(−Q̄e_q) lies in col(Q̄), so ker Q̄ ⊆ **1**^⊥. Every point is a home, so the map from a to
+  its word has kernel ker Q̄, and dim G_h = rank Q̄ = 16 (Lemma 24.3).
+- At the start (H) holds and r(V₀) = 16, so G_{h₀} = C_{V₀}. ∎
+
+So (H) is a statement about one fixed code: the start's code, doubled onto the homes. Its nonzero words have weight
+at least 50, by Lemma 24.3. D8(a) compares the inclusion with the syndrome test of (H) used in D7, at 321 simplices.
+Swapping the homes of two coordinates at different points breaks both tests at each of them.
+
+## 31. The shadow
+
+**Short answer.**
+- While the start lies below V, the *shadow* θ(V̄y) = V̄₀y is a well-defined map from C_V onto C_{V₀}. Its kernel is
+  B = V̄·ker V̄₀.
+- A down-step keeps the start below exactly when its word lies in B (Lemma 31.1).
+- Property (S): θ sends each ḡ_q to the start's ḡ_q. Then (H) holds, θ maps G_h isomorphically onto C_{V₀}, and
+  C_V = B ⊕ G_h (Proposition 31.2).
+- Every step carries g_q to g′_q up to a multiple of the reverse word λ (Lemma 31.3). Hence up-steps keep (S)
+  (Theorem 31.4).
+
+*Setting.*
+- The coefficient vectors y ∈ F₇⁹⁹ refer to the basis of Λ, which is the same at every simplex. Let the start lie
+  below V: ker V̄ ⊆ ker V̄₀ (Corollary 24.2).
+- Then θ: C_V → C_{V₀}, V̄y ↦ V̄₀y, is well defined and onto. Its kernel B = V̄·ker V̄₀ has dimension r − 16.
+- Put n_q = e₀ − e_{1+q} − e_{50+q}. At the start ḡ_q = V̄₀n_q (Lemma 26.1).
+
+**Definition.** V with homes h has property *(S)* if ḡ_q − V̄n_q ∈ B for every q ∈ F₄₉.
+- Equivalently, for each q some y_q with y_q − n_q ∈ ker V̄₀ has V̄y_q = ḡ_q.
+- While the start lies below V, (S) says that ḡ_q ∈ C_V and that θ(ḡ_q) is the start's ḡ_q.
+- At the start, (S) holds with y_q = n_q.
+
+**Lemma 31.1** (proved; checked, D8(d)(a)). Let v be a down-step at V, and let R be a simplex below V
+(ker V̄ ⊆ ker V̄_R). Then:
+- ker V̄′ = V̄⁻¹(F₇v̄);
+- so R lies below V′ exactly when v̄ ∈ V̄·ker V̄_R. In particular, the start stays below exactly when v̄ ∈ B.
+
+*Proof.*
+- Since v̄ ∈ C_V, the proof of Lemma 24.1 has ε = 0 and ε′ = 1. So L ∩ M ⊆ L′, which gives ker V̄ ⊆ ker V̄′, and some
+  x ∈ L′ ∩ M lies outside L.
+- The vector v/7 pairs integrally with K = {x ∈ L : x·v ≡ 0}, so it lies in K* = N, but not in L. So N = L + Zv/7
+  and 7N = 7L + Zv.
+- Write x = Vy/7. Then Vy ∈ 7L′, so V̄′y = 0. And Vy ∈ 7N, so V̄y = cv̄, with c ≠ 0 since x ∉ L.
+- dim ker V̄′ = dim ker V̄ + 1 (Lemma 24.1). So ker V̄′ = ker V̄ + F₇y = V̄⁻¹(F₇v̄).
+- Since ker V̄ ⊆ ker V̄_R, the space V̄⁻¹(F₇v̄) lies in ker V̄_R exactly when some y with V̄y = v̄ does, that is,
+  when v̄ ∈ V̄·ker V̄_R. ∎
+
+Up-steps keep every R below (Corollary 24.2). D8(d)(a) checks the rule at every down-step of the mixed walks, with R
+the start and with later simplices of the same walk, where both answers occur.
+
+**Proposition 31.2** (proved; checked, D8(c)).
+- If V has (S), then (H) holds.
+- If moreover the start lies below V, then θ maps G_h isomorphically onto C_{V₀}, by (c; ε_is_{h(i)}) ↦ (c; s; s),
+  and C_V = B ⊕ G_h.
+
+*Proof.*
+- ḡ_q = V̄n_q + b with b ∈ B ⊆ C_V.
+- θ(ḡ_q) = V̄₀n_q is the start's ḡ_q, so θ maps G_h onto G_{h₀} = C_{V₀} (Lemma 30.1). Both have dimension 16, so θ
+  is injective on G_h, that is, G_h ∩ B = 0. And dim B + dim G_h = (r − 16) + 16 = r. ∎
+
+**Lemma 31.3** (transport; proved; checked, D8(b)). Let V carry homes h with (H), and let v be a step at V, up or
+down, with v₀ = 0.
+- Let h′ be new homes given by the rule of Lemma 25.2: some u ∈ F₇⁴⁹ makes every row of Yh − λuᵀ equal to ±e_p.
+- Form ḡ′_q with h′ in the frame of V′.
+
+Then for every q and every y with V̄y = ḡ_q, ḡ′_q − V̄′y = φ_qλ̄ for some φ_q ∈ F₇.
+
+*Proof.*
+- Let z ∈ K, with coordinates z in L and z′ in L′. From the table, z = z′ off S, and z_S = Yz′_S + c·v_S with
+  c = (λ·z′_S)/7 ∈ Z.
+- Summing at each point with the rule for h′ gives σ_h(z) ≡ σ_{h′}(z′) + (λ·z′_S)u + cσ_h(v) ≡ σ_{h′}(z′) + cσ_h(v)
+  (mod 7).
+- Since v ∈ L_V and v₀ = 0, (H) gives Q̄σ_h(v) ≡ 0. With z₀ = z′₀, this gives
+  (g_q − g′_q)·z = (Qσ_h(z))_q − (Qσ_{h′}(z′))_q ≡ 0 (mod 7).
+- So g_q − g′_q ∈ 7K* = 7N. Also Vy − g_q ∈ 7L ⊆ 7N.
+- The vector λ̃ with coordinates λ in L′ has λ̃/7 ∈ K* = N, and λ̃/7 ∉ L′. So 7N = 7L′ + Zλ̃.
+- Hence Vy − g′_q ∈ 7L′ + Zλ̃. In the frame of V′ this says V̄′y − ḡ′_q ∈ F₇λ̄. ∎
+
+The rule gives homes for down-steps too. For a reflection, u = 0 and Y is a signed permutation. For pair steps and
+circle steps, the proofs of Lemmas 21.2 and 25.2 use only the entries of v at each point. By Lemma 25.1, every step
+with v₀ = 0 at a simplex with (H) is of one of these kinds. D8(d)(s) confirms it on every down-step word that the
+walks found.
+
+**Theorem 31.4** (proved; checked, D8(c)). Let V have the start below and (S), and let v be an up-step at V with
+v₀ = 0 and the new homes of Lemma 25.2.
+- V′ has the start below and (S), and C_{V′} = B′ ⊕ G_{h′}.
+- So every simplex of a walk of up-steps from V₀ has the start below and (S).
+
+*Proof.*
+- The start stays below by Corollary 24.2.
+- The step along λ goes down from V′ to V (Lemma 24.1), and the start lies below V. So λ̄ ∈ B′, by Lemma 31.1 at V′.
+- Take y_q from (S) at V. By Lemma 31.3, ḡ′_q − V̄′n_q = V̄′(y_q − n_q) + φ_qλ̄, and both terms lie in B′.
+- The splitting is Proposition 31.2. ∎
+
+This reproves (H) along up-walks (Theorem 25.3) through (S). The new homes still come from Lemma 25.2.
+
+## 32. Down-steps
+
+**Short answer.**
+- After a down-step from a simplex with (H), (H) holds exactly when the 49 multiples φ_q of Lemma 31.3 vanish. Then
+  (S) carries over as well (Proposition 32.1).
+- For a reflection, φ_q = −π_v(ḡ_q) for a functional π_v on C_V with π_v(v̄) = 1, and the new code is ker π_v. So
+  the reflection keeps (H) exactly when π_v vanishes on G_h (Proposition 32.2).
+- So Conjecture 27.1 follows if every down-step word lies in B and has all φ_q = 0 (Corollary 32.3).
+
+**Proposition 32.1** (proved; checked, D8(d)(b)). Let V carry (H) with homes h, and let v be a down-step at V with
+v₀ = 0 and the new homes h′ of the rule.
+- The φ_q of Lemma 31.3 do not depend on the choice of y.
+- (H) holds at V′ exactly when φ_q = 0 for every q.
+- If V has the start below and (S), and v̄ ∈ B, then the start lies below V′, and (S) holds at V′ exactly when every
+  φ_q = 0.
+
+*Proof.*
+- Two choices of y differ by an element of ker V̄ ⊆ ker V̄′ (Lemma 31.1), so V̄′y does not depend on the choice.
+- If (H) holds at V′, then ḡ′_q and V̄′y lie in C_{V′}, and so does φ_qλ̄. Since λ̄ ∉ C_{V′} (Lemma 24.1), φ_q = 0.
+  Conversely, φ_q = 0 gives ḡ′_q = V̄′y ∈ C_{V′}.
+- The start stays below by Lemma 31.1. Take y = y_q from (S) at V. If every φ_q = 0, then
+  ḡ′_q − V̄′n_q = V̄′(y_q − n_q) ∈ B′. And (S) implies (H). ∎
+
+**Proposition 32.2** (proved; checked, D8(d)(c)). Let v be a reflection of norm 14 at V with v₀ = 0, and
+ρ_v = Vᵀv/7 ∈ Z⁹⁹. Up to the order and signs of the rows in S, V′ = V − vρ_vᵀ, and each new row takes over the home
+of the old row it comes from.
+- (a) φ_q = −ρ_v·y (mod 7) for every q and every y with V̄y = ḡ_q, whether the step goes up or down.
+- (b) If v is a down-step, then ρ̄_v is orthogonal to ker V̄, so π_v(V̄y) = ρ̄_v·y is a well-defined functional on
+  C_V. It has π_v(v̄) = 1, and C_{V′} = ker π_v. So (H) holds at V′ exactly when π_v(G_h) = 0.
+
+*Proof.*
+- In the table, W = (7I − vvᵀ)P for a signed permutation P, so λ = −Pᵀv, Y = P and u = 0. The new frame vectors are
+  the reflections of the old ones, permuted and re-signed by P. So V′ = Pᵀ(V − vρ_vᵀ), with P extended by the
+  identity off S, and ḡ′_q = Pᵀḡ_q.
+- (a) ḡ′_q − V̄′y = Pᵀ(ḡ_q − V̄y + (ρ_v·y)v̄) = (ρ_v·y)Pᵀv̄ = −(ρ_v·y)λ̄.
+- (b) For k ∈ ker V̄ ⊆ ker V̄′, 0 = V̄′k = −(ρ_v·k)Pᵀv̄, so ρ_v·k ≡ 0.
+  - Let V̄y_v = v̄. By Lemma 31.1, y_v ∈ ker V̄′, so 0 = Pᵀ(v̄ − π_v(v̄)v̄) and π_v(v̄) = 1.
+  - Then C_{V′} = Pᵀ{c − π_v(c)v̄ : c ∈ C_V} = Pᵀ ker π_v.
+  - (H) at V′ says that G_{h′} = PᵀG_h lies in C_{V′}, that is, π_v(G_h) = 0. ∎
+
+*The dual picture* (proved). Pair C_V with T_V = row(V̄) = (ker V̄)^⊥ by ⟨V̄y, t⟩ = t·y. The pairing is perfect.
+- While the start lies below V, T_{V₀} = row(V̄₀) is a 16-dimensional subspace of T_V, and B is its annihilator.
+- For a down-step reflection, ρ̄_v ∈ T_V and ⟨v̄, ρ̄_v⟩ = 1. The start stays below exactly when ⟨v̄, T_{V₀}⟩ = 0, and
+  (H) holds after the step exactly when ⟨G_h, ρ̄_v⟩ = 0.
+- Under (S), C_V = B ⊕ G_h and T_V = G_h^⊥ ⊕ T_{V₀}, and the pairing is block diagonal. Call the two 16-dimensional
+  spaces G_h ⊆ C_V and T_{V₀} ⊆ T_V, paired perfectly with each other, the *skeleton*: they carry the start's code.
+- A down-step reflection keeps the start below and (S) exactly when (v̄, ρ̄_v) lies in B × G_h^⊥, the block away
+  from the skeleton.
+
+**Corollary 32.3** (proved). Suppose that at every simplex reachable from V₀ by 7-neighbour steps that has the start
+below and (S), every down-step v has v̄ ∈ B and φ_q = 0 for all q. Then every simplex reachable from V₀ has the start
+below and (S), and Conjecture 27.1 holds.
+
+*Proof.* Induction along a walk from V₀. Suppose the walk so far has only steps with v₀ = 0, so that V is sealed
+(Proposition 15.1), and that V has the start below and (S), so (H) holds. Then every step at V has v₀ = 0 (first
+bullet of the proof of Theorem 25.3) and is of a kind in Lemma 25.1, so the rule gives the new homes, up or down.
+Up-steps keep the start below and (S) by Theorem 31.4, and down-steps by Lemma 31.1 and Proposition 32.1. ∎
+
+Conversely, if every reachable simplex has the start below and (S), then every down-step between them satisfies both
+conditions, by the same two results. So the hypothesis of Corollary 32.3 is equivalent to its conclusion.
+
+## 33. Experiments (observed)
+
+- **D8, mixed walks** (`descent_shadow.py`). Four walks of 80 steps of every kind, 177 up and 143 down, chosen as in
+  D7(f).
+  - Lemma 30.1: both tests of (H) agree at all 321 simplices; swapping two homes breaks both at each.
+  - Lemma 31.3 holds at all 320 steps, for all 49 q. Swapping the homes of two new rows breaks it at every step. At
+    up-steps the φ_q depend on the choice of y_q; for the y_q of (S), some φ_q ≠ 0 at 138 of the 177.
+  - Lemma 31.1 holds at all 143 down-steps, and in 22 more tests with later simplices as references, where both
+    answers occur.
+  - Proposition 32.1: (H) after a down-step exactly when every φ_q = 0, at all 143.
+  - Proposition 32.2 at all 145 reflection steps: φ_q = −ρ_v·y_q. At the 68 down-steps among them ρ̄_v ⊥ ker V̄
+    and π_v(v̄) = 1.
+  - No selection: the down-step searches found 1174 words that give a step to Z⁹⁹. All have v₀ = 0 and the shape of
+    Lemma 25.2, so the walks take every down-step they find.
+  - (S) and the start below at all 320 simplices. At 41 of them even ḡ_q = V̄n_q for every q.
+- **D8, up-walks.** Six up-walks, 94 up-steps. After each, the start lies below, (S) holds, C_V = B ⊕ G_h with
+  dimensions r − 16 and 16, and λ̄ ∈ B′.
+- **Long walks** (`descent_shadow.py walk`, seeds 6 to 8, 200 steps each). 315 up-steps and 285 down-steps. (H),
+  (S), the start below and C_V = B ⊕ G_h hold at all 600 simplices.
+  - The down-step searches found 2863 words that give a step. All have v₀ = 0 and the shape of Lemma 25.2.
+  - Each line of the log gives the kind of step, the weight of σ_h(v), the 7-rank, the four properties, and the
+    number of q with ḡ_q ≠ V̄n_q.
+  - That number is above 15 at 405 of the 600 simplices, and reaches 44. So the homes move far from the start's, and
+    (S) still holds.
+- **Aimed walks** (`descent_shadow.py break`, seeds 1 to 3, up to 120 steps). They try to create a light word outside
+  B, which a failing down-step needs.
+  - Take a word of weight 25 of col(Q̄) (Lemma 24.3). Its support is three circles with a common centre, and the
+    centre.
+  - Steps concentrate on the support: circle steps on circles that meet it in at least 6 points (often the three
+    circles themselves), two-line moves through the centre, and pair steps on its points. Down-steps come from short
+    words of all of C_V.
+  - At each simplex, information-set decoding looks for the lightest word of C_V outside B, up to weight 30.
+  - The walks ran 15, 19 and 23 steps: 45 up and 12 down. Each stopped at 7-rank 27, when the random search found no
+    further step of its kinds. Seed 3 touched both coordinates of all 25 points of the support.
+  - (H), (S) and the start below held at all 57 simplices, and the search found no word outside B of weight at most
+    30.
+  - This is weak evidence on its own. A random code of length 99 and dimension 27 over F₇ has about 7·10⁻¹³ nonzero
+    words of weight at most 30, and minimum distance about 42 (Gilbert–Varshamov). The light words of C_V all lie in
+    B, which the walk itself builds.
+
+**Conjecture 33.1.** Every simplex reachable from V₀ by 7-neighbour steps has the start below and (S). Equivalently
+(Corollary 32.3), every down-step word there lies in B and has all φ_q = 0; for a reflection, v̄ ⊥ T_{V₀} and
+ρ̄_v ⊥ G_h. It implies Conjecture 27.1.
+
+## 34. What it means for the descent
+
+- **(H) is the shadow of the start.** At every simplex of every walk tried, C_V is the sum of B, the part the walk
+  built, and G_h, a copy of the start's code that the shadow sends back to C_{V₀} word for word.
+- **Up-steps cannot break it** (Theorem 31.4), because the reverse word of an up-step always lies in B.
+- **What a down-step would need to break it.** One of two linear conditions fails: its word lies outside B, or (for a
+  reflection) π_v does not vanish on G_h. No walk met either.
+- **Why this is plausible** (a heuristic).
+  - A word of C_V outside B is b + g with g ≠ 0 in G_h, and g has weight at least 50. A down-step needs a word of
+    weight at most 14, so b would have to cancel g on at least 36 coordinates.
+  - Near the start, Proposition 24.4 proves that this cannot happen. Far from it, the walks find no word outside B
+    up to weight 30, while B has many light words.
+- **If Conjecture 33.1 holds,** row 0 is frozen on the whole 7-step component of the start (Conjecture 27.1), and so
+  is w₅ = 1. A descent to a 99-graph would then have to leave that component.
+- **What a proof needs.** A reason why light words of C_V lie in B. For reflections, also why π_v kills G_h.
+
+## 35. What is new in Part 7
+
+- Lemma 30.1: (H) as the inclusion of the home code, a 16-dimensional copy of col(Q̄) on the homes.
+- Lemma 31.1: the kernel after a down-step, and when a simplex below stays below.
+- Proposition 31.2 and Theorem 31.4: the shadow property (S), the splitting C_V = B ⊕ G_h, and that up-steps keep
+  (S).
+- Lemma 31.3: how the home vectors move under any step.
+- Propositions 32.1 and 32.2 and Corollary 32.3: a down-step keeps (H) exactly when 49 multiples vanish; for a
+  reflection they are the values of one functional on G_h; and Conjecture 27.1 reduces to two linear conditions per
+  down-step.
+- Standard ingredients: Kneser neighbours, duals of unimodular lattices, and linear algebra over F₇.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
@@ -1424,3 +1682,6 @@ component would then change row 0.
     python3 -I scripts/descent_depth2.py         # D6(a)-(d), about 3 minutes (--fast: about 40 seconds; --full adds (e), about 6 minutes)
     python3 -I scripts/descent_long.py           # D7(a)-(f), about 5 minutes (--fast: about 20 seconds; --full adds (b'), the exact minimum distance, about 1 minute)
     python3 -I scripts/descent_long.py walk 21 250    # one long walk of §27 (seeds 21-24), about 5 minutes
+    python3 -I scripts/descent_shadow.py         # D8(a)-(e), about 4 minutes (--fast: about 10 seconds)
+    python3 -I scripts/descent_shadow.py walk 6 200   # one long walk of §33 (seeds 6-8), about 2 minutes
+    python3 -I scripts/descent_shadow.py break 1 120  # one aimed walk of §33 (seeds 1-3); stops when no step is found
