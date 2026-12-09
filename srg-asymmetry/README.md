@@ -365,6 +365,13 @@ invariant.
     Z⁹⁹) come in 13 types, and five of them are not reflections (Theorem 14.2). None changes the frozen row at the
     start (Theorem 15.3): up to weight 9, the Paley code has only lines and circles. The circles give new steps
     there, which keep row 0. At deeper simplices, four of the new types are not ruled out by the count.
+  - Part 5, the first step of every kind: the frozen row is the condition t ≡ ±e_j (mod 5) on the hub, and a
+    7-neighbour step either keeps it in place or removes it. Every move at the start is an up-move, so after one
+    move no step changes row 0. The start has a second kind of new step, pair steps (0; d; −d). With the pair steps
+    and the circle steps the list of non-reflection steps there is complete: up to weight 10 the Paley code has
+    only line and circle words (a search of all 62 891 499 sets of seven more points). Steps of index 49, through
+    lattices such as Z⁹¹ ⊕ E₈, are described by the two rulings of a hyperbolic quadric. In one family of them,
+    none returns to Z⁹⁹.
 
 ## The asymmetry computation
 

@@ -5,7 +5,8 @@ integral reflections until the excess reaches 0, which is exactly a 99-graph. Be
 rope. Which simplices are one step from a graph? This note answers that completely. Part 2 calibrates the walk in the
 50-world. Part 3 shows that this start cannot reach a graph: its first row never changes (Theorem 10.1). Part 4 widens
 the steps from reflections to all 7-neighbour steps, classifies them (13 types), and shows that none of them changes
-the first row at the start.
+the first row at the start. Part 5 reads the frozen row mod 5, completes the list of first steps, and looks at
+second steps and at steps of index 49.
 
 ## 0. Short answer
 
@@ -786,8 +787,8 @@ c ∈ {±1}⁹⁸; sign the rows so that c = **1**. Let v ∈ L_V/7 be of one of
 The circles give new steps at the start. For example, take the circle N(y) = 1, where the circle functional is +1
 on {±1, ±i} and −1 on {±2 ± 2i}, and split two of its points. This gives a step of type (4, 6, 0). The result is an
 integral simplex with the same row 0. Its hub changes in 5 entries by multiples of 10, and its 7-rank rises from 16
-to 17 (D4(b)). The search does not cover steps with v₀ = 0 whose s has weight 10, so the non-reflection steps at the
-start are not all listed here.
+to 17 (D4(b)). The search does not cover steps with v₀ = 0 whose s has weight 10. Proposition 19.4 covers them and
+completes the list.
 
 ## 16. What it means for the descent
 
@@ -816,6 +817,207 @@ start are not all listed here.
   types at every sealed simplex.
 - Standard ingredients: Kneser neighbours of Zⁿ (as in Bacher–Venkov and Chenevier) and theta series.
 
+# Part 5. The first step of every kind
+
+Part 4 showed that no 7-neighbour step at the start changes the frozen row. This part reads that row mod 5,
+completes the list of steps at the start, and looks one step further: after a move, and through lattices other than
+Z⁹⁹.
+
+## 18. The frozen row mod 5
+
+**Short answer.**
+- A frozen row is the same as a row ≡ 0 (mod 5), and the same as a hub with t ≡ ±e_j (mod 5) (Lemma 18.1).
+- So the number w₅ of hub entries prime to 5 measures the distance to a graph. It is 1 at the start and 99 at a
+  graph simplex, whose hub entries are all ±7.
+- A 7-neighbour step either keeps the frozen row where it is or removes it altogether. It never moves it
+  (Lemma 18.2).
+
+**Lemma 18.1** (proved; checked, D5(a)). Let V be an integer 99 × 99 matrix with VᵀV = 49(I + J), and t = V**1**/10.
+These are equivalent:
+- (i) V has a frozen row: a coordinate that takes one value on 2 of the 100 vertices (the origin and the columns)
+  and a value 5 apart on the other 98;
+- (ii) some row of V is ≡ 0 (mod 5);
+- (iii) t ≡ ±e_j (mod 5) for some j.
+
+The row in (i) and (ii) is row j of (iii), and there is only one.
+
+*Proof.*
+- det V = ±2 · 5 · 7⁹⁹, so V has rank 98 mod 5. Also Vᵀt = 490·**1** ≡ 0. From VVᵀ = 49I + ttᵀ,
+  |t|² = tr VᵀV − 49 · 99 = 4851 ≡ 1 (mod 5). So the kernel of Vᵀ mod 5 is spanned by t.
+- (ii) ⇔ (iii). Row j is ≡ 0 exactly when e_j lies in that kernel, that is, t ≡ λe_j with λ ≢ 0. Then
+  λ² ≡ |t|² ≡ 1, so λ = ±1, and j is unique.
+- (i) ⇒ (ii). The origin has value 0 in every coordinate, so all 100 values are ≡ 0 (mod 5).
+- (ii) ⇒ (i). Write row j as 5m and give the origin the value 0. From VVᵀ = 49I + ttᵀ, 25|m|² = 49 + t_j², with
+  t_j = Σm/2. So the 100 values satisfy Σ_{a<b} (m_a − m_b)² = 100|m|² − (Σm)² = 196.
+  - Values on three or more levels give at least 1·1 + 1·98 + 1·98 = 197 unequal pairs. So there are two levels, on
+    k and 100 − k vertices at distance δ, with k(100 − k)δ² = 196.
+  - This forces k ∈ {2, 98} and δ = 1. ∎
+
+**Lemma 18.2** (proved). Let V have its frozen row at j, and let g be a 7-neighbour step along v.
+- If v_j = 0, then gV has its frozen row at j.
+- If v_j ≠ 0, then the hub of gV has at least two entries prime to 5, so gV has no frozen row.
+
+*Proof.*
+- The new hub is gt. Off the support S of v it equals t, and on S it is Wᵀt_S/7 (Lemma 14.1).
+- If j ∉ S, then t_S ≡ 0 (mod 5), so gt ≡ t.
+- If j ∈ S, then (Wᵀt_S/7)_k ≡ ±3w_k(j) (mod 5), and t ≡ 0 off S.
+  - The entries w_k(j), k = 1, …, s, form row j of W, so Σ_k w_k(j)² = 49, since WWᵀ = 49I. Each is prime to 7
+    (Lemma 14.1), so |w_k(j)| ≤ 6.
+  - If at most one of them were prime to 5, the others would be ±5, and 25(s − 1) < 49 with s ≥ 3 is impossible. ∎
+
+So a walk to a graph must raise w₅ from 1 to 99, and the first step that raises it must touch the frozen row. Moves
+at sealed simplices keep the hub mod 10 (Proposition 10.3), so they keep w₅ = 1.
+
+## 19. The first step of every kind
+
+**Short answer.**
+- Every move at the start is an up-move (Proposition 19.1). So after one move, every 7-neighbour step still keeps
+  row 0 (Corollary 19.2).
+- Besides the circle steps, the start has *pair steps* (0; d; −d) (Proposition 19.3).
+- These are all the non-reflection steps at the start (Proposition 19.4). The reason: up to weight 10, the code
+  {s : Q̄s ∈ ⟨**1**⟩} has only the line words (weight 7) and the circle words (weight 8).
+
+**Proposition 19.1** (computed exactly, D5(b)). Every move r at V₀ is an up-move: r̄ ∉ C_{V₀}.
+
+*Proof.*
+- Mod 7 the two blocks of V₀ agree, since 4I + A ≡ A − 3I. So every column of V₀ is (c₀; y; y) mod 7, with y in
+  P = ⟨**1**, columns of Q̄⟩. Both C_{V₀} and P have dimension 16.
+- P has minimum weight at least 8.
+  - The maps x ↦ λx + b of F₄₉ map Q to ±Q, so they preserve P, and they act 2-transitively. So a word of weight
+    2 to 7 can be moved to one whose support contains 0 and 1.
+  - None of the 1 533 939 sets of 7 points containing 0 and 1 carries a nonzero word of P. No word has weight 1.
+- A move has r₀ = 0 and |r|² = 14 (Theorem 10.1). If r̄ were in C_{V₀}, it would be (0; y; y) with y ∈ P ∖ 0. Then
+  r would have at least 16 nonzero entries, and |r|² ≥ 16. ∎
+
+A control: adding the indicator of a line to P creates a word on that line.
+
+**Corollary 19.2** (proved; checked, D5(c)). Let V₁ be reached from V₀ by up-moves, for example by any single move.
+Then L_{V₁} ⊆ L_{V₀}, and every 7-neighbour step at V₁ keeps row 0.
+
+*Proof.*
+- For an up-move r at V, L_{s_r V} = s_r(L_V ∩ r^⊥) (Lemma 11.3). There s_r x = x − (x·r/7)r lies in L_V, since
+  r ∈ L_V. So L only shrinks.
+- A 7-neighbour step at V₁ is along an isotropic v ∈ L_{V₁}/7 of one of the 13 types. Then v ∈ L_{V₀}/7, so v is
+  also a step at V₀, and v₀ = 0 by Theorem 15.3. ∎
+
+D5(c) checks 30 two-line moves and 20 pair moves: each raises the 7-rank to 17, and C_{V₀} lies in the new code.
+
+**Proposition 19.3** (proved; checked, D5(d)). For every d ∈ Z⁴⁹, V₀ᵀ(0; d; −d) = 7(0; d; −d).
+- So v = (0; d; −d) lies in L_{V₀}/7, and it is isotropic when |d|² ≡ 0 (mod 7). Its residue pattern is twice
+  that of d.
+- For d of pattern (3, 1, 0) or (7, 0, 0) this is a move of norm 14, a *pair move*.
+- For d of pattern (1, 1, 1) or (2, 3, 0) it is a step of type (2, 2, 2) or (4, 6, 0) that is not a reflection, a
+  *pair step*.
+- Pair steps keep row 0 and the hub mod 10, and raise the 7-rank to 17. Unlike moves, they do not shrink L: their
+  codes do not contain C_{V₀}, and neither do those of the circle steps. So Corollary 19.2 does not apply after
+  them.
+
+*Proof.* Column 0 of V₀ is (0; **1**; **1**), and the two blocks of V₀ differ by (4I + A) − (A − 3I) = 7I. The rest
+is checked in D5(d). ∎
+
+**Proposition 19.4** (computed exactly, D4(d), D5(f)). The 7-neighbour steps at V₀ that are not reflections are
+exactly these:
+- the pair steps, of types (2, 2, 2) and (4, 6, 0);
+- the circle steps: v = (0; r₁; r₂), where s = r₁ + r₂ is a nonzero multiple of a circle word, two circle points
+  y are split as r₁(y) = r₂(y) = 4s_y, and each other circle point lies in one block. Their type is (4, 6, 0).
+
+All of them keep row 0.
+
+*Proof.*
+- By Theorem 15.3, v₀ = 0. The step is not a reflection, so its type is one of the five new ones, and |S| ≤ 10. By
+  Proposition 11.1(a), Q̄s ≡ 0.
+- If s = 0, then v = (0; d; −d). Its pattern has even entries, so its type is (2, 2, 2) or (4, 6, 0).
+- If s ≠ 0, then s has weight at most 10. By D4(d) and D5(f), s is a multiple of a circle word: weight 8, values
+  ±μ.
+- Each circle point that is not split gives one entry in the class of μ. The five new types have at most 6 entries
+  in one class, so at least two circle points are split. Since |S| ≤ 10, exactly two are, v has no other entries,
+  and the type is (4, 6, 0).
+- So the 4 entries at the split points lie in one other class. At a split point y, r₁(y) and r₂(y) are then equal
+  up to sign, and r₁(y) = −r₂(y) would give s_y = 0. So r₁(y) = r₂(y) = 4s_y, and the pattern is (6, 0, 4), a rotation
+  of (4, 6, 0). ∎
+
+*The search D5(f).* As in D4(d), we may assume that 0 and 1 lie in the support.
+- The search goes through all C(47, 7) = 62 891 499 sets of seven more points. For each, exact elimination mod 7
+  finds every tenth point that completes a solution, or shows that the set already carries one.
+- It finds exactly what the lines and circles produce, and no solution of weight 10:
+  - 1845 dependent sets: 41 lines through neither 0 nor 1, 14 · 41 for the lines through just one, 861 for the line
+    through both, 82 circles through just one, and 7 · 41 for the circles through both;
+  - 196 800 completions, each a line or circle with one point left out.
+- A planted vector of weight 10 through 0 and 1 is found.
+- With the symmetries, the code {s : Q̄s ∈ ⟨**1**⟩} has 336 words of weight 7, 1764 of weight 8, and none of weight 9
+  or 10.
+
+## 20. Steps of index 49
+
+**Short answer.**
+- At the start, L_{V₀}/7 does contain isotropic vectors with v₀ ≠ 0. But their Kneser neighbours are not Z⁹⁹ (for
+  example Z⁹¹ ⊕ E₈), so they do not lead to integer simplices.
+- A walk could pass through such a lattice and come back. Two steps compose to a step of index 49, and Lemma 20.1
+  describes all of these.
+- In the family built from a line vector and a pair vector, no step of index 49 returns to Z⁹⁹ (Proposition 20.2).
+
+For example, take a line ℓ of square direction and u = (2; r₁; r₂) with r₁ + r₂ = **1**_ℓ, one point of ℓ split as
+(4, 4) and the other six in one block each.
+- Q̄**1**_ℓ ≡ −**1** = 3 · 2 · **1** (proof of Proposition 11.2), so u ∈ L_{V₀}/7. And u is isotropic, with pattern
+  (6, 1, 2) on 9 coordinates.
+- The theta count of Theorem 14.2 gives 1 pair of norm-1 vectors instead of 9. The unimodular lattices of rank 9 are
+  Z⁹ and Z ⊕ E₈, so N_u ≅ Z⁹¹ ⊕ E₈. It contains V₀Z⁹⁹, but it is not Z⁹⁹.
+
+**Lemma 20.1** (proved; checked, D5(e)). Let U ⊆ F₇ⁿ be a totally isotropic plane whose support is all n
+coordinates, and L_U = {x ∈ Zⁿ : x·u ≡ 0 (mod 7) for all u ∈ U}.
+- The unimodular lattices containing L_U are Zⁿ, the 8 neighbours N_y along the lines y of U, and 7 lattices
+  N_{U,c} (c ∈ F₇) that meet Zⁿ exactly in L_U.
+- Each w ∈ Zⁿ with |w|² = 49 and w mod 7 ∈ U ∖ 0 gives a norm-1 vector w/7 of exactly one N_{U,c}. So
+  N_{U,c} ≅ Zⁿ exactly when 2n of these w lie in it. A residue of w against lifts of U that are isotropic mod 49
+  tells which.
+
+*Proof.*
+- L_U^# = Zⁿ + Ũ/7 for a lift Ũ of U, and L_U^#/L_U ≅ F₇⁴ carries the non-degenerate form x·y mod Z. A unimodular
+  lattice containing L_U is a totally isotropic plane there.
+- Zⁿ/L_U is one, so the form is hyperbolic. Its 16 isotropic planes form two rulings of 8. Planes of one ruling
+  meet only in 0, and planes of different rulings meet in a line.
+- The other 7 planes in the ruling of Zⁿ/L_U meet it in 0: these are the N_{U,c}. The planes of the other ruling
+  meet it in a line y: these are the N_y.
+- w/7 is a nonzero isotropic vector outside Zⁿ/L_U, and each isotropic point lies on exactly one plane of each
+  ruling. So w/7 lies in exactly one N_{U,c} (and in N_y for y = F₇w).
+- N_{U,c} contains no e_i, because it meets Zⁿ in L_U. A unimodular lattice is Z^m ⊕ (no norm-1 vectors), so
+  N_{U,c} ≅ Zⁿ exactly when it has n pairs ±w/7. ∎
+
+Two steps in a row give a lattice that meets Z⁹⁹ with index at most 49. When the intersection is L_U for a plane U,
+the composite step is one of the N_{U,c}. D5(e) checks the residue rule against the 7 explicit lattices for four
+planes, two of them uneven (pair counts 2 and 10).
+
+**Proposition 20.2** (computed exactly, D5(e)). Consider the planes U = ⟨u, u′⟩ in L_{V₀}/7 with:
+- u = (±2; r₁; r₂), where r₁ + r₂ = **1**_ℓ for a line ℓ;
+- u′ = (0; d; −d);
+- all nonzero entries on the 7 points of ℓ and at most two more points, with any differences r₁ − r₂ and any d.
+
+Of these, 2 492 857 are totally isotropic, and 7035 pass a first count of available pairs. None has a lattice
+N_{U,c} ≅ Zⁿ; the best reaches 0.58 of the pairs it needs. So no step of index 49 in this family changes row 0.
+
+These planes are where a pair step followed by a step along a line vector would land. Larger supports, and steps
+of index 49 with cyclic quotient Z/49, are not covered.
+
+## 21. What it means for the descent
+
+- **Every first step keeps the frozen row, and the list is complete.** Integral reflections are covered by
+  Proposition 10.3. The 7-neighbour steps are the moves, the pair steps and the circle steps (Proposition 19.4),
+  and all keep row 0.
+- **So does every second step after a move** (Corollary 19.2).
+- **The frozen row is a statement mod 5.** It says w₅ = 1, a graph needs w₅ = 99, and the first step that raises
+  w₅ must touch the frozen row (Lemma 18.2).
+- **Open.** A step that changes row 0 after a pair step or a circle step, or after a walk that leaves Z⁹⁹ for a while.
+  §20 settles one family of the latter.
+
+## 22. What is new in Part 5
+
+- Lemmas 18.1 and 18.2: the frozen row is the condition t ≡ ±e_j (mod 5), and a step keeps it or destroys it.
+- Proposition 19.1 and Corollary 19.2: every move at the start is an up-move, and after it no step changes row 0.
+- Propositions 19.3 and 19.4: pair steps, and the complete list of non-reflection steps at the start. The code
+  {s : Q̄s ∈ ⟨**1**⟩} of length 49 has no words of weight 9 or 10.
+- Lemma 20.1 and Proposition 20.2: steps of index 49, and the line family.
+- Standard ingredients: Kneser neighbours, the two rulings of a hyperbolic quadric, and the least sum of squares.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
@@ -823,3 +1025,4 @@ start are not all listed here.
     python3 -I scripts/descent_walks.py walk 1 200 20 0.5     # one run of §7; the header lists all of them
     python3 -I scripts/descent_hub.py            # D3(a)-(g), about 2 minutes (--fast: about 20 s); prints the report
     python3 -I scripts/descent_steps.py          # D4(a)-(e), about 5 minutes (--fast: (a)-(c), a few seconds)
+    python3 -I scripts/descent_second.py         # D5(a)-(f), about 5 minutes on 4 cores (--fast: about 10 s)

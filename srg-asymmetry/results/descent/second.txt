@@ -1,0 +1,28 @@
+D5(a). Lemma 18.1: the frozen row is t = +-e_j (mod 5)
+  [PASS] V0 has rank 98 mod 5, and V0^T t = 490 * 1, so the kernel of V0^T mod 5 is spanned by t
+  [PASS] t = -e_0 (mod 5), and row 0 is the only row of V0 that is 0 mod 5
+  [PASS] V V^T - t t^T = 49 I, and the rows = 0 (mod 5) are exactly the support of t mod 5 (one entry, +-1), at V0 and after: a move, a circle step, two pair steps, a re-basing
+  [INFO] a graph simplex has t = (+-7, ..., +-7), so t mod 5 has weight 99; the start has weight 1
+D5(b). Proposition 19.1: every move at V0 is an up-move
+  [PASS] C_V0 has dimension 16, every word has equal blocks, and the blocks lie in P = <1, columns of Q> (dim P = 16 = rank of Q mod 7)
+  [PASS] x -> (3 + i) x (order 48), x -> x + 1 and x -> x + i map Q to +-Q, so AGL(1, 49), which is 2-transitive, preserves P
+  [PASS] no word of P has weight 1, and none of the 1533939 7-sets containing 0 and 1 carries a nonzero word of P; so P has minimum weight >= 8  (23s)
+  [PASS] control: P + <1_l> has a word on the 7 points of the line l through 0 and 1
+  [INFO] a move r has r_0 = 0 (Theorem 10.1); if r mod 7 were in C_V0 it would be (0; y; y) with y in P, y != 0, so |r|^2 >= 8 + 8 > 14
+D5(c). Corollary 19.2: one move from V0 shrinks L
+  [PASS] 30 two-line moves and 20 pair moves (0; d; -d), |d|^2 = 7: each is a move, the 7-rank rises to 17 and C_V0 lies in C_V1 (so L_V1 lies in L_V0, and every 7-neighbour step at V1 keeps row 0)  ({'two-line': 30, 'pair': 20})
+D5(d). Proposition 19.3: pair steps
+  [PASS] V0^T (0; d; -d) = 7 (0; d; -d) for a random d
+  [PASS] pair steps of types (2, 2, 2) and (4, 6, 0) (two of each, aligned and spread points): not reflections; each gives an integral simplex with row 0 and hub = t0 (mod 10) kept, and 7-rank 17
+  [PASS] control for (c): their codes are not nested in C_V0 (rank [V0 | V1] > 17), and neither is the circle step of D4(b)  (rank [V0|V1]: 20, 20, 22, 22)
+  [INFO] excess after the pair steps (V0: 3724): (2,2,2) 3700, (2,2,2) 3716, (4,6,0) 3652, (4,6,0) 3708
+D5(e). Proposition 20.2: steps of index 49 in the line family
+  [PASS] the residue count of norm-1 vectors per lift equals a direct count in the 7 explicit lattices N_{U,c} (each unimodular), for two block-diagonal U and two uneven members of the line family  (s=7: [14, 14, 14, 14, 14, 14, 14]; s=9: [18, 18, 18, 18, 18, 18, 18]; s=13: [2, 2, 2, 10, 2, 10, 2]; s=13: [2, 2, 10, 2, 2, 2, 10])
+  [PASS] line family (7 line points, at most 2 points off the line): 2492857 totally isotropic 2-dim U, 7035 pass the naive pair count, and no lift N_{U,c} has s pairs of norm-1 vectors  (best lift reaches 0.58 of the s pairs needed; 48s)
+D5(f). Proposition 19.4: no s of weight 10 with Qbar s = c 1
+  [PASS] planted control: with target H s_p for a random s_p of weight 10 through 0 and 1, the scan (on the 8 own 7-sets among 100000 random ones) finds all 8 completions and s_p, in 2 trials  (3s)
+  [PASS] the scan of all 62891499 7-sets finds exactly the dependent sets and completions that the 56 lines and 294 circles predict: 1845 dependent 7-sets and 196800 completions  (found 1845 and 196800; 191s)
+  [PASS] no solution of weight 10 with 0 and 1 in its support, on any of the 33825 candidate supports  (0 words; 195s)
+  [INFO] with D4(d) and the 2-transitive maps x -> lambda x + b (Q -> +-Q): every nonzero s with Qbar s in <1> and weight at most 10 is a multiple of a line (weight 7, c != 0) or of a circle word (weight 8, c = 0)
+ALL CHECKS PASS  (270s)
+exit 0
