@@ -339,6 +339,15 @@ invariant.
   - Proposition 5.1: no integral reflection takes a 99-graph's simplex to a graph simplex (from CODE99.md
     Corollary 2.2). With the owner's theorem, a 99-graph is out of reach of both the collapse mechanism and the
     deformation mechanism. This is the picture behind Conjecture S.
+- [DESCENT.md](DESCENT.md): the last step of a walk down integer simplices onto a 99-graph.
+  - Theorem 2.1: no norm-7 reflection reaches a graph. A norm-14 reflection reaches the graph Γ exactly through
+    a "door", an induced copy of either the incidence graph of the complement of the Fano plane (eigenvalue −4) or
+    two copies of a 7-vertex graph G₇ joined at their hubs (eigenvalue 3).
+  - The simplex one step above a graph keeps the hub and has excess exactly 84. A 99-graph without a door has no
+    reflection neighbour at all.
+  - The proof is local: spectral cosets mod 7, a local reduction for eigenvectors, and path counting. It is checked
+    three ways (counting, brute force, CP-SAT). Remark: the shortest vectors of the reflection lattice are the 3 × 3
+    grids (norm 9).
 
 ## The asymmetry computation
 

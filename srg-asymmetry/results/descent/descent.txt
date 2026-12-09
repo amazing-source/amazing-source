@@ -1,0 +1,52 @@
+D1(a). Norm 7 never occurs; norm 14 forces 1^T r = 0
+  [PASS] P3 = (A+4I)/7 - (2/77)J is the projection onto E3 (values 0, 1, 0 on <1>, E3, E-4)
+  [PASS] P-4 = -(A-3I)/7 + (1/63)J is the projection onto E-4 (values 0, 0, 1)
+  [PASS] S = J - I - 2A acts as 70, -7, +7 on <1>, E3, E-4, so S^T S = 49(I + J)
+  [PASS] S r = 0 (mod 7)  <=>  (A - 3I) r = 4 sigma 1 (mod 7)  [-4 * (-1 - 2A) = A + 4I = A - 3I mod 7]
+  [PASS] coset shifts: 4/7 - 2/77 = 6/11 and -4/7 + 1/63 = -5/9
+  [PASS] Lemma: min |x|^2 over x in f*1 + Z^n, sum x = 0, equals n f (1 - f) when n f is an integer (exhaustive, n <= 6)
+  [PASS] |sigma| <= 37 (Cauchy-Schwarz) and min bound over odd sigma = 9 > 7
+  [PASS] min bound over even sigma != 0 = 18 > 14
+  [PASS] parity |r|^2 = sigma (mod 2): norm 7 needs sigma odd (impossible), norm 14 needs sigma even, hence sigma = 0
+  [INFO] sigma >= 0 with bound <= 20: sigma=0: 0, sigma=9: 9, sigma=11: 11, sigma=2: 18, sigma=18: 18
+
+D1(b). The norm-14 vectors with 1^T r = 0 are integral eigenvectors; exactly two configurations
+  [INFO] 22 integer shapes with sum 0 and norm <= 14 (up to global sign)
+  [PASS] max-modulus lemma |x|^2 >= M^2 + 7M excludes every shape with an entry of modulus >= 2
+  [PASS] theta = -4: 6p <= p(p-1) forces p >= 7, so norm >= 14
+  [PASS] theta = 3: 7c <= 2p^2 - 11p with 3p + c even leaves (p, c) in {(6, 0), (7, 1), (7, 3)}
+  [PASS] 2-(7,3,1) designs on 7 labelled points: 30, one orbit (Fano plane unique), so the 2-(7,4,2) design with 7 distinct blocks is unique
+  [PASS] brute force over all 352716 graphs on 7 vertices with 11 edges: degrees (4,3^6), lambda <= 1, mu <= 2 give 1260 = 7!/4 labelled graphs, one class, = G7  (1s)
+  [PASS] theta = 3, (p, c) = (7, 3): equality case needs a triangle decomposition (even degrees) but four vertices have degree 3
+  [PASS] CP-SAT, all 22 shapes x 2 eigenvalues, every search complete (OPTIMAL/INFEASIBLE)  (0s)
+  [PASS] exactly three classes: (norm 12, theta 3), (norm 14, theta 3), (norm 14, theta -4)
+  [PASS] they are the two prisms, the double G7, and the Fano-complement incidence graph
+  [PASS] control: without symmetry breaking the norm-12 search finds 6!6!/|Aut| labelled solutions  (3600 = 518400/144)
+  [PASS] no mixed vectors r1 + r2 (r1 in E3, r2 in E-4, both nonzero): theta = -4 has no integral eigenvector of norm < 14
+
+D1(c). Both configurations pass the local consistency checks for an srg(99,14,1,2)
+  [PASS] Fano-complement incidence graph: B x = -4 x, sum x = 0, adjacent pairs <= 1 and non-adjacent <= 2 common neighbours
+  [PASS] Fano-complement incidence graph: interlacing (spectrum in [-4, 14], at most one eigenvalue above 3)  (charpoly (lam - 4)*(lam + 4)*(lam**2 - 2)**6)
+  [PASS] Fano-complement incidence graph: the 85 outside vertices admit neighbourhood patterns in T (x.1_P = 0, matchings, exact pair counts); solution re-checked  (70 outside vertices meet T, pattern sizes {2: 70})
+  [INFO] Fano-complement incidence graph: |Aut| = 336, preserving the sign of r: 168
+  [PASS] double G7: B x = 3 x, sum x = 0, adjacent pairs <= 1 and non-adjacent <= 2 common neighbours
+  [PASS] double G7: interlacing (spectrum in [-4, 14], at most one eigenvalue above 3)  (charpoly (lam - 3)*(lam - 1)**3*(lam + 1)**2*(lam**2 - 2*lam - 5)*(lam**2 + 2*lam - 1)**3)
+  [PASS] double G7: the 85 outside vertices admit neighbourhood patterns in T (x.1_P = 0, matchings, exact pair counts); solution re-checked  (68 outside vertices meet T, pattern sizes {2: 61, 4: 7})
+  [INFO] double G7: |Aut| = 32, preserving the sign of r: 16
+  [PASS] Fano case: any two points (any two blocks) already have both common neighbours inside T, so every outside vertex meets T in nothing or in one point and one block: 28*1 + 21*2 = 70 such vertices
+
+D1(d). The neighbour s_r S = S -+ r r^T: same hub, excess 84
+  [PASS] Fano-complement incidence graph: S r = 7 r, s_r S = S - r r^T, Gram preserved
+  [PASS] Fano-complement incidence graph: on T x T the diagonal is +-1, off-diagonal entries are 0 or +-2, three +-2 per row, excess 84
+  [PASS] double G7: S r = -7 r, s_r S = S + r r^T, Gram preserved
+  [PASS] double G7: on T x T the diagonal is +-1, off-diagonal entries are 0 or +-2, three +-2 per row, excess 84
+  [PASS] hub: t = S 1 / 10 = 7 * 1 and s_r(t) = t because 1^T r = 0
+  [PASS] three +-2 entries per support row is forced: 98 = 85 + 1 + 4 * 3
+
+D1(e). Remark: the shortest vectors of L_S = {r : S r = 0 mod 7}
+  [PASS] every r in L_S with 1^T r != 0 has |r|^2 >= 9, with equality possible only at sigma = +-9; with 1^T r = 0 the minimum is 12 (D1(b))
+  [PASS] equality at sigma = 9 forces r = 1_U with |U| = 9 (f1 = 10/11, f2 = 0, coordinates of r in {0, 1})
+  [PASS] P-4 1_U = 0  <=>  (A - 3I) 1_U = 1: U induces a 4-regular graph and every other vertex has exactly one neighbour in U; then S 1_U = 7 * 1_(outside U)
+  [PASS] srg(9,4,1,2): 9!/72 = 5040 labelled graphs, one class, the 3x3 rook graph; so the norm-9 vectors of L_S are exactly +-1_U for the 3x3 grids U of the 99-graph
+
+ALL CHECKS PASS

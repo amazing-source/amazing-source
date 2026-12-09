@@ -197,6 +197,9 @@ diagonal entries (exact fractions).
   is open.
 - Along such a walk the excess must fall to 0, and the hub must spread from (49, 5, …, 5) to (±7, …, ±7). Both
   families of §4 keep the hub, so a walk aimed at a graph needs moves with r · t ≠ 0.
+- DESCENT.md Theorem 2.1 lists all integral reflection neighbours of a graph simplex. They come from two induced
+  14-vertex configurations, keep the hub, and have excess exactly 84. A graph with neither configuration has no
+  neighbour at all.
 
 ## 6. The picture
 
