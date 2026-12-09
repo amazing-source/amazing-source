@@ -238,6 +238,9 @@ entry 5 (F6).
     2⁴⁹·4704 ≈ 2.6·10¹⁸ symmetries (Proposition 4.6), and a graph has none.
   - The symmetry is what collapses the equations to a few numbers. Reaching entries ±1 means giving it up
     completely, not adjusting it.
+  - WHY_SYMMETRIC.md explains why the ansatz returns more symmetry than it imposes (Proposition 3.1 there). It
+    also moves the construction to a certified asymmetric simplex by integral reflections, and shows that no such
+    reflection joins two graph simplices (Proposition 5.1 there).
 
 **Proposition 4.6** (symmetries of the simplex; new here; proved, checked in F6). Let V be an integer matrix with
 VᵀV = 49(I + J), and let Σ_V ⊂ Z⁹⁹ be its simplex: the origin and the 99 columns of V. A *symmetry* of Σ_V is a
@@ -408,7 +411,7 @@ and forces an empty space, (b) templates, and (c) near misses.
   - Theorem 4.4: a solution with entries in {0, ±1} is automatically a 99-graph. Symmetry and the position of
     the zeros are forced, so the problem is exactly the size of the entries.
   - Proposition 4.6: the symmetries of a 99-graph's simplex are its automorphisms, and Theorem 4.3 has at least
-    2⁴⁹·4704 of them.
+    2⁴⁹·4704 of them. Why the symmetry is there, and how to remove it, is in WHY_SYMMETRIC.md.
   - The exhaustive classification F5 (no solution with a regular group of order 99), and the exhaustive search F6
     (32 solutions, none of them a Seidel matrix).
   - The heuristic counts.

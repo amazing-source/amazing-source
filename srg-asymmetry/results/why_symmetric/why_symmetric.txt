@@ -1,0 +1,41 @@
+W1. Collapse: orbits of Aut(Paley(49)) on unknowns and on equations
+  [PASS] the four generators (translations by 1 and i, multiplication by a square, Frobenius) are automorphisms of Paley(49)
+  [PASS] V invariant under Aut(Paley(49)) (acting on both halves, fixing coordinate 0) has 17 free entries instead of 99^2 = 9801, and V^T V = 49 (I + J) becomes 12 equations instead of 99*100/2 = 4950  (17 entry orbits, 12 equation orbits)
+  [INFO] real dimension of the solution set: 4851 = dim O(99) without symmetry; with it, 3 (the averaged 3 x 3 problem, an O(3)-torsor) + 1 + 1 (one O(2) for each nontrivial character) = 5 = 17 - 12
+
+W2. Symmetry begets symmetry: the 1 + q + q ansatz through its characters
+  [PASS] p = 7, n = 99: the 2 x 2 integer matrices X with X^T X = 49 I number 8, of which 8 are 7 times a signed permutation; the ansatz has exactly 32 solutions, each verified exactly (V^T V = 49 (I + J) in the algebra)  (32 solutions, largest entry [5])
+  [PASS] p = 7: in every solution both nontrivial characters are 7 times a signed permutation, and every solution has the 49 signed twin swaps as symmetries: at least 2^49 symmetries beyond the imposed group
+  [PASS] p = 7: the character classification gives exactly the 32 solutions of the exhaustive algebra search (F6 of frey_objects.py)
+  [PASS] p = 7, on the full 99 x 99 matrices: V^T V = 49 (I + J), and each of the 49 signed twin swaps maps the simplex to itself, for all 32 solutions
+  [PASS] the reason at p = 7: 49 is a sum of two squares only as 49 + 0 (7 = 3 mod 4), so each column of X(chi) is (+-7, 0) or (0, +-7)  (4 representations)
+  [PASS] p = 41, n = 3363: the 2 x 2 integer matrices X with X^T X = 1681 I number 24, of which 8 are 41 times a signed permutation; the ansatz has exactly 32 solutions, each verified exactly (V^T V = 1681 (I + J) in the algebra)  (32 solutions, largest entry [29])
+  [PASS] p = 41: in every solution both nontrivial characters are 41 times a signed permutation, and every solution has the 1681 signed twin swaps as symmetries: at least 2^1681 symmetries beyond the imposed group
+  [PASS] p = 41: 41^2 = 9^2 + 40^2 gives 16 non-monomial X; integrality needs X(chi_1) = X(chi_2) mod 41 in every entry, which for them means X(chi_1) = X(chi_2), so x1 = x2 in every block (block in span{I, J}, symmetric under all of S_1681); none of these meets the averaged equations  (80 congruent pairs, 16 non-monomial, 0 survive)
+  [PASS] p = 3, 5, 11 (no integer beta with p^2 + 1 = 2 beta^2): the averaged equations have no integer solution, so the ansatz is empty, as the Pell condition of Theorem 4.3 suggests  ({3: (0, 0), 5: (0, 0), 11: (0, 0)})
+  [PASS] controls: changing one coefficient breaks V^T V = 49 (I + J) and the twin test; [[9, -40], [40, 9]] is not monomial; the averaged equations alone have 48 solutions at both primes
+
+W3. The bulk is asymmetric: integral reflections
+  [PASS] all 588 line-pair vectors (7 directions, ordered pairs of parallel lines, 2 blocks) are valid for Theorem 4.3 and give integer simplices; for 200 random u with |u|^2 = 7, r = (0, u, -u) has V^T r = 7r, so s_r V = V - r r^T; both families have r . t = 0 for the hub t = V1/10 = (49, 5, ..., 5)
+  [PASS] reason: modulo 7 every column of V, restricted to either block, is a polynomial in (a, b) of degree <= 6 (in the span of the 28 monomials); every line pair is -(c1 - c2) prod over the other 5 values c of (coord - c), degree 5; every monomial of degree <= 11 sums to 0 over F_7^2. Control: a single line (degree 6) is not orthogonal to all columns  (rank 28, with columns [28, 28])
+  [PASS] control: the start (Theorem 4.3) is not certified: colour refinement leaves 2 row and 2 column classes, and the base point v_0 is open (the symmetry of Proposition 4.6(b) exchanges it with the origin)  ((2, 2, [0]))
+  [PASS] nine line-pair reflections (seed 1) give an integer simplex V9 with V9^T V9 = 49 (I + J) at every step, whose refinement is discrete (99 row and 99 column classes) and no base point is open: V9 has no symmetry except the identity  (lllllllll, 99 / 99 classes)
+  [INFO] V9: largest entry 5 (start 5), excess sum |v|(|v| - 1) = 3428 (start 3724; 0 exactly for a graph, Theorem 4.4), mod-7 rank 25 (start 16; a graph needs 26 to 44), hub V1/10 unchanged: True
+  [INFO] seed 1: certified asymmetric after 9 moves
+  [INFO] seed 2: certified asymmetric after 19 moves
+  [INFO] seed 3: certified asymmetric after 18 moves
+  [INFO] seed 4: certified asymmetric after 12 moves
+  [INFO] seed 5: stalled after 10 moves (aaalalaaaa); the swap of the two halves is a symmetry; moves not respecting it: [3, 5] (one reflection, applied twice)
+  [INFO] seed 6: certified asymmetric after 14 moves
+  [INFO] seed 7: limit after 30 moves; exchanging coordinates [25, 74] (and the vertices [25, 74]) is a symmetry; moves not respecting it: [9, 12] (one reflection, applied twice)
+  [INFO] seed 8: certified asymmetric after 12 moves
+  [INFO] seed 9: stalled after 8 moves (aaaaaaaa); the swap of the two halves is a symmetry; moves not respecting it: []
+  [INFO] seed 10: certified asymmetric after 10 moves
+  [PASS] ten seeded random walks (line pairs and antisymmetric moves, at most 30 moves): every walk ends either certified asymmetric or with an explicit symmetry of order 2 that is verified; V^T V = 49 (I + J) and the hub are kept at every step  ({'certified': 7, 'half swap': 2, 'transposition': 1})
+  [INFO] the antisymmetric moves r = (0, u, -u) commute with the swap of the two halves (it sends r to -r), so walks made of them keep that symmetry; a symmetry g of V with g r = +-r is a symmetry of s_r V
+
+W4. Ingredients of Proposition 5.1 (no graph-to-graph reflection)
+  [PASS] rows of s_r V lie in rowspace(V) + <V^T r / 7> modulo 7, and the hub t = V1 transforms as s_r(t) (on line-pair reflections of Theorem 4.3 and of V9)  (28 reflections)
+  [PASS] a reflection s_r with |r|^2 = 7 or 14 is never a signed permutation: its diagonal entries 1 - 2 r_i^2/|r|^2 lie in {0, +-1} only for r_i = 0 (exact fractions)  ({7: [0], 14: [0]})
+
+ALL CHECKS PASS

@@ -326,6 +326,19 @@ invariant.
   - Correction: the first version reported this ansatz as empty, because its search missed half-integral
     combinations of I, J, Q.
   - A scan of 130,340 arXiv records (Sep–Dec 2026) found no theorem that applies.
+- [WHY_SYMMETRIC.md](WHY_SYMMETRIC.md): why every construction comes out symmetric, and what that means for an
+  asymmetric 99-graph.
+  - Collapse: Aut(Paley(49)) turns 4950 equations in 9801 unknowns into 12 equations in 17. The solution set
+    drops from dimension 4851 to 5.
+  - Symmetry begets symmetry: the 1 + q + q ansatz has exactly 32 solutions at p = 7 and at p = 41, and all of them
+    carry 2^q twin swaps that were never imposed. At 7 this is because 49 is a sum of two squares only trivially.
+    At 41 the extra option 41² = 9² + 40² is pushed by integrality into blocks symmetric under all of S₁₆₈₁, and
+    it fails.
+  - The bulk is asymmetric: integral reflections (line pairs of AG(2, 7), via a degree-5 polynomial argument)
+    take Theorem 4.3 to an integer simplex certified to have no symmetry, in 9 steps.
+  - Proposition 5.1: no integral reflection takes a 99-graph's simplex to a graph simplex (from CODE99.md
+    Corollary 2.2). With the owner's theorem, a 99-graph is out of reach of both the collapse mechanism and the
+    deformation mechanism. This is the picture behind Conjecture S.
 
 ## The asymmetry computation
 
