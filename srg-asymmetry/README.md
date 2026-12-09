@@ -371,7 +371,10 @@ invariant.
     and the circle steps the list of non-reflection steps there is complete: up to weight 10 the Paley code has
     only line and circle words (a search of all 62 891 499 sets of seven more points). Steps of index 49, through
     lattices such as Z⁹¹ ⊕ E₈, are described by the two rulings of a hyperbolic quadric. In one family of them,
-    none returns to Z⁹⁹.
+    none returns to Z⁹⁹. The second step: after a pair step or a circle step no 7-neighbour step changes row 0
+    either, so no walk of two such steps from the start does (Theorem 21.3). The proof is a pull-back criterion,
+    the observation that each new row of a step table adds to the block sum of one point only, and a count of
+    residue classes.
 
 ## The asymmetry computation
 

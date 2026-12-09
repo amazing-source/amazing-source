@@ -820,8 +820,8 @@ completes the list.
 # Part 5. The first step of every kind
 
 Part 4 showed that no 7-neighbour step at the start changes the frozen row. This part reads that row mod 5,
-completes the list of steps at the start, and looks one step further: after a move, and through lattices other than
-Z⁹⁹.
+completes the list of steps at the start, and looks one step further: after every first step, and through lattices
+other than Z⁹⁹.
 
 ## 18. The frozen row mod 5
 
@@ -998,24 +998,124 @@ N_{U,c} ≅ Zⁿ; the best reaches 0.58 of the pairs it needs. So no step of ind
 These planes are where a pair step followed by a step along a line vector would land. Larger supports, and steps
 of index 49 with cyclic quotient Z/49, are not covered.
 
-## 21. What it means for the descent
+## 21. The second step
+
+**Short answer.**
+- After a pair step or a circle step, every 7-neighbour step still keeps row 0 (Theorem 21.3). With Corollary 19.2,
+  no walk of two 7-neighbour steps from the start changes row 0.
+- The reason is a pull-back criterion (Lemma 21.1) and a sparse shape of the step tables (Lemma 21.2): each new
+  row adds to the block sum of one point only. So a second step with v₀ ≠ 0 would have block sums of weight at most
+  9, which must be a line word, and a count of residue classes then rules out every step type.
+- The second steps themselves are new: many use the new rows, so they are not steps at the start (D6(d)). The
+  proof does not need to list them.
+
+*Setting.* Let g be a 7-neighbour step at V₀ along v, with v₀ = 0, support S and table W (Lemma 14.1). Write the
+columns of W as w_k ≡ λ_k v_S (mod 7) with λ_k ∈ {−3, …, 3}, and put Y = (W − v_Sλᵀ)/7, an integer matrix. Let
+V₁ = gV₀ and u* = V₀ᵀv/7. Call g an *up-step* if v̄ ∉ C_{V₀}. Pair steps and circle steps are up-steps: every word
+of C_{V₀} is (c₀; y; y) (proof of Proposition 19.1), and their two blocks differ.
+
+**Lemma 21.1** (pull-back; proved; checked, D6(a)). Let g be an up-step at V₀. For x ∈ Z⁹⁹ let z agree with x off S,
+with z_S = Yx_S. Then V₁ᵀx = V₀ᵀz + (λ·x_S)u*, and x ∈ L_{V₁} exactly when λ·x_S ≡ 0 and Q̄σ ≡ 3x₀·**1** (mod 7),
+where σ is the vector of block sums of z.
+
+*Proof.*
+- The rows of V₁ off S are those of V₀. Row S_k of V₁ is w_kᵀV₀,S/7 = λ_k u* + Σ_a Y_ak V₀[S_a], since
+  vᵀV₀ = v_SᵀV₀,S. Summing x_i times the rows gives the identity.
+- Suppose V₁ᵀx ≡ 0 and λ·x_S ≡ c ≢ 0. Then u* ≡ V₀ᵀy for y = −z/c, so V₀ᵀ(v − 7y) ≡ 0 (mod 49).
+  - Since V₀ᵀV₀ = 49(I + J), this gives v − 7y = V₀(I − J/100)m = V₀m − (Σm/10)t for an integer vector m. Here
+    (Σm/10)t is integral and t = (49; 5·**1**), so Σm/10 is an integer.
+  - Also t = V₀**1**/10 lies in C_{V₀} mod 7. So v̄ ∈ C_{V₀}, which is excluded.
+- So λ·x_S ≡ 0, and then V₁ᵀx ≡ V₀ᵀz. By Proposition 11.1(a), z ∈ L_{V₀} exactly when Q̄σ ≡ 3z₀·**1**, and
+  z₀ = x₀. ∎
+
+On points, σ_p is the sum of the coordinates of x at p outside S, plus Σ_k Yp_kp x_(S_k). Here Yp is the matrix of
+block sums of Y: Yp_kp sums Y_ak over the coordinates S_a at the point p.
+
+**Lemma 21.2** (homes; proved; checked, D6(b)). Let g be a pair step or a circle step, and P its set of points (3, 5
+or 8). There is u ∈ F₇^P such that every row of Yp − λuᵀ is ±e_(h(k)) for one point h(k) ∈ P, the *home* of the
+new row k. So when λ·x_S ≡ 0, the new coordinate x_(S_k) enters σ only at its home, with coefficient ±1.
+
+*Proof.*
+- **Pair steps**, v = (0; d; −d) on points D, with u = 0.
+  - At p ∈ D a column w has entries w₁ ≡ λd_p ≡ −w₂. Put a_p = w₁ − w₂ ≢ 0 and b_p = w₁ + w₂ = 7β_p. Then
+    Σ_p (a_p² + 49β_p²) = 2|w|² = 98, and a_p ≡ b_p (mod 2).
+  - Every a_p is nonzero, so 49Σβ_p² ≤ 95. If every β_p were 0, every a_p would be even, and 98 is not a multiple
+    of 4. So exactly one β_p is ±1.
+  - The block sums of v vanish on D, so Yp_kp = β_p.
+- **Circle steps.** The 6 single points carry s_y = ±1 in one block, the 2 split points carry 4s_y in both. A column
+  w ≡ λv_S with |w|² = 49 has entries ≡ λs_y at the single points and ≡ 4λs_y at the 4 split coordinates.
+  - λ = ±1: absolute values 1 or 6 at single points, 4 or 3 at split coordinates. With a entries 6 and b entries
+    3, the norm is 70 + 35a − 7b = 49, so a = 0 and b = 3. This gives 4 columns, one for each split coordinate
+    that carries the 4.
+  - λ = ±2: absolute values 2 or 5, and 1 or 6. The norm is 28 + 21a + 35b, so a = 1, b = 0: 6 columns, one for
+    each single point that carries the 5.
+  - λ = ±3: the single entries alone have norm at least 54.
+  - Now compute Yp_ky = (block sum of w_k at y − λ_k · block sum of v at y)/7, with the lift 4s_y at the split
+    coordinates. A λ = ±2 column is ±1 at its own single point, 0 at the other single points, and −λ_k s_p at both
+    split points. A λ = ±1 column is 0 at the single points, −λ_k s_p at the split point that carries its 4, and
+    −2λ_k s_q at the other split point q.
+  - Take u = −s at the split points and 0 at the single points. Then the rows of Yp − λuᵀ are ±e at the own single
+    point (λ = ±2) and ±e at the split point that does not carry the 4 (λ = ±1). Another lift of v_S changes Yp by
+    a term λuᵀ. ∎
+
+The choice λ_k ∈ {−3, …, 3} matters. Changing λ_k by 7 adds −σ(v) to row k of Yp, and for a circle step this
+breaks the shape (D6(b) checks this).
+
+**Theorem 21.3** (proved; checked, D6(c)–(e)). Let V₁ be reached from V₀ by a pair step or a circle step. Then every
+7-neighbour step at V₁ keeps row 0. With Corollary 19.2 and Proposition 19.4: no walk of two 7-neighbour steps from
+V₀ changes row 0.
+
+*Proof.*
+- V₁ is sealed (Proposition 15.1). Let x be a step at V₁ with x₀ ≠ 0. By Proposition 15.2 it is not a reflection
+  and not of type (2, 2, 2). So it has type (1, 4, 2), (1, 3, 4), (3, 3, 3) or (4, 6, 0), and |supp x| ≤ 10.
+- By Lemma 21.1, λ·x_S ≡ 0 and Q̄σ ≡ 3x₀·**1** ≢ 0.
+- Every coordinate of x other than x₀ has a home: a coordinate outside S its own point, a new coordinate its home
+  h(k). By Lemma 21.2, σ_p is a signed sum of the coordinates at home p. So wt(σ) ≤ |supp x| − 1 ≤ 9.
+- By D4(d) (Theorem 15.3), σ = μ**1**_ℓ for a line ℓ. Since Q̄**1**_ℓ ≡ −χ(d)·**1**, x₀ = 2χ(d)μ, which lies in
+  the class of 2μ.
+- *The class count.* Each of the 7 points of ℓ is the home of a nonzero coordinate. If it is the home of only one,
+  that coordinate is ±μ. So with e = |supp x| − 8 ≤ 2, at least 7 − e ≥ 5 coordinates lie in the class of μ.
+- Count the coordinates in the classes of μ, 2μ and 3μ. This triple is a rotation of the type of x, so a rotation
+  of one of the four types. Among these rotations only (6, 0, 4) has first entry at least 5, and it has no entry in
+  the class of 2μ. But x₀ is one. ∎
+
+*The checks.*
+- D6(c) does not use the class count. For every pair step (all sequences d) and the circle steps of two circles,
+  one of each radius class with all 28 split pairs, it takes every set J of points of the step that ℓ could meet
+  and every μ. It lists all x with σ = μ**1**_ℓ and |supp x| ≤ 10. None has the pattern of a step type. Every
+  pattern found has at least 15 − |supp x| entries in the class of μ, as the class count says. Without x₀ the same
+  lists do contain step types: x₀ is what the count catches.
+- D6(d) runs the same enumeration with the real geometry and all 56 line words and 294 circle words. It checks
+  every vector built against V₁ᵀx ≡ 0 exactly. The circle words give steps at V₁ with x₀ = 0. Many use the new rows,
+  so they are not steps at V₀, and each one checked leads to an integral simplex with row 0 kept.
+- D6(e) checks the circle steps by a search that does not use Lemma 21.2. Off the circle, σ must satisfy 8 linear
+  checks. The search lists every such σ of weight at most 7, and the cheapest way to complete it on the circle by old
+  coordinates and new rows. Only line words survive, and none gives a step type.
+
+## 22. What it means for the descent
 
 - **Every first step keeps the frozen row, and the list is complete.** Integral reflections are covered by
   Proposition 10.3. The 7-neighbour steps are the moves, the pair steps and the circle steps (Proposition 19.4),
   and all keep row 0.
-- **So does every second step after a move** (Corollary 19.2).
+- **So does every second step.** After a move this is Corollary 19.2, after a pair step or a circle step Theorem
+  21.3.
 - **The frozen row is a statement mod 5.** It says w₅ = 1, a graph needs w₅ = 99, and the first step that raises
   w₅ must touch the frozen row (Lemma 18.2).
-- **Open.** A step that changes row 0 after a pair step or a circle step, or after a walk that leaves Z⁹⁹ for a while.
-  §20 settles one family of the latter.
+- **What carries the proof.** Three facts: the homes of Lemma 21.2, that the only short words with κ ≠ 0 are lines,
+  and that x₀ falls in the class of 2μ. A third step would need homes for the composite of two steps. The second
+  steps that use new rows (D6(d)) are where to look.
+- **Open.** A step that changes row 0 after two or more steps, or after a walk that leaves Z⁹⁹ for a while. §20
+  settles one family of the latter.
 
-## 22. What is new in Part 5
+## 23. What is new in Part 5
 
 - Lemmas 18.1 and 18.2: the frozen row is the condition t ≡ ±e_j (mod 5), and a step keeps it or destroys it.
 - Proposition 19.1 and Corollary 19.2: every move at the start is an up-move, and after it no step changes row 0.
 - Propositions 19.3 and 19.4: pair steps, and the complete list of non-reflection steps at the start. The code
   {s : Q̄s ∈ ⟨**1**⟩} of length 49 has no words of weight 9 or 10.
 - Lemma 20.1 and Proposition 20.2: steps of index 49, and the line family.
+- Lemmas 21.1 and 21.2 and Theorem 21.3: the pull-back criterion for up-steps, the homes of the new rows, and no
+  second step changes row 0.
 - Standard ingredients: Kneser neighbours, the two rulings of a hyperbolic quadric, and the least sum of squares.
 
 ## Reproduce
@@ -1026,3 +1126,4 @@ of index 49 with cyclic quotient Z/49, are not covered.
     python3 -I scripts/descent_hub.py            # D3(a)-(g), about 2 minutes (--fast: about 20 s); prints the report
     python3 -I scripts/descent_steps.py          # D4(a)-(e), about 5 minutes (--fast: (a)-(c), a few seconds)
     python3 -I scripts/descent_second.py         # D5(a)-(f), about 5 minutes on 4 cores (--fast: about 10 s)
+    python3 -I scripts/descent_depth2.py         # D6(a)-(d), about 3 minutes (--fast: about 40 seconds; --full adds (e), about 6 minutes)

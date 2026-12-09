@@ -1,0 +1,29 @@
+D6(a). Lemma 21.1: the pull-back criterion for up-steps
+  [PASS] D6(a) the steps tested are up-steps (v in L_V0/7, not in the code of V0) to integral simplices with row 0 kept  (8 steps: 2 pair steps, 6 circle steps)
+  [PASS] D6(a) Lemma 21.1: V1^T x = V0^T z + (lambda . x_S) u* exactly (20 random integer x per step)
+  [PASS] D6(a) Lemma 21.1: the criterion agrees with V1^T x = 0 (mod 7) on members, random vectors and near-members  (7200 vectors, 0 disagreements (1s))
+D6(b). Lemma 21.2: every new row has one home
+  [PASS] D6(b) Lemma 21.2 for pair steps: every norm-49 w has block sum +-7 at one point of D and 0 at the others, so Yp = E with rows +-e_p  (8 sequences d of pattern (1, 1, 1) and 160 of pattern (2, 3, 0))
+  [PASS] D6(b) Lemma 21.2 for circle steps: v in L_V0/7; Yp = E + lambda u^T with rows of E +-e_p, u = 0 at the single points; 4 columns of W with lambda of class 1 and 6 of class 2  (8232 circle steps (294 circles x 28 split pairs, random blocks; 5s))
+  [PASS] D6(b) control: with the lift lambda_0 + 7 the decomposition fails (the check can fail)
+D6(c). Theorem 21.3: no second step changes row 0 (line words, all completions)
+  [INFO] D6(c) (2,2,2) steps: 8 steps, 3888 realisations of mu 1_J on the points of the step, 36 residue patterns of completed x
+  [INFO] D6(c) (4,6,0) steps: 160 steps, 1587840 realisations of mu 1_J on the points of the step, 36 residue patterns of completed x
+  [INFO] D6(c) circle steps: 56 steps, 349728 realisations of mu 1_J on the points of the step, 36 residue patterns of completed x
+  [PASS] D6(c) Theorem 21.3: after a pair step or a circle step, no x with sigma a line word and |supp x| <= 10 has the pattern of a step type  (type hits [{}, {}, {}])
+  [PASS] D6(c) the class count: every pattern found has at least 15 - |supp x| entries in the class of mu  (violations [0, 0, 0])
+  [PASS] D6(c) control: without x_0 (one more coordinate free) the same enumeration gives step types  ([720, 248640, 139968] (63s))
+D6(d). Controls with the real geometry
+  [INFO] D6(d) pair step (2,2,2): line words give 122454 members with x_0 != 0, 0 with a step type; circle words give 33138 step types with x_0 = 0 (4410 using the new rows); 1240 vectors checked exactly: 1240 members, 158 of 158 step types are steps to integral simplices with row 0 kept
+  [INFO] D6(d) pair step (4,6,0): line words give 100332 members with x_0 != 0, 0 with a step type; circle words give 29052 step types with x_0 = 0 (9564 using the new rows); 1131 vectors checked exactly: 1131 members, 151 of 151 step types are steps to integral simplices with row 0 kept
+  [INFO] D6(d) circle step N(y - (0, 0)) = 1, split (0, 1): line words give 133926 members with x_0 != 0, 0 with a step type; circle words give 36312 step types with x_0 = 0 (22032 using the new rows); 1494 vectors checked exactly: 1494 members, 162 of 162 step types are steps to integral simplices with row 0 kept
+  [PASS] D6(d) controls: the enumeration builds only members of L_V1/7, finds the steps that exist (x_0 = 0) and no step type with x_0 != 0  ((65s))
+D6(e). Independent search for the circle steps (without Lemma 21.2)
+  [INFO] D6(e) checks on psi: 8 x 41, rank 8; projective codewords of weight 1..7: [0, 0, 0, 0, 496, 3124, 185112] (360s)
+  [INFO] D6(e) circle step split at 1 and zeta^1: 56 survivors psi, all mu 1_(l minus the circle): True; passant lines found 20 of 20; step types 0
+  [INFO] D6(e) circle step split at 1 and zeta^2: 56 survivors psi, all mu 1_(l minus the circle): True; passant lines found 20 of 20; step types 0
+  [INFO] D6(e) circle step split at 1 and zeta^3: 56 survivors psi, all mu 1_(l minus the circle): True; passant lines found 20 of 20; step types 0
+  [INFO] D6(e) circle step split at 1 and zeta^4: 56 survivors psi, all mu 1_(l minus the circle): True; passant lines found 20 of 20; step types 0
+  [PASS] D6(e) independent search (no Lemma 21.2): after a circle step no step has x_0 != 0  (224 survivors, 0 step types (365s))
+ALL CHECKS PASS  (499s)
+exit 0
