@@ -354,6 +354,12 @@ invariant.
     to the Paley matrix has at least 18 steps. A spinor parity shows that C itself is out of reach: only its
     signed copies DCP with det D · det P = −1 can be reached. Blind excess walks stall at excess 500 to 720.
     Verdict: the code, not the excess, is the coordinate a search for the 99-graph has to steer.
+  - Part 3, the frozen row: at any simplex whose row 0 is (0, 5, …, 5), every move has norm 14 and r₀ = 0 (a
+    count mod 7, Theorem 10.1). So that row never changes. The start (FREY_SEARCH.md Theorem 4.3) has it, and no
+    walk of moves from it reaches a 99-graph, even with relabelling and re-basing. An exhaustive search at the
+    start, through the Paley conference code, confirms this there independently. The start still has 3 211 264
+    moves that change the hub, from pairs of lines of AG(2, 7), but they keep row 0. Lemma 11.3: up-moves only remove
+    moves. Next step for the descent: a start with no frozen row.
 
 ## The asymmetry computation
 

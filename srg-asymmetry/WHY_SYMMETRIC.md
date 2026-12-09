@@ -194,7 +194,8 @@ diagonal entries (exact fractions).
 - Under one step the graphs are isolated. They form no family connected by integral reflections, unlike the
   asymmetric simplices of §4.
 - A longer path could leave the graphs and come back. Whether a walk through non-graph simplices can end at a graph
-  is open.
+  is open in general. From Theorem 4.3, and so from V₉ and every simplex of §4, it cannot: row 0 never changes
+  (DESCENT.md Theorem 10.1 and Corollary 10.2).
 - Along such a walk the excess must fall to 0, and the hub must spread from (49, 5, …, 5) to (±7, …, ±7). Both
   families of §4 keep the hub, so a walk aimed at a graph needs moves with r · t ≠ 0.
 - DESCENT.md Theorem 2.1 lists all integral reflection neighbours of a graph simplex. They come from two induced

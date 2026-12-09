@@ -2,7 +2,8 @@
 
 WHY_SYMMETRIC.md §5 left a walk open: start from a known integer simplex (FREY_SEARCH.md Theorem 4.3) and move by
 integral reflections until the excess reaches 0, which is exactly a 99-graph. Before taking such a walk, we check the
-rope. Which simplices are one step from a graph? This note answers that completely.
+rope. Which simplices are one step from a graph? This note answers that completely. Part 2 calibrates the walk in the
+50-world. Part 3 shows that this start cannot reach a graph: its first row never changes (Theorem 10.1).
 
 ## 0. Short answer
 
@@ -415,6 +416,8 @@ The runs use `scripts/descent_walks.py`, with the seeds listed in its header. Ou
     (FOUR_VERTEX.md Theorem 9.12, CODE99.md Corollary 2.2), so a steered descent is a search for the code.
 - **The test for any new move design.** A rule that picks moves by their effect on the code must first take 7I to a
   conference matrix in the 50-world.
+- **Part 3 settles this start.** The moves that would spread the hub from (49, 5, …, 5) do not exist anywhere on a
+  walk from it: row 0 never changes (Theorem 10.1).
 
 ## 9. What is new in Part 2
 
@@ -426,8 +429,173 @@ The runs use `scripts/descent_walks.py`, with the seeds listed in its header. Ou
 - The calibration data of §7, with the reading that the code, not the excess, decides whether a walk can arrive.
 - Standard ingredients: the spinor norm and the glue of primitive sublattices of Z^n.
 
+# Part 3. The frozen row
+
+The walk starts at the simplex V₀ of FREY_SEARCH.md Theorem 4.3. Its row 0 is (0, 5, …, 5). This part shows that
+this row never changes, so the walk cannot reach a graph.
+
+## 10. The theorem
+
+**Short answer.**
+- **Theorem 10.1.** At any simplex whose row 0 is (0, 5, …, 5), every move has norm 14 and r₀ = 0. So s_r fixes e₀
+  and keeps row 0.
+- **Corollary 10.2.** No walk of moves from the start reaches a 99-graph, even with relabelling and re-basing.
+  - Along a walk of moves, row 0 stays (0, 5, …, 5), the hub keeps t₀ = 49, and the excess stays at least 1960
+    (row 0 alone).
+  - A graph simplex has all entries in {0, ±1} and all hub entries ±7.
+- The proof is a short count mod 7. An exhaustive search at the start, by a different method, gives the same answer
+  there (§11).
+- The start does have moves that change the hub: 3 211 264 of them, from pairs of lines in AG(2, 7) (§11). Each
+  changes 14 hub entries by −10 and keeps row 0.
+
+**Theorem 10.1** (proved, D3(a), (b)). Let V be an integer 99 × 99 matrix with VᵀV = 49(I + J) whose row 0 is
+(0, 5, …, 5). Then every move r at V has |r|² = 14, r₀ = 0 and r·t ∈ {0, ±70, ±140}.
+
+*Proof.*
+- **The shape.** Let c be column 0 of V below row 0, and V′ the other 98 columns below row 0.
+  - The Gram matrix gives V′ᵀV′ = 49I + 24J and V′ᵀc = 49·**1**.
+  - Since V′ᵀ(V′**1**) = 2401·**1** and V′ is invertible, c = V′**1**/49.
+  - Hence the hub is t = V**1**/10 = (49; 5c). The lower right block of VVᵀ = 49I + ttᵀ gives V′V′ᵀ = 49I + 24ccᵀ.
+- **Two equations.** Let r = (a; x) be a move, with m = |x|² = |r|² − a².
+  - Vᵀr ≡ 0 says c·x ≡ 0 and u = V′ᵀx ≡ −5a·**1** (mod 7). Put c·x = 7γ.
+  - Then Σu_j = (V′**1**)·x = 49 c·x = 343γ.
+  - And |u|² = xᵀV′V′ᵀx = 49m + 24·49γ².
+- **The count.** Write u_j = e + 7k_j with e ∈ {0, …, 6} and e ≡ −5a (mod 7).
+  - The two equations become Σk_j = 49γ − 14e and Σk_j² = m + 24γ² + 2e² − 14eγ.
+  - So Σk_j² − (Σk_j)²/98 = m − γ²/2.
+  - For 98 integers with sum S, Σk_j² ≥ S²/98 + ρ(98 − ρ)/98, where ρ = S mod 98 (spread S as evenly as
+    possible). Also Σk_j² ≡ S (mod 2).
+  - Hence m ≡ γ (mod 2), and m ≥ m − γ²/2 ≥ ρ(98 − ρ)/98. Here ρ ≡ −14e if γ is even, and ρ ≡ 49 − 14e if γ is
+    odd. For e = 0, …, 6 the bound is
+
+    | γ | e = 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+    |---|---|---|---|---|---|---|---|
+    | even | 0 | 12 | 20 | 24 | 24 | 20 | 12 |
+    | odd | 24.5 | 22.5 | 16.5 | 6.5 | 6.5 | 16.5 | 22.5 |
+
+- **The cases.** |r|² ≤ 14 gives |a| ≤ 3, and the parity of γ is that of m.
+
+  | a | e | norm 7 | norm 14 |
+  |---|---|---|---|
+  | 0 | 0 | m = 7, γ odd: 7 < 24.5 | m = 14, γ even: possible when γ² ≤ 28 |
+  | ±1 | 2, 5 | m = 6, γ even: 6 < 20 | m = 13, γ odd: 13 < 16.5 |
+  | ±2 | 4, 3 | m = 3, γ odd: 3 < 6.5 | m = 10, γ even: 10 < 24 |
+  | ±3 | 6, 1 | (m < 0) | m = 5, γ odd: 5 < 22.5 |
+
+- Only a = 0 at norm 14 survives, with γ ∈ {0, ±2, ±4}. Then r·t = 49a + 5c·x = 35γ. ∎
+
+D3(b) runs this count in exact arithmetic. It can fail, and its controls show it is not empty. It allows a = 0 at
+norm 14. It also allows a = ±2 at norm 11 (with equality), and such lattice vectors exist: r = (2; **1**_ℓ; 0) for
+a line ℓ of square direction (see Proposition 11.2). They are not moves.
+
+**Corollary 10.2** (proved). Start at V₀ and apply any sequence of moves, signed permutations of rows, permutations
+of columns and re-basings (§4). No simplex on the way is a graph simplex DSP.
+
+*Proof.*
+- A move at a simplex with this row has r₀ = 0, so s_r e₀ = e₀. Row 0 of s_r V is e₀ᵀ s_r V = (s_r e₀)ᵀ V = e₀ᵀ V.
+  By induction, row 0 stays (0, 5, …, 5) along any walk of moves.
+- A signed row permutation moves the row and may negate it. A column permutation moves its zero. Theorem 10.1
+  applies to DVP, whose moves are Dr. So "some row equals ±5(**1** − e_j)ᵀ" survives these.
+- Re-basing keeps the code. The columns of s_{v_j}V are v_k − v_j and −v_j, so C_V, L_V and the moves are
+  unchanged. Moves commute with re-basing: s_r s_{v_j} V = s_{s_r v_j} s_r V is the re-basing of s_r V at its column
+  j. So every simplex on the way is a re-basing of one with the frozen row. It has an entry ±5: re-basing at a column
+  with 5 in that row turns the row into −5 at two places and 0 elsewhere.
+- A graph simplex DSP has all its entries in {0, ±1}. ∎
+
+In terms of the 100 vertices of the simplex (the origin and the columns), a frozen row is a coordinate that takes
+one value on 2 vertices and a value 5 apart on the other 98. Moves keep this coordinate on every vertex, and
+re-basing only shifts it. For a graph simplex every coordinate takes values within 2 of each other.
+
+## 11. The start in detail
+
+**Proposition 11.1** (computed exactly, D3(c)). At V₀ write r = (r₀; r₁; r₂) with r₁, r₂ ∈ Z⁴⁹ and s = r₁ + r₂.
+Let Q be the core of the Paley conference matrix of §6.1, Q_xy = χ(y − x) on F₄₉.
+
+- (a) r ∈ L_{V₀} exactly when Q̄s ≡ 3r₀·**1** (mod 7). This already forces Σs ≡ 0 (see the moment form below).
+- (b) |r|² = r₀² + cost(s) + 2j for some j ≥ 0, where cost(s) = Σ⌈s_i²/2⌉ ≡ Σs (mod 2).
+- (c) Every move at V₀ has norm 14 and r₀ = 0. So r·t = 5Σs with Σs ∈ {0, ±14}, and k = r·t/7 ∈ {0, ±10}.
+
+*Proof.*
+- (a): Modulo 7 both blocks 4I + A and A − 3I equal 4(J − Q). So V₀ᵀr ≡ (Σs; 5r₀**1** + 4(J − Q)s; the same),
+  and r ∈ L_{V₀} exactly when Σs ≡ 0 and Q̄s ≡ 3r₀·**1**.
+- (b): |r₁|² + |r₂|² = (|s|² + |d|²)/2 with d = r₁ − r₂ ≡ s (mod 2).
+- (c): By (b), r₀ = ±3, and norm 7 with r₀ = ±2, fail on parity and size, since 7 divides Σs. Four finite
+  families remain: r₀ = 0 at norm 7, r₀ = ±2 at norm 14, r₀ = ±1 at norms 7 and 14.
+  - A meet-in-the-middle search on exact syndromes mod 7 finds no vector in any of them.
+  - It pins a point by the maps x ↦ λx + b with λ a square, which preserve Q. It fixes the sign of Σs by x ↦ nx
+    with n a non-square, which negates Q.
+  - Each search shape finds a planted vector. A control with target −**1** returns exactly the four lines of square
+    direction through 0. ∎
+
+This is Theorem 10.1 at V₀, found by a method that does not use it, and it adds k ∈ {0, ±10}.
+
+*Moment form.* Since Q_xy = N(y − x)³, with N the norm to F₇, expanding (y − x)³(ȳ − x̄)³ writes (Q̄s)_x as a
+polynomial in x and x̄ of degree at most 3 in each. Its coefficients are nonzero multiples of the moments
+M_ij = Σ_y s(y) y^i ȳ^j, and the monomials x^i x̄^j = x^(i+7j) are independent functions on F₄₉. So Q̄s ≡ 3r₀·**1** says M_ij ≡ 0 for 0 ≤ i, j ≤ 3 with (i, j) ≠ (3, 3), and
+M_33 = Σ_y s(y) χ(y) ≡ 3r₀. In particular M_00 = Σs ≡ 0.
+
+**Proposition 11.2** (proved; checked exactly, D3(d)). Let ℓ and ℓ′ be lines of AG(2, 7) = F₄₉ through a point p,
+whose directions d and d′ have different quadratic character. Put p in both blocks and each other point of
+ℓ ∪ ℓ′ in one block of your choice, and let r be the 0/1 vector of these 14 coordinates.
+- Then r is a move at V₀ with r·t = 70, and s_r V₀ has hub t − 10r.
+- This gives 784 · 2¹² = 3 211 264 moves.
+- Two lines of the same character give no move.
+
+*Proof.*
+- For a line ℓ with direction d, Q̄**1**_ℓ ≡ −χ(d)·**1**.
+  - At x ∈ ℓ: Σ_{y ∈ ℓ, y ≠ x} χ(y − x) = 6χ(d), because F₇* consists of squares in F₄₉.
+  - At x ∉ ℓ: the sum is χ(d)·Σ_{s ∈ F₇} N(w + s)³ for some w ∉ F₇. This is a polynomial in s of degree 6 with
+    leading coefficient 1, and Σ_s s^k ≡ 0 (mod 7) unless k is a positive multiple of 6. So the sum is −χ(d).
+- So s = **1**_ℓ + **1**_ℓ′ has Q̄s ≡ 0, and r has r₀ = 0, |r|² = 14 and r·t = 5 · 14 = 70.
+- For two lines of the same character, Q̄s ≡ −2χ(d)·**1** ≢ 0. ∎
+
+**Lemma 11.3** (pull-back; proved, D3(e)). Let r be a move at V with r̄ ∉ C_V (an up-move), and V′ = s_r V. Then
+L_{V′} = s_r(L_V ∩ {x : x·r ≡ 0 (mod 7)}).
+
+- So the moves at V′ are the vectors s_r ρ for the moves ρ at V with ρ·r ≡ 0 (mod 7), with the same norm and the
+  same ρ·t.
+- Along a walk of up-moves the set of moves can only shrink, and every move pulls back to a move at the start of
+  the walk.
+
+*Proof.*
+- If x·r ≡ 0, then s_r x is integral and V′ᵀ s_r x = Vᵀx. So s_r maps the right side into L_{V′}.
+- L_V has index 7^ρ(V) in Z⁹⁹. The condition x·r ≡ 0 cuts it by exactly 7, because r̄ ∉ C_V = (L_V mod 7)^⊥.
+- s_r preserves volume, and L_{V′} has index 7^(ρ(V)+1) by Lemma 6.1. So the two lattices are equal. ∎
+
+D3(e) checks the lemma along a walk of five up-moves. D3(f) goes down from its end, through the undo of each step.
+Every move found there still has r₀ = 0, as Theorem 10.1 requires.
+
+## 12. What it means for the descent
+
+- **The start is sealed.**
+  - A walk by norm-7 and norm-14 reflections from FREY_SEARCH.md Theorem 4.3 never changes its row 0. With
+    relabelling and re-basing it still never reaches a graph.
+  - The same holds from every simplex reachable from it, including V₉ and the asymmetric simplices of
+    WHY_SYMMETRIC.md §4.
+  - This answers, for this start, the question WHY_SYMMETRIC.md §5 left open.
+- **It explains what the walks saw.** Part 2 (§8) and WHY_SYMMETRIC.md §4 found only moves that keep the hub. The
+  hub can move (Proposition 11.2), but only by multiples of 10, and never in entry 0.
+- **What a start must avoid.** No coordinate may take one value on 2 vertices of the simplex and a value 5 apart
+  on the other 98.
+  - The proof uses only this row shape: for a ≠ 0 it puts all 98 entries of u in one nonzero class mod 7.
+  - For other row shapes the count gives less. Whether other rows can freeze is open.
+- **Next.** A walk to a 99-graph needs a different start: an integer simplex with VᵀV = 49(I + J) and no frozen
+  row. Constructing one is the next step for the descent.
+
+## 13. What is new in Part 3
+
+- Theorem 10.1 and Corollary 10.2, the frozen row. At a simplex with row (0, 5, …, 5), every move has norm 14 and
+  fixes that row, so the start of the descent cannot reach a 99-graph.
+- Proposition 11.1: the moves at the start through the Paley conference code, by an exhaustive search that does
+  not use Theorem 10.1.
+- Proposition 11.2: 3 211 264 hub-moving moves at the start, from pairs of lines of different character.
+- Lemma 11.3: up-moves only remove moves.
+- Standard ingredients: the least sum of squares of integers with a given sum, and character sums along affine
+  lines of F₄₉.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
     python3 -I scripts/descent_calibration.py    # D2(a)-(g), about 7 minutes (--fast: float enumeration in D2(d))
     python3 -I scripts/descent_walks.py walk 1 200 20 0.5     # one run of §7; the header lists all of them
+    python3 -I scripts/descent_hub.py            # D3(a)-(f), about 2 minutes (--fast: about 20 s); prints the report

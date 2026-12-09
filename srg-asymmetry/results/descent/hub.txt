@@ -1,0 +1,33 @@
+D3(a). The identities behind Theorem 10.1
+  [PASS] V0^T V0 = 49(I + J), row 0 of V0 is (0, 5, ..., 5), hub (49, 5, ..., 5)
+  [PASS] V'^T V' = 49I + 24J, V'1 = 49c, V'V'^T = 49I + 24cc^T and t = (49; 5c) at V0
+  [PASS] the identities hold again after 3 random moves (row 0 is kept, as Theorem 10.1 says)
+D3(b). The counting step of Theorem 10.1
+  [PASS] min_sum_sq(S, N) = N q^2 + r(2q + 1) (S = qN + r) agrees with brute force for N = 3, 4, 5
+  [PASS] sum k^2 - (sum k)^2/98 = m - gamma^2/2 for the forced values, so only |gamma| <= sqrt(2m) < 6 can occur (the range |gamma| <= 40 below is enough)
+  [PASS] no move has r_0 = a != 0 at any state whose row 0 is (0, 5, ..., 5): for every a in {+-1, +-2, +-3} and norm 7 or 14 the forced sums are impossible  (a=+1 N=7: none; a=+1 N=14: none; a=-1 N=7: none; a=-1 N=14: none; a=+2 N=7: none; a=+2 N=14: none; a=-2 N=7: none; a=-2 N=14: none; a=+3 N=14: none; a=-3 N=14: none)
+  [PASS] for a = 0 the same test excludes norm 7 and allows norm 14 only with gamma in {0, +-2, +-4}: so every move at such a state has norm 14, r_0 = 0 and k = r.t/7 = 5 gamma in {0, +-10, +-20}  (norm 7: gamma in none, norm 14: gamma in [-4, -2, 0, 2, 4])
+  [PASS] control: the test allows a = 2 at norm 11 (gamma = +-1, with equality), and such vectors exist: r = (2; 1_line; 0) for a line of square direction lies in L_V0 with |r|^2 = 11  (gamma in [-1, 1])
+D3(c). Independent exhaustive search at the start (the 50-world reduction)
+  [PASS] V0^T = [[0, 1, 1], [5, 4(J - Q), 4(J - Q)], [5, 4(J - Q), 4(J - Q)]] (mod 7): so r is in L_V0 iff sum s = 0 and Qbar s = 3 r_0 1 (mod 7), where s = r1 + r2
+  [PASS] rank Qbar = 16; the all-ones row lies in its row space, and a solution of Qbar s1 = 1 has sum s1 = 0 (so Qbar s = c1 already forces sum s = 0)  (sum s1 = 0 mod 7)
+  [PASS] translations and multiplication by squares preserve Q; multiplication by a non-square negates it (so we may pin a point, and take sum s = +7 below)
+  [PASS] cost lemma: |r|^2 = r_0^2 + cost(s) + (even number >= 0), cost(s) = sum ceil(s_i^2/2) = sum s (mod 2)
+  [PASS] line control (target -1, as for r_0 = 2): the search over s >= 0 with sum 7, cost 7, through 0 returns exactly the 4 lines of square direction through 0  (4 vectors)
+  [PASS] every search shape finds a planted vector of its own shape
+  [PASS] no move at the start has r_0 != 0, and none has norm 7 (all cases empty)  (A: r_0 = 0, norm 7: 0; B: r_0 = +-2, norm 14: 0; D: r_0 = +-1, norm 7: 0; D: r_0 = +-1, norm 14, q = 0: 0; D: r_0 = +-1, norm 14, q = 1: 0; D: r_0 = +-1, norm 14, q = 2: 0; D: r_0 = +-1, norm 14, q = 3: 0; 100s)
+  [INFO] So every move at the start has norm 14 and r_0 = 0, hence r.t = 5 sum s with sum s in {0, +-14}: k = r.t/7 is 0 or +-10. This is Theorem 10.1 at V0, found here by a method that does not use it.
+D3(d). The two-line family
+  [PASS] 784 pairs (point, square line, non-square line), 2 random block choices each: all are moves with r.t = 70
+  [PASS] each reflects to a simplex with hub t - 10r: 14 entries 5 become -5
+  [PASS] control: two lines of the same type through a point never give a move (588 pairs)  (0 valid)
+  [INFO] 784 * 4096 = 3211264 hub-moving moves at the start. They keep row 0, as Theorem 10.1 requires, and move the hub by multiples of 10.
+D3(e). Lemma 11.3 along a walk of up-moves
+  [PASS] every move found at each state pulls back through the earlier steps to a move at the start, with the same norm and the same r.t  (moves found (LLL pairs, carried two-line) per state: [(815, 150), (629, 7), (775, 2), (1201, 0), (1132, 0)])
+  [PASS] all of them have r_0 = 0; at every state row 0 is (0, 5, ..., 5), the identities of (a) hold, and t = t0 (mod 10)  (k = r.t/7 seen: [0, 10])
+  [PASS] the walk has 5 up-moves (7-rank 16 -> 21), alternating carried two-line moves and LLL moves
+D3(f). Down moves and re-basing
+  [PASS] the in-code moves found at the end of the walk lower the 7-rank to 20 and keep row 0 and the identities  (5 in-code moves (the undo of each step among them))
+  [PASS] at each state reached by a down move, every move found has r_0 = 0  (moves found: [1172, 1122, 1229, 1132, 960])
+  [PASS] re-basing W = s_{v_j} V0 (j = 7) is a simplex with the same code mod 7 (so L_W = L_V0); its row 0 is (-5 at columns 0 and j, 0 elsewhere)
+ALL CHECKS PASS  (105s)
