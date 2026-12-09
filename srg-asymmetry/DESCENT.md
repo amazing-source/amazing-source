@@ -15,6 +15,9 @@ down-step keeps it below exactly when it moves toward the start. Part 9 looks fo
 integral reflection of every simplex keeps the hub mod 10, so a reflection walk reaches a graph only from a start
 whose hub entries are all ≡ ±3 (mod 10). Starts without a frozen row exist, but the ones found there still fail
 this test. Part 10 finds a start that passes it, with the hub 7·𝟏 of a graph, from a cyclic group of order 11.
+Part 11 enumerates all the moves of the walks from it. The start stays below, so the walk lives in a cone above the
+start and runs dry about thirteen up-steps up, near excess 1950. A graph reachable from the start would have the
+start's 21-dimensional code inside its own, which a start not built from a graph is unlikely to meet.
 
 ## 0. Short answer
 
@@ -2203,6 +2206,7 @@ that out.
   (Proposition 48.4); two suffice for E = 7I − vvᵀ (§49).
 - **Descent.** Reflections keep the hub classes (0, 99, 0), so Corollary 41.3 no longer blocks a walk. The first
   walks lower the excess to 2420 and, from another lift, to 2228, and then the quick moves of §44 run out (§50).
+  The moves themselves had not run out (§53).
 
 ## 47. The cyclic ansatz
 
@@ -2378,6 +2382,8 @@ simplex V with hub −7·𝟏 (checked, D11).
   L_V = {r : Vᵀr ≡ 0 (mod 7)}, of index 7^ρ in Z⁹⁹ at 7-rank ρ. By the Gaussian heuristic a lattice of that volume
   in dimension 99 has about 1 vector of norm at most 14 when ρ = 21 and about 0.003 when ρ = 24. So the moves that
   exist come from structure, and the quick moves of §44 (from an LLL basis) see only part of them.
+  - *Correction (Part 11).* The ball volume undercounts the integer points of small norm, and the moves had not
+    become scarce: the simplex of 7-rank 24 where the first walk stopped has 2 203 365 of them (§53).
 
 ## 51. What it means for the descent
 
@@ -2391,6 +2397,7 @@ simplex V with hub −7·𝟏 (checked, D11).
 - **The walk is now the bottleneck.** A graph has 7-rank between 26 and 44 (§8), and the start has 21. The quick
   moves give out after three or four steps, at 7-rank 24 or 25. The next step is a complete finder for reflections
   of norm 14 at a simplex, and walks from many starts: one E already gives hundreds of lifts, with different excess.
+  Part 11 does this.
 
 ## 52. What is new in Part 10
 
@@ -2402,6 +2409,291 @@ simplex V with hub −7·𝟏 (checked, D11).
 - §49: the first start with every hub entry ≡ ±3 (mod 10). It is symmetric with V𝟏 = −70·𝟏 and excess 2596.
 - Standard ingredients: the fibre product Z[C_p] = Z ×_{F_p} Z[ζ_p], the trace form of Q(ζ₁₁), difference families,
   and constraint programming (CP-SAT).
+
+# Part 11. The cone above the start
+
+The walks of Part 10 stopped after three or four steps, when the quick moves of §44 ran out. This part looks at all
+the moves.
+- **The moves had not run out.** At the simplex of 7-rank 24 where the first walk stopped, a complete enumeration
+  finds 2 203 365 moves, and the best of them lowers the excess by 72. The heuristic of §50, which predicted almost
+  none, was wrong (§53).
+- **The start lies below.** On every walk tried, the start of §49 lies below every simplex, as the start of Parts 6
+  to 8 did. Along up-steps, every earlier step comes back as a down-move (Lemma 54.1). While the start lies below,
+  every move at a simplex is a move at the start, and in the start's frame the simplex is described by one code
+  (Lemma 54.2, Proposition 54.3). So the walk lives in a cone above the start. Each up-step keeps about a quarter of
+  the moves (§54).
+- **The walks.** With the complete list of down-moves and a finder for up-moves (§55), walks lower the excess by
+  400 to 470 and stop at 7-rank 30 to 32: from 2596 to 2128, from 2420 to 2016, and from 2288, the least excess
+  among the lifts found (§56), to 1832. An exact beam search over up-walks reaches excess 1952 at 7-rank 34, where
+  no up-move is left; one step further up, no simplex of the beam has one.
+- **What a graph would need.** If the start lies below a 99-graph, the graph's code mod 7 contains the start's code,
+  of dimension 21 (Corollary 54.5). A start that is not built from a graph is very unlikely to meet this condition
+  in any labelling (§57). So the walk is no longer the bottleneck; the start's code is.
+
+## 53. All the moves at the stalled simplex
+
+**Short answer.** At V₃, the simplex of excess 2420 and 7-rank 24 where the walk from V stopped (§50), a complete
+enumeration finds 2 203 365 moves up to sign. Three of them go down. The best up-moves lower the excess by 72.
+
+*The count* (computed; D12(f), with `--full`).
+- The moves at V₃ are the vectors of norm 14 in L_V. Schnorr–Euchner enumeration (fpylll) finds all of them after
+  BKZ reduction with block size 20, in about 17 minutes.
+- The excess changes of the up-moves begin with −72 (3 moves), −68 (15), −64 (77), −60 (331), −56 (1484),
+  −52 (4775) and −48 (14 155). The three down-moves raise the excess by 56, 56 and 64. They are the three steps of
+  the walk, carried along (Lemma 54.1).
+- The quick moves of §44 come from an LLL basis of L_V and its sums and differences, and they found none of these.
+
+*The heuristic of §50 was wrong.* It used the volume of a ball, which undercounts the integer points of small norm:
+Z⁹⁹ has 6.3·10²⁰ vectors of norm 14, against a ball volume of 5·10¹⁷. The right model is the one of §8, a random
+code of the same dimension, in which a vector of norm 14 lies in L_V with probability 7^−r. It allows 560 moves up
+to sign at 7-rank 21 and 1.6 at 7-rank 24. The true count at V₃ is over a million times larger. So the moves come
+from structure, as §7 found in the 50-world.
+
+## 54. The start lies below
+
+**Short answer.**
+- Along up-steps, every step taken so far, carried along by the later reflections, is a down-move at the current
+  simplex. Going back along it keeps the start below (Lemma 54.1).
+- While the start lies below V, the change of frame carries every move at V to a move at the start (Lemma 54.2). In
+  the start's frame V is described by the code A = C_{V₀} ⊕ I: the moves at V are the vectors of norm 14 orthogonal
+  to A mod 7, the down-moves are those in A, and the down-moves that keep the start below are those in I
+  (Proposition 54.3).
+- On every walk tried, the start lies below every simplex (Conjecture 54.4). Then a 99-graph reachable from the
+  start has the start's code inside its own (Corollary 54.5).
+
+*Setting.* As in §24 and §36, over Z localized at 7: Λ is fixed, the frame L moves, M = Λ/7 is unimodular, and
+L_V = L ∩ M. A step along a vector v of L_V of norm 14 has the new frame L′ = s_v L, with
+K = L ∩ L′ = {x ∈ L : x·v ≡ 0 (mod 7)} and K* = L + L′. A vector with coordinates c in L has coordinates s_r c in
+L′, where r is the coordinate vector of v; so V′ = s_r V, as in §1. The start V₀ has 7-rank 21, frame L₀ and
+N₀ = L₀ ∩ M, and B = V̄·ker V̄₀ (§31). Theorem 37.1, Corollary 37.2(a), (b) and Proposition 37.4(a)–(c) hold for
+this start with 21 in place of 16.
+
+**Lemma 54.1** (proved; checked, D12(d)). Let V₀ → V₁ → ⋯ → V_k be up-steps with coordinate vectors r_1, …, r_k.
+For each j, the vector t_j = s_{r_k} ⋯ s_{r_{j+1}}(r_j) is integral, it is a down-move at V_k, its word lies in B,
+and the step along it keeps the start below. The words of t_1, …, t_k are independent, so they span B.
+
+*Proof.* Let v_j be the vector of step j, with coordinates r_j in L_{j−1}, and N_i = L_i ∩ M. In L_k it has the
+coordinates −t_j.
+- *Each up-step has a witness.* Some x_j ∈ N_{j−1} has x_j·v_j ≢ 0 (mod 7). Otherwise v_j/7 lies in the dual of
+  N_{j−1}, which is L_{j−1} + M, so v_j ∈ 7L_{j−1} + Λ and v̄_j ∈ C_{V_{j−1}}: a down-step. Since x_j ∉ K_j,
+  L_{j−1} = K_j + Zx_j ⊆ L_j + N_{j−1}.
+- *The step vector.* v_j/7 pairs integrally with K_j, so v_j/7 ∈ K_j* = L_{j−1} + L_j = L_j + Zx_j ⊆ L_j + N_{j−1}.
+- *Carried forward.* N_i ⊆ N₀ for every i (Corollary 24.2). By the first bullet at steps j + 1, …, k,
+  L_j + N₀ ⊆ L_{j+1} + N₀ ⊆ ⋯ ⊆ L_k + N₀. So v_j/7 = ℓ + n with ℓ ∈ L_k and n ∈ N₀.
+- *A down-move.* v_j = 7ℓ + 7n lies in L_k, since 7N₀ ⊆ Λ ⊆ L_k, and in M. It has norm 14, so it is a move at V_k,
+  and v_j ∈ Λ + 7L_k means v̄_j ∈ C_{V_k}: it goes down (Lemma 6.1).
+- *The start stays below.* n ∈ M has coordinates V_k y/7 in L_k and V₀y/7 in L₀ for some y, and n ∈ L₀ says
+  V̄₀y = 0. So v̄_j ≡ V̄_k y lies in B, and Lemma 31.1 applies.
+- *Independence,* by induction on k. At V_{k−1} the vectors t_j′ = s_{r_{k−1}} ⋯ s_{r_{j+1}}(r_j), j < k, are
+  down-moves, so their words lie in C_{V_{k−1}}, and t_j = t_j′ − (t_j′·r_k/7) r_k. A relation Σ a_j t̄_j = 0, with
+  t_k = r_k, makes Σ_{j<k} a_j t̄_j′ a multiple of r̄_k. The left side lies in C_{V_{k−1}} and r̄_k does not (an
+  up-step), so both vanish, and then a_k = 0. Finally dim B = r(V_k) − 21 = k (§31). ∎
+
+At V₃ the t_j are the three down-moves of §53. If two of them have t_i·t_j = ∓7, then t_i ± t_j has norm 14 and is
+one more down-move with its word in B. On the walks of §55 there are no others: the down-moves number exactly
+r − 21.
+
+**Lemma 54.2** (pull-back; proved; checked, D12(c), (e)). Let the start lie below V. Put t = V𝟏/10 and
+S = VV₀ᵀ + 7t𝟏ᵀ, which is the matrix of Corollary 37.2(a), since V₀𝟏 = −70·𝟏.
+- (a) Q = S/49 is the orthogonal matrix with V = QV₀, and S ≡ 0 (mod 7).
+- (b) For every move ρ at V, Qᵀρ is a move at the start.
+- (c) A move x at the start gives the move Qx at V exactly when (S/7)x ≡ 0 (mod 7). The rows of S/7 span the code I
+  of Proposition 37.4, of dimension r − 21.
+
+Lemma 11.3 pulls moves back along up-steps. (b) does it along any walk that keeps the start below.
+
+*Proof.*
+- (a) is Corollary 37.2(a), and Q is orthogonal because VᵀV = V₀ᵀV₀.
+- (b) The start lies below V exactly when L ∩ M ⊆ L₀ (§36). A move at V is a vector of norm 14 in L ∩ M, so it lies
+  in L₀ ∩ M = L_{V₀}. Its coordinates in L₀ are Qᵀρ.
+- (c) The frame vectors of L have the rows of Q as coordinates in L₀. So 7L is spanned by the vectors with the rows
+  of S/7 as coordinates, and its image in L₀/7L₀ is I, of dimension r − 21 (Proposition 37.4(a)). A vector x of L₀
+  lies in L exactly when it pairs integrally with L, that is, when (S/7)x ≡ 0 (mod 7). ∎
+
+**Proposition 54.3** (the cone in the start's frame; proved; checked, D12(e)). Suppose the start lies below every
+simplex of a walk from V₀ to V. Let I be as in Lemma 54.2, and put A = C_{V₀} ⊕ I in L₀/7L₀ = F₇⁹⁹. By Proposition
+37.4(a), A is totally isotropic of dimension r.
+- (a) The moves at V are the vectors Qx, for x of norm 14 in A^⊥ + 7Z⁹⁹.
+- (b) Such a move goes down exactly when x ∈ A + 7Z⁹⁹. It goes down and keeps the start below exactly when
+  x ∈ I + 7Z⁹⁹.
+- (c) So every down-move at V keeps the start below exactly when A + 7Z⁹⁹ has no vector of norm 14 outside
+  I + 7Z⁹⁹. For reflections this sharpens the sufficient condition of Proposition 37.4(d) and §39 to an
+  equivalence.
+
+*Proof.* By Theorem 37.1, V has (★): L₀ = N₀ + (L₀ ∩ L). So 7L₀ ⊆ 7N₀ + 7L ⊆ Λ + 7L, since 7N₀ ⊆ 7M = Λ. Also
+7L ⊆ L₀ (Corollary 37.2(a)).
+- (a) A vector x of L₀ lies in M exactly when x·Λ ⊆ 7Z, since M* = M; that is, when x̄ ⊥ C_{V₀}. It lies in L
+  exactly when x̄ ⊥ I (Lemma 54.2(c)). So the x of L₀ in L ∩ M are those with x̄ ∈ A^⊥, and L ∩ M ⊆ L₀ because the
+  start lies below V.
+- (b) A move goes down exactly when it lies in Λ + 7L (Lemma 6.1). This lattice contains 7L₀, and its image in
+  L₀/7L₀ is A. A down-move keeps the start below exactly when its word lies in B (Lemma 31.1), that is, when it lies
+  in 7L₀ + 7L (Corollary 37.2(b)), whose image is I. ∎
+
+So in the start's frame a walk that keeps the start below is a sequence of codes I: an up-step adds the word of its
+vector to I, and a down-step cuts I to a hyperplane (Proposition 37.4(c)).
+- In the start's frame step j has the coordinates q_j = Q_{j−1}ᵀ r_j, and s_{r_j} = Q_{j−1} s_{q_j} Q_{j−1}ᵀ. So
+  Q_k = s_{q_1} s_{q_2} ⋯ s_{q_k}, and the walk ends at V_k = s_{q_1} ⋯ s_{q_k} V₀, a product of reflections in moves
+  of the start.
+- Along up-steps q_i·q_j = t_i·t_j, the same pair of vectors in two frames. Both lie in Λ + 7L_k and t_i ≠ ±t_j, so
+  this is 0 or ±7, and ±7 would make t_i ∓ t_j one more down-move. So where the down-moves number exactly r − 21,
+  the q_j of an up-walk are pairwise orthogonal, the reflections commute, and V_k = V₀ − Σ_j q_j (V₀ᵀq_j/7)ᵀ
+  (D12(e) checks this on the up-steps with which each walk begins).
+
+An up-step along r keeps the moves ρ with ρ·r ≡ 0 (mod 7) (Lemma 11.3). Both have norm 14, so ρ·r is a small
+integer, and nearly always 0. At V₃ the best up-step keeps 24% of the moves, and 99.8% of those have ρ·r = 0. A
+word in general position would keep one move in seven.
+
+*Experiments* (observed; D12(c)–(e), results/descent/cone11.txt). Six walks from the three starts (§55), 81 simplices, 62 up-steps and 13
+down-steps.
+- At every simplex the start lies below and the frame distance is d(V, V₀) = r − 21.
+- There are exactly r − 21 down-moves. Their words lie in B, so every down-step keeps the start below, and in the
+  start's frame they are exactly the vectors of norm 14 in I + 7Z⁹⁹.
+- At all 105 simplices of the beam search of §55 there are exactly r − 21 down-moves.
+
+**Conjecture 54.4.** The start of §49, and each of the lifts of §50 and §56, lies below every simplex reachable
+from it by reflections.
+
+**Corollary 54.5** (proved, under Conjecture 54.4). Let a walk of reflections from the start reach the simplex
+D S_Γ P of a 99-graph Γ with Seidel matrix S_Γ (§1), of 7-rank g.
+- (a) The code C_Γ of S_Γ mod 7, with the vertices placed on the coordinates by P, contains C_{V₀}. So
+  C_{V₀} ⊆ C_Γ ⊆ C_Γ^⊥ ⊆ C_{V₀}^⊥.
+- (b) g ≥ 26 (§8), the frame of D S_Γ P is at distance g − 21 from the start's, and the walk has at least g − 21
+  up-steps.
+- (c) Every door of Γ (Theorem 2.1), read in the start's frame, is a move at the start. If the walk has only
+  up-steps, then at least g − 21 ≥ 5 doors of Γ go down, with independent words (Lemma 54.1).
+
+*Proof.* The start lies below D S_Γ P, so ker V̄₀ contains the kernel of D S_Γ P mod 7, that is,
+row(V̄₀) ⊆ row(D S_Γ P mod 7) (§32). Here row(V̄₀) = C_{V₀}, since V₀ is symmetric, and the row space of D S_Γ P is
+that of S_Γ P, the code of Γ with its vertices placed by P. S_Γ² = 49(I + J) makes C_Γ totally isotropic. (b) is
+Theorem 37.1 and §8, and (c) is Lemma 54.2(b) and Lemma 54.1. ∎
+
+## 55. Walks with all the moves
+
+**Short answer.** With the complete list of down-moves and a finder for up-moves, walks from the three starts lower
+the excess by 400 to 470, to 2128 from 2596, 2016 from 2420 and 1832 from 2288, and stop at 7-rank 30 to 32. An exact
+beam search over up-walks shows that the up-moves really do give out, 13 or 14 up-steps above the start: at
+7-rank 34 its best simplex, of excess 1952, has only its r − 21 down-moves, and at 7-rank 35 every simplex of the
+beam is like that.
+
+*The finder* (`descent_cone11.py walk`).
+- Up-moves: up to 4000 vectors of L_V of norm at most 8 (or 10), by enumeration; their sums and differences of norm
+  14 (up to 10⁵ of them); the pair moves of §44; then a hill-climb on the excess change, from r to r + s with s
+  short and |r + s|² = 14.
+- Down-moves: the complete list of vectors of norm 14 in C_V + 7Z⁹⁹ (Lemma 6.1), by enumeration.
+- The walk takes the move of least excess change, with tabu on its last 30 steps and on simplices already visited.
+  With probability p it takes a random down-move instead.
+- The finder sees little. At V₃ it finds 213 up-moves, the best lowering the excess by 64, against 2.2 million moves
+  and a best of −72 in the complete list.
+
+*Results* (results/descent/cone11_walks.txt, replayed and checked by D12).
+
+| walk | from | steps (up, down) | least excess (7-rank) | last 7-rank |
+|---|---|---|---|---|
+| sec50, the walk of §50 | V (2596) | 3 (3, 0) | 2420 (24) | 24 |
+| sec50b, the walk of §50 | V2420 (2420) | 4 (4, 0) | 2228 (25) | 25 |
+| V_s3, p = 0.3 | V (2596) | 13 (11, 2) | 2128 (30) | 30 |
+| V2420_s2, p = 0.3 | V2420 (2420) | 31 (20, 11) | 2016 (28) | 30 |
+| V2288_s1, greedy | V2288 (2288) | 11 (11, 0) | 1832 (32) | 32 |
+| beam, the beam search below | V (2596) | 13 (13, 0) | 1952 (34) | 34 |
+
+The finder walks stop when every move they find is tabu or leads back. The excess falls by 56 to 76 per step at
+first and by 8 to 12 at the end.
+
+*The cone, exactly* (`descent_cone11.py cone sec50 3 10 10`, results/descent/cone11_beam.txt). Lemma 11.3 carries the complete list of moves through
+up-steps without a new enumeration: the moves after the up-step r are s_r ρ for the moves ρ with ρ·r ≡ 0 (mod 7).
+From V₃ a beam search keeps the 10 up-walks of least excess and extends each by its 10 best up-moves. At its best
+simplex of each 7-rank:
+
+| 7-rank | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| excess | 2420 | 2348 | 2284 | 2224 | 2168 | 2112 | 2072 | 2032 | 1996 | 1968 | 1952 | 1952 |
+| moves | 2 203 365 | 528 178 | 124 659 | 30 857 | 8 636 | 1 785 | 439 | 112 | 39 | 20 | 13 | 14 |
+| best up-move | −72 | −64 | −60 | −52 | −52 | −40 | −40 | −28 | −28 | −4 | none | none |
+
+The lists shrink by a factor of about 4 per up-step until only the r − 21 down-moves are left. The best walk is the
+walk `beam` of the table above.
+
+## 56. A lift of least excess
+
+**Short answer.** CP-SAT, minimizing the excess over the lifts of (u₁, u₂), finds a start of excess 2288, below the
+2420 of the 400 lifts of §50. No lift of this pair has excess below 1716.
+
+- The model (`descent_cone11.py lift 1500 1`, results/descent/cone11_lift.txt) is the one of §50 with the excess as objective. Each entry of each
+  circulant block of V is a linear expression in the exponent indicators, and its contribution |x|(|x| − 1) comes
+  from an element constraint. With one worker it reaches 2288 after 11 minutes. After 25 minutes it has not proved
+  optimality, and its lower bound is 1716.
+- The best lift, in the notation of §49 (D12(a)):
+
+  | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | w₁ | {0,2,5,9,10} | 0 | {0,1,2,4,7} | −{0} | −{0} | {0} | −{0} | −{0} | {0,2,5,9,10} |
+  | w₂ | {10} | {0,2,4,8} | {9} | −{2,3} | −{1,6} | −{3} | −{3,4} | −{3,6} | {9} |
+
+  Its start is symmetric with V𝟏 = −70·𝟏, excess 2288 and 7-rank 21. The entries are −5 (66 times), −4 (33),
+  −2 (220), −1 (6270), 0 (3036), 1 (110) and 2 (66).
+
+## 57. What it means for the descent
+
+- **The moves were there; the finder was blind.** The stop of §50 came from the quick moves, not from the simplex.
+- **The walk lives in a cone.** On every walk tried the start stays below. Then every move anywhere is a move at the
+  start, and each up-step keeps about a quarter of them. In the beam search the up-moves give out 13 or 14 up-steps
+  above the start; from there a walk can only go back down.
+- **The budget of a walk.** Before the up-moves give out, the excess drops by about 650 from 2596 in the beam search
+  (to 1952) and by about 460 from 2288 in the walk of the finder (to 1832). No lift of this pair has excess below
+  1716 (§56). So an excess-guided walk from these starts ends far from 0.
+- **The start's code is a commitment.** Under Conjecture 54.4, a graph reachable from the start has the 21
+  dimensions of C_{V₀} inside its own code, whose dimension g lies between 26 and 44 (Corollary 54.5).
+  - Count isotropic subspaces of F₇⁹⁹: a fixed totally isotropic code of dimension 21 lies inside a random totally
+    isotropic code of dimension g with probability about 7^−(1848 − 21g), which is below 7^−900 for every g ≤ 44.
+    The 99! < 7^185 placements of the vertices do not make up for it.
+  - So, heuristically, the cone of a start that is not built from a graph contains no graph. This is the lesson of
+    §6 again: the walk commits to a code and cannot take it back. In the 50-world the start 7I has 7-rank 0 and
+    commits to nothing; here the start has already committed to 21 dimensions.
+- **How low can the 7-rank of a start be?** For a start of 7-rank u the same count gives about
+  7^(u(g + (u + 1)/2 − 99)). Against the 99! placements this tolerates u = 2 for every g, and u = 3 only when
+  g ≥ 36. Proposition 57.1 shows that 2 is the least 7-rank of any simplex. Whether 2 or 3 is reached is open; the
+  starts found so far have 7-rank 16 (§8), 32 (§42) and 21 (§49).
+
+**Proposition 57.1** (proved). Every simplex has 7-rank at least 2.
+
+*Proof.* Let V be a simplex with frame L = Z⁹⁹ and 7-rank r.
+- M = Λ/7 has Gram matrix I + J, so it is the root lattice A₉₉, and A₉₉ has exactly one unimodular overlattice M⁺,
+  of index 10, glued by the class [10] of A₉₉*/A₉₉ ≅ Z/100 (MOD7_CODE.md Remark 3.7). The other cosets of A₉₉ in M⁺
+  have minimum norm k(10 − k) ≥ 9, for k = 1, …, 9. So M⁺ has no vector of norm 1, and its vectors of norm 2 are
+  the 9900 roots of A₉₉.
+- Away from 7, M = Λ ⊆ L. So the lattice that agrees with L away from 7 and with M at 7 is unimodular and contains
+  M, and it is M⁺. Hence [L : L ∩ M⁺] = [L : L ∩ M] = 7^r (§24).
+- If r = 0, then M⁺ = L = Z⁹⁹, which has vectors of norm 1.
+- If r = 1, then M⁺ is a 7-neighbour of L: M⁺ = {x ∈ L : x·v ≡ 0 (mod 7)} + Zv/7 for some v ∈ L with
+  v·v ≡ 0 (mod 49).
+  - No v_i is ≡ 0 (mod 7), since otherwise e_i ∈ M⁺ has norm 1.
+  - So every vector of M⁺ outside L has 99 coordinates in (1/7)Z \ Z, and norm at least 99/49 > 2. The vectors of
+    norm 2 in M⁺ are therefore the ±e_i ± e_j with ±v_i ± v_j ≡ 0 (mod 7).
+  - For i ≠ j, e_i + e_j and e_i − e_j cannot both qualify, since that would give 2v_i ≡ 0. So M⁺ has at most
+    99 · 98 = 9702 < 9900 vectors of norm 2. ∎
+
+Conversely, 99 orthogonal vectors f_i of norm 49 in M⁺ give the frame with basis f_i/7. It contains Λ = 7M, since
+M·f_i ⊆ Z, so it is the frame of a simplex, and its 7-rank is the dimension of the span of the f_i mod 7M⁺.
+
+- **Next.** Look for 99 orthogonal vectors of norm 49 in M⁺ whose residues mod 7 span a plane or a 3-space, and then
+  for the hub classes (0, 99, 0) of §41 among them. Or find steps that break the ratchet, such as the steps of
+  index 49 of §20.
+
+## 58. What is new in Part 11
+
+- §53: the complete list of moves at the stalled simplex of Part 10, and the correction of the heuristic of §50.
+- Lemma 54.1: along up-steps, every earlier step comes back as a down-move that keeps the start below, and their
+  words span B.
+- Lemma 54.2 and Proposition 54.3: while the start lies below, every move is a move at the start, and the simplex is
+  the code C_{V₀} ⊕ I in the start's frame, with the moves orthogonal to it, the down-moves in it and the down-moves
+  that keep the start below in I.
+- Conjecture 54.4 with the experiments of §54, and Corollary 54.5: under it, a reachable graph's code contains the
+  start's.
+- §55: walks with the complete list of down-moves, and an exact beam search over up-walks; §56: the lift of least
+  excess.
+- §57: the commitment count, and Proposition 57.1: every simplex has 7-rank at least 2.
+- Standard ingredients: Schnorr–Euchner enumeration after BKZ reduction (fpylll), Kneser neighbours, glue codes of
+  A_n, CP-SAT.
 
 ## Reproduce
 
@@ -2424,3 +2716,7 @@ simplex V with hub −7·𝟏 (checked, D11).
     python3 -I scripts/descent_start11.py        # D11(a)-(f), (h), about 15 s (--search adds (g), needs ortools; --write PATH saves V)
     python3 -I scripts/descent_start11.py lifts 400 600   # the lifts of §50, about 90 s (needs ortools; --write PATH saves one of least excess)
     python3 -I scripts/descent_start11.py walk 1 40       # the reflection walk from the start of §49 (§50)
+    python3 -I scripts/descent_cone11.py         # D12(a)-(e), about 1.5 minutes (--full adds (f), about 40 minutes)
+    python3 -I scripts/descent_cone11.py walk V2288 1 40 0    # one walk of §55 (the others: walk V 3 40 0.3, walk V2420 2 40 0.3)
+    python3 -I scripts/descent_cone11.py cone sec50 3 10 10   # the beam search of §55, about 20 minutes and 5 GB
+    python3 -I scripts/descent_cone11.py lift 1500 1          # the lift of §56, 25 minutes (needs ortools)

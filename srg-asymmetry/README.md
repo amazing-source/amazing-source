@@ -432,6 +432,21 @@ invariant.
       and 7-rank 21 (§49, `scripts/descent_start11.py`, exact checks D11).
     - One E gives hundreds of such starts, with excess from 2420 to 2772. Reflection walks keep the hub of a graph;
       the first ones reach excess 2420 and 2228 before the quick moves run out (§50).
+  - Part 11, the cone above the start:
+    - The moves had not run out. At the simplex of 7-rank 24 where the first walk stopped, a complete enumeration
+      finds 2 203 365 reflections, and the best lowers the excess by 72 (§53).
+    - Along up-steps every earlier step comes back as a down-move that keeps the start below (Lemma 54.1). While the
+      start lies below, every move is a move at the start. In the start's frame the simplex is the totally isotropic
+      code C_{V₀} ⊕ I: the moves are the vectors of norm 14 orthogonal to it mod 7, the down-moves are those in it,
+      and the down-moves that keep the start below are those in I (Lemma 54.2, Proposition 54.3).
+    - On six walks and an exact beam search the start lies below every simplex, with exactly r − 21 down-moves. A
+      walk reaches excess 1832 from 2288. The beam search from 2596 reaches 1952, and its up-moves give out at
+      7-rank 34 to 35 (§55, `scripts/descent_cone11.py`, exact checks D12). CP-SAT finds a start of excess 2288,
+      and no lift of the pair has excess below 1716 (§56).
+    - If the start stays below (Conjecture 54.4), a reachable 99-graph has the start's code, of dimension 21, inside
+      its own (Corollary 54.5). A count of isotropic codes makes this very unlikely for a start not built from a
+      graph. Every simplex has 7-rank at least 2 (Proposition 57.1), and the count tolerates starts of 7-rank 2, or
+      3 when g ≥ 36 (§57).
 
 ## The asymmetry computation
 
