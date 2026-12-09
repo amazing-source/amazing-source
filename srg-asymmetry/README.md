@@ -398,6 +398,16 @@ invariant.
       numbers vanish. For a reflection they are the values of one functional on the home code. So Conjecture 27.1
       reduces to two linear conditions on each down-step (Corollary 32.3).
     - 920 more simplices on mixed walks, and walks aimed at breaking it, all have (S) (Conjecture 33.1).
+  - Part 8, distance from the start:
+    - Two frames are 7^d apart when [L : L ∩ L_R] = 7^d, and d is at least the change of the 7-rank (Lemma 36.1).
+    - The start stays below along a walk exactly when the frame stays at distance r − 16 from the start, the least
+      the 7-rank allows. Up-steps move one step away; a down-step keeps the start below exactly when it moves one
+      step closer (Theorem 37.1).
+    - Then 7L₀ ⊆ L, the kernel B is the image of 7L₀, the start's frame can be rebuilt from V, and (S) is a
+      congruence between the homes and the start's homes on L ∩ L₀ (Corollary 37.2). In the start's frame the walk
+      builds a totally isotropic code I, and a down-step keeps the start below exactly when its word lies in I
+      (Proposition 37.4).
+    - The identity d = r − 16 holds at all 780 simplices of the walks tried, up to distance 12 from the start.
 
 ## The asymmetry computation
 

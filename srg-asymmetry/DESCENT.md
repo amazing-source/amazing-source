@@ -9,7 +9,9 @@ the first row at the start. Part 5 reads the frozen row mod 5, completes the lis
 second steps and at steps of index 49. Part 6 follows walks of any length. No walk that only goes up, and no walk of
 pair steps, ever changes the first row. Experiments with walks that mix every kind of step suggest that no walk of
 7-neighbour steps does. Part 7 finds a stronger invariant, the shadow of the start, that every up-step keeps. It
-reduces the open case to two linear conditions on each down-step.
+reduces the open case to two linear conditions on each down-step. Part 8 gives the first condition a geometric
+meaning: the start stays below exactly when the frame stays as close to the start as its 7-rank allows, so a
+down-step keeps it below exactly when it moves toward the start.
 
 ## 0. Short answer
 
@@ -1671,6 +1673,235 @@ conditions, by the same two results. So the hypothesis of Corollary 32.3 is equi
   down-step.
 - Standard ingredients: Kneser neighbours, duals of unimodular lattices, and linear algebra over F₇.
 
+# Part 8. Distance from the start
+
+Part 7 reduced the open case to two linear conditions on each down-step. This part gives the first condition a
+geometric meaning.
+- Two frames are at distance d when [L : L ∩ L_R] = 7^d. A step moves the frame by one, and d is at least the change
+  of the 7-rank (§36).
+- The start stays below along a walk exactly when the frame stays as close to the start as its 7-rank allows,
+  d = r − 16. Up-steps move one step away from the start. A down-step keeps the start below exactly when it moves
+  one step closer (§37).
+- Then 7L₀ ⊆ L, B is the image of 7L₀, and (S) is a congruence between the homes and the start's homes on L ∩ L₀.
+  In the start's frame, the walk builds a totally isotropic code I, and a down-step keeps the start below exactly
+  when its word lies in I (§37).
+- Experiments find the identity d = r − 16 at every simplex of every walk tried (§38).
+
+## 36. The distance between two frames
+
+**Short answer.** For simplices with frames L and L_R, the index [L : L ∩ L_R] = 7^d defines a distance d(V, R). It
+is at least r(V) − r(R), and equality holds exactly when L_R = (L_R ∩ M) + (L_R ∩ L) (Lemma 36.1).
+
+*Setting.* Keep the notation of §24 and §31.
+- Indices are 7-parts. Λ is the same at every simplex, and M = Λ/7 is unimodular at 7, so M* = M there.
+- All simplices are reached from V₀ by 7-neighbour steps. So their frames contain Λ and agree away from 7.
+- For simplices V and R with frames L and L_R, put d(V, R) = log₇[L : L ∩ L_R].
+- V̄y = 0 says that the vector x = Vy/7 of M lies in L. So R lies below V (ker V̄ ⊆ ker V̄_R) exactly when
+  L ∩ M ⊆ L_R.
+
+**Lemma 36.1** (proved; checked, D9(a)).
+- (a) d is symmetric, and d(V, R) = 0 only when L = L_R. It satisfies the triangle inequality, and a 7-neighbour step
+  has d = 1. So d(V, R) is at most the length of any walk from R to V.
+- (b) d(V, R) ≥ r(V) − r(R).
+- (c) Equality holds in (b) exactly when L_R = (L_R ∩ M) + (L_R ∩ L), or equivalently M ∩ (L + L_R) ⊆ L_R. Then R lies
+  below V, and 7L_R ⊆ L ⊆ L_R/7.
+
+*Proof.*
+- (a) Both frames are unimodular, so [L : L ∩ L_R] = [L_R : L ∩ L_R].
+  - For the triangle inequality through a third frame L_T, [L : L ∩ L_R] ≤ [L : L ∩ L_T ∩ L_R], which is
+    [L : L ∩ L_T][L ∩ L_T : L ∩ L_T ∩ L_R].
+  - The last index is [(L ∩ L_T) + L_R : L_R] ≤ [L_T + L_R : L_R] = [L_T : L_T ∩ L_R].
+  - A step has [L : L ∩ L′] = 7 (§24).
+- (b) Likewise 7^r(V) = [L : L ∩ M] ≤ [L : L ∩ L_R ∩ M] = [L : L ∩ L_R][L ∩ L_R : L ∩ L_R ∩ M]. The last index is
+  [(L ∩ L_R) + (L_R ∩ M) : L_R ∩ M] ≤ [L_R : L_R ∩ M] = 7^r(R).
+- (c) Equality holds exactly when L ∩ M ⊆ L_R and (L ∩ L_R) + (L_R ∩ M) = L_R.
+  - By the modular law, the second condition says L_R ⊆ (L ∩ L_R) + M. Taking duals, it says M ∩ (L + L_R) ⊆ L_R.
+  - That lattice contains L ∩ M. So the second condition implies the first, which says that R lies below V.
+  - Finally 7L_R ⊆ 7M + L = L, since 7M = Λ ⊆ L. Taking duals gives L ⊆ L_R/7. ∎
+
+So the 7-rank changes by at most one per unit of distance. D9(a) checks the lemma on pairs of simplices of mixed
+walks, where equality holds for some pairs and fails for others.
+
+## 37. The distance from the start
+
+**Short answer.**
+- The start stays below along a walk exactly when d(V, V₀) = r − 16 all along (Theorem 37.1). Up-steps then move one
+  step away from the start. A down-step keeps the start below exactly when it moves one step closer, and exactly when
+  its vector is orthogonal mod 7 to L ∩ L₀.
+- Then 7L₀ ⊆ L, and B is the image of 7L₀ in L/7L. So (S) becomes a congruence on L ∩ L₀, and a down-step keeps (S)
+  exactly when one new vector of L′ ∩ L₀ satisfies it (Corollary 37.2).
+- A walk that keeps the start below and comes back to 7-rank 16 comes back to the start (Corollary 37.3).
+- In the start's frame, the image I of 7L is a totally isotropic code that the walk builds from its step words. A
+  down-step keeps the start below exactly when its word, read in the start's frame, lies in I (Proposition 37.4).
+
+Write (★) for the equality d(V, V₀) = r(V) − 16. By Lemma 36.1(c) it says L₀ = (L₀ ∩ M) + (L₀ ∩ L).
+
+**Theorem 37.1** (proved; checked, D9(a), (b)). Let V₀ → V₁ → ⋯ → V_n be a walk of 7-neighbour steps.
+- The start lies below every V_k exactly when every V_k has (★).
+- Along such a walk, every up-step increases d(V_k, V₀) by one. A down-step v at V_k keeps the start below exactly
+  when it decreases d(V_k, V₀) by one, and exactly when v·z ≡ 0 (mod 7) for every z ∈ L ∩ L₀, where L is the frame
+  of V_k.
+- The same holds for walks from any simplex R, with R and r(R) in place of V₀ and 16.
+
+*Proof.*
+- (★) implies that the start lies below, by Lemma 36.1(c).
+- For the converse, induct on k; V₀ has (★). Let V_k have (★), and let the start lie below V_{k+1}. Write L and L′
+  for the two frames and r for the 7-rank of V_k.
+- *Up-step.* By Lemma 36.1(a), d(V_{k+1}, V₀) ≤ d(V_k, V₀) + 1 = (r + 1) − 16. Lemma 36.1(b) gives the reverse
+  inequality.
+- *Down-step.*
+  - By Lemma 31.1, v̄ ∈ B: v̄ = V̄y for some y with V̄₀y = 0. Then Vy and V₀y are the coordinates of one vector of
+    Λ, and it lies in 7L₀. So v ∈ 7L₀ + 7L, and v·z ∈ 7Z for every z ∈ L ∩ L₀.
+  - That is, L ∩ L₀ ⊆ K = L ∩ L′. Hence L₀ = (L₀ ∩ M) + (L₀ ∩ L) ⊆ (L₀ ∩ M) + (L₀ ∩ L′). This is (★) at V_{k+1},
+    whose distance r − 1 − 16 is one less.
+- So for a down-step at a simplex with (★), the start below V_{k+1} implies L ∩ L₀ ⊆ K, which implies (★) at
+  V_{k+1}, which implies the start below V_{k+1}. And (★) at V_{k+1} says that the distance drops by one.
+- The start enters only through (★) at V₀, so any R can replace it, using Lemma 31.1 with R. ∎
+
+**Corollary 37.2** (proved; checked, D9(c), (d), (e)). Let V have (★), with frame L.
+- (a) 7L₀ ⊆ L ⊆ L₀/7, and L/(L ∩ L₀) ≅ F₇^(r−16).
+  - In the frame of V, the vectors of L₀ are the columns of VV₀⁻¹ = S/49, where S = (100VV₀ᵀ − (V𝟏)(V₀𝟏)ᵀ)/100.
+  - So 2VV₀ᵀ ≡ (V𝟏)(V₀𝟏)ᵀ (mod 7), and S/7 has 7-rank r − 16.
+- (b) B is the image of 7L₀ in L/7L. Its annihilator is the image F of L ∩ L₀, of dimension 115 − r.
+  - So a word c of C_V lies in B exactly when c·z ≡ 0 for every z ∈ L ∩ L₀. For a step vector v, this says
+    v/7 ∈ L + L₀.
+  - The start's frame can be rebuilt from V: L₀ = {x ∈ L : x̄ ⊥ B} + {Vy/7 : V̄₀y = 0}. So L₀ is the neighbour of L
+    along B, in one move of index 7^(r−16).
+- (c) If every step of the walk to V has v₀ = 0, then (S) holds exactly when Q̄σ_h(z) ≡ Q̄σ_{h₀}(z) (mod 7) for every
+  z ∈ L ∩ L₀. Here σ_h(z) is computed in the frame of V and σ_{h₀}(z) in the start's.
+- (d) Let V also carry (S), and let v be a down-step at V with v₀ = 0, v̄ ∈ B, and the new homes h′ of the rule.
+  - Then L′ ∩ L₀ = (L ∩ L₀) + Zw for any w ∈ L′ ∩ L₀ outside L. After scaling, w ∈ v/7 + L.
+  - V′ has (S) exactly when Q̄σ_{h′}(w) ≡ Q̄σ_{h₀}(w).
+
+*Proof.*
+- (a) Lemma 36.1(c) gives 7L₀ ⊆ L ⊆ L₀/7. So L/(L ∩ L₀) ≅ (L + L₀)/L₀ is killed by 7, and its order is 7^(r−16).
+  - Since V₀ᵀV₀ = 49(I + J) and (I + J)⁻¹ = I − J/100, the change of frame VV₀⁻¹ is S/49.
+  - 7L₀ ⊆ L says that S ≡ 0 (mod 7). Since 100 ≡ 2, this is the congruence.
+  - (L + L₀)/L is spanned by the columns of S/49 modulo L, so its order is 7 to the 7-rank of S/7.
+- (b) For y ∈ ker V̄₀, the vector Vy lies in 7L₀ (proof of Theorem 37.1). So B lies in the image of 7L₀ ⊆ L.
+  - That image has dimension log₇[7L₀ + 7L : 7L] = r − 16 = dim B, so the two are equal.
+  - Its annihilator is the image of {x ∈ L : x·7L₀ ⊆ 7Z} = L ∩ L₀. This lattice contains 7L by (a), so
+    dim F = 99 − (r − 16).
+  - A vector x ∈ L lies in L₀ when x·L₀ ⊆ Z. By (★), it suffices to test the vectors Vy/7 of L₀ ∩ M, with
+    V̄₀y = 0. So L ∩ L₀ = {x ∈ L : x̄ ⊥ B}, and (★) gives the formula.
+- (c) By (b), (S) says (g_q − Vn_q)·z ≡ 0 for every z ∈ L ∩ L₀.
+  - Here Vn_q is the start's vector γ_q = Σ_p χ(q − p)f⁰_p − 10e₀ (Lemma 26.1), with f⁰_p the start's home vectors.
+  - e₀ is a frame vector of both L and L₀, since no step moved row 0.
+  - So (g_q − Vn_q)·z = (Qσ_h(z))_q − (Qσ_{h₀}(z))_q + 7z₀.
+- (d) By Theorem 37.1, L ∩ L₀ ⊆ L′ and the distance drops by one. So
+  [L′ ∩ L₀ : L ∩ L₀] = [L′ : L ∩ L₀]/[L′ : L′ ∩ L₀] = 7^(r−16)/7^(r−17) = 7.
+  - Such a w lies in N = L + Zv/7 (Lemma 31.1) but not in L, which gives the scaling.
+  - For z ∈ L ∩ L₀ ⊆ K, the proof of Lemma 31.3 gives Q̄σ_{h′}(z) ≡ Q̄σ_h(z), and (c) at V gives Q̄σ_h(z) ≡
+    Q̄σ_{h₀}(z). So the condition of (c) at V′ holds on L ∩ L₀, and only w remains. ∎
+
+**Corollary 37.3** (proved). Suppose the start lies below every simplex of a walk from V₀, and the walk ends at 7-rank
+16. Then it ends at the start's frame, L = L₀, so V = V₀ up to the order and signs of the coordinates.
+- If the first half of Conjecture 33.1 holds, then 16 is the least 7-rank in the component of the start, and only
+  the start has it.
+- Then every frame in the component also lies between 7L₀ and L₀/7.
+
+*Proof.* d(V, V₀) = r − 16 = 0. In general d ≥ 0 gives r ≥ 16. ∎
+
+**Proposition 37.4** (proved; checked, D9(f)). Let V have (★), with frame L. Let I ⊆ F₇⁹⁹ be the image of 7L in
+L₀/7L₀, in the start's frame.
+- (a) I is totally isotropic, lies in C_{V₀}^⊥, has dimension r − 16, and meets C_{V₀} only in 0. It vanishes off the
+  union U of the supports of the steps of the walk, as in Proposition 24.4.
+- (b) Every v ∈ L with v̄ ∈ C_V lies in L₀.
+  - Its word v̄⁽⁰⁾ in the start's frame lies in C_{V₀} ⊕ I, and v̄ ∈ B exactly when v̄⁽⁰⁾ ∈ I.
+  - So the shadow θ reads a word in the start's frame and projects it to C_{V₀} along I.
+- (c) A step vector v at V lies in L₀.
+  - An up-step adds its word to I: I′ = I ⊕ F₇v̄⁽⁰⁾.
+  - A down-step that keeps the start below has v̄⁽⁰⁾ ∈ I, and I′ is a hyperplane of I.
+- (d) Suppose every word of C_{V₀} ⊕ I of weight at most 14 lies in I. Then every reflection down-step at V keeps the
+  start below. If this holds up to weight 28 and V carries (H), then every down-step with v₀ = 0 does, since those
+  have norm 14 or 28 (Lemma 25.1).
+
+*Proof.*
+- (a) Since Λ ⊆ L, we have L = L* ⊆ Λ* = M/7, so 7L ⊆ M. Also 7L ⊆ L₀ by Corollary 37.2(a).
+  - So 7L ⊆ L₀ ∩ M, whose image is C_{V₀}^⊥. And 7L·7L ⊆ 49Z, so I is totally isotropic.
+  - The dimension is log₇[7L + 7L₀ : 7L₀] = d(V, V₀).
+  - Suppose a word V̄₀y of C_{V₀} lies in I. Then the vector x = Vy/7 of M lies in L + L₀. By (★) in the form
+    M ∩ (L + L₀) ⊆ L₀, x ∈ L₀, so V̄₀y = 0.
+  - Off U, the frame vectors of L and L₀ agree. So the vectors of 7L have coordinates divisible by 7 there.
+- (b) Λ + 7L ⊆ L₀. Write v = Vy + 7ℓ with ℓ ∈ L.
+  - In the start's frame, its word is V̄₀y plus the image of 7ℓ, which lies in I. The sum C_{V₀} + I is direct by (a).
+  - V̄₀y depends only on v̄, since ker V̄ ⊆ ker V̄₀. And v̄ ∈ B exactly when V̄₀y = 0.
+- (c) 7L′ ⊆ 7N = 7L + Zv, since the proof of Lemma 31.1 gives N = L + Zv/7 for every step.
+  - For a down-step, v̄ ∈ C_V, so v ∈ L₀ by (b).
+  - For an up-step, I′ has dimension r − 15 by Theorem 37.1, so I′ ⊄ I. So some 7ℓ + tv ∈ 7L′ ⊆ L₀ has
+    t ≢ 0 (mod 7), and v ∈ L₀.
+  - In both cases I′ ⊆ I + F₇v̄⁽⁰⁾, and the dimensions give the rest. For a down-step that keeps the start below,
+    v̄⁽⁰⁾ ∈ I by (b).
+- (d) A vector of norm n has at most n nonzero coordinates in any frame where it is integral. ∎
+
+So the walk carries two codes in the start's frame: the fixed code C_{V₀}, of minimum weight 50, and the code I that
+its up-steps build and its down-steps take apart.
+- The word of a down-step outside I would be c + i, with c ∈ C_{V₀} nonzero and i ∈ I. For a reflection, i would
+  have to cancel c on at least 36 of its at least 50 nonzero coordinates.
+- If |U| ≤ 35, then c has at least 15 nonzero coordinates off U. There i vanishes and the two frames agree. So the
+  step vector would have weight at least 15 in the frame of V, while every step has weight at most 14.
+- This is the down-step part of Proposition 24.4, along walks that keep the start below.
+
+## 38. Experiments (observed)
+
+- **D9** (`descent_distance.py`). Three mixed walks of 60 steps, chosen as in D8: 180 simplices, 76 of them reached by
+  down-steps.
+  - (a) Lemma 36.1 holds on all 5490 pairs of simplices of the same walk. Symmetry was tested on 783 of them.
+    - Equality d(V, R) = r(V) − r(R) holds at 463 pairs and fails at the other 5027. At all 463, R lies below V.
+    - At every pair where R lies below every simplex from R to V, equality holds, as Theorem 37.1 with reference R
+      says.
+    - In these walks, a reference that stopped lying below never lay below again. So "below at the end" and "below
+      all along" did not separate here. A step back along λ would separate them.
+  - (b) Exact lattice arithmetic, independent of the formula of Corollary 37.2(a): [L : L ∩ L₀] = 7^(r−16) and
+    L₀ = (L₀ ∩ M) + (L₀ ∩ L) at all 180 simplices, and 7L₀ ⊆ L at all of them.
+  - (c) The congruence 2VV₀ᵀ ≡ (V𝟏)(V₀𝟏)ᵀ and the rank r − 16 of S/7 at all 180, with the same d as (b).
+  - (d) B is the image of 7L₀, and dim F = 115 − r, at all 180.
+    - Of 720 words of C_V, 180 lie in B, and a word lies in B exactly when it is orthogonal to F.
+    - All 76 down-step words lie in B and are orthogonal to L ∩ L₀.
+  - (e) (S) agrees with the congruence on L ∩ L₀ at all 180. With two homes swapped, both fail at all 180.
+  - (f) Proposition 37.4(a)–(c) at all 180 simplices and steps. I has support up to 87 coordinates.
+- **Long walks** (`descent_distance.py walk`, seeds 6 to 8, 200 steps each). These are the walks of §33, with
+  315 up-steps and 285 down-steps.
+  - d(V, V₀) = r − 16, L₀ = (L₀ ∩ M) + (L₀ ∩ L), 7L₀ ⊆ L, the congruence, (S) = (A), and Proposition 37.4 hold at all
+    600 simplices.
+  - The 7-rank ranges from 17 to 28, so the frame reaches distance 12 from the start. Its distance always equals
+    r − 16.
+  - The support of I has at most 35 coordinates at only 57 of the 600 simplices, and reaches 86. Since I
+    vanishes off U, the walks touch far more than the 35 coordinates that the argument after Proposition 37.4 needs.
+    Every down-step word still lies in I.
+
+So, in the language of this part, Conjecture 33.1 says two things about every simplex V reachable from V₀:
+- *the frame does not wander:* d(V, V₀) = r(V) − 16, so every down-step moves toward the start;
+- *the homes agree on the common part:* Q̄σ_h ≡ Q̄σ_{h₀} on L ∩ L₀, so each down-step needs one congruence, on its
+  new vector w.
+
+## 39. What it means for the descent
+
+- **The frame never wanders.** On every walk tried, after hundreds of steps the frame lies exactly r − 16 steps from
+  the start: the least distance the 7-rank allows. Its distance from the start is the number of up-steps minus the
+  number of down-steps.
+- **The first condition is geometric.** A down-step keeps the start below exactly when it moves the frame toward the
+  start (Theorem 37.1). A down-step that broke Conjecture 33.1 this way would have to lower the 7-rank while moving
+  sideways or away.
+- **The second condition is one congruence per down-step** (Corollary 37.2(d)).
+- **The walk never forgets the start.** The start's frame is rebuilt from V and B in one move (Corollary 37.2(b)). If
+  the first half of Conjecture 33.1 holds, the start is the only simplex of 7-rank 16 in its component.
+- **What a proof needs, in the start's frame.** The fixed code C_{V₀} has minimum weight 50 (Lemma 24.3). The code I
+  is totally isotropic and built from the up-step words (Proposition 37.4). The first condition follows if C_{V₀} ⊕ I
+  has no word of weight at most 14 (28 for all kinds of steps) outside I. Every walk tried is consistent with this,
+  with I supported on up to 87 coordinates.
+
+## 40. What is new in Part 8
+
+- Lemma 36.1: a distance between frames, bounded below by the change of 7-rank, with equality exactly when
+  L_R = (L_R ∩ M) + (L_R ∩ L).
+- Theorem 37.1: the start stays below exactly when the frame stays at distance r − 16. Up-steps move away, and a
+  down-step keeps the start below exactly when it moves closer.
+- Corollaries 37.2 and 37.3 and Proposition 37.4: 7L₀ ⊆ L, B as the image of 7L₀, the start's frame rebuilt from V,
+  (S) as a congruence on L ∩ L₀, one new vector per down-step, a walk that keeps the start below returns to the start
+  when it returns to 7-rank 16, and the code I in the start's frame.
+- Standard ingredients: duals of unimodular lattices, the modular law, and Kneser neighbours.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
@@ -1685,3 +1916,5 @@ conditions, by the same two results. So the hypothesis of Corollary 32.3 is equi
     python3 -I scripts/descent_shadow.py         # D8(a)-(e), about 4 minutes (--fast: about 10 seconds)
     python3 -I scripts/descent_shadow.py walk 6 200   # one long walk of §33 (seeds 6-8), about 2 minutes
     python3 -I scripts/descent_shadow.py break 1 120  # one aimed walk of §33 (seeds 1-3); stops when no step is found
+    python3 -I scripts/descent_distance.py       # D9(a)-(f), about 5 minutes (--fast: about 25 seconds)
+    python3 -I scripts/descent_distance.py walk 6 200 # one long walk of §38 (seeds 6-8), about 4 minutes
