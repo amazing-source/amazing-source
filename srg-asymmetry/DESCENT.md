@@ -3,7 +3,9 @@
 WHY_SYMMETRIC.md §5 left a walk open: start from a known integer simplex (FREY_SEARCH.md Theorem 4.3) and move by
 integral reflections until the excess reaches 0, which is exactly a 99-graph. Before taking such a walk, we check the
 rope. Which simplices are one step from a graph? This note answers that completely. Part 2 calibrates the walk in the
-50-world. Part 3 shows that this start cannot reach a graph: its first row never changes (Theorem 10.1).
+50-world. Part 3 shows that this start cannot reach a graph: its first row never changes (Theorem 10.1). Part 4 widens
+the steps from reflections to all 7-neighbour steps, classifies them (13 types), and shows that none of them changes
+the first row at the start.
 
 ## 0. Short answer
 
@@ -624,7 +626,7 @@ Every move found there still has r₀ = 0, as Theorem 10.1 requires.
   - The proof uses only this row shape: for a ≠ 0 it puts all 98 entries of u in one nonzero class mod 7.
   - For other row shapes the count gives less. Whether other rows can freeze is open.
 - **Next.** A walk to a 99-graph needs a different start: an integer simplex with VᵀV = 49(I + J) and no frozen
-  row. Constructing one is the next step for the descent.
+  row. Constructing one is the next step for the descent. Part 4 first tries wider steps from this start.
 
 ## 13. What is new in Part 3
 
@@ -639,9 +641,185 @@ Every move found there still has r₀ = 0, as Theorem 10.1 requires.
 - Standard ingredients: the least sum of squares of integers with a given sum, and character sums along affine
   lines of F₄₉.
 
+# Part 4. Wider steps
+
+A reflection is the simplest rational isometry that keeps V integral, but not the only small one. This part takes
+every step of index 7, classifies these steps, and asks whether one of them can change the frozen row.
+
+## 14. Seven-neighbour steps
+
+**Short answer.**
+- A *7-neighbour step* replaces V by gV, where g is rational orthogonal, gV is integral, and the lattice g⁻¹Z⁹⁹
+  meets Z⁹⁹ with index 7. Moves of norm 7 and 14 are such steps.
+- There are 13 types of steps (Theorem 14.2). Eight are reflections, and five are new.
+- Steps are local: one changes at most 14 rows of V.
+
+**Lemma 14.1** (proved). Let g be a 7-neighbour step at V.
+- g⁻¹Z⁹⁹ is the Kneser 7-neighbour N_v = {x ∈ Z⁹⁹ : x·v ≡ 0 (mod 7)} + Z·ṽ/7 along an isotropic vector v ∈ F₇⁹⁹,
+  where ṽ is a lift with ṽ·ṽ ≡ 0 (mod 49).
+- gV is integral exactly when Vᵀv ≡ 0 (mod 7), that is, v ∈ L_V/7Z⁹⁹. This is the condition for moves.
+- Let S be the support of v and s = |S|. Then N_v = Z^(99−s) ⊕ N′, where N′ is the 7-neighbour of Z^S along v_S. So
+  N_v ≅ Z⁹⁹ exactly when N′ ≅ Z^s.
+- In that case the norm-1 vectors of N′ are ±w_k/7 (k = 1, …, s), with w_k ∈ Z^S, |w_k|² = 49 and w_k ≡ λ_k v_S
+  (mod 7). The matrix W = (w_1 … w_s) has WᵀW = 49I. Up to signed row permutations, the step replaces the rows S of V
+  by WᵀV_S/7 and keeps the other rows.
+
+*Proof.*
+- An index-7 sublattice of Z⁹⁹ that is the intersection with another unimodular lattice is {x : x·v ≡ 0}, with
+  v isotropic. The unimodular lattices containing it are Z⁹⁹ and N_v. This is Kneser's construction.
+- gV is integral when V Z⁹⁹ ⊆ g⁻¹Z⁹⁹ = N_v. Since V Z⁹⁹ ⊆ Z⁹⁹ already, this means V Z⁹⁹ ⊆ Z⁹⁹ ∩ N_v, that is,
+  Vᵀṽ ≡ 0.
+- With a lift ṽ supported on S, the condition x·ṽ ≡ 0 involves only x_S, which gives the splitting. A unimodular
+  lattice decomposes uniquely as Z^m ⊕ (no norm-1 vectors), so Z^(99−s) ⊕ N′ ≅ Z⁹⁹ forces N′ ≅ Z^s.
+- No e_i (i ∈ S) lies in N′. So the norm-1 vectors of N′ are (λṽ + 7y)/7 with norm 1, that is, w = λṽ + 7y with
+  |w|² = 49. Such a w has all s entries nonzero.
+- The rows of gV are (g⁻¹e_j)ᵀV, and {g⁻¹e_j} is an orthonormal basis of N_v: the e_i with i ∉ S, and the w_k/7. ∎
+
+**Theorem 14.2** (classification; computed exactly, D4(a)). Change the signs of the coordinates so that v_S has
+entries in {1, 2, 3}. Let (a, b, c) count the entries equal to 1, 2 and 3. Then N′ ≅ Z^s exactly when (a, b, c) is one
+of the following, up to the rotation (a, b, c) ↦ (c, a, b), which is multiplication of v by 2:
+
+| s | (a, b, c) | the step |
+|---|---|---|
+| 4 | (3, 1, 0) | reflection of norm 7, r = (1, 1, 1, 2) |
+| 7 | (7, 0, 0) | reflection of norm 7, r = **1** |
+| 3 | (1, 1, 1) | reflection of norm 14, r = (1, 2, 3) |
+| 5 | (2, 3, 0) | reflection of norm 14, r = (1, 1, 2, 2, 2) |
+| 6 | (5, 0, 1) | reflection of norm 14, r = (1, 1, 1, 1, 1, 3) |
+| 8 | (6, 2, 0) | reflection of norm 14, r = (1, …, 1, 2, 2) |
+| 11 | (10, 1, 0) | reflection of norm 14, r = (1, …, 1, 2) |
+| 14 | (14, 0, 0) | reflection of norm 14, r = **1** |
+| 6 | (2, 2, 2) | new |
+| 7 | (1, 4, 2) | new |
+| 8 | (1, 3, 4) | new |
+| 9 | (3, 3, 3) | new |
+| 10 | (4, 6, 0) | new |
+
+*Proof.*
+- By Lemma 14.1, N′ ≅ Z^s exactly when N′ has s pairs ±w/7 of norm-1 vectors.
+- The number of w with w_i ≡ λv_i and |w|² = 49 is a coefficient of a product of theta series. The residue r
+  allows x² ∈ {1, 36} for r = ±1, x² ∈ {4, 25} for r = ±2, and x² ∈ {9, 16} for r = ±3, among x² ≤ 49.
+- So the number of pairs is the q⁴⁹ coefficient of θ₁^a θ₂^b θ₃^c + θ₁^c θ₂^a θ₃^b + θ₁^b θ₂^c θ₃^a, where
+  θ₁ = q + q³⁶, θ₂ = q⁴ + q²⁵ and θ₃ = q⁹ + q¹⁶. It depends only on (a, b, c).
+- Every entry of w is nonzero, so s ≤ 49. Over all (a, b, c) with s ≤ 49 and a + 4b + 2c ≡ 0 (mod 7), the count
+  equals s for exactly 33 triples: the 13 rows above and their rotations. It never exceeds s.
+- A step is a reflection s_r (|r|² = 7 or 14) exactly when some r ≡ λv has norm 7 or 14. That happens for the first
+  eight rows and fails for the last five, whose shortest such r has norm at least 21. ∎
+
+For example, for (2, 2, 2) with v = (1, 1, 2, 2, 3, 3), W is
+
+    [ 1   1  -5   2   3   3 ]
+    [ 1   1   2  -5   3   3 ]
+    [-5   2  -3  -3  -1  -1 ]
+    [ 2  -5  -3  -3  -1  -1 ]
+    [ 3   3  -1  -1  -5   2 ]
+    [ 3   3  -1  -1   2  -5 ]
+
+Kneser neighbours of Zⁿ are the main tool of G. Chenevier, *Unimodular hunting* (arXiv:2410.18788), a method that
+goes back to Bacher and Venkov. Its §1.8 describes the norm-1 vectors of the common sublattice. We did not find the
+criterion or the table above there; they are our computation.
+
+## 15. The frozen row under 7-neighbour steps
+
+**Short answer.**
+- A step keeps row 0 unless v₀ ≠ 0 (Proposition 15.1).
+- At the start, no step has v₀ ≠ 0, so every 7-neighbour step keeps row 0 there (Theorem 15.3). The circles of
+  AG(2, 7) give new steps at the start, and they keep row 0.
+- Beyond the start, Theorem 10.1's count rules out v₀ ≠ 0 for the reflection types and for (2, 2, 2). For the other
+  four new types the local tests we tried do not decide it (Proposition 15.2).
+
+**Proposition 15.1** (proved). Let V have row 0 equal to (0, 5, …, 5) and hub t ≡ (−1; 5·**1**) (mod 10). Let g
+be a 7-neighbour step along v with v₀ = 0. Then gV has the same row 0, and again its hub is ≡ (−1; 5·**1**)
+(mod 10). So steps with v₀ = 0 map sealed simplices to sealed ones.
+
+*Proof.*
+- 0 ∉ S, so row 0 and t₀ = 49 are kept.
+- By the proof of Theorem 10.1, t = (49; 5c), where c is column 0 of V below row 0. So c is odd in every entry.
+  The new hub is gt. On S it is Wᵀt_S/7 = 5γ, with γ_k = c·w_k/7.
+- Each w_k lies in L_V, with w_k,0 = 0 and |w_k|² = 49. The count in the proof of Theorem 10.1 holds for every
+  vector of L_V, and it gives m ≡ γ (mod 2). Here m = 49, so every γ_k is odd.
+- Steps commute with re-basing as moves do (g s_u = s_(gu) g), and re-basing keeps L_V. So the same holds for a
+  re-basing of V. ∎
+
+**Proposition 15.2** (computed exactly, D4(c)). Let V be as in Proposition 15.1. Then c is odd with |c|² = 98, so
+c ∈ {±1}⁹⁸; sign the rows so that c = **1**. Let v ∈ L_V/7 be of one of the 13 types, with v₀ ≠ 0.
+- Every vector of Zṽ + 7Z^S lies in L_V, so it must pass the count in the proof of Theorem 10.1.
+- For the eight reflection types and for (2, 2, 2), every residue pattern of v fails it on a vector of norm at most
+  70. (For the reflection types this is Theorem 10.1 again.)
+- For (1, 4, 2), (1, 3, 4), (3, 3, 3) and (4, 6, 0), it leaves 54, 48, 108 and 36 residue patterns.
+- A sharper local test does not decide them either. Let z_j be column j of V (j = 1, …, 98) on the rows S∖{0}.
+  These satisfy Σz_j z_jᵀ = 49I + 24J, Σz_j = 49·**1** and v_rest·z_j ≡ −5v₀ (mod 7). The linear program for
+  these moments, with every z_j of norm at most 10, is feasible for the first three patterns of each type (in floating
+  point; capping the norm can only make it harder).
+
+**Theorem 15.3** (computed exactly, D4(d), (e)). Every 7-neighbour step at V₀ has v₀ = 0, so it keeps row 0.
+
+*Proof.*
+- Suppose a step has v₀ = a ≠ 0. By Theorem 10.1 it is not a reflection. So it has one of the five new types, and
+  its support has at most 10 points.
+- Write v = (a; r₁; r₂) as in Proposition 11.1, and s = r₁ + r₂. By Proposition 11.1(a), Q̄s ≡ 3a·**1** ≢ 0, and
+  s has weight at most 9.
+- An exhaustive search (D4(d)) finds every s of weight at most 9 with Q̄s ≡ κ·**1** for some κ ∈ F₇, up to the
+  symmetries of Q̄:
+  - for κ ≠ 0, only λ·**1**_ℓ for lines ℓ, of weight 7;
+  - for κ = 0, only vectors of weight 8 supported on the 294 circles N(y − p) = r (r ≠ 0).
+- So s = λ·**1**_ℓ. Since Q̄**1**_ℓ ≡ −χ(d)·**1** (proof of Proposition 11.2), 3a ≡ −χ(d)λ, so a ≡ ±2λ.
+- Outside row 0, v has at most 9 entries: the 7 points of ℓ and at most two more. These come from up to two split
+  points (y ∈ ℓ with r₁(y) and r₂(y) both nonzero), or from one point y ∉ ℓ with r₁(y) = −r₂(y) ≠ 0.
+- None of the residue patterns this allows is a type of Theorem 14.2 (D4(e)). ∎
+
+*The search.*
+- The maps x ↦ λx + b of F₄₉ preserve Q (λ a square) or negate it (λ a non-square). So we may assume that 0 and 1
+  lie in the support.
+- The search goes through all C(47, 6) = 10 737 573 sets of six more points. For each it finds, by exact
+  elimination mod 7, every ninth point that completes a solution.
+- The counts are exactly those that the lines and the circles predict.
+  - 63 of the eight-point sets already carry a solution. 42 contain the line through 0 and 1. The other 7 + 7 + 7
+    are the circles through 0 and 1, and the lines through just one of 0, 1 together with the other.
+  - The other sets have 10 332 completing points in all, 4305 + 3·1722 + 82·7 + 41·7:
+    - the line through 0 and 1 with two more points (861 sets, 5 choices of the point left out);
+    - a circle through 0 and 1, or a line through just one of them, with one more point (287 sets each, 6 choices);
+    - a circle through just one of them (82 circles, 7 choices);
+    - a line through neither (41 lines, 7 choices).
+- A planted vector of weight 9 through 0 and 1 is found.
+
+The circles give new steps at the start. For example, take the circle N(y) = 1, where the circle functional is +1
+on {±1, ±i} and −1 on {±2 ± 2i}, and split two of its points. This gives a step of type (4, 6, 0). The result is an
+integral simplex with the same row 0. Its hub changes in 5 entries by multiples of 10, and its 7-rank rises from 16
+to 17 (D4(b)). The search does not cover steps with v₀ = 0 whose s has weight 10, so the non-reflection steps at the
+start are not all listed here.
+
+## 16. What it means for the descent
+
+- **The first step from the start keeps the frozen row, whatever its kind.** Part 3 covers every integral reflection
+  (Proposition 10.3), and Theorem 15.3 covers every 7-neighbour step.
+- **Deeper in, it is open.** Steps of the new types with v₀ = 0 lead to new sealed simplices with new codes. Whether
+  one of these has a step of type (1, 4, 2), (1, 3, 4), (3, 3, 3) or (4, 6, 0) with v₀ ≠ 0 is not decided by the
+  count or by the moment LP.
+- **Small steps are the point.** Any two integer simplices V, V′ with VᵀV = V′ᵀV′ = 49(I + J) differ by
+  g = V′V⁻¹ ∈ O(99, Z[1/7]).
+  - g is orthogonal and integral at every prime not dividing det V = ±2 · 5 · 7⁹⁹.
+  - At 2 and 5 the lattice VZ⁹⁹ has cyclic discriminant group (Z/4 and Z/25), so it has only one unimodular
+    overlattice there. Both Z⁹⁹ and g⁻¹Z⁹⁹ contain it.
+  - So with steps of any index, every simplex is one step from the start. The frozen row is a statement about steps
+    of index 7.
+- **Next.** Search for a step with v₀ ≠ 0 after one or two circle steps. Alternatively, find an invariant finer than
+  the count.
+
+## 17. What is new in Part 4
+
+- Lemma 14.1 and Theorem 14.2: the 7-neighbour steps between integer simplices, and their 13 types. Five of these
+  types are not reflections.
+- Theorem 15.3: no 7-neighbour step at the start changes the frozen row. Up to weight 9, the only solutions of
+  Q̄s ≡ κ·**1** are the lines and the circles of AG(2, 7).
+- Propositions 15.1 and 15.2: steps with v₀ = 0 keep the seal, and the count rules out v₀ ≠ 0 for nine of the 13
+  types at every sealed simplex.
+- Standard ingredients: Kneser neighbours of Zⁿ (as in Bacher–Venkov and Chenevier) and theta series.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
     python3 -I scripts/descent_calibration.py    # D2(a)-(g), about 7 minutes (--fast: float enumeration in D2(d))
     python3 -I scripts/descent_walks.py walk 1 200 20 0.5     # one run of §7; the header lists all of them
     python3 -I scripts/descent_hub.py            # D3(a)-(g), about 2 minutes (--fast: about 20 s); prints the report
+    python3 -I scripts/descent_steps.py          # D4(a)-(e), about 5 minutes (--fast: (a)-(c), a few seconds)

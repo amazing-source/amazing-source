@@ -1,0 +1,38 @@
+D4(a). The 7-neighbours of Z^s isometric to Z^s (Theorem 14.2)
+  [PASS] the theta count gives exactly s pairs of norm-1 vectors for 33 triples (a, b, c) with s <= 49, which form the 13 types up to rotation; it never gives more than s  (33 triples, 13 types)
+  [PASS] brute force on 300 random isotropic v of length 3 to 8 (all entries nonzero) agrees with the theta count
+  [PASS] each type has an explicit W with W^T W = 49 I; exactly the 8 listed types have a vector r = lambda v of norm 7 or 14 (reflections), the 5 others have none
+  [INFO] s =  4  (a, b, c) = (3, 1, 0): reflection, r = (1, 1, 1, 2)
+  [INFO] s =  7  (a, b, c) = (7, 0, 0): reflection, r = (1, 1, 1, 1, 1, 1, 1)
+  [INFO] s =  3  (a, b, c) = (1, 1, 1): reflection, r = (1, 2, 3)
+  [INFO] s =  5  (a, b, c) = (2, 3, 0): reflection, r = (1, 1, 2, 2, 2)
+  [INFO] s =  6  (a, b, c) = (5, 0, 1): reflection, r = (1, 1, 1, 1, 1, 3)
+  [INFO] s =  8  (a, b, c) = (6, 2, 0): reflection, r = (1, 1, 1, 1, 1, 1, 2, 2)
+  [INFO] s = 11  (a, b, c) = (10, 1, 0): reflection, r = (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2)
+  [INFO] s = 14  (a, b, c) = (14, 0, 0): reflection, r = (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+  [INFO] s =  6  (a, b, c) = (2, 2, 2): not a reflection
+  [INFO] s =  7  (a, b, c) = (1, 4, 2): not a reflection
+  [INFO] s =  8  (a, b, c) = (1, 3, 4): not a reflection
+  [INFO] s =  9  (a, b, c) = (3, 3, 3): not a reflection
+  [INFO] s = 10  (a, b, c) = (4, 6, 0): not a reflection
+  [INFO] type (2, 2, 2): v = [1, 1, 2, 2, 3, 3], W = [[1, 1, -5, 2, 3, 3], [1, 1, 2, -5, 3, 3], [-5, 2, -3, -3, -1, -1], [2, -5, -3, -3, -1, -1], [3, 3, -1, -1, -5, 2], [3, 3, -1, -1, 2, -5]]
+D4(b). Steps at the start
+  [PASS] the replacement rule reproduces the move s_r V0 of a two-line vector r (type (14, 0, 0)), up to a signed permutation of rows
+  [PASS] a non-reflection step at the start: v on the circle N(y) = 1 with two split points (support 10, pattern (6, 0, 4), type (4, 6, 0)) lies in L_V0; the new V is an integral simplex with the same row 0 and hub = t0 (mod 10)  (hub changes on 5 entries; 7-rank 16 -> 17)
+D4(c). Theorem 10.1's count on Z v + 7 Z^S (Proposition 15.2)
+  [PASS] with v_0 != 0, every v of the 8 reflection types and of type (2, 2, 2) fails the count on some vector of norm <= 70 in Z v + 7 Z^S  ((3, 1, 0): 12 patterns; (7, 0, 0): 6 patterns; (1, 1, 1): 0 patterns; (2, 3, 0): 18 patterns; (5, 0, 1): 12 patterns; (6, 2, 0): 24 patterns; (10, 1, 0): 30 patterns; (14, 0, 0): 12 patterns; (2, 2, 2): 36 patterns)
+  [PASS] controls: the circle step and a two-line move of the start (v_0 = 0, true column 0 of V0) pass the count
+  [INFO] type (1, 4, 2): 54 patterns with v_0 != 0, 54 pass the count, e.g. [(1, 2, 2, 2, 2, 3, 3), (1, 2, 2, 3, 4, 5, 5)]
+  [INFO] type (1, 3, 4): 72 patterns with v_0 != 0, 48 pass the count, e.g. [(2, 1, 2, 2, 4, 4, 4, 4), (2, 1, 2, 3, 3, 3, 4, 5)]
+  [INFO] type (3, 3, 3): 108 patterns with v_0 != 0, 108 pass the count, e.g. [(1, 1, 1, 2, 2, 3, 3, 4, 5), (1, 1, 1, 3, 4, 4, 5, 5, 5)]
+  [INFO] type (4, 6, 0): 48 patterns with v_0 != 0, 36 pass the count, e.g. [(1, 1, 1, 1, 2, 2, 2, 2, 5, 5), (1, 1, 1, 2, 5, 5, 5, 5, 5, 6)]
+  [INFO] moment LP (98 column slices z_j on S \ 0 with sum z z^T = 49I + 24J, sum z = 49 1, v_rest.z_j = -5 v_0 (mod 7), |z_j|^2 <= 10), first 3 survivors of each type, in floating point: feasible = {(1, 4, 2): True, (1, 3, 4): True, (3, 3, 3): True, (4, 6, 0): True}. The local tests do not decide these types.
+D4(d). Exhaustive search at the start: weight <= 9 and Qbar s = c 1
+  [PASS] Qbar s = c 1 (mod 7) iff H s = c h0, with H the 16 x 49 row-reduced Qbar (300 random tests)
+  [PASS] solutions with 0, 1 in the support: 6 of weight 7 (multiples of the line F_7, c != 0) and 42 of weight 8 (c = 0, supported on circles N(y - p) = r), and none else  ({(8, False): 42, (7, True): 6}; 240s)
+  [PASS] the dependency counts are those predicted by lines and circles: 10332 nine-point hits = 4305 + 3 * 1722 + 82 * 7 + 41 * 7 and 63 dependent eight-point sets = 42 + 7 + 7 + 7  (10332 hits, 63 dependent)
+  [PASS] planted control: with target H s_p for a random s_p of weight 9 through 0 and 1, the search (on the 7 own 6-subsets among 200000 random ones) finds s_p
+D4(e). No 7-neighbour step at the start changes row 0 (Theorem 15.3)
+  [PASS] every v = (a; r1; r2) with a != 0 and support <= 10 in L_V0 comes from a line (weight 7) with at most two split points or one antisymmetric pair; none of these residue patterns is a type  ({})
+  [INFO] So with Theorem 10.1 (reflection types) every 7-neighbour step at the start has v_0 = 0 and keeps row 0 (Proposition 15.1). The circles (c = 0) give some non-reflection steps there; steps with v_0 = 0 and weight-10 s are not classified here.
+ALL CHECKS PASS  (252s)

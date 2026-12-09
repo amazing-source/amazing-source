@@ -358,10 +358,13 @@ invariant.
     count mod 7, Theorem 10.1). So that row never changes. The start (FREY_SEARCH.md Theorem 4.3) has it, and no
     walk of moves from it reaches a 99-graph, even with relabelling and re-basing. Nor does a walk by any integral
     reflections: there the only ones are signed permutations, moves, re-basings and column swaps (Proposition
-    10.3). An exhaustive search at the
-    start, through the Paley conference code, confirms this there independently. The start still has 3 211 264
-    moves that change the hub, from pairs of lines of AG(2, 7), but they keep row 0. Lemma 11.3: up-moves only remove
-    moves. Next step for the descent: a start with no frozen row.
+    10.3). An exhaustive search at the start, through the Paley conference code, confirms this there
+    independently. The start still has 3 211 264 moves that change the hub, from pairs of lines of AG(2, 7), but
+    they keep row 0. Lemma 11.3: up-moves only remove moves. Next step for the descent: a start with no frozen row.
+  - Part 4, wider steps: the 7-neighbour steps between integer simplices (a Kneser neighbour of Z⁹⁹ that is again
+    Z⁹⁹) come in 13 types, and five of them are not reflections (Theorem 14.2). None changes the frozen row at the
+    start (Theorem 15.3): up to weight 9, the Paley code has only lines and circles. The circles give new steps
+    there, which keep row 0. At deeper simplices, four of the new types are not ruled out by the count.
 
 ## The asymmetry computation
 
