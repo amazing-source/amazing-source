@@ -1,0 +1,21 @@
+# descent_walks.py kicks 5,10,20,40 4 (run with a verbatim scratch copy of the same functions)
+k=5 trial 0: kicked to excess 334 (rank7 21) -> best 0 at step 5, final rank7 16 (1s)
+k=5 trial 1: kicked to excess 328 (rank7 21) -> best 0 at step 5, final rank7 16 (1s)
+k=5 trial 2: kicked to excess 366 (rank7 21) -> best 0 at step 5, final rank7 16 (1s)
+k=5 trial 3: kicked to excess 328 (rank7 21) -> best 0 at step 5, final rank7 16 (2s)
+k=5: reached excess 0 in 4/4
+k=10 trial 0: kicked to excess 472 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10 trial 1: kicked to excess 466 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10 trial 2: kicked to excess 522 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10 trial 3: kicked to excess 516 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10: reached excess 0 in 4/4
+k=20 trial 0: kicked to excess 614 (rank7 22) -> best 0 at step 14, final rank7 16 (4s)
+k=20 trial 1: kicked to excess 596 (rank7 24) -> best 0 at step 14, final rank7 16 (1s)
+k=20 trial 2: kicked to excess 506 (rank7 22) -> best 0 at step 10, final rank7 16 (2s)
+k=20 trial 3: kicked to excess 558 (rank7 24) -> best 0 at step 10, final rank7 16 (1s)
+k=20: reached excess 0 in 4/4
+k=40 trial 0: kicked to excess 512 (rank7 22) -> best 0 at step 12, final rank7 16 (8s)
+k=40 trial 1: kicked to excess 558 (rank7 24) -> best 0 at step 14, final rank7 16 (2s)
+k=40 trial 2: kicked to excess 626 (rank7 24) -> best 164 at step 108, final rank7 20 (97s)
+k=40 trial 3: kicked to excess 624 (rank7 24) -> best 0 at step 18, final rank7 16 (2s)
+k=40: reached excess 0 in 3/4

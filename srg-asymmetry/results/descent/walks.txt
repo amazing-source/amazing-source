@@ -1,0 +1,164 @@
+=== descent_walks.py walk 1 200 20 0.5
+  seed 1 step 10: excess 1686, best (1686, 10), rank7 10, #moves 3102+, dE [-50,56], T 16.93
+  seed 1 step 20: excess 1086, best (1086, 20), rank7 20, #moves 3486+, dE [-92,46], T 14.06
+  seed 1 step 30: excess 780, best (774, 28), rank7 22, #moves 513, dE [-42,48], T 11.68
+  seed 1 step 40: excess 722, best (720, 39), rank7 24, #moves 512, dE [-20,56], T 9.71
+  seed 1 step 50: excess 716, best (712, 47), rank7 22, #moves 512, dE [-22,56], T 8.06
+  seed 1 step 60: excess 736, best (712, 47), rank7 24, #moves 512, dE [-24,62], T 6.70
+  seed 1 step 70: excess 712, best (708, 64), rank7 24, #moves 512, dE [-22,52], T 5.57
+  seed 1 step 80: excess 656, best (650, 77), rank7 24, #moves 512, dE [-14,58], T 4.62
+  seed 1 step 90: excess 618, best (618, 89), rank7 24, #moves 512, dE [-4,56], T 3.84
+  seed 1 step 100: excess 616, best (616, 94), rank7 24, #moves 512, dE [-4,58], T 3.19
+  seed 1 step 110: excess 616, best (614, 102), rank7 22, #moves 512, dE [-4,58], T 2.65
+  seed 1 step 120: excess 616, best (614, 102), rank7 24, #moves 512, dE [-2,54], T 2.20
+  seed 1 step 130: excess 610, best (610, 126), rank7 22, #moves 512, dE [-2,54], T 1.83
+  seed 1 step 140: excess 602, best (602, 140), rank7 24, #moves 512, dE [-4,56], T 1.52
+  seed 1 step 150: excess 608, best (602, 140), rank7 24, #moves 512, dE [0,58], T 1.26
+  seed 1 step 160: excess 602, best (602, 140), rank7 24, #moves 512, dE [-2,58], T 1.05
+  seed 1 step 170: excess 594, best (594, 170), rank7 22, #moves 512, dE [-2,60], T 0.87
+  seed 1 step 180: excess 592, best (592, 178), rank7 24, #moves 512, dE [0,58], T 0.72
+  seed 1 step 190: excess 592, best (592, 178), rank7 22, #moves 512, dE [-2,70], T 0.60
+  seed 1 step 200: excess 592, best (590, 192), rank7 24, #moves 512, dE [0,66], T 0.50
+seed 1 cap None: best excess 590 at step 192 (rank7 22), final 592, 36s
+
+=== descent_walks.py walk 2 200 20 0.5 16
+  seed 2 step 10: excess 1660, best (1660, 10), rank7 10, #moves 3080+, dE [-68,52], T 16.93
+  seed 2 step 20: excess 1104, best (1104, 20), rank7 16, #moves 3392+, dE [-74,64], T 14.06
+  seed 2 step 30: excess 866, best (866, 30), rank7 16, #moves 3214+, dE [-64,62], T 11.68
+  seed 2 step 40: excess 710, best (710, 40), rank7 16, #moves 90409, dE [-66,70], T 9.71
+  seed 2 step 50: excess 658, best (650, 48), rank7 16, #moves 76187, dE [-52,66], T 8.06
+  seed 2 step 60: excess 670, best (650, 48), rank7 16, #moves 76253, dE [-62,56], T 6.70
+  seed 2 step 70: excess 644, best (642, 68), rank7 16, #moves 78635, dE [-52,58], T 5.57
+  seed 2 step 80: excess 642, best (628, 78), rank7 16, #moves 76495, dE [-50,64], T 4.62
+  seed 2 step 90: excess 596, best (596, 90), rank7 16, #moves 78279, dE [-54,72], T 3.84
+  seed 2 step 100: excess 594, best (594, 96), rank7 16, #moves 77222, dE [-56,88], T 3.19
+  seed 2 step 110: excess 590, best (580, 106), rank7 16, #moves 78002, dE [-56,68], T 2.65
+  seed 2 step 120: excess 568, best (568, 120), rank7 16, #moves 75686, dE [-48,68], T 2.20
+  seed 2 step 130: excess 556, best (556, 130), rank7 16, #moves 78312, dE [-56,88], T 1.83
+  seed 2 step 140: excess 552, best (546, 138), rank7 16, #moves 76018, dE [-40,74], T 1.52
+  seed 2 step 150: excess 532, best (524, 148), rank7 16, #moves 75165, dE [-42,80], T 1.26
+  seed 2 step 160: excess 542, best (524, 148), rank7 16, #moves 75241, dE [-48,80], T 1.05
+  seed 2 step 170: excess 536, best (524, 148), rank7 16, #moves 77408, dE [-50,84], T 0.87
+  seed 2 step 180: excess 528, best (522, 174), rank7 16, #moves 77350, dE [-48,76], T 0.72
+  seed 2 step 190: excess 560, best (522, 174), rank7 16, #moves 76512, dE [-42,78], T 0.60
+  seed 2 step 200: excess 542, best (522, 174), rank7 16, #moves 75446, dE [-48,80], T 0.50
+seed 2 cap 16: best excess 522 at step 174 (rank7 16), final 542, 581s
+
+=== descent_walks.py phi 21 300 20 0.5 30
+  seed 21 beta 30.0 step 10: excess 1648, best (1648, 10), rank7 10, #moves 3171, T 17.90
+  seed 21 beta 30.0 step 20: excess 1082, best (1082, 20), rank7 18, #moves 3319, T 15.82
+  seed 21 beta 30.0 step 30: excess 718, best (718, 30), rank7 22, #moves 683, T 13.98
+  seed 21 beta 30.0 step 40: excess 712, best (712, 32), rank7 24, #moves 248, T 12.36
+  seed 21 beta 30.0 step 50: excess 684, best (684, 50), rank7 22, #moves 251, T 10.93
+  seed 21 beta 30.0 step 60: excess 722, best (684, 50), rank7 20, #moves 129, T 9.66
+  seed 21 beta 30.0 step 70: excess 684, best (652, 65), rank7 20, #moves 128, T 8.54
+  seed 21 beta 30.0 step 80: excess 628, best (628, 80), rank7 20, #moves 20, T 7.55
+  seed 21 beta 30.0 step 90: excess 612, best (612, 90), rank7 20, #moves 114, T 6.67
+  seed 21 beta 30.0 step 100: excess 576, best (556, 94), rank7 20, #moves 121, T 5.90
+  seed 21 beta 30.0 step 110: excess 580, best (556, 94), rank7 20, #moves 111, T 5.21
+  seed 21 beta 30.0 step 120: excess 596, best (556, 94), rank7 20, #moves 15, T 4.61
+  seed 21 beta 30.0 step 130: excess 614, best (556, 94), rank7 18, #moves 81, T 4.07
+  seed 21 beta 30.0 step 140: excess 548, best (548, 140), rank7 20, #moves 85, T 3.60
+  seed 21 beta 30.0 step 150: excess 560, best (544, 142), rank7 20, #moves 105, T 3.18
+  seed 21 beta 30.0 step 160: excess 552, best (544, 142), rank7 20, #moves 93, T 2.81
+  seed 21 beta 30.0 step 170: excess 538, best (538, 170), rank7 20, #moves 111, T 2.49
+  seed 21 beta 30.0 step 180: excess 564, best (538, 170), rank7 20, #moves 17, T 2.20
+  seed 21 beta 30.0 step 190: excess 562, best (536, 187), rank7 18, #moves 99, T 1.94
+  seed 21 beta 30.0 step 200: excess 530, best (514, 196), rank7 20, #moves 112, T 1.72
+  seed 21 beta 30.0 step 210: excess 558, best (514, 196), rank7 18, #moves 103, T 1.52
+  seed 21 beta 30.0 step 220: excess 536, best (514, 196), rank7 20, #moves 118, T 1.34
+  seed 21 beta 30.0 step 230: excess 536, best (514, 196), rank7 18, #moves 113, T 1.19
+  seed 21 beta 30.0 step 240: excess 520, best (508, 236), rank7 20, #moves 99, T 1.05
+  seed 21 beta 30.0 step 250: excess 526, best (508, 236), rank7 20, #moves 92, T 0.93
+  seed 21 beta 30.0 step 260: excess 514, best (508, 236), rank7 20, #moves 87, T 0.82
+  seed 21 beta 30.0 step 270: excess 512, best (508, 236), rank7 20, #moves 97, T 0.72
+  seed 21 beta 30.0 step 280: excess 554, best (504, 271), rank7 18, #moves 86, T 0.64
+  seed 21 beta 30.0 step 290: excess 544, best (504, 271), rank7 20, #moves 94, T 0.57
+  seed 21 beta 30.0 step 300: excess 524, best (500, 299), rank7 20, #moves 21, T 0.50
+seed 21 beta 30: best excess 500 at step 299 (rank7 21), 132s
+
+=== descent_walks.py phi 22 300 20 0.5 80
+  seed 22 beta 80.0 step 10: excess 1666, best (1666, 10), rank7 8, #moves 3300, T 17.90
+  seed 22 beta 80.0 step 20: excess 1236, best (1236, 20), rank7 14, #moves 3318, T 15.82
+  seed 22 beta 80.0 step 30: excess 732, best (732, 30), rank7 20, #moves 971, T 13.98
+  seed 22 beta 80.0 step 40: excess 676, best (664, 36), rank7 18, #moves 150, T 12.36
+  seed 22 beta 80.0 step 50: excess 664, best (630, 46), rank7 16, #moves 2914, T 10.93
+  seed 22 beta 80.0 step 60: excess 596, best (578, 57), rank7 18, #moves 2466, T 9.66
+  seed 22 beta 80.0 step 70: excess 582, best (578, 57), rank7 18, #moves 2160, T 8.54
+  seed 22 beta 80.0 step 80: excess 644, best (578, 57), rank7 16, #moves 2074, T 7.55
+  seed 22 beta 80.0 step 90: excess 650, best (578, 57), rank7 16, #moves 2048, T 6.67
+  seed 22 beta 80.0 step 100: excess 626, best (568, 98), rank7 16, #moves 2048, T 5.90
+  seed 22 beta 80.0 step 110: excess 648, best (568, 98), rank7 16, #moves 2048, T 5.21
+  seed 22 beta 80.0 step 120: excess 562, best (562, 120), rank7 18, #moves 2187, T 4.61
+  seed 22 beta 80.0 step 130: excess 604, best (562, 120), rank7 16, #moves 1978, T 4.07
+  seed 22 beta 80.0 step 140: excess 600, best (562, 120), rank7 16, #moves 67737, T 3.60
+  seed 22 beta 80.0 step 150: excess 620, best (562, 120), rank7 16, #moves 1950, T 3.18
+  seed 22 beta 80.0 step 160: excess 602, best (548, 157), rank7 16, #moves 1984, T 2.81
+  seed 22 beta 80.0 step 170: excess 606, best (548, 157), rank7 16, #moves 2008, T 2.49
+  seed 22 beta 80.0 step 180: excess 598, best (548, 157), rank7 16, #moves 1985, T 2.20
+  seed 22 beta 80.0 step 190: excess 572, best (548, 157), rank7 16, #moves 64875, T 1.94
+  seed 22 beta 80.0 step 200: excess 560, best (536, 191), rank7 16, #moves 64759, T 1.72
+  seed 22 beta 80.0 step 210: excess 562, best (520, 207), rank7 16, #moves 63517, T 1.52
+  seed 22 beta 80.0 step 220: excess 572, best (520, 207), rank7 16, #moves 2125, T 1.34
+  seed 22 beta 80.0 step 230: excess 572, best (520, 207), rank7 16, #moves 2009, T 1.19
+  seed 22 beta 80.0 step 240: excess 578, best (520, 207), rank7 16, #moves 1928, T 1.05
+  seed 22 beta 80.0 step 250: excess 580, best (520, 207), rank7 16, #moves 2007, T 0.93
+  seed 22 beta 80.0 step 260: excess 562, best (520, 207), rank7 16, #moves 62555, T 0.82
+  seed 22 beta 80.0 step 270: excess 546, best (520, 207), rank7 16, #moves 65327, T 0.72
+  seed 22 beta 80.0 step 280: excess 570, best (514, 277), rank7 16, #moves 1900, T 0.64
+  seed 22 beta 80.0 step 290: excess 548, best (514, 277), rank7 16, #moves 63334, T 0.57
+  seed 22 beta 80.0 step 300: excess 570, best (514, 277), rank7 16, #moves 2009, T 0.50
+seed 22 beta 80: best excess 514 at step 277 (rank7 17), 367s
+
+=== descent_walks.py ascent 1 200 3.0
+  step 5: excess 418 rank7 21 #moves 3121 dE [2,82]
+  step 10: excess 654 rank7 22 #moves 21 dE [2,26]
+  step 15: excess 754 rank7 19 #moves 11 dE [2,20]
+  step 17: no excess-increasing move (7 moves); local max 792
+seed 1: final excess 792 rank7 21, max 792, steps 17, 3s
+
+=== descent_walks.py rank 1 80 0.3
+  step 5: rho 17 excess 330 | #moves 27249 in-code 0 (down 0) | best rho (16, 0)
+  step 10: rho 20 excess 434 | #moves 330 in-code 0 (down 0) | best rho (16, 0)
+  step 15: rho 21 excess 532 | #moves 28 in-code 7 (down 7) | best rho (16, 0)
+  step 20: rho 16 excess 686 | #moves 3450 in-code 2 (down 2) | best rho (16, 0)
+  step 25: rho 19 excess 682 | #moves 244 in-code 0 (down 0) | best rho (15, 21)
+  step 30: rho 18 excess 674 | #moves 28 in-code 1 (down 1) | best rho (15, 21)
+  step 35: rho 19 excess 644 | #moves 153 in-code 0 (down 0) | best rho (15, 21)
+  step 40: rho 20 excess 622 | #moves 3 in-code 1 (down 1) | best rho (15, 21)
+  step 45: rho 17 excess 650 | #moves 154 in-code 1 (down 1) | best rho (15, 21)
+  step 50: rho 18 excess 672 | #moves 810 in-code 0 (down 0) | best rho (15, 21)
+  step 55: rho 19 excess 678 | #moves 4 in-code 1 (down 1) | best rho (15, 21)
+  step 60: rho 18 excess 664 | #moves 25 in-code 1 (down 1) | best rho (15, 21)
+  step 65: rho 21 excess 618 | #moves 1 in-code 0 (down 0) | best rho (15, 21)
+  no moves
+seed 1: final rho 21 excess 618, min rho 15, 515s
+
+=== descent_walks.py kicks 5,10,20,40 4
+k=5 trial 0: kicked to excess 334 (rank7 21) -> best 0 at step 5, final rank7 16 (1s)
+k=5 trial 1: kicked to excess 328 (rank7 21) -> best 0 at step 5, final rank7 16 (1s)
+k=5 trial 2: kicked to excess 366 (rank7 21) -> best 0 at step 5, final rank7 16 (1s)
+k=5 trial 3: kicked to excess 328 (rank7 21) -> best 0 at step 5, final rank7 16 (2s)
+k=5: reached excess 0 in 4/4
+k=10 trial 0: kicked to excess 472 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10 trial 1: kicked to excess 466 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10 trial 2: kicked to excess 522 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10 trial 3: kicked to excess 516 (rank7 24) -> best 0 at step 10, final rank7 16 (2s)
+k=10: reached excess 0 in 4/4
+k=20 trial 0: kicked to excess 614 (rank7 22) -> best 0 at step 14, final rank7 16 (4s)
+k=20 trial 1: kicked to excess 596 (rank7 24) -> best 0 at step 14, final rank7 16 (1s)
+k=20 trial 2: kicked to excess 506 (rank7 22) -> best 0 at step 10, final rank7 16 (2s)
+k=20 trial 3: kicked to excess 558 (rank7 24) -> best 0 at step 10, final rank7 16 (1s)
+k=20: reached excess 0 in 4/4
+k=40 trial 0: kicked to excess 512 (rank7 22) -> best 0 at step 12, final rank7 16 (7s)
+k=40 trial 1: kicked to excess 558 (rank7 24) -> best 0 at step 14, final rank7 16 (2s)
+k=40 trial 2: kicked to excess 626 (rank7 24) -> best 164 at step 108, final rank7 20 (94s)
+k=40 trial 3: kicked to excess 624 (rank7 24) -> best 0 at step 18, final rank7 16 (2s)
+k=40: reached excess 0 in 3/4
+
+=== descent_walks.py keep 5,10,20,40 4
+k=5: (rank7, dim(C_V cap C_C), excess) = [(21, 16, 334), (21, 16, 328), (21, 16, 366), (21, 16, 328)]
+k=10: (rank7, dim(C_V cap C_C), excess) = [(24, 16, 472), (24, 16, 466), (24, 16, 522), (24, 16, 516)]
+k=20: (rank7, dim(C_V cap C_C), excess) = [(22, 13, 614), (24, 16, 596), (22, 14, 506), (24, 16, 558)]
+k=40: (rank7, dim(C_V cap C_C), excess) = [(22, 14, 512), (24, 16, 558), (24, 14, 626), (24, 16, 624)]
+

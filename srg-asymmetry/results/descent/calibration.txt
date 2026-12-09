@@ -1,0 +1,43 @@
+D2(a). The target and the start
+  [PASS] C is symmetric with zero diagonal and +-1 off the diagonal
+  [PASS] C^2 = 49 I (so C^T C = 49 I)
+  [PASS] excess(C) = 0 and excess(7I) = 2100 = 50 * 42
+  [PASS] rank_7 C = 16  (rank 16)
+  [PASS] E(V) = 2450 - ||V||_1 on C and 7I (so E <= 2100, with equality only at 7 * signed permutations)
+D2(d). The reflection neighbours of C
+  [PASS] L_C has minimum norm 8; up to sign it has 350, 14700 and 37800 vectors of norms 8, 12, 14 and none of norm 7 (only norms 7 and 14 give moves)  ({8: 350, 12: 14700, 14: 37800}, exact enumeration, 323s)
+  [PASS] all of them (norms 8, 12, 14) are +-1 vectors and eigenvectors of C (Cr = +-7r)
+  [PASS] each is a +-1 vector on 14 coordinates and an eigenvector of C (Cr = +-7r)
+  [PASS] 18900 of each eigenvalue  (+7: 18900, -7: 18900)
+  [PASS] every neighbour is C - (+-1) r r^T with excess exactly 84  (excesses [84])
+  [PASS] 7-rank 17 on 200 random neighbours (all of them by D2(c))
+D2(b). Code dynamics (Lemma 6.1) on random moves
+  [PASS] the new code lies in C_V + <r> for every tested move  (167 moves)
+  [PASS] u = V^T r/7 lies in the row code mod 7 exactly when r lies in the column code mod 7
+  [PASS] the rank change matches the lemma (not in-code: up by one; in-code: down by one, new code inside C_V)  (in-code 31, up 136; rank drops 31)
+D2(c). The Paley code lattice and the 7-rank of the neighbours of C
+  [PASS] the Paley code C_C (columns of C mod 7) has dimension 16 and is self-orthogonal
+  [PASS] C_C + 7Z^50 has determinant 7^(2*34) (index 7^34 in Z^50)
+  [PASS] C_C + 7Z^50 has no nonzero vector of norm <= 35 (exact enumeration)  (4s)
+  [PASS] its minimum norm is 42, attained by 2800 vectors up to sign  (2800 vectors, norms [42], 20s)
+  [PASS] (C/7)(C_C + 7Z^50) is integral, lies in L_C, and C r/7 mod 7 lies in C_C on it
+  [PASS] (C/7) maps the code lattice isometrically onto itself (same Gram matrix, same HNF): C/7 is an automorphism
+  [INFO] Hence (Lemma 6.1) no matrix with the Paley code has an in-code move: every reflection neighbour of C has 7-rank exactly 17, and a path from 7I (7-rank 0) to C needs at least 17 + 1 = 18 steps; the same holds for every D C P (D, P signed permutations).
+D2(e). Spinor parity
+  [PASS] the -7 eigenspace lattice U cap Z^50 of C has rank 25 and determinant 2 * 7^16  (rank 25, det 66465861139202)
+  [PASS] its 7-adic valuation equals rank_7 C (Lemma 6.3)
+  [PASS] on 6 symmetric matrices 7I - sum r_i r_i^T (orthogonal doors): V^2 = 49I and v_7(det(U cap Z^50)) = rank_7 V  (dim U, rank_7: (3,3), (5,5), (7,7), (9,9), (6,6), (11,11))
+  [PASS] C: dim U = 25 and rank_7 = 16 have different parity, so C is not reachable from 7I (Proposition 6.4)
+D2(f). The 99-world start
+  [PASS] V^T V = 49 (I + J) for the simplex of FREY_SEARCH.md Theorem 4.3 (built on Paley(49))
+  [PASS] its hub is (49, 5, ..., 5), its excess 3724 and its 7-rank 16  (excess 3724, rank 16)
+  [PASS] a walk of 6 moves from the simplex keeps V^T V = 49 (I + J); the 7-rank goes up by one at each step  (ranks [16, 17, 18, 19, 20, 21])
+  [PASS] Lemma 6.1 holds in the 99-world on the tested moves (rank change, containment, row-code identity)  (in-code 15, up 36)
+  [INFO] moves found from the LLL basis at the 6 states: [815, 704, 1153, 1124, 1295, 1075]; of these, 0 move the hub (r . t != 0). Both families of WHY_SYMMETRIC.md keep the hub too.
+D2(g). How many moves a random code allows
+  [PASS] n = 50: r(7) and r(14) agree by theta series and by shapes  (r(7) = 1.2800e+10, r(14) = 1.6211e+16)
+  [INFO] n = 50: expected number of moves for a random code of dimension rho: rho 14: 1.2e+04, rho 16: 244, rho 18: 4.98, rho 20: 0.102, rho 22: 0.00207, rho 24: 4.23e-05, rho 26: 8.63e-07, rho 28: 1.76e-08, rho 30: 3.6e-10, rho 32: 7.34e-12
+  [PASS] n = 99: r(7) and r(14) agree by theta series and by shapes  (r(7) = 1.9058e+12, r(14) = 6.2545e+20)
+  [INFO] n = 99: expected number of moves for a random code of dimension rho: rho 14: 4.61e+08, rho 16: 9.41e+06, rho 18: 1.92e+05, rho 20: 3.92e+03, rho 22: 80, rho 24: 1.63, rho 26: 0.0333, rho 28: 0.00068, rho 30: 1.39e-05, rho 32: 2.83e-07
+
+ALL CHECKS PASS  (355s)

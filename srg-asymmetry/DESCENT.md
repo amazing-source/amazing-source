@@ -246,6 +246,188 @@ So nothing local excludes either door. Whether every 99-graph, or some, must con
 - Cited ingredients: WHY_SYMMETRIC.md Lemma 4.1 and Proposition 5.1; FREY_SEARCH.md Theorems 4.3 and 4.4; the
   uniqueness of the Fano plane and of srg(9, 4, 1, 2).
 
+# Part 2. Calibration in the 50-world
+
+Before walking in the 99-world, we walked where the answer is known.
+
+## 6. The 50-world
+
+**Short answer.**
+- The walk from 7I does not reach the Paley conference matrix C. Every annealed excess descent we ran stalls at
+  excess 500 to 720, and the target sits at 0 (§7).
+- The guide works near the target. From 5 to 40 random moves away, a cold descent usually finds its way back, in
+  5 to 18 steps (§7).
+- The reason is the code mod 7, which acts as a ratchet:
+  - every move changes the 7-rank by exactly one;
+  - the rank drops only through in-code moves, and these depend on the code alone (Lemma 6.1);
+  - the Paley code has none, because its code lattice has minimum norm 42 (Theorem 6.2).
+
+  So the walk commits to a code in its first steps and cannot take it back.
+- Two exact consequences follow. Every path from 7I to the target has at least 18 steps (Theorem 6.2). The walk can
+  never land on C itself, only on signed copies DCP with det D · det P = −1 (spinor parity, Proposition 6.4).
+- For the 99-world (§8), the start has 7-rank 16 and a 99-graph has 7-rank between 26 and 44. That is past the
+  point where a random code of that dimension would allow any moves. The last rank increases must use structural moves, and an
+  excess-guided walk does not find them. The descent has to be steered by the code.
+
+### 6.1 Setting
+
+- V is an integer 50 × 50 matrix with VᵀV = 49I, so VVᵀ = 49I as well. Moves and excess are as in §1, with n = 50.
+- Excess 0 means each column, and each row, has 49 entries ±1 and one 0. After a column permutation the zeros lie
+  on the diagonal, and V is a conference matrix of order 50.
+- **Start: 7I**, with excess 2100. Up to signed permutations this is the unique maximum: E(V) = 2450 − ‖V‖₁, and
+  every column has ‖v‖₁ ≥ ‖v‖₂ = 7, with equality only for ±7e_i.
+- **Target: the Paley conference matrix** C = [[0, **1**ᵀ], [**1**, Q]], where Q_xy = χ(y − x) on F₄₉ (q = 49).
+- **Codes.**
+  - C_V is the column space of V mod 7, and ρ(V) = dim C_V = rank₇ V.
+  - C_V is self-orthogonal (VᵀV ≡ 0), so ρ ≤ 25.
+  - The code lattice is Λ(C_V) = C_V + 7Z⁵⁰. The reflection lattice of §1 is L_V = C_V^⊥ + 7Z⁵⁰, which contains
+    Λ(C_V).
+- A move r is **in-code** if r mod 7 lies in C_V.
+
+**Lemma 6.1** (code dynamics; proved, D2(b)). Let r be a move at V and V′ = s_r V. Write r̄ for r mod 7.
+
+- (i) C_V′ ⊂ C_V + ⟨r̄⟩.
+- (ii) If r̄ ∉ C_V, then ρ(V′) = ρ(V) + 1 and C_V′ = C_V + ⟨r̄⟩.
+- (iii) If r̄ ∈ C_V, then ρ(V′) = ρ(V) − 1 and C_V′ is a hyperplane of C_V.
+- The in-code moves at V are exactly the vectors of norm 7 or 14 in Λ(C_V). This set depends only on the code.
+- So every move changes the 7-rank by exactly one, and along any walk ρ(V_k) ≡ ρ(V_0) + k (mod 2).
+
+*Proof.*
+- V′ = V − c·r uᵀ with u = Vᵀr/7 integral and c = 14/|r|². Mod 7, each column of V′ is a column of V minus a
+  multiple of r̄. This gives (i).
+- For (ii), let r̄ ∉ C_V. If V̄′x = 0 then V̄x = c(ūᵀx)r̄, so both sides vanish. Hence ker V̄′ = ker V̄ ∩ ū^⊥, and
+  ρ(V′) = ρ(V) + 1 unless ū lies in the row space of V̄.
+- That cannot happen. If u = Vᵀy + 7w, then Vᵀ(r − 7y) = 49w. Multiplying by V and using VVᵀ = 49I gives
+  r − 7y = Vw, so r̄ ∈ C_V. Then C_V + ⟨r̄⟩ has dimension ρ + 1 and contains C_V′.
+- For (iii), write r = Vy + 7w. Then u = 7y + Vᵀw, so V̄′ = V̄ − c·V̄ȳ·w̄ᵀV̄ = V̄(I − c·ȳw̄ᵀV̄). The factor
+  I − c·ȳw̄ᵀV̄ is singular exactly when c·(w̄ᵀV̄ȳ) = c·(r·w) ≡ 1, and then V̄′ has rank ρ − 1 (its kernel gains ȳ,
+  and V̄ȳ = r̄ ≠ 0). Expanding |r|² = r·(Vy) + 7r·w with VᵀV = 49I gives |r|² = 49(|y|² − |w|²) + 14·r·w. So
+  |r|²/7 ≡ 2·r·w (mod 7), and c·(r·w) ≡ 1 holds for both norms: r·w ≡ 1 with c = 1 for norm 14, and r·w ≡ 4 with
+  c = 2 for norm 7.
+- Every vector of Λ(C_V) satisfies Vᵀr ≡ 0, because C_V ⊥ C_V. So its vectors of norm 7 or 14 are moves. ∎
+
+The lemma holds verbatim in the 99-world. There VᵀV = 49(I + J) and VVᵀ = 49I + ttᵀ, and the two places where the
+proof multiplies through pick up terms along **1** and the hub t = V**1**/10. These terms are 7-integral, because 10
+and 100 are units mod 7.
+
+**Theorem 6.2** (the Paley target; computed exactly, D2(a), (c), (d)).
+
+- (a) C is symmetric, C² = 49I and ρ(C) = 16.
+- (b) The moves at C are 37800 vectors of norm 14, and there are none of norm 7.
+  - Each is a ±1 vector on 14 coordinates and an eigenvector, Cr = ±7r, with 18900 for each sign.
+  - Every neighbour is C ∓ rrᵀ with excess 84, exactly as in Theorem 2.1(d).
+  - L_C also has 350 vectors of norm 8 and 14700 of norm 12, all ±1 eigenvectors. They are not moves.
+- (c) The code lattice Λ(C_C) has minimum norm 42, attained by 2800 vectors. Hence:
+  - no matrix whose code is the Paley code has an in-code move;
+  - every move at C raises the 7-rank to 17;
+  - a reflection path from 7I to C, or to any DCP with D and P signed permutations, has at least 18 steps.
+
+*Proof of the consequences in (c).*
+- By Lemma 6.1, only in-code moves lower the rank, and Λ(C_C) has no vector of norm 7 or 14.
+- ρ(7I) = 0, each step changes ρ by at most one, and the state just before C has ρ = 17. So reaching it takes at
+  least 17 steps, plus the last one.
+- The neighbours of DCP are D·(neighbours of C)·P, with the same ranks. ∎
+
+Both enumerations are exact. They use a Fincke–Pohst search in rational arithmetic, in which floats only propose
+candidates that are then filtered exactly; D2(d) takes about 5 minutes.
+
+**Lemma 6.3** (proved, D2(e)). Let V be symmetric with V² = 49I. Let U be its −7-eigenspace and Λ_U = U ∩ Z⁵⁰.
+Then the 7-adic valuation of det Λ_U is ρ(V).
+
+*Proof.*
+- Λ_U and Λ_U⊥ are primitive and orthogonal in Z⁵⁰, so det Λ_U = [Z⁵⁰ : Λ_U ⊕ Λ_U⊥].
+- An integral x lies in Λ_U ⊕ Λ_U⊥ exactly when P_U x is integral, where P_U = (7I − V)/14.
+- At the prime 7 (where 2 is a unit) this says (7I − V)x ≡ 0, that is, Vx ≡ 0 (mod 7). This is a condition of
+  codimension rank₇ V. ∎
+
+This is the 50-world form of CODE99.md Theorem 3.1(a), det L_s = 9·7^g.
+
+**Proposition 6.4** (spinor parity; proved, D2(e)). For V with VᵀV = 49I put π(V) = v₇(θ(V/7)) + [det V < 0]
+(mod 2). Here θ is the spinor norm on O(50, Q), with values in Q*/Q*².
+
+- (i) Integral reflections preserve π, and π(7I) = 0.
+- (ii) Multiplying by a signed permutation D, on either side, changes π by [det D < 0].
+- (iii) For symmetric V, π(V) ≡ ρ(V) + dim U (mod 2).
+- (iv) For the Paley matrix, π(C) ≡ 16 + 25 ≡ 1. So no reflection path from 7I ends at C itself. A path can end at
+  DCP only if det D · det P = −1.
+
+*Proof.*
+- (i): θ is a homomorphism, and s_r has θ(s_r) = |r|² ∈ {7, 14}, of valuation 1, and determinant −1.
+- (ii): D is a product of reflections in vectors of norm 1 and 2.
+- (iii): V/7 is the reflection in U. So θ(V/7) ≡ det Λ_U, of valuation ρ by Lemma 6.3, and det(V/7) = (−1)^dim U.
+- (iv): C has trace 0, so dim U = 25. ∎
+
+So π splits every class in two halves, and the walk from 7I lives in one of them. It does not keep the walk away
+from the Paley class, but it decides which copies the walk can land on. A symmetric V stays symmetric under s_r
+exactly when r is an eigenvector of V. So a walk through symmetric matrices can only end at symmetric matrices with
+π = 0, and never at C.
+
+## 7. Experiments (observed)
+
+The runs use `scripts/descent_walks.py`, with the seeds listed in its header. Output is in
+`results/descent/walks.txt`; the long runs (explore, and kicks with k ≥ 100) are in `results/descent/walks_*.txt`.
+
+| run | what it does | outcome |
+|---|---|---|
+| walk 1 | annealed excess descent from 7I, 200 steps, T from 20 to 0.5 | best 590 (7-rank 22) |
+| walk 2 | the same, with the 7-rank capped at 16 | best 522 (7-rank 16), then locked |
+| phi 21, phi 22 | potential excess + β·rank₇, with β = 30 and β = 80 | best 500 and 514 |
+| explore 11, 12 | explore-and-quench from 7I, 142 and 150 rounds | best 562 and 672 |
+| kicks | from C, k random moves, then a cold descent (T from 2 to 0.2) | k = 5, 10, 20: 4 of 4 return to 0; k = 40: 3 of 4; k = 100: 1 of 2 |
+| ascent | excess ascent from C (7I is the unique maximum) | stops at a local maximum, 792, after 17 steps |
+| rank | from C, minimize the 7-rank | lowest 15; it ends at 7-rank 21, where every move is one of its last 20 steps |
+
+- **The stall.**
+  - All descents from 7I end at excess 500 to 720 and 7-rank 16 to 24.
+  - Their columns have about 18 zeros and 3 to 7 entries ±2. The target has one zero per column.
+- **A wide basin, reached only from nearby.**
+  - After 10 or more kicks, the states have the same excess (470 to 630) and 7-rank (20 to 24) as the stalled
+    ones, and they still return, in 10 to 18 steps.
+  - Excess and rank do not tell the two kinds apart. What the kicked states still carry is the Paley code: they
+    keep 13 to 16 of its 16 dimensions (run `keep`).
+- **No monotone road from the top.** An ascent from C that reached 2100 would reverse into a monotone descent from
+  7I. It stops at 792.
+- **The moves are structural.** The walks enumerate all moves once ρ ≥ 12. At 7-rank 21 to 24 they see tens to
+  hundreds of moves, where a random code of that dimension would allow about 0.01 to 0.00004 (D2(g)). By that count,
+  essentially every move used above 7-rank 19 comes from structure in the current matrix, not from chance.
+
+## 8. What the calibration says for the 99-world
+
+- **Ranks.**
+  - The start (FREY_SEARCH.md Theorem 4.3) has 7-rank 16 and excess 3724 (D2(f)).
+  - A 99-graph's simplex S has 7-rank g = dim C_Γ, with 26 ≤ g ≤ 44 (CODE99.md Theorems 3.1 and 7.4). The
+    7-part of det L_s = 9·7^g there is the 99-world form of Lemma 6.3.
+  - Lemma 6.1 holds in the 99-world (D2(f) checks it on 51 moves along a walk from the start). So every walk from
+    the start to a 99-graph has at least g − 16 ≥ 10 steps, and its length has the parity of g.
+- **Where moves come from.**
+  - A random code of dimension ρ in length 99 allows about (r₉₉(7) + r₉₉(14))/(2·7^ρ) moves: 80 at ρ = 22, 1.6 at
+    ρ = 24 and 0.03 at ρ = 26 (D2(g)).
+  - A 99-graph is past that threshold. Its moves are exactly the doors of Theorem 2.1, and possibly there are none.
+  - The moves a quick search finds at the start (the LLL basis vectors of L_V and their sums and differences, about
+    a thousand per state) all keep the hub: r·t = 0 (D2(f)). So do both families of WHY_SYMMETRIC.md §4. A walk to a
+    graph has to move the hub from (49, 5, …, 5) to (±7, …, ±7), so it needs moves these searches do not see.
+- **Verdict.**
+  - In the 50-world the target sits below the random threshold (244 expected moves at ρ = 16) and has 37800
+    doors. The blind walk still does not find it.
+  - In the 99-world the target sits past the threshold, with only door moves. An excess-guided walk is therefore
+    not a search method for the 99-graph.
+  - What the calibration does give is the right coordinate, the code. A 99-graph is determined by its code
+    (FOUR_VERTEX.md Theorem 9.12, CODE99.md Corollary 2.2), so a steered descent is a search for the code.
+- **The test for any new move design.** A rule that picks moves by their effect on the code must first take 7I to a
+  conference matrix in the 50-world.
+
+## 9. What is new in Part 2
+
+- Lemma 6.1: every integral reflection of an integer frame or simplex changes its 7-rank by exactly one. It adds
+  r mod 7 to the code, or, for an in-code move, cuts the code to a hyperplane.
+- Theorem 6.2: the reflection neighbours of the Paley conference matrix of order 50 (37800 doors, excess 84), its
+  code lattice (minimum 42), and the bound of 18 steps from 7I.
+- Proposition 6.4: spinor parity separates C from 7I; only the copies DCP with det D · det P = −1 can be reached.
+- The calibration data of §7, with the reading that the code, not the excess, decides whether a walk can arrive.
+- Standard ingredients: the spinor norm and the glue of primitive sublattices of Z^n.
+
 ## Reproduce
 
-    python3 -I scripts/descent.py      # D1(a)-(e), about 30 s; prints the report
+    python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
+    python3 -I scripts/descent_calibration.py    # D2(a)-(g), about 7 minutes (--fast: float enumeration in D2(d))
+    python3 -I scripts/descent_walks.py walk 1 200 20 0.5     # one run of §7; the header lists all of them

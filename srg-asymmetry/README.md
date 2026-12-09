@@ -348,6 +348,12 @@ invariant.
   - The proof is local: spectral cosets mod 7, a local reduction for eigenvectors, and path counting. It is checked
     three ways (counting, brute force, CP-SAT). Remark: the shortest vectors of the reflection lattice are the 3 × 3
     grids (norm 9).
+  - Part 2 calibrates the walk in the 50-world (VᵀV = 49I, from 7I down to the Paley conference matrix, where the
+    answer is known). Lemma 6.1: every move changes the 7-rank of V by exactly one, down exactly when r mod 7 lies
+    in the column code (also in the 99-world). The Paley code lattice has minimum norm 42, so every path from 7I
+    to the Paley matrix has at least 18 steps. A spinor parity shows that C itself is out of reach: only its
+    signed copies DCP with det D · det P = −1 can be reached. Blind excess walks stall at excess 500 to 720.
+    Verdict: the code, not the excess, is the coordinate a search for the 99-graph has to steer.
 
 ## The asymmetry computation
 

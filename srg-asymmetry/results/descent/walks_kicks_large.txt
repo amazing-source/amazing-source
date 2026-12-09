@@ -1,0 +1,6 @@
+# descent_walks.py kicks 100,200,400 2 (run with a verbatim scratch copy of the same functions; time limit 5400 s,
+# so only k = 100 is complete; the k = 200 lines are partial)
+k=100 trial 0: kicked to excess 602 (rank7 20) -> best 506 at step 90, final rank7 22 (831s)
+k=100 trial 1: kicked to excess 558 (rank7 22) -> best 0 at step 16, final rank7 16 (2s)
+k=100: reached excess 0 in 1/2
+k=200 trial 0: kicked to excess 694 (rank7 20) -> best 534 at step 321, final rank7 20 (1150s)
