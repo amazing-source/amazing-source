@@ -15,13 +15,20 @@ D3(c). Independent exhaustive search at the start (the 50-world reduction)
   [PASS] cost lemma: |r|^2 = r_0^2 + cost(s) + (even number >= 0), cost(s) = sum ceil(s_i^2/2) = sum s (mod 2)
   [PASS] line control (target -1, as for r_0 = 2): the search over s >= 0 with sum 7, cost 7, through 0 returns exactly the 4 lines of square direction through 0  (4 vectors)
   [PASS] every search shape finds a planted vector of its own shape
-  [PASS] no move at the start has r_0 != 0, and none has norm 7 (all cases empty)  (A: r_0 = 0, norm 7: 0; B: r_0 = +-2, norm 14: 0; D: r_0 = +-1, norm 7: 0; D: r_0 = +-1, norm 14, q = 0: 0; D: r_0 = +-1, norm 14, q = 1: 0; D: r_0 = +-1, norm 14, q = 2: 0; D: r_0 = +-1, norm 14, q = 3: 0; 100s)
+  [PASS] no move at the start has r_0 != 0, and none has norm 7 (all cases empty)  (A: r_0 = 0, norm 7: 0; B: r_0 = +-2, norm 14: 0; D: r_0 = +-1, norm 7: 0; D: r_0 = +-1, norm 14, q = 0: 0; D: r_0 = +-1, norm 14, q = 1: 0; D: r_0 = +-1, norm 14, q = 2: 0; D: r_0 = +-1, norm 14, q = 3: 0; 138s)
   [INFO] So every move at the start has norm 14 and r_0 = 0, hence r.t = 5 sum s with sum s in {0, +-14}: k = r.t/7 is 0 or +-10. This is Theorem 10.1 at V0, found here by a method that does not use it.
 D3(d). The two-line family
   [PASS] 784 pairs (point, square line, non-square line), 2 random block choices each: all are moves with r.t = 70
   [PASS] each reflects to a simplex with hub t - 10r: 14 entries 5 become -5
   [PASS] control: two lines of the same type through a point never give a move (588 pairs)  (0 valid)
   [INFO] 784 * 4096 = 3211264 hub-moving moves at the start. They keep row 0, as Theorem 10.1 requires, and move the hub by multiples of 10.
+D3(g). All integral reflections (Proposition 10.3)
+  [PASS] N (100|w|^2 - (sum w)^2) = 4900 gcd(N, 2)^2 with w = V^T r / M, on moves (N = 14), re-basings and a column swap (N = 98)
+  [PASS] 100|w|^2 - (sum w)^2 >= 99 for every nonzero w with at most 5 nonzero entries in [-3, 3] (the proof: Cauchy-Schwarz when |w|^2 >= 100, and |sum w| <= |w|^2 otherwise)
+  [PASS] rank of V0 is 98 mod 2 and mod 5, and V0^T t = 490 1: the kernel of V0^T is spanned by t mod 2 (all odd) and mod 5 (t = -e_0)
+  [PASS] only N in {1, 2, 7, 14, 25, 49, 98} pass the bound, the square test mod 100 and the parity test mod 8  ([1, 2, 7, 14, 25, 49, 98])
+  [PASS] N = 25: r = (r_0; 5y) with r_0 != 0 (mod 5) cannot have norm 25. N = 49: no w has sum 10j and |w|^2 = 1 + j^2 (j even fails parity, j odd fails the bound). N = 98: |w|^2 = 2 + j^2 with sum 10j forces j in {0, +-10}, that is w = +-(e_a - e_b) (column swap) or +-(1 + e_a) (re-basing). For |j| > 200, |w|^2 >= 100 j^2 / 99 rules both out  (j for N = 49: [], j for N = 98: [-10, 0, 10])
+  [INFO] So at every simplex reachable from V0 (the residues of t mod 10 are kept by moves, re-basing and signed permutations) the integral reflections are signed permutations (N = 1, 2), the moves (N = 14) and re-basings and column swaps (N = 98). Corollary 10.2 holds for walks by all integral reflections.
 D3(e). Lemma 11.3 along a walk of up-moves
   [PASS] every move found at each state pulls back through the earlier steps to a move at the start, with the same norm and the same r.t  (moves found (LLL pairs, carried two-line) per state: [(815, 150), (629, 7), (775, 2), (1201, 0), (1132, 0)])
   [PASS] all of them have r_0 = 0; at every state row 0 is (0, 5, ..., 5), the identities of (a) hold, and t = t0 (mod 10)  (k = r.t/7 seen: [0, 10])
@@ -30,4 +37,4 @@ D3(f). Down moves and re-basing
   [PASS] the in-code moves found at the end of the walk lower the 7-rank to 20 and keep row 0 and the identities  (5 in-code moves (the undo of each step among them))
   [PASS] at each state reached by a down move, every move found has r_0 = 0  (moves found: [1172, 1122, 1229, 1132, 960])
   [PASS] re-basing W = s_{v_j} V0 (j = 7) is a simplex with the same code mod 7 (so L_W = L_V0); its row 0 is (-5 at columns 0 and j, 0 elsewhere)
-ALL CHECKS PASS  (105s)
+ALL CHECKS PASS  (143s)

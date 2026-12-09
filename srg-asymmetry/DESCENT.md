@@ -443,6 +443,8 @@ this row never changes, so the walk cannot reach a graph.
   - Along a walk of moves, row 0 stays (0, 5, …, 5), the hub keeps t₀ = 49, and the excess stays at least 1960
     (row 0 alone).
   - A graph simplex has all entries in {0, ±1} and all hub entries ±7.
+- **Proposition 10.3.** Other integral reflections do not help. At these simplices they are signed row
+  permutations, moves of norm 14, re-basings and column swaps.
 - The proof is a short count mod 7. An exhaustive search at the start, by a different method, gives the same answer
   there (§11).
 - The start does have moves that change the hub: 3 211 264 of them, from pairs of lines in AG(2, 7) (§11). Each
@@ -505,6 +507,47 @@ of columns and re-basings (§4). No simplex on the way is a graph simplex DSP.
 In terms of the 100 vertices of the simplex (the origin and the columns), a frozen row is a coordinate that takes
 one value on 2 vertices and a value 5 apart on the other 98. Moves keep this coordinate on every vertex, and
 re-basing only shifts it. For a graph simplex every coordinate takes values within 2 of each other.
+
+The walk could also use other reflections. An *integral reflection* of V is a reflection s_r with s_r V integral.
+Take r primitive and put N = |r|². Call a simplex *sealed* if, up to signed row permutations, column permutations
+and one re-basing, its row 0 is (0, 5, …, 5) and its hub is t ≡ (−1; 5·**1**) (mod 10). V₀ is sealed.
+
+**Proposition 10.3** (proved, D3(g)). Every integral reflection of a sealed simplex is one of these:
+- a signed row permutation (N = 1, 2);
+- a move of norm 14;
+- a re-basing or a swap of two columns (N = 98).
+
+Each maps a sealed simplex to a sealed one. So no sequence of integral reflections from V₀ reaches a graph simplex.
+
+*Proof.*
+- **The equation.** Put g = gcd(N, 2) and M = N/g. Since r is primitive, s_r V = V − (2/N) r (Vᵀr)ᵀ is integral
+  exactly when Vᵀr = Mw with w integral.
+  - From VVᵀ = 49I + ttᵀ, M²|w|² = |Vᵀr|² = 49N + (t·r)². Also t·r = **1**ᵀVᵀr/10 = MΣw/10.
+  - So N·D = 4900g², where D = 100|w|² − (Σw)².
+- **The bound.** D ≥ 99 for w ≠ 0.
+  - If |w|² ≥ 100, Cauchy–Schwarz gives (Σw)² ≤ 99|w|², so D ≥ |w|².
+  - Otherwise |Σw| ≤ |w|², so D ≥ |w|²(100 − |w|²) ≥ 99.
+- **The filters.** N divides 4900g², and N ≤ 4900g²/99. Also (Σw)² ≡ −D (mod 100).
+  - The kernels mod 2 and mod 5. det V = ±2 · 5 · 7⁹⁹, so V has rank 98 mod 2 and mod 5. Vᵀt = 490·**1**, so
+    the kernel of Vᵀ mod 2 and mod 5 is spanned by t. Here t is odd in every entry, and t ≡ −e₀ (mod 5) after the
+    permutations.
+  - If 4 divides N, then M is even and Vᵀr ≡ 0 (mod 2). So r ≡ t (mod 2): all 99 entries are odd, and
+    N ≡ 99 ≡ 3 (mod 8), a contradiction.
+  - Only N ∈ {1, 2, 7, 14, 25, 49, 98} survive these filters.
+- **The cases.** N = 1 and 2 are the signed row permutations, and N = 14 are the moves.
+  - Re-basing keeps L_V (proof of Corollary 10.2). So Theorem 10.1 applies at the simplex before the re-basing,
+    and there is no move of norm 7.
+  - N = 25: r lies in the kernel mod 5, so r ≡ r₀e₀ (mod 5) with r₀ ≢ 0, since r is primitive. Then
+    N ≡ r₀² ≢ 0 (mod 25).
+  - N = 49 and 98: M = 49, and t·r = 49Σw/10 is an integer, so Σw = 10j. Then |w|² = 1 + j² or 2 + j².
+  - In both cases |w|² is at least the least sum of squares of 99 integers with sum 10j, and |w|² ≡ Σw (mod 2).
+  - N = 49 has no solution. N = 98 has two:
+    - j = 0 and w = ±(e_a − e_b). Then r = ±(v_a − v_b), which swaps columns a and b.
+    - j = ±10 and w = ±(**1** + e_a). Then r = ±v_a, the re-basing at column a.
+- **Sealed to sealed.** A move has r·t ∈ {0, ±70, ±140} (Theorem 10.1, at the simplex before the re-basing), so
+  t′ = t − (r·t/7) r ≡ t (mod 10). Re-basing at column j changes t to t − 10v_j. A move at a re-basing W of V is a
+  move at V, and s_r W is a re-basing of s_r V (Corollary 10.2). The rest is relabelling.
+- A sealed simplex has an entry ±5, and a graph simplex DSP does not. ∎
 
 ## 11. The start in detail
 
@@ -569,7 +612,8 @@ Every move found there still has r₀ = 0, as Theorem 10.1 requires.
 
 - **The start is sealed.**
   - A walk by norm-7 and norm-14 reflections from FREY_SEARCH.md Theorem 4.3 never changes its row 0. With
-    relabelling and re-basing it still never reaches a graph.
+    relabelling and re-basing it still never reaches a graph. Nor does a walk by any integral reflections
+    (Proposition 10.3).
   - The same holds from every simplex reachable from it, including V₉ and the asymmetric simplices of
     WHY_SYMMETRIC.md §4.
   - This answers, for this start, the question WHY_SYMMETRIC.md §5 left open.
@@ -586,6 +630,8 @@ Every move found there still has r₀ = 0, as Theorem 10.1 requires.
 
 - Theorem 10.1 and Corollary 10.2, the frozen row. At a simplex with row (0, 5, …, 5), every move has norm 14 and
   fixes that row, so the start of the descent cannot reach a 99-graph.
+- Proposition 10.3: all integral reflections of these simplices. Only signed permutations, moves, re-basings and
+  column swaps occur.
 - Proposition 11.1: the moves at the start through the Paley conference code, by an exhaustive search that does
   not use Theorem 10.1.
 - Proposition 11.2: 3 211 264 hub-moving moves at the start, from pairs of lines of different character.
@@ -598,4 +644,4 @@ Every move found there still has r₀ = 0, as Theorem 10.1 requires.
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
     python3 -I scripts/descent_calibration.py    # D2(a)-(g), about 7 minutes (--fast: float enumeration in D2(d))
     python3 -I scripts/descent_walks.py walk 1 200 20 0.5     # one run of §7; the header lists all of them
-    python3 -I scripts/descent_hub.py            # D3(a)-(f), about 2 minutes (--fast: about 20 s); prints the report
+    python3 -I scripts/descent_hub.py            # D3(a)-(g), about 2 minutes (--fast: about 20 s); prints the report

@@ -26,6 +26,10 @@ propose candidate vectors (LLL bases, a float enumeration), and every proposed v
           the same norm and the same r.t; row 0 stays (0, 5, ..., 5) and t = t0 (mod 10).
       (f) Down moves and re-basing: after each in-code (down) move found at the end of the walk, the moves
           found still have r_0 = 0. Re-basing W = s_{v_j} V keeps the code, hence the reflection lattice.
+      (g) Proposition 10.3, all integral reflections: writing V^T r = M w (M = N/gcd(N, 2)) gives
+          N (100|w|^2 - (sum w)^2) = 4900 gcd(N, 2)^2, and 100|w|^2 - (sum w)^2 >= 99. With the residues of the
+          hub (all odd; one entry +-1 mod 5, the others 0) and Theorem 10.1 (no norm 7), only the norms 1, 2, 14
+          and 98 remain, and norm 98 gives only re-basings and column swaps.
 
 Usage: python3 -I descent_hub.py          (about 2 minutes; writes nothing, prints the report)
        python3 -I descent_hub.py --fast   (about 20 seconds: skips the q = 3 case of (c) and the walk of (e)-(f))
@@ -497,6 +501,66 @@ def part_ef(V0):
           and sorted(np.nonzero(W[0])[0].tolist()) == [0, j] and set(W[0][np.nonzero(W[0])[0]].tolist()) == {-5})
 
 
+def part_g(V0):
+    print('D3(g). All integral reflections (Proposition 10.3)')
+    t = V0 @ ONE // 10
+    ok = True
+    rng = random.Random(11)
+    samples = [(two_line_move(ELS[rng.randrange(49)], rng.choice(SQ), rng.choice(NSQ), [rng.randrange(2) for _ in range(12)]), 14)
+               for _ in range(20)] + [(V0[:, j].copy(), 98) for j in (0, 5, 77)] + [(V0[:, 3] - V0[:, 9], 98)]
+    for r, N in samples:
+        g = 2 if N % 2 == 0 else 1
+        M = N // g
+        w = V0.T @ r
+        ok &= bool(np.all(w % M == 0)) and int(r @ r) == N
+        w = w // M
+        Dw = 100 * int(w @ w) - int(w.sum()) ** 2
+        ok &= N * Dw == 4900 * g * g and Dw >= 99
+    check('N (100|w|^2 - (sum w)^2) = 4900 gcd(N, 2)^2 with w = V^T r / M, on moves (N = 14), re-basings and a column '
+          'swap (N = 98)', ok)
+    ok = True
+    for size in range(1, 6):
+        for w in itertools.product(range(-3, 4), repeat=size):
+            if any(w):
+                ok &= 100 * sum(x * x for x in w) - sum(w) ** 2 >= 99
+    check('100|w|^2 - (sum w)^2 >= 99 for every nonzero w with at most 5 nonzero entries in [-3, 3] (the proof: Cauchy-'
+          'Schwarz when |w|^2 >= 100, and |sum w| <= |w|^2 otherwise)', ok)
+    sq100 = {(x * x) % 100 for x in range(100)}
+    surv = []
+    for N in range(1, 400):
+        g = 2 if N % 2 == 0 else 1
+        if (4900 * g * g) % N:
+            continue
+        Dv = 4900 * g * g // N
+        if Dv < 99 or (-Dv) % 100 not in sq100:
+            continue
+        if N % 4 == 0:                         # M even: r = t = 1 (mod 2), all 99 entries odd, |r|^2 = 99 = 3 (mod 8)
+            continue
+        surv.append(N)
+    rank2 = flint.nmod_mat([[int(x) % 2 for x in row] for row in V0.tolist()], 2).rank()
+    rank5 = flint.nmod_mat([[int(x) % 5 for x in row] for row in V0.tolist()], 5).rank()
+    check('rank of V0 is 98 mod 2 and mod 5, and V0^T t = 490 1: the kernel of V0^T is spanned by t mod 2 (all odd) '
+          'and mod 5 (t = -e_0)', rank2 == 98 and rank5 == 98 and np.array_equal(V0.T @ t, 490 * ONE)
+          and np.all(t % 2 == 1) and np.array_equal(t % 5, np.concatenate([[4], np.zeros(98, dtype=np.int64)])))
+    check('only N in {1, 2, 7, 14, 25, 49, 98} pass the bound, the square test mod 100 and the parity test mod 8',
+          surv == [1, 2, 7, 14, 25, 49, 98], f'{surv}')
+    no25 = not any((r0 % 5) and r0 * r0 + 25 * y2 == 25 for r0 in range(-5, 6) for y2 in range(0, 2))
+
+    def possible(extra, j):                  # some w in Z^99 with sum w = 10j and |w|^2 = extra + j^2
+        n2 = extra + j * j                   # needs |w|^2 >= min_sum_sq and |w|^2 = sum w (mod 2)
+        return n2 >= min_sum_sq(10 * j, 99) and (n2 - 10 * j) % 2 == 0
+    j49 = [j for j in range(-200, 201) if possible(1, j)]
+    j98 = [j for j in range(-200, 201) if possible(2, j)]
+    check('N = 25: r = (r_0; 5y) with r_0 != 0 (mod 5) cannot have norm 25. N = 49: no w has sum 10j and |w|^2 = 1 + j^2 '
+          '(j even fails parity, j odd fails the bound). N = 98: |w|^2 = 2 + j^2 with sum 10j forces j in {0, +-10}, that '
+          'is w = +-(e_a - e_b) (column swap) or +-(1 + e_a) (re-basing). For |j| > 200, |w|^2 >= 100 j^2 / 99 rules '
+          'both out', no25 and j49 == [] and j98 == [-10, 0, 10] and min_sum_sq(100, 99) == 102,
+          f'j for N = 49: {j49}, j for N = 98: {j98}')
+    info('So at every simplex reachable from V0 (the residues of t mod 10 are kept by moves, re-basing and signed '
+         'permutations) the integral reflections are signed permutations (N = 1, 2), the moves (N = 14) and '
+         're-basings and column swaps (N = 98). Corollary 10.2 holds for walks by all integral reflections.')
+
+
 def main():
     fast = '--fast' in sys.argv
     t0 = time.time()
@@ -506,6 +570,7 @@ def main():
     part_b(V0, C)
     part_c(V0, C, fast)
     part_d(V0)
+    part_g(V0)
     if not fast:
         part_ef(V0)
     print(f'{"ALL CHECKS PASS" if not D.FAILS else "FAILED: " + "; ".join(D.FAILS)}  ({time.time() - t0:.0f}s)')
