@@ -375,6 +375,19 @@ invariant.
     either, so no walk of two such steps from the start does (Theorem 21.3). The proof is a pull-back criterion,
     the observation that each new row of a step table adds to the block sum of one point only, and a count of
     residue classes.
+  - Part 6, walks of any length:
+    - Every 7-neighbour step changes the 7-rank by exactly one, so a walk has a direction (a short argument in the
+      plane (L + L′)/(L ∩ L′)).
+    - Along a walk that only goes up, the start keeps a "home structure": every coordinate belongs to a point of
+      AG(2, 7), two per point, and the home sums satisfy the start's equation. So no step anywhere along such a walk
+      changes row 0 (Theorem 25.3).
+    - Walks of pair steps keep it in both directions, because the 49 vectors behind the equation lie in the
+      lattice itself (Theorem 26.3).
+    - The Paley code mod 7 has minimum weight exactly 25. The proof uses curves of bidegree (3, 3) on the
+      elliptic quadric, and an exact enumeration of 5 409 045 696 words confirms it. So near the start, every
+      down-step comes from the start's kernel.
+    - Long walks that mix every kind of step never broke the structure, also in the steps the theorems do not
+      cover. Conjecture 27.1: it holds on the whole 7-step component of the start.
 
 ## The asymmetry computation
 

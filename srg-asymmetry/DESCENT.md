@@ -6,7 +6,9 @@ rope. Which simplices are one step from a graph? This note answers that complete
 50-world. Part 3 shows that this start cannot reach a graph: its first row never changes (Theorem 10.1). Part 4 widens
 the steps from reflections to all 7-neighbour steps, classifies them (13 types), and shows that none of them changes
 the first row at the start. Part 5 reads the frozen row mod 5, completes the list of first steps, and looks at
-second steps and at steps of index 49.
+second steps and at steps of index 49. Part 6 follows walks of any length. No walk that only goes up, and no walk of
+pair steps, ever changes the first row. Experiments with walks that mix every kind of step suggest that no walk of
+7-neighbour steps does.
 
 ## 0. Short answer
 
@@ -1118,6 +1120,299 @@ V₀ changes row 0.
   second step changes row 0.
 - Standard ingredients: Kneser neighbours, the two rulings of a hyperbolic quadric, and the least sum of squares.
 
+# Part 6. Walks of any length
+
+Parts 4 and 5 followed one and two steps from the start. This part follows walks of any length.
+- Every 7-neighbour step changes the 7-rank by exactly one, so a walk has a direction, up or down (§24).
+- Along every walk that only goes up, the start keeps a structure that forbids changing row 0 (§25).
+- The same holds along every walk of pair steps, in both directions (§26).
+- Experiments find the structure on every mixed walk tried (§27).
+
+## 24. Up and down
+
+**Short answer.**
+- Every 7-neighbour step raises or lowers the 7-rank by exactly one: up when v̄ ∉ C_V, down when v̄ ∈ C_V
+  (Lemma 24.1). The reverse of an up-step is a down-step.
+- An up-step shrinks the kernel of V mod 7. So along a walk that only goes up, the 7-rank counts the steps and the
+  start stays "below" (Corollary 24.2).
+- The code col(Q̄) has minimum weight exactly 25 (Lemma 24.3). Hence near the start, every down-step comes from the
+  kernel at the start (Proposition 24.4).
+
+*Setting.* Write L = Z⁹⁹ for the frame of V, Λ = VZ⁹⁹ and M = Λ/7.
+- Indices below are 7-parts (work over Z localized at 7). There M is unimodular, since its Gram matrix I + J has
+  determinant 100.
+- Λ ⊆ L gives 7M ⊆ L, and taking duals 7L ⊆ M. So L_V = {x ∈ L : x·Λ ⊆ 7Z} = L ∩ M, and 7^r = [L : L ∩ M], where
+  r = r(V) = dim C_V is the 7-rank.
+- A step along v has a new frame L′ with L ∩ L′ = {x ∈ L : x·v ≡ 0 (mod 7)}. In the frame of L′ the same lattice is
+  {x : λ·x_S ≡ 0}, with λ from the table (§21); the step back from V′ to V is the step along λ.
+
+**Lemma 24.1** (proved; checked, D7(a)). Let V′ = gV for a 7-neighbour step along v.
+- If v̄ ∉ C_V, then r(V′) = r(V) + 1, and λ̄ ∈ C_{V′}.
+- If v̄ ∈ C_V, then r(V′) = r(V) − 1, and λ̄ ∉ C_{V′}.
+
+*Proof.*
+- Put K = L ∩ L′ and N = L + L′. Since L and L′ are unimodular, K is the dual of N. So N/K = L/K ⊕ L′/K is a
+  nondegenerate plane over F₇, whose only isotropic lines are L/K and L′/K.
+- Count [K : K ∩ M] through L: [L : K][K : K ∩ M] = [L : L ∩ M][L ∩ M : K ∩ M]. So it is 7^(r−1+ε), with ε = 0 if
+  L ∩ M ⊆ L′ and ε = 1 if not. Through L′ it is 7^(r′−1+ε′), with ε′ defined the same way. So r′ = r + ε − ε′.
+- L ∩ M ⊆ L′ means v·x ≡ 0 for all x ∈ L_V, that is, v̄ ∈ (C_V^⊥)^⊥ = C_V. Likewise L′ ∩ M ⊆ L means λ̄ ∈ C_{V′}.
+- The lattice (M ∩ N) + K is integral, since M is integral and N pairs integrally with its dual K. So the image of
+  M ∩ N in N/K is isotropic: it is 0, L/K or L′/K.
+  - It is not 0. Otherwise M ∩ N ⊆ K, and taking duals N ⊆ K + M. Then [N : N ∩ M] = [N + M : M] = [K + M : M] =
+    [K : K ∩ M], while N ∩ M = K ∩ M and N ≠ K.
+  - If it is L/K, then L ∩ M = N ∩ M ⊄ K, so ε = 1; and L′ ∩ M ⊆ N ∩ M ⊆ L, so ε′ = 0. If it is L′/K, the other way
+    round.
+- So ε + ε′ = 1. If v̄ ∉ C_V, then ε = 1 and ε′ = 0: r′ = r + 1 and λ̄ ∈ C_{V′}. If v̄ ∈ C_V, then ε = 0 and
+  ε′ = 1: r′ = r − 1 and λ̄ ∉ C_{V′}. ∎
+
+**Corollary 24.2** (proved; checked, D7(a)). For an up-step, ker V̄′ ⊆ ker V̄ (kernels of y ↦ Vy mod 7). So along a
+walk of up-steps V₀ → V₁ → ⋯ → V_k:
+- r(V_k) = 16 + k;
+- ker V̄_k ⊆ ker V̄₀: *the start lies below* V_k;
+- B_k = V_k·ker V̄₀ (mod 7) is a k-dimensional subspace of C_{V_k}.
+
+*Proof.* V′y ≡ 0 means that x = Vy ∈ Λ lies in 7L′, that is, x/7 ∈ L′ ∩ M. For an up-step L′ ∩ M ⊆ L (ε′ = 0
+above), so Vy ≡ 0. Then dim B_k = 83 − (83 − k) = k. ∎
+
+Down-steps do the opposite and enlarge the kernel. D7(a) checks both, and that the step along λ returns to V.
+
+**Lemma 24.3** (proved; checked exactly, D7(b) and D7(b′)). The code col(Q̄) ⊆ F₇⁴⁹, of dimension 16, has minimum
+weight 25.
+
+*Proof.*
+- Write z̄ = z⁷ for z ∈ F₄₉. Column p of Q is z ↦ χ(z − p) = N(z − p)³ = (z − p)³(z̄ − p̄)³. So col(Q̄) lies in the
+  space B₃ of F₇-valued functions Σ_{a,b≤3} c_ab z^a z̄^b. Since c_ba = c̄_ab, B₃ has dimension 16, so col(Q̄) = B₃.
+- *At most 25.* For distinct r₁, r₂, r₃ ∈ F₇^×, the function Π_i (N(z) − r_i) lies in B₃ and vanishes exactly on
+  three disjoint circles, 24 points.
+- *At least 25.* The pairs (z, z̄) are the F₇-points of P¹ × P¹ with the twisted Frobenius φ(x, y) = (y⁷, x⁷): the
+  elliptic quadric, whose 50 rational points are P¹(F₄₉). A nonzero f ∈ B₃ cuts out a curve C of bidegree (d, d),
+  d ≤ 3, defined over F₇, and the zeros of f are rational points of C. We show #C(F₇) ≤ 24.
+  - Suppose C is absolutely irreducible. Its arithmetic genus is (d − 1)².
+    - If d = 3 and C is smooth, C has genus 4 and at most 24 rational points: N₇(4) = 24 (A. Rigato, *The maximum
+      number of rational points for a genus 4 curve over F₇ is 24*, arXiv:1005.4660).
+    - If C is singular, its normalization has genus g ≤ 3, so at most 8 + 5g rational points (Serre's bound), and C
+      has at most 4 − g singular points. In all, at most 24.
+    - For d ≤ 2, at most 13.
+  - Otherwise, use that φ swaps the two rulings.
+    - A component that φ fixes has bidegree (a, a).
+    - The rational points on a component D that φ moves lie in D ∩ φ(D): at most a² + b² of them, for D of bidegree
+      (a, b).
+    - Going through the ways to write (d, d) as a sum, the largest count is three rational conics, 3·8 = 24 points.
+      Every other case gives at most 21.
+- So a nonzero word has at most 24 zeros. ∎
+
+*The checks.*
+- D7(b) checks col(Q̄) = B₃ and the word of weight 25. As a control, four concentric circles give a function of
+  weight 17, which is not in col(Q̄).
+- D7(b′) confirms the minimum distance by an exact enumeration that does not use the curves (Brouwer–Zimmermann).
+  - It finds three disjoint information sets of 16 coordinates each. It lists every word with at most 7 nonzero
+    coordinates on one of them, and every word with 8 on the first: 5 409 045 696 words up to scalars.
+  - A word of weight at most 24 has at most 7 nonzero coordinates on one of the sets, or exactly 8 on each of them.
+    So it is on the list, and the list has none.
+  - With the four-circle function added to the code, the same enumeration finds a word of weight 17.
+
+**Proposition 24.4** (proved; checked, D7(f)). Let V be reached from V₀ by a walk of steps with v₀ = 0, and let U be
+the union of their supports. If |U| ≤ 35, then every word of C_V of weight at most 14 vanishes off U and lies in
+V·ker V̄₀. In particular every down-step at V does, so listing the words of C_V on U lists all down-steps at V.
+
+*Proof.*
+- The rows of V off U are those of V₀, and 0 ∉ U. So for y ∈ F₇⁹⁹, Vy and V₀y agree off U.
+- Suppose V₀y ≢ 0. Then it is a nonzero word (c₀; s; s) of C_{V₀} with s ∈ col(Q̄) (Proposition 19.1; P =
+  col(Q̄) since Q̄² ≡ −J, and s = 0 forces c₀ = 0).
+- By Lemma 24.3, it has at least 50 nonzero entries among the 98 block coordinates. So at least 50 − |U| ≥ 15 of
+  them lie outside U, and wt(Vy) ≥ 15. ∎
+
+## 25. Home structures
+
+**Short answer.**
+- Theorem 21.3 rested on one structure at V₁: every coordinate has a *home*, a point of F₄₉, with two coordinates
+  per point, and L_{V₁} satisfies the condition of Proposition 11.1(a) on the home sums. Call this (H).
+- (H) survives every up-step. The new homes come from Lemma 21.2, which is local (Lemma 25.2).
+- So along every walk that only goes up, no 7-neighbour step at any simplex of the walk changes row 0 (Theorem
+  25.3).
+
+**Definition.**
+- A *home structure* on V is a two-to-one map h from the coordinates 1, …, 98 to F₄₉, with signs ε_i = ±1. Its
+  home sums are σ_h(x)_p = Σ_{h(i)=p} ε_i x_i.
+- It satisfies *(H)* if Q̄σ_h(x) ≡ 3x₀·**1** (mod 7) for every x ∈ L_V.
+- With f_p = Σ_{h(i)=p} ε_i e_i in the frame of V, (H) says that the 49 vectors g_q = Σ_p χ(q − p) f_p − 3e₀ lie in
+  Λ + 7L, because g_q·x = (Qσ_h(x))_q − 3x₀ and L_V/7 = C_V^⊥.
+- At the start, the homes h(i) = i − 1 (block 1) and h(i) = i − 50 (block 2), with ε = 1, satisfy (H)
+  (Proposition 11.1(a)).
+
+**Lemma 25.1** (proved, with the exhaustive list D7(c)). Let V carry a home structure with (H), and let v be a
+7-neighbour step at V with v₀ = 0.
+- (a) v is not a reflection of type (3, 1, 0) or (7, 0, 0). The other six reflection types have norm 14.
+- (b) If v is not a reflection, it is one of these:
+  - a *pair step in home terms*: σ_h(v) = 0, the two coordinates at each point carry entries ε-signed (a, −a), and
+    the type is (2, 2, 2) or (4, 6, 0);
+  - a *circle step in home terms*: σ_h(v) = μs for a circle word s, six circle points carry one entry ε_iμs_y, two
+    carry 4ε_iμs_y on both coordinates, and the type is (4, 6, 0).
+
+*Proof.*
+- By (H), Q̄σ_h(v) ≡ 0. A point carries two coordinates, so wt σ_h(v) ≤ |supp v|. A block sum ≡ 0 comes from
+  entries (a, −a), since |a + b| ≤ 6.
+- Up to weight 10, the only nonzero s with Q̄s ≡ 0 are the multiples of circle words, of weight 8 (Theorem 15.3 and
+  Proposition 19.4).
+- (a) Types (3, 1, 0) and (7, 0, 0) have support 4 and 7, so σ_h(v) = 0, and the entries would pair off as
+  (a, −a). Neither three entries ±1 with one ±2, nor seven entries ±1, can.
+- (b) Here |supp v| ≤ 10. D7(c) lists every placement of at most 10 entries on points, two coordinates per point,
+  whose block sums are all zero, or nonzero at exactly 8 points with values ±μ.
+  - Zero sums give only (2, 2, 2), (4, 6, 0) and the reflection (6, 2, 0).
+  - A circle gives only (4, 6, 0): two split points, each carrying 4μs_y on both coordinates, one entry μs_y at each
+    other circle point, and nothing else. ∎
+
+**Lemma 25.2** (proved; checked, D7(d)). Let V carry (H), and let v be an up-step at V of a kind in Lemma 25.1: a
+norm-14 reflection, a pair step or a circle step in home terms.
+- Take the representative of F₇v of norm 14 (reflections) or with μ = 1 (circle steps), and its table W, λ, Y (§21).
+- Let Yh be the matrix of signed home sums of the rows of Y: Yh_kp = Σ_{a : h(S_a)=p} ε_{S_a} Y_ak.
+
+Then:
+- there is u ∈ F₇⁴⁹ such that every row k of Yh − λuᵀ is ±e_p (mod 7) for a single point p; put h′(S_k) = p with
+  that sign, and h′ = h off S;
+- h′ is again two-to-one, and (H) holds at V′ = gV with h′.
+
+*Proof.*
+- **Reflections of norm 14.** W = 7I − vvᵀ up to the order and signs of its columns, λ = −v, and Y is a signed
+  permutation matrix. Take u = 0: each new row takes over the home of an old one.
+- **Pair steps and circle steps.** The proof of Lemma 21.2 uses only the entries of v at each point. Replacing e_i by
+  ε_ie_i turns them into the start's situation, so the same u works (u = 0 for pair steps).
+- **Two coordinates per point.** For pair steps, by Lemma 26.2 below. For circle steps, the six new rows with λ = ±2
+  have their homes at their own single points, whose other coordinates keep theirs. The four with λ = ±1 have their
+  homes at the split point that does not carry their 4, two at each.
+- **(H).** Let x′ ∈ L_{V′}, and let z agree with x′ off S, with z_S = Yx′_S.
+  - Since v is an up-step, L′ ∩ M ⊆ L (Lemma 24.1, ε′ = 0). In the frame of L′, L ∩ L′ is {x′ : λ·x′_S ≡ 0}, so
+    λ·x′_S ≡ 0.
+  - The identity V′ᵀx′ = Vᵀz + (λ·x′_S)u* in the proof of Lemma 21.1 holds at any simplex. So Vᵀz ≡ 0, and
+    z ∈ L_V.
+  - Summing at each point, σ_h(z) ≡ σ_{h′}(x′) + (λ·x′_S)u ≡ σ_{h′}(x′).
+  - Since z₀ = x′₀, (H) at V gives Q̄σ_{h′}(x′) ≡ 3x′₀·**1**. ∎
+
+**Theorem 25.3** (proved; checked, D7(d)). Let V₀ → V₁ → ⋯ → V_n be a walk of up-steps.
+- Every V_k carries a home structure with (H), obtained by Lemma 25.2 step by step.
+- Every 7-neighbour step at every V_k, up or down, has v₀ = 0. So row 0 never changes along the walk, nor at the
+  step after it.
+
+*Proof.* Induction on k; at V₀ this is Proposition 11.1(a) and Theorem 15.3. Suppose V_k carries (H) and is sealed
+(Proposition 15.1).
+- Let x be a step at V_k with x₀ ≠ 0. By Proposition 15.2, x is not a reflection and not of type (2, 2, 2), so
+  |supp x| ≤ 10.
+  - By (H), Q̄σ_h(x) ≡ 3x₀·**1** ≢ 0, and wt σ_h(x) ≤ 9. So σ_h(x) = μ**1**_ℓ for a line ℓ (Theorem 15.3), and x₀
+    lies in the class of 2μ.
+  - The class count in the proof of Theorem 21.3 uses only that every other coordinate has a home, two per point.
+    At least 5 coordinates lie in the class of μ, and with x₀ in the class of 2μ no rotation of the four types fits.
+- So the step to V_{k+1} has v₀ = 0, and V_{k+1} is sealed (Proposition 15.1). By Lemmas 25.1 and 25.2, it carries
+  (H). ∎
+
+## 26. Pair walks
+
+**Short answer.**
+- At the start, the vectors γ_q = Σ_p χ(q − p) f_p − 10e₀ lie in Λ itself (Lemma 26.1). (H) is the statement
+  γ_q + 7e₀ ∈ Λ + 7L.
+- A pair step, up or down, moves neither e₀ nor any home sum f_p as a vector of the ambient space (Lemma 26.2). Λ
+  never moves either. So (H) holds after every walk of pair steps, in any order of up and down (Theorem 26.3).
+- Circle steps and two-line moves do move the f_p. After them, Theorem 26.3 says nothing about down-steps. Theorem
+  25.3 still covers every walk that goes up.
+
+**Lemma 26.1** (proved; checked, D7(e)). With the start homes, γ_q = V₀(e₀ − e_{1+q} − e_{50+q}). So γ_q ∈ Λ, and the
+Gram matrix of the γ_q is 98(I + J).
+
+*Proof.*
+- Column 0 of V₀ is (0; **1**; **1**). Columns 1 + q and 50 + q are (5; (4I + A)e_q; (A − 3I)e_q) and
+  (5; (A − 3I)e_q; (4I + A)e_q).
+- So the combination is (−10; **1** − (2A + I)e_q; the same). Since 2A + I = J − Q, this is (−10; Qe_q; Qe_q) = γ_q.
+- The Gram matrix is 49·nᵀ(I + J)n′ for the coefficient vectors n, n′. ∎
+
+**Lemma 26.2** (proved; checked, D7(e)). Let v be a pair step in home terms at a simplex V with a home structure,
+going up or down, with the new homes of Lemma 25.2. This includes the reflections of type (6, 2, 0) and (14, 0, 0)
+with σ_h(v) = 0. Then:
+- e₀ and every f_p are the same vectors of the ambient space before and after;
+- every point is again the home of exactly two coordinates.
+
+*Proof.*
+- Nothing changes off S, and 0 ∉ S. So e₀, and f_p for every point p off the step, stay as they are. The new frame
+  vectors are e′_k = Σ_a W_ak e_(S_a)/7.
+- Let p be a point of the step. Then f_p·e′_k is the ε-signed block sum of the column w_k at p, divided by 7. Since
+  w_k = λ_k v_S + 7Y_{·k}, it equals λ_kσ_h(v)_p/7 + Yh_kp = Yh_kp. That is ±1 at the home of row k and 0
+  elsewhere (u = 0).
+- Both coordinates at p lie in S, so f_p lies in the span of the e_a with a ∈ S, which is also the span of the
+  e′_k. So f_p = Σ_{h′(S_k)=p} ε′_{S_k}e′_k = f′_p, and |f′_p|² = |f_p|² = 2. ∎
+
+The proof of Lemma 21.2 for pair steps does not use that the step goes up, so the new homes are defined for
+down-steps too.
+
+**Theorem 26.3** (proved; checked, D7(e)). Take any walk from V₀ of pair steps in home terms, up or down in any order.
+Then every simplex of the walk carries (H) with the transported homes, and every 7-neighbour step at every simplex of
+the walk has v₀ = 0.
+
+*Proof.*
+- By Lemma 26.2, e₀ and the f_p, and so the γ_q, are the same ambient vectors at every simplex of the walk, and e₀
+  is a frame vector at each.
+- By Lemma 26.1, γ_q ∈ Λ. So g_q = γ_q + 7e₀ ∈ Λ + 7L, which is (H).
+- The rest is the first bullet of the proof of Theorem 25.3. ∎
+
+## 27. Experiments (observed)
+
+- **Up-walks** (D7(d)). Eight random up-walks of up to 20 steps, 138 steps in all. A walk stops when the random
+  search finds no further up-step.
+  - The steps: 77 pair steps, 40 pair moves and reflections (6, 2, 0) in pair position, 17 circle steps and 4
+    two-line moves. The walks reach 7-ranks 31 to 36.
+  - (H) holds at every simplex with the carried homes, as Theorem 25.3 says.
+  - The controls fail: after a circle step the old homes violate (H), and so does swapping the homes of two new
+    rows after a pair step.
+- **Pair walks** (D7(e)). Six random walks of 25 pair steps, up and down: 129 up-steps and 21 down-steps (11 from
+  the complete list near the start, 10 from short words of all of C_V). e₀ and all 49 home sums f_p stay the same
+  vectors of the ambient space, and (H) holds throughout, as Lemma 26.2 and Theorem 26.3 say.
+- **Down-steps near the start** (D7(f)). 42 simplices of up-walks that touch at most 35 coordinates.
+  - At each, the words of C_V on the touched coordinates are exactly B = V·ker V̄₀, of dimension r − 16
+    (Proposition 24.4).
+  - The complete lists there have 108 down-steps. Each lies in B and keeps (H), and from each, down-steps lead back
+    to V₀ itself.
+- **Mixed walks** (D7(f), and `descent_long.py walk` with seeds 21 to 24). These walks use every kind of step.
+  - Down-steps come from short words of all of C_V found by information-set decoding (forced once r ≥ 28), not
+    only from B. Two-line moves are found exhaustively for random pairs of lines, up or down. The other up-steps
+    are random.
+  - D7(f) runs one walk of 150 steps: 79 up-steps (18 of them two-line moves) and 71 down-steps.
+  - The four long walks have 1000 steps: 519 up and 481 down. The up-steps are 319 pair steps, 97 reflections
+    (6, 2, 0) in pair position, 32 circle steps and 71 two-line moves. Three of the down-steps are two-line moves.
+  - Most down-steps are not covered by Theorems 25.3 and 26.3: such a down-step is not a pair step, or it starts at
+    a simplex where some γ_q lies outside Λ. That holds for all 71 down-steps of the D7(f) walk, and for 452 of the
+    481 in the long walks.
+  - (H) and the start below (ker V̄ ⊆ ker V̄₀) held at every simplex of every walk, 1150 in all.
+
+**Conjecture 27.1.** Every simplex in the 7-step component of V₀ has the start below it (ker V̄ ⊆ ker V̄₀) and carries
+a home structure with (H). By the first bullet of the proof of Theorem 25.3, no 7-neighbour step anywhere in that
+component would then change row 0.
+
+## 28. What it means for the descent
+
+- **A walk has a direction.** The 7-rank goes up or down by one at every step. Along a walk that only goes up, it
+  counts the steps and the start stays below.
+- **The frozen row survives every up-walk and every pair walk** (Theorems 25.3 and 26.3). For a step to change row
+  0, the walk must first take a down-step the theorems do not cover. Such a step is not a pair step, or it is taken
+  where some γ_q has left Λ, as happens after a circle step or a two-line move.
+- **Near the start, even those down-steps are tame.** Every down-step comes from the kernel at the start
+  (Proposition 24.4). Every one tried keeps (H) and leads back to V₀.
+- **If Conjecture 27.1 holds,** row 0 is frozen on the whole 7-step component of the start, and so is w₅ = 1
+  (Lemma 18.2). A descent to a 99-graph would then have to leave that component: through steps of index 49 into
+  other lattices (§20), or from another start.
+- **What a proof needs.** (H) after a down-step that is not a pair step. The obstacle can be seen in the γ_q.
+  - After one circle step, 8 of the 49 vectors γ_q (with the new homes) are no longer in Λ. After one two-line
+    move, 12 or 14 are not (D7(e)).
+  - They stay in Λ + 7L, which is (H). But Λ + 7L depends on the frame, and a down-step changes it.
+
+## 29. What is new in Part 6
+
+- Lemma 24.1 and Corollary 24.2: every step moves the 7-rank by exactly one, and up-steps nest the kernels. The proof
+  is a short argument in the plane N/K.
+- Lemma 24.3: mod 7, the column code of the core Q of the Paley conference matrix of order 50 has minimum weight 25.
+  The proof uses curves of bidegree (3, 3) on the elliptic quadric, and an exact enumeration checks it. We have not
+  seen this value stated elsewhere, but we did not search the coding literature for it.
+- Proposition 24.4: near the start, every down-step comes from the kernel at the start.
+- Lemmas 25.1 and 25.2 and Theorem 25.3: home structures, and no walk that goes up ever changes row 0.
+- Lemmas 26.1 and 26.2 and Theorem 26.3: the vectors γ_q lie in Λ, and pair walks keep (H) in both directions.
+- Standard ingredients: Kneser neighbours, duals of unimodular lattices, Serre's bound, and Rigato's N₇(4) = 24.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
@@ -1127,3 +1422,5 @@ V₀ changes row 0.
     python3 -I scripts/descent_steps.py          # D4(a)-(e), about 5 minutes (--fast: (a)-(c), a few seconds)
     python3 -I scripts/descent_second.py         # D5(a)-(f), about 5 minutes on 4 cores (--fast: about 10 s)
     python3 -I scripts/descent_depth2.py         # D6(a)-(d), about 3 minutes (--fast: about 40 seconds; --full adds (e), about 6 minutes)
+    python3 -I scripts/descent_long.py           # D7(a)-(f), about 5 minutes (--fast: about 20 seconds; --full adds (b'), the exact minimum distance, about 1 minute)
+    python3 -I scripts/descent_long.py walk 21 250    # one long walk of §27 (seeds 21-24), about 5 minutes

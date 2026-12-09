@@ -1,0 +1,35 @@
+D7(a). Lemma 24.1 and Corollary 24.2: every step changes the 7-rank by exactly one
+  [PASS] D7(a) up-steps (v not in C_V) raise the 7-rank by one, down-steps (v in C_V) lower it by one  (40 up-steps, 50 down-steps, 0 exceptions)
+  [PASS] D7(a) the reverse vector lambda of an up-step lies in C_V', and the step along it returns to V  (40 of 40)
+  [PASS] D7(a) an up-step shrinks ker(V mod 7), a down-step enlarges it (Corollary 24.2)  ((3s))
+D7(b). Lemma 24.3: the block code col(Qbar) has minimum weight 25
+  [PASS] D7(b) col(Qbar) = the F_7-valued functions of bidegree <= (3, 3) in z, conj(z): both have dimension 16 and every column of Qbar is one of them
+  [PASS] D7(b) three concentric circles N(z) = 1, 2, 3: a word of col(Qbar) of weight 25
+  [PASS] D7(b) control: four concentric circles give weight 17, and that function is not in col(Qbar) (bidegree (4, 4))
+  [PASS] D7(b) information-set decoding finds words of weight 25 and none lighter (heuristic)  (3729 projective words of weight <= 25 found (1s))
+D7(b'). Lemma 24.3, exact: the minimum distance of col(Qbar) by a Brouwer-Zimmermann enumeration
+  [INFO] mindist: lower=25 found=25 sets=3 levels=8
+  [PASS] D7(b') no nonzero word of weight <= 24 (every message of weight <= 7 on each of three disjoint information sets, and <= 8 on one of them, enumerated); a word of weight 25 is found  ((68s))
+  [PASS] D7(b') control: with the four-circle function added (dimension 17), the same enumeration finds a word of weight <= 17  (lower=7 found=17 sets=2 levels=3)
+D7(c). Lemma 25.1: placements of the entries of a short step on points
+  [PASS] D7(c) block sums zero: only the types (2, 2, 2), (4, 6, 0) and the reflection (6, 2, 0)  ([(2, 2, 2), (4, 6, 0), (6, 2, 0)])
+  [PASS] D7(c) a circle pattern: only type (4, 6, 0), with two split points carrying (4, 4) or (3, 3) and no other entries  ([(2, 0, (4, 6, 0))], split pairs [(3, 3), (4, 4)])
+  [PASS] D7(c) a line pattern next to x_0 = +-2 mu: no step type at all (the class count)
+  [PASS] D7(c) control: the same line patterns without x_0 do contain step types (e.g. (6, 0, 4))  (22 patterns)
+D7(d). Theorem 25.3: up-walks keep a home structure
+  [PASS] D7(d) every simplex of every up-walk satisfies (H) with the homes carried along (exact)  (138 steps {'circ': 17, 'line2': 4, 'p222': 68, 'p460': 9, 'r1400': 6, 'r620': 34}, final 7-ranks [35, 33, 34, 32, 36, 32, 33, 31])
+  [PASS] D7(d) control: after a circle step the old homes fail (H)  (8 of 8)
+  [PASS] D7(d) control: after a pair step, swapping the homes of two new rows fails (H)  (8 of 8 (151s))
+D7(e). Lemmas 26.1, 26.2 and Theorem 26.3: gamma_q and pair walks
+  [PASS] D7(e) Q = Q^T, Q^2 = 49 I - J (the Paley conference matrix)
+  [PASS] D7(e) gamma_q = sum_p chi(q - p) f_p - 10 e_0 equals V0 (e_0 - e_{1+q} - e_{50+q}), so lies in Lambda
+  [PASS] D7(e) the Gram matrix of the gamma_q is 98(I + J)
+  [PASS] D7(e) control: g_q = gamma_q + 7 e_0 (norm 105) is not in Lambda; mod 7 it lies in C_V0 (this is (H))
+  [PASS] D7(e) along pair walks e_0 and every home sum f_p stay the same vectors of the ambient space  (129 up-steps, 21 down-steps (10 found by the search on all of C_V); 0 of 6 walks ended early, with no pair step found)
+  [PASS] D7(e) and (H) holds at every simplex
+  [PASS] D7(e) control: after one circle step or one two-line move the home sums are not the old ones, and some gamma_q leave Lambda (they stay in Lambda + 7L, which is (H))  (gamma_q still in Lambda: [41, 41, 41] after circle steps, [37, 37, 37] after two-line moves (45s))
+D7(f). Proposition 24.4 and observed: down-steps and mixed walks
+  [PASS] D7(f) at simplices of up-walks touching <= 35 coordinates, the words of C_V on U are exactly B = V ker(V0 mod 7), of dimension (7-rank - 16); every down-step (complete list) lies in B, keeps (H), and walks back down to V0 itself through simplices with (H)  (42 simplices, 108 down-steps: in B 108, (H) 108, back to V0 108 (9s))
+  [PASS] D7(f) a mixed walk (two-line moves found exhaustively, down-steps from short words of all of C_V): (H) and ker(V mod 7) inside ker(V0 mod 7) at every simplex (observed)  (79 up (18 two-line), 71 down (0 two-line), 71 down-steps not covered by the theorems (123s))
+ALL CHECKS PASS  (400s)
+exit 0
