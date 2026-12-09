@@ -1,0 +1,18 @@
+D11 lifts: lifts of (u_1, u_2) and the starts they give (DESCENT.md §50)
+CP-SAT FEASIBLE: 400 lifts in 80s
+  [PASS] every lift gives a symmetric simplex with hub -7 1 (400 distinct V from 400 lifts)
+  excess 2420  7-rank 21  entries in [-5, 1]  : 2
+  excess 2464  7-rank 21  entries in [-5, 1]  : 5
+  excess 2508  7-rank 21  entries in [-5, 1]  : 13
+  excess 2508  7-rank 21  entries in [-5, 2]  : 8
+  excess 2552  7-rank 21  entries in [-5, 1]  : 80
+  excess 2552  7-rank 21  entries in [-5, 2]  : 6
+  excess 2596  7-rank 21  entries in [-5, 1]  : 88
+  excess 2596  7-rank 21  entries in [-5, 2]  : 5
+  excess 2640  7-rank 21  entries in [-5, 1]  : 99
+  excess 2640  7-rank 21  entries in [-5, 2]  : 1
+  excess 2684  7-rank 21  entries in [-5, 1]  : 74
+  excess 2728  7-rank 21  entries in [-5, 1]  : 18
+  excess 2772  7-rank 21  entries in [-5, 0]  : 1
+  [INFO] wrote V to results/descent/start11_V2420.txt
+ALL CHECKS PASS  (84s)

@@ -1,0 +1,6 @@
+  0  excess  2420  7-rank 21  hub classes (n1, n3, n5) (0, 99, 0)  quick moves  932  row 0 kept True
+  1  excess  2368  7-rank 22  hub classes (n1, n3, n5) (0, 99, 0)  quick moves  361  row 0 kept True
+  2  excess  2320  7-rank 23  hub classes (n1, n3, n5) (0, 99, 0)  quick moves  437  row 0 kept True
+  3  excess  2264  7-rank 24  hub classes (n1, n3, n5) (0, 99, 0)  quick moves   38  row 0 kept True
+  4  excess  2228  7-rank 25  hub classes (n1, n3, n5) (0, 99, 0)  quick moves    0  row 0 kept True
+hub classes (0, 99, 0) throughout: True; excess 2420 -> 2228; 7-rank 21 -> 25

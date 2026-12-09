@@ -418,8 +418,20 @@ invariant.
     - In the ±3 class every symmetry fixes one more vertex than coordinates (Lemma 43.1). No group of order 99 acts
       regularly on the coordinates of any simplex (Proposition 43.2, by character sums over Z[ζ₉₉]).
     - A ±3 start is a 100 × 100 integer matrix P with PᵀP = 4900 I, P ≡ 3J (mod 10) and a column −7·𝟏, and a graph
-      gives a symmetric one (Proposition 43.3). None is known yet. At V₁ a decoder finds no non-reflection step of
-      weight at most 10, and reflection walks from V₁ stall near excess 2250.
+      gives a symmetric one (Proposition 43.3). At V₁ a decoder finds no non-reflection step of weight at most 10,
+      and reflection walks from V₁ stall near excess 2250.
+  - Part 10, a start with the hub of a graph:
+    - A simplex with a symmetry of order 11 and nine orbits of coordinates is a pair (D, X) glued over F₁₁:
+      D = −E(I + J) with EEᵀ = 49I, and X over Z[ζ₁₁] with X*X = 49I. The hub is −E𝟏 on each orbit (Lemmas 47.1,
+      47.2).
+    - If X is Hermitian, E(I + J) is symmetric mod 11, and orthogonal vectors of norm 14 or 7 over Z[ζ₁₁] whose
+      residues are a basis of one of its eigenspaces give X. The trace form makes the search finite, and one
+      reflection is never enough (Theorem 48.1, Proposition 48.4).
+    - E = 7I − vvᵀ with v = (0, −1, 0, 1, 1, −3, 1, 1, 0) and two such vectors give the first start with every hub
+      entry ≡ ±3 (mod 10): a symmetric V with V𝟏 = −70·𝟏, so hub classes (0, 99, 0) as for a graph, excess 2596
+      and 7-rank 21 (§49, `scripts/descent_start11.py`, exact checks D11).
+    - One E gives hundreds of such starts, with excess from 2420 to 2772. Reflection walks keep the hub of a graph;
+      the first ones reach excess 2420 and 2228 before the quick moves run out (§50).
 
 ## The asymmetry computation
 

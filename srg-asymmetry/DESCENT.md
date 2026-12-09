@@ -13,7 +13,8 @@ reduces the open case to two linear conditions on each down-step. Part 8 gives t
 meaning: the start stays below exactly when the frame stays as close to the start as its 7-rank allows, so a
 down-step keeps it below exactly when it moves toward the start. Part 9 looks for starts without a frozen row. Every
 integral reflection of every simplex keeps the hub mod 10, so a reflection walk reaches a graph only from a start
-whose hub entries are all ≡ ±3 (mod 10). Starts without a frozen row exist, but none known has this property yet.
+whose hub entries are all ≡ ±3 (mod 10). Starts without a frozen row exist, but the ones found there still fail
+this test. Part 10 finds a start that passes it, with the hub 7·𝟏 of a graph, from a cyclic group of order 11.
 
 ## 0. Short answer
 
@@ -1917,7 +1918,8 @@ without a frozen row, and finds the condition such a start really needs.
 - **Symmetry is limited.** For hubs ≡ ±3 (mod 10), every symmetry fixes exactly one more vertex than coordinates. No
   group of order 99 acts regularly on the coordinates of any simplex (§43).
 - **A start with every hub entry ≡ ±3 (mod 10)** is a 100 × 100 integer matrix P with PᵀP = 4900 I, P ≡ 3J (mod 10)
-  and a column −7·𝟏 (§43). None is known yet. V₁ has no 7-neighbour step of small support except reflections (§44).
+  and a column −7·𝟏 (§43). None was known at the time of this part; Part 10 gives one. V₁ has no 7-neighbour step of
+  small support except reflections (§44).
 
 ## 41. The hub mod 10
 
@@ -2171,7 +2173,7 @@ column constant mod 10 has. So P is not a Kronecker product either.
   by an orthogonal matrix over Z[1/7] (§41). At V₀ none changes row 0 (Parts 4 to 8). At V₁ the finder sees none of
   weight at most 10, and none along a 40-step walk. So the next search is for P directly, with a symmetry group
   that Lemma 43.1 and Theorem 42.1 allow, such as a cyclic group of order 11 with nine orbits of coordinates. There
-  the block of row sums can be 7(I + J), which gives hub 7·𝟏 exactly.
+  the block of row sums can be 7(I + J), which gives hub 7·𝟏 exactly. Part 10 carries this out.
 
 ## 46. What is new in Part 9
 
@@ -2183,6 +2185,223 @@ column constant mod 10 has. So P is not a Kronecker product either.
   group of order 99) and Proposition 43.3 (the ±3 class as 100 × 100 matrices P ≡ 3J (mod 10) with PᵀP = 4900 I).
 - Standard ingredients: Fourier analysis on abelian groups, the splitting of 7 in cyclotomic fields, Burnside's
   lemma, the discriminant group of D_n, and Lee–Brickell decoding.
+
+# Part 10. A start with the hub of a graph
+
+Part 9 showed that a walk of reflections reaches a graph only from a start with every hub entry ≡ ±3 (mod 10)
+(Corollary 41.3), and §45 proposed a cyclic group of order 11 with nine orbits of coordinates. This part carries
+that out.
+- **A start with hub 7·𝟏 exists.** It is a symmetric 99 × 99 integer matrix V with VᵀV = 49(I + J) and
+  V𝟏 = −70·𝟏, so −V has hub exactly 7·𝟏 and the hub classes are (0, 99, 0), as for a graph. It is built from one
+  vector in Z⁹ and two columns over Z[ζ₁₁]. Its excess is 2596 (§49).
+- **The ansatz.** A simplex with a symmetry of order 11 and nine orbits of coordinates is a pair (D, X): an integer
+  9 × 9 matrix D = −E(I + J) with EEᵀ = 49I, and a 9 × 9 matrix X over Z[ζ₁₁] with X*X = 49I and X ≡ D (mod 1 − ζ).
+  The hub is −E𝟏 on each orbit, so E with row sums 7 gives hub −7·𝟏 (§47).
+- **Hermitian lifts.** When X is 7 times a product of commuting reflections, up to monomial factors, it can be
+  taken Hermitian. Then the residues of the reflection vectors are an orthogonal basis of an eigenspace of E(I + J)
+  mod 11, and the trace form bounds them, which makes the search finite (§48). One reflection is never enough
+  (Proposition 48.4); two suffice for E = 7I − vvᵀ (§49).
+- **Descent.** Reflections keep the hub classes (0, 99, 0), so Corollary 41.3 no longer blocks a walk. The first
+  walks lower the excess to 2420 and, from another lift, to 2228, and then the quick moves of §44 run out (§50).
+
+## 47. The cyclic ansatz
+
+**Short answer.** A simplex with an unsigned symmetry of order 11 that fixes no coordinate is a 9 × 9 matrix over
+the group ring Z[C₁₁]. The two characters of C₁₁ turn it into a pair (D, X), with D integral and X over Z[ζ₁₁], and
+the hub is read off from D.
+
+*Setting.* Let φ be a symmetry of order 11 whose linear part moves every coordinate. Since 11 is odd, negating rows
+makes the linear part unsigned (§43), and then φ fixes exactly 1 + 0 = 1 vertex (Lemma 43.1). Re-base the simplex
+there, which keeps the hub classes (Theorem 41.2). Then φ is a permutation matrix with nine 11-cycles on the
+coordinates, and it permutes the 99 columns in nine 11-cycles.
+- Index coordinates and columns by (a, x), with a ∈ {0, …, 8} and x ∈ Z/11, so that φ adds 1 to x. Then
+  V[(a, x), (b, y)] depends only on a, b and y − x.
+- So V = (V_ab) with V_ab = Σ_s V[(a, 0), (b, s)] gˢ in Z[C₁₁] = Z[g]/(g¹¹ − 1). Transposition is V_ab ↦ V̄_ba,
+  where ḡ = g⁻¹.
+- Put D = V(1), the integer matrix of block row sums, and X = V(ζ) over Z[ζ], with ζ = ζ₁₁.
+
+**Lemma 47.1** (proved; checked, D11(c), (d)).
+- (a) The map Z[C₁₁] → Z × Z[ζ], f ↦ (f(1), f(ζ)), is injective. Its image is the set of pairs (d, x) with
+  d ≡ x (mod 1 − ζ), where Z[ζ]/(1 − ζ) = F₁₁.
+- (b) VᵀV = 49(I + J) exactly when DᵀD = 49(I + 11J) and X*X = 49I. V is symmetric exactly when D is symmetric
+  and X is Hermitian.
+- (c) The hub is constant on orbits: t_(a, x) = τ_a, with D𝟏 = 10τ and |τ|² = 441.
+
+*Proof.*
+- (a) g¹¹ − 1 = (g − 1)Φ₁₁(g), and Z[g]/(g − 1, Φ₁₁(g)) = Z/Φ₁₁(1) = F₁₁. Conversely, given d and
+  x = Σ_t c_t ζᵗ with Σ_t c_t ≡ d (mod 11), the element f = Σ_t c_t gᵗ + m Σ_s gˢ with m = (d − Σ_t c_t)/11 has
+  f(1) = d and f(ζ) = x.
+- (b) The all-ones 99 × 99 matrix is J₉ ⊗ N with N = Σ_s gˢ, and N(1) = 11, N(ζ) = 0. Apply (a) entrywise.
+- (c) Row (a, x) of V sums to Σ_b V_ab(1) = (D𝟏)_a. Then 11|τ|² = |t|² = 4851. ∎
+
+**Lemma 47.2** (proved; checked, D11(a)). Let D be an integer 9 × 9 matrix with DᵀD = 49(I + 11J) and D𝟏 = 10τ,
+τ ∈ Z⁹. Then E = −D(I − J/10) = τ𝟏ᵀ − D is integral, EᵀE = EEᵀ = 49I, D = −E(I + J) and τ = −E𝟏. Conversely, every
+integer E with EEᵀ = 49I gives such a D.
+
+*Proof.* For 9 × 9 matrices, (I + J)⁻¹ = I − J/10 and (I − J/10)(I + 11J)(I − J/10) = I. So EᵀE = 49I, and E/7 is
+orthogonal. Finally E𝟏 = −D𝟏/10. The converse is the same computation backwards. ∎
+
+So the hub is −E𝟏 on each orbit. A matrix E with EEᵀ = 49I and E𝟏 = 7·𝟏 gives t = −7·𝟏. Such E exist, for example
+E = 7I − vvᵀ with |v|² = 14 and v·𝟏 = 0, which is 7 times the reflection in v. The search for a start with hub
+−7·𝟏 becomes: find such an E, and X with X*X = 49I and X ≡ −E(I + J) (mod 1 − ζ).
+
+## 48. Hermitian lifts
+
+**Short answer.** If X is Hermitian, then E(I + J) is symmetric mod 11 and splits F₁₁⁹ into its eigenspaces U₊ and
+U₋ for ±7. Pairwise orthogonal vectors over Z[ζ] of norm 14 or 7 whose residues form a basis of U₊ or U₋ give X.
+The trace form bounds the residues, which makes the search for them finite.
+
+Put S = E(I + J) mod 11, so that D ≡ −S. Note that (I + J)² = I + 11J ≡ I (mod 11).
+
+**Theorem 48.1** (proved; checked for the start, D11(b), (c)).
+- (a) If some Hermitian X satisfies X ≡ D (mod 1 − ζ), then S is symmetric. If S is symmetric, then S² = 49I, and
+  F₁₁⁹ = U₊ ⊕ U₋ with U± = im(S ± 7I) the eigenspaces of S for ±7. They are orthogonal, and the orthogonal
+  projections onto them are (S + 7I)/3 and (7I − S)/3.
+- (b) Let w₁, …, w_k ∈ Z[ζ]⁹ be pairwise orthogonal with |w_i|² = 14/c_i, c_i ∈ {1, 2}, and let u_i ∈ F₁₁⁹ be their
+  residues. If the u_i form a basis of U₊, then X = 7I − Σ c_i w_i w_i* works. If they form a basis of U₋, then
+  X = Σ c_i w_i w_i* − 7I works. In both cases X is Hermitian, X² = 49I and X ≡ D.
+- (c) For every Hermitian X with X² = 49I and X ≡ D, the eigenvalue 7 of X has multiplicity dim U₋.
+
+*Proof.*
+- (a) The residue of X* is the transpose of the residue of X, since ζ̄ = ζ⁻¹ ≡ 1. If S = Sᵀ = (I + J)Eᵀ, then
+  S² = E(I + J)²Eᵀ ≡ EEᵀ = 49I. Since 7 ≢ −7, S is diagonalizable with eigenvalues ±7, and im(S ± 7I) = ker(S ∓ 7I).
+  Eigenspaces of a symmetric matrix for different eigenvalues are orthogonal. Finally 14 ≡ 3.
+- (b) Y = 7I − Σ c_i w_i w_i* is Hermitian, and Y² = 49I − 14 Σ c_i w_i w_i* + Σ c_i² |w_i|² w_i w_i* = 49I. Its
+  residue is 7I − Σ c_i u_i u_iᵀ. The u_i are pairwise orthogonal with u_i·u_i ≡ 14/c_i, so
+  Σ c_i u_i u_iᵀ = 3 Σ u_i u_iᵀ/(u_i·u_i) is 3 times the orthogonal projection onto span(u_i). For U₊ this is
+  S + 7I, so Y ≡ −S ≡ D. For U₋ it is 7I − S, so −Y ≡ D.
+- (c) In the local ring of Z[ζ] at 1 − ζ, 14 is a unit, so (X + 7I)/14 is an idempotent matrix there. Its rank is
+  the multiplicity of 7. Its residue is (7I − S)/3, the projection onto U₋, and an idempotent and its residue have
+  the same rank. ∎
+
+**Lemma 48.2** (proved). Let x ∈ Z[ζ] have residue r, and let r̃ ∈ {−5, …, 5} represent r. Then
+Tr(|x|²) ≥ |r̃|(11 − |r̃|), where Tr is the trace from Q(ζ) to Q. Equality holds exactly when x is the sum of |r̃|
+distinct powers of ζ, with the sign of r̃. The difference is a multiple of 22.
+
+*Proof.* Write x = Σ_t a_t ζᵗ. Since Tr(ζᵐ) is 10 for m ≡ 0 and −1 otherwise, Tr(|x|²) = 11 Σ_t a_t² − (Σ_t a_t)².
+This is unchanged by a ↦ a + m𝟏, which changes Σ_t a_t by 11m, so take Σ_t a_t = r̃. Then Σ_t a_t² ≥ |r̃|, with
+equality exactly when |r̃| entries equal the sign of r̃ and the rest are 0. Finally Σ_t a_t² − |r̃| is even. ∎
+
+So a vector w with |w|² = 14/c, residue u and *cost* Σ_j |ũ_j|(11 − |ũ_j|) has cost at most Tr(|w|²) = 140/c. Call
+u *light* if u·u ≡ 3 and its cost is at most 140, or u·u ≡ 7 and its cost is at most 70. In Theorem 48.1(b)
+c_i(u_i·u_i) ≡ 3, so every u_i is light. A light u of cost exactly 140/c is *tight*, and then every entry of w is a
+signed sum of distinct powers of ζ, one for each unit of |ũ_j|. There are 15 779 649 light vectors up to sign.
+
+**Lemma 48.3** (proved; the Hermitian frame). Let X = LYR, where L and R are monomial matrices over Z[ζ] (one entry
+±ζᵃ in each row and column) and Y is Hermitian. Let Δ be the diagonal matrix of signs for which R⁻¹Δ has no signs.
+Then ΔL⁻¹ V R⁻¹Δ, with L and R lifted to Z[C₁₁] by ζᵃ ↦ gᵃ, is the same simplex after an isometry of Z⁹⁹ that
+commutes with φ and a relabelling of the vertices. Its X is ΔYΔ, which is Hermitian. If Y = ±(7I − Σ c_i w_i w_i*)
+as in Theorem 48.1(b), the residues of the Δw_i are an orthogonal basis of U₊ for the sign + and of U₋ for the sign −,
+with S taken for the new E.
+
+*Proof.* The lift of a monomial matrix acts on the 99 coordinates as a signed permutation that commutes with φ. For
+R⁻¹Δ it permutes the 99 columns without signs, which keeps VᵀV = 49(I + J). The new X is ΔL⁻¹ X R⁻¹Δ = ΔYΔ. The
+residue of ±(7I − Σ c_i (Δw_i)(Δw_i)*) is ±(7I − 3P), with P the orthogonal projection onto the span of the
+residues, as in (b). It equals −S, so the span is im(S + 7I) = U₊ for + and im(S − 7I) = U₋ for −. ∎
+
+In this frame, then, k is dim U₊ or dim U₋, and a start is an E together with an orthogonal basis of light vectors
+of U₊ or U₋ that lifts to pairwise orthogonal w_i.
+
+**Proposition 48.4** (proved by an exhaustive search; checked, D11(h)). In the Hermitian frame k ≥ 2. So X is never
+7 times a single reflection, up to monomial factors.
+
+*Proof.*
+- k = 0: E ≡ ±7(I + J) (mod 11). A row has the entry ≡ ±3 once and ±7 eight times, so its sum of squares is at
+  least 9 + 8·16 > 49.
+- k = 1: U = span(u) with u light, and S = ±(7I − c uuᵀ) with c(u·u) ≡ 3. So E ≡ ±(7I − c uuᵀ)(I + J), whose row i
+  is ±(7e_i + 7·𝟏 − c u_i(u + σ𝟏)) with σ = Σ_j u_j. If u_i = 0, this row costs 9 + 8·16 again. So u has no zero
+  entry. Its cost is then at least 90 > 70, so u·u ≡ 3 and c = 1.
+- The search runs over the 769 536 vectors u of this kind with cost at most 140, up to sign. None has all nine rows
+  of E with a lift whose sum of squares is at most 49. ∎
+
+## 49. The start
+
+**Short answer.** E = 7I − vvᵀ with v = (0, −1, 0, 1, 1, −3, 1, 1, 0) and two columns over Z[ζ₁₁] give a symmetric
+simplex V with hub −7·𝟏 (checked, D11).
+
+*The data.*
+- E = 7I − vvᵀ is 7 times the reflection in v. Since |v|² = 14 and v·𝟏 = 0, E𝟏 = 7·𝟏, and the hub will be −7·𝟏.
+- S = E(I + J) = 7I + 7J − vvᵀ is symmetric, U₋ = im(7J − vvᵀ) = span(𝟏, v) mod 11 has dimension 2, and U₊ = U₋^⊥
+  has dimension 7.
+- U₋ has the orthogonal basis u₁ = 5(𝟏 + v) = (5, 0, 5, −1, −1, 1, −1, −1, 5) and u₂ = 𝟏 − 3v =
+  (1, 4, 1, −2, −2, −1, −2, −2, 1) mod 11. Both have u·u ≡ 3 and cost exactly 140, so both are tight (Lemma 48.2).
+- The lifts, with each entry a signed sum of distinct powers of ζ (written as its set of exponents):
+
+  | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | w₁ | {0,1,2,8,9} | 0 | {0,2,5,6,10} | −{0} | −{0} | {0} | −{0} | −{0} | {0,1,3,5,9} |
+  | w₂ | {0} | {0,3,4,10} | {3} | −{6,8} | −{7,10} | −{7} | −{1,6} | −{5,7} | {5} |
+
+  |w₁|² = 14 says that the three 5-sets form an (11, 5, 6) difference family: every nonzero difference occurs 6
+  times. |w₂|² = 14 says the same, with every difference twice, for the sets of sizes 4, 2, 2, 2, 2. And w₁*w₂ = 0.
+- X = w₁w₁* + w₂w₂* − 7I, by Theorem 48.1(b) for U₋, and V glues D and X by Lemma 47.1(a).
+
+*Properties* (checked, D11(d)–(f)).
+- VᵀV = 49(I + J), V = Vᵀ and V𝟏 = −70·𝟏. So t = −7·𝟏: every hub entry is ≡ 3 (mod 10), the hub classes are
+  (0, 99, 0), and −V has hub 7·𝟏 exactly.
+- The entries are −5 (66 times), −4 (33), −2 (440), −1 (5676), 0 (3498) and 1 (88). The diagonal consists of the
+  99 entries −5 and −4. The excess is 2596, against 3724 for V₀ and 2982 for V₁, and the 7-rank is 21.
+- In the form of Proposition 43.3, P = 10(0 ⊕ (−V)) − 7J is symmetric with P² = 4900I and P ≡ 3J (mod 10), and its
+  first row and column are −7·𝟏. Its other entries are −17, −7, 3, 13, 33 and 43, so it is not a graph.
+- φ is an unsigned symmetry that fixes no coordinate and one vertex, as Lemma 43.1 says.
+- −V has eigenvalues 70 (once), 7 (77 times) and −7 (21 times). In general, for a symmetric V of the ansatz, D
+  contributes the eigenvalue −70 on 𝟏 and ±7 on 𝟏^⊥, and each eigenvalue of X contributes ten conjugates
+  (Theorem 48.1(c)). Here D is −7 on 𝟏^⊥ ∩ v^⊥ and 7 on v, and X has eigenvalue 7 twice. A graph's matrix J − I − 2A
+  has 7 with multiplicity 44 and −7 with multiplicity 54.
+
+*How it was found.*
+- D11(b) runs over all 26 712 vectors v with |v|² = 14 and v·𝟏 = 0. For each, U₋ = span(𝟏, v) mod 11. Exactly 5040
+  of them have an orthogonal pair of light vectors in U₋: the vectors of shape (−3, −1, 1, 1, 1, 1, 0, 0, 0), up to
+  order and sign, each with one pair. Permuting coordinates permutes orbits, so these E are all equivalent.
+- CP-SAT finds a lift of the pair in under a second (D11(g)). The unknowns are the exponent sets, which Lemma 48.2
+  fixes in size since both residues are tight. The constraints are the autocorrelations (|w_i|² = 14) and the
+  cross-correlation (w₁*w₂ = 0).
+
+## 50. Experiments (observed)
+
+- **More lifts of the same pair** (`descent_start11.py lifts 400 600`). CP-SAT with one worker enumerates lifts
+  (w₁, w₂) of (u₁, u₂), with exponent 0 in the first nonzero entry of each row to remove the phases ζᵃ of the rows.
+  Each lift is rebuilt into a start and verified (results/descent/start11_lifts.txt).
+  - In about 80 seconds it finds 400 lifts. They give 400 distinct symmetric starts with hub −7·𝟏, all of 7-rank 21.
+  - Their excess runs from 2420 to 2772: 2420 (2), 2464 (5), 2508 (21), 2552 (86), 2596 (93), 2640 (100),
+    2684 (74), 2728 (18) and 2772 (1). Twenty of them have an entry 2.
+  - Excess does not change under signed permutations of the coordinates and permutations of the columns. So one E
+    gives at least nine starts that are inequivalent under these, and the start of §49 is a typical one. The search
+    stopped at 400 and is not exhaustive.
+- **Walks** (`descent_start11.py walk 1 40 [PATH]`, results/descent/start11_walk.txt and start11_walk2420.txt). The
+  walk of §44 keeps the hub classes (0, 99, 0) and stops when it finds no quick move.
+  - From V: excess 2596 → 2540 → 2484 → 2420, 7-rank 21 → 24, then no quick move.
+  - From a lift of excess 2420 (results/descent/start11_V2420.txt, written by `lifts 400 600 --write`): excess
+    2420 → 2368 → 2320 → 2264 → 2228, 7-rank 21 → 25, then no quick move. The walks from V₁ in §44 ended at 2242
+    and 2258 after 40 steps.
+- **Why moves get scarce.** The reflection vectors at V are the vectors of norm 14 in the lattice
+  L_V = {r : Vᵀr ≡ 0 (mod 7)}, of index 7^ρ in Z⁹⁹ at 7-rank ρ. By the Gaussian heuristic a lattice of that volume
+  in dimension 99 has about 1 vector of norm at most 14 when ρ = 21 and about 0.003 when ρ = 24. So the moves that
+  exist come from structure, and the quick moves of §44 (from an LLL basis) see only part of them.
+
+## 51. What it means for the descent
+
+- **The hub obstruction is gone for this start.** Corollary 41.3 rules out V₀, V₁ and every start with a hub entry
+  ≡ ±1 or 5 (mod 10). The new start has the hub classes of a graph, and reflections keep them. No invariant found so
+  far separates it from a graph.
+- **The ansatz gives starts, not graphs.** Every automorphism of prime order of a 99-graph has order 2 or 3
+  (Behbahani–Lam 2011, CODE99.md §6), so no graph is a simplex of this ansatz, and a walk from V has to break the
+  symmetry. Its spectrum differs from a graph's; that matters only for maps that keep V symmetric, and reflections
+  do not.
+- **The walk is now the bottleneck.** A graph has 7-rank between 26 and 44 (§8), and the start has 21. The quick
+  moves give out after three or four steps, at 7-rank 24 or 25. The next step is a complete finder for reflections
+  of norm 14 at a simplex, and walks from many starts: one E already gives hundreds of lifts, with different excess.
+
+## 52. What is new in Part 10
+
+- Lemmas 47.1 and 47.2: a simplex with a symmetry of order 11 and nine orbits of coordinates is a pair (D, X) glued
+  over F₁₁, with D = −E(I + J), EEᵀ = 49I and hub −E𝟏 on each orbit.
+- Theorem 48.1, Lemmas 48.2 and 48.3, and Proposition 48.4: Hermitian lifts from orthogonal bases of the
+  eigenspaces of E(I + J) mod 11, the trace bound, the Hermitian frame, and the fact that one reflection never
+  suffices.
+- §49: the first start with every hub entry ≡ ±3 (mod 10). It is symmetric with V𝟏 = −70·𝟏 and excess 2596.
+- Standard ingredients: the fibre product Z[C_p] = Z ×_{F_p} Z[ζ_p], the trace form of Q(ζ₁₁), difference families,
+  and constraint programming (CP-SAT).
 
 ## Reproduce
 
@@ -2202,3 +2421,6 @@ column constant mod 10 has. So P is not a Kronecker product either.
     python3 -I scripts/descent_distance.py walk 6 200 # one long walk of §38 (seeds 6-8), about 4 minutes
     python3 -I scripts/descent_unfrozen.py       # D10(a)-(g), about 2.5 minutes (--fast: about 1 minute)
     python3 -I scripts/descent_unfrozen.py walk 1 40  # the reflection walk from V₁ of §44, about 3 minutes
+    python3 -I scripts/descent_start11.py        # D11(a)-(f), (h), about 15 s (--search adds (g), needs ortools; --write PATH saves V)
+    python3 -I scripts/descent_start11.py lifts 400 600   # the lifts of §50, about 90 s (needs ortools; --write PATH saves one of least excess)
+    python3 -I scripts/descent_start11.py walk 1 40       # the reflection walk from the start of §49 (§50)

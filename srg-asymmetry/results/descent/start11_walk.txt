@@ -1,0 +1,9 @@
+  [PASS] D11(a) E = 7I - v v^T is an integer matrix with E E^T = 49 I and E 1 = 7 1  (v = (0, -1, 0, 1, 1, -3, 1, 1, 0), |v|^2 = 14, v.1 = 0)
+  [PASS] D11(a) D = -E(I + J) has D^T D = 49(I + 11 J) and D 1 = -70 1
+  [PASS] D11(c) W^* W = 14 I_2 in Z[zeta_11]  (Gram [[14, 0], [0, 14]])
+  [PASS] D11(c) X = W W^* - 7I is Hermitian, X^2 = 49 I in Z[zeta_11], and X = D (mod 1 - zeta) entrywise
+  0  excess  2596  7-rank 21  hub classes (n1, n3, n5) (0, 99, 0)  quick moves  610  row 0 kept True
+  1  excess  2540  7-rank 22  hub classes (n1, n3, n5) (0, 99, 0)  quick moves  175  row 0 kept True
+  2  excess  2484  7-rank 23  hub classes (n1, n3, n5) (0, 99, 0)  quick moves  460  row 0 kept True
+  3  excess  2420  7-rank 24  hub classes (n1, n3, n5) (0, 99, 0)  quick moves    0  row 0 kept True
+hub classes (0, 99, 0) throughout: True; excess 2596 -> 2420; 7-rank 21 -> 24

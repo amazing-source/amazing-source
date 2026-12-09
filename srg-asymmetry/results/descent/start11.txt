@@ -1,0 +1,20 @@
+D11: a start with hub -7 1 from a cyclic group of order 11 (DESCENT.md Part 10)
+  [PASS] D11(a) E = 7I - v v^T is an integer matrix with E E^T = 49 I and E 1 = 7 1  (v = (0, -1, 0, 1, 1, -3, 1, 1, 0), |v|^2 = 14, v.1 = 0)
+  [PASS] D11(a) D = -E(I + J) has D^T D = 49(I + 11 J) and D 1 = -70 1
+  [PASS] D11(b) S = E(I + J) is symmetric mod 11 and S^2 = 49 I (mod 11)
+  [PASS] D11(b) U_- = im(S - 7I) = span(1, v) mod 11 has dimension 2, U_+ = im(S + 7I) has dimension 7
+  [PASS] D11(b) the residues u_i of w_i lie in U_-, are orthogonal with norm 3, and have cost 140 (every entry is a signed sum of |u_ij| distinct powers of zeta)  (u_1 = (5, 0, 5, 10, 10, 1, 10, 10, 5), u_2 = (1, 4, 1, 9, 9, 10, 9, 9, 1))
+  [PASS] D11(b) over all v with |v|^2 = 14 and v.1 = 0, span(1, v) mod 11 has an orthogonal light pair exactly for the 5040 vectors of shape (-3, -1, 1, 1, 1, 1, 0, 0, 0) up to order and sign, each with one pair  (26712 vectors v, 5040 with a pair)
+  [PASS] D11(c) W^* W = 14 I_2 in Z[zeta_11]  (Gram [[14, 0], [0, 14]])
+  [PASS] D11(c) X = W W^* - 7I is Hermitian, X^2 = 49 I in Z[zeta_11], and X = D (mod 1 - zeta) entrywise
+  [PASS] D11(d) V is an integer simplex: V^T V = 49(I + J); V = V^T
+  [PASS] D11(d) V 1 = -70 1: the hub is t = -7 1, every entry = 3 (mod 10), hub classes (n1, n3, n5) = (0, 99, 0)
+  [PASS] D11(d) entries, excess and 7-rank  (entries [-5, -4, -2, -1, 0, 1], excess 2596, 7-rank 21, diagonal [-5, -4])
+  [INFO] excess: V0 3724 (frozen row), V1 2982 (hub classes (0, 49, 50)), this start 2596 (hub classes (0, 99, 0)); a graph has 0
+  [PASS] D11(e) P = 10(0 + (-V)) - 7J is symmetric with P^2 = 4900 I, P = 3J (mod 10), first row and column -7 1
+  [PASS] D11(e) the simplex is not a graph: P has entries other than 3, -7, -17  (entries of the lower block [-17, -7, 3, 13, 33, 43])
+  [PASS] D11(f) Lemma 43.1: the shift inside the nine orbits is an unsigned symmetry; it fixes 0 coordinates and exactly 1 vertex (9 coordinate orbits, 10 vertex orbits)
+  [PASS] D11(h) Proposition 48.4: k = 0 and k = 1 are impossible (a row of E would need a sum of squares > 49)  (k = 0: row cost 137; k = 1: 769536 vectors u (no zero entry, norm 3, cost <= 140, up to sign), 0 with every row liftable)
+  [PASS] D11(g) CP-SAT finds a lift of (u_1, u_2) from scratch with W^* W = 14 I_2  (OPTIMAL in 0.3s)
+  [INFO] wrote V to results/descent/start11_V.txt
+ALL CHECKS PASS  (12s)
