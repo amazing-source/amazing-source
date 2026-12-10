@@ -2971,7 +2971,7 @@ So a simplex near a graph is almost ternary mod 7. A graph's simplex has F = 0.
 - **What a graph needs.** A graph's simplex is ternary mod 7 (F = 0). From the known starts, walks climb in 7-rank
   and in F together. At the simplices reached, up-moves do not lower F. Reaching a graph needs a start with small F,
   or steps that lower F. Up-moves are not such steps at the simplices we reach.
-- **The code side.** CODE99.md §10 shows 28 ≤ g ≤ 42 for the code of a 99-graph. It also treats relations among the
+- **The code side.** CODE99.md §10 shows 30 ≤ g ≤ 42 for the code of a 99-graph. It also treats relations among the
   residuals of stars, which are the local form of the same code constraint.
 
 ## 67. What is new in Part 13
