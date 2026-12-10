@@ -2959,8 +2959,15 @@ So a simplex near a graph is almost ternary mod 7. A graph's simplex has F = 0.
   - From 7I the best excess is 550, at 7-rank 22, and there E = F exactly. The plateau is entirely residue-forced.
   - Commuting-set search, exact depth-2 look-ahead and kicks oscillate between 550 and 564.
   - The same tools return to the Paley matrix from a kick of 4 moves away from it.
+  - **The basin of the target is wide in moves but narrow in code.**
+    - Kicks of up to 45 random moves from the Paley matrix still descend back to it in most trials: all of 152 trials
+      up to depth 20, and 11 of 16 at depths 30 and 45. Those kicked states reach excess 650 and frame distance 20.
+    - What decides success is the overlap of the code with the target's: about 13 of its 16 dimensions or more. The
+      excess does not decide it.
+    - The plateau at excess 550 has code overlap 0 with the target, at frame distance 38. A relabelled copy of the
+      target is closer, at 32.
 - So the stall has the same form in all three worlds. The walk climbs in rank until the residues of the simplex mod p
-  force the remaining excess.
+  force the remaining excess. A walk lands only from a state that already carries most of the target's code.
 
 ## 66. What it means for the descent
 
@@ -2971,6 +2978,9 @@ So a simplex near a graph is almost ternary mod 7. A graph's simplex has F = 0.
 - **What a graph needs.** A graph's simplex is ternary mod 7 (F = 0). From the known starts, walks climb in 7-rank
   and in F together. At the simplices reached, up-moves do not lower F. Reaching a graph needs a start with small F,
   or steps that lower F. Up-moves are not such steps at the simplices we reach.
+- **Where a start must be.** In the 50-world the basin is decided by code overlap (§65). Read for the 99-world, a
+  start would have to carry most of a graph's mod-7 code, of dimension 30 to 42 (CODE99.md Theorem 10.2). So the
+  start is essentially the code of a graph. The search has to be for the code, and the descent is only its last step.
 - **The code side.** CODE99.md §10 shows 30 ≤ g ≤ 42 for the code of a 99-graph. It also treats relations among the
   residuals of stars, which are the local form of the same code constraint.
 

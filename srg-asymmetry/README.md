@@ -476,6 +476,9 @@ invariant.
       walk. At the stalled simplex of §53, no up-move lowers it.
     - The same stall appears in the 26- and 50-worlds. In the 50-world the plateau (excess 550) is entirely
       residue-forced. The obstruction the walks meet is the code: a graph's simplex is ternary mod 7.
+    - In the 50-world the basin of the target is wide in moves but narrow in code. Kicks of up to 45 random moves
+      still descend back, as long as the state keeps about 13 of the target's 16 code dimensions. The plateau keeps 0.
+      So a start has to carry most of a graph's code, and the descent can only be the last step of a code search.
 
 ## The asymmetry computation
 
