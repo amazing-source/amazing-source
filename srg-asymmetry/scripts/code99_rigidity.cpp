@@ -81,11 +81,15 @@ bool inverse(vector<vector<int>> A, vector<vector<int>>& Inv, int& det) {
 }
 
 struct Opt { int e, f; int tsign; vector<int> bJ, hb; int pa, pb, fa, fb; };
-static const int MAXO = 4096;
+static const int MAXO = 1024;
 typedef bitset<MAXO> BS;
 
 int NL; vector<pair<int,int>> LABELS, PAIRS; vector<vector<Opt>> OPTS;
-vector<vector<vector<BS>>> COMPAT;   // COMPAT[l][o][l'] = options of l' compatible with (l,o)
+vector<vector<vector<BS>>> COMPAT;   // COMPAT[l][o][l'] = options of l' compatible with (l,o), filled lazily
+vector<vector<char>> ROWDONE; int G_r, G_m, G_eps; long G_cpairs, G_ctot;
+static int pval(const vector<array<int,2>>& l1, const vector<array<int,2>>& l2);
+static array<int,2> pt(int Pp);
+void compute_row(int l, int o);
 long nodes, nodelimit; bool limit_hit;
 vector<int> pairidx_e_of, pairidx_f_of;
 
@@ -112,6 +116,7 @@ bool search(vector<BS>& dom, vector<char>& assigned, vector<char>& usedE, vector
         const Opt& op = OPTS[l][o];
         vector<BS> nd = dom; bool ok = true;
         for (int l2 = 0; l2 < NL && ok; l2++) if (!assigned[l2]) {
+            if (!ROWDONE[l][o]) compute_row(l, o);
             nd[l2] &= COMPAT[l][o][l2];
             // all-different on e and f
             for (int o2 = nd[l2]._Find_first(); o2 < (int)OPTS[l2].size(); o2 = nd[l2]._Find_next(o2))
@@ -127,6 +132,29 @@ bool search(vector<BS>& dom, vector<char>& assigned, vector<char>& usedE, vector
     }
     assigned[l] = 0;
     return false;
+}
+
+void compute_row(int l, int o) {
+    COMPAT[l][o].assign(NL, BS());
+    const Opt& A1 = OPTS[l][o];
+    vector<array<int,2>> lu = {pt(LABELS[l].first), pt(LABELS[l].second)};
+    for (int l2 = 0; l2 < NL; l2++) if (l2 != l) {
+        vector<array<int,2>> lu2 = {pt(LABELS[l2].first), pt(LABELS[l2].second)};
+        int p0 = pval(lu, lu2);
+        int shl = 0; for (int a : {LABELS[l].first, LABELS[l].second}) for (int bq : {LABELS[l2].first, LABELS[l2].second}) shl += (a == bq);
+        int vNon = (1 - p0 + 7) % 7, vAdj = (-1 - p0 + 14) % 7;
+        for (int o2 = 0; o2 < (int)OPTS[l2].size(); o2++) {
+            const Opt& B1 = OPTS[l2][o2];
+            int val = 0; for (int i = 0; i < G_r; i++) val += A1.bJ[i] * B1.hb[i];
+            if (G_r == G_m - 1) val += A1.tsign * B1.tsign * G_eps;
+            val %= 7;
+            int c = shl + (A1.pa == B1.pa) + (A1.pa == B1.pb) + (A1.pb == B1.pa) + (A1.pb == B1.pb)
+                        + (A1.fa == B1.fa) + (A1.fa == B1.fb) + (A1.fb == B1.fa) + (A1.fb == B1.fb);
+            bool ok = (val == vNon && c <= 2) || (val == vAdj && c <= 1);
+            G_ctot++; if (ok) { COMPAT[l][o][l2].set(o2); G_cpairs++; }
+        }
+    }
+    ROWDONE[l][o] = 1;
 }
 
 vector<vector<int>> DMX; vector<vector<vector<int>>> DMB;
@@ -203,6 +231,7 @@ int main(int argc, char** argv) {
         vector<vector<int>> H; int det;
         if (!inverse(GJ, H, det)) { printf("cfg %d: singular G_JJ ?!\n", cfg); continue; }
         int discsq = issq[det];
+        int jidx[24]; for (int w = 0; w < 24; w++) jidx[w] = -1; for (int i = 0; i < r; i++) jidx[piv[i]] = i;
         // options
         vector<int> deltas; if (r == m) deltas = {0}; else { if (deltaArg) deltas = {deltaArg}; else deltas = {1, -1}; }
         for (int delta : deltas) {
@@ -217,30 +246,49 @@ int main(int argc, char** argv) {
                 int Pp = LABELS[li].first, Q = LABELS[li].second;
                 vector<Pt> lu = {pt(Pp), pt(Q)};
                 int pv[24]; for (int w = 0; w < 24; w++) pv[w] = pval(lu, LW[w]);
-                for (int ei = 0; ei < 66; ei++) {
-                    int e1 = PAIRS[ei].first, e2 = PAIRS[ei].second; if (mu[e1] == e2) continue;
-                    if (!Nx[Pp][e1] || !Nx[Pp][e2] || !Nx[Q][e1] || !Nx[Q][e2]) continue;
-                    for (int fi = 0; fi < 66; fi++) {
-                        int f1 = PAIRS[fi].first, f2 = PAIRS[fi].second; if (nu[f1] == f2) continue;
-                        if (!Ny[Pp][f1] || !Ny[Pp][f2] || !Ny[Q][f1] || !Ny[Q][f2]) continue;
+                // fast relation test: b.kappa = c0 - 2(kappa_e1 + kappa_e2 + kappa_f1' + kappa_f2')
+                int nK = Kfull.size(); int c0[8];
+                for (int t = 0; t < nK; t++) { int s0 = 0; for (int w = 0; w < 24; w++) s0 += (1 - pv[w] + 7) * Kfull[t][w]; c0[t] = s0 % 7; }
+                // norm pieces: c = (1 - pv)_J, Hc = H c, cHc
+                vector<int> cJ(r), Hc(r, 0); int cHc = 0;
+                for (int i = 0; i < r; i++) cJ[i] = md(1 - pv[piv[i]]);
+                for (int i = 0; i < r; i++) { int s0 = 0; for (int j = 0; j < r; j++) s0 += H[i][j] * cJ[j]; Hc[i] = s0 % 7; cHc += cJ[i] * Hc[i]; }
+                cHc %= 7;
+                int EL[66], nE = 0, FL[66], nF = 0;
+                for (int ei = 0; ei < 66; ei++) { int e1 = PAIRS[ei].first, e2 = PAIRS[ei].second;
+                    if (mu[e1] != e2 && Nx[Pp][e1] && Nx[Pp][e2] && Nx[Q][e1] && Nx[Q][e2]) EL[nE++] = ei; }
+                for (int fi = 0; fi < 66; fi++) { int f1 = PAIRS[fi].first, f2 = PAIRS[fi].second;
+                    if (nu[f1] != f2 && Ny[Pp][f1] && Ny[Pp][f2] && Ny[Q][f1] && Ny[Q][f2]) FL[nF++] = fi; }
+                // relation sums per pair: re[t][ei] = kappa_e1 + kappa_e2, rf[t][fi] = kappa'_f1 + kappa'_f2
+                int re[8][66], rf[8][66];
+                for (int t = 0; t < nK; t++) { for (int a = 0; a < nE; a++) { int ei = EL[a]; re[t][a] = Kfull[t][PAIRS[ei].first] + Kfull[t][PAIRS[ei].second]; }
+                    for (int b2 = 0; b2 < nF; b2++) { int fi = FL[b2]; rf[t][b2] = Kfull[t][12 + PAIRS[fi].first] + Kfull[t][12 + PAIRS[fi].second]; } }
+                for (int a = 0; a < nE; a++) {
+                    int ei = EL[a]; int e1 = PAIRS[ei].first, e2 = PAIRS[ei].second;
+                    for (int b2 = 0; b2 < nF; b2++) {
+                        int fi = FL[b2]; int f1 = PAIRS[fi].first, f2 = PAIRS[fi].second;
                         if (!Kt[e1][f1] || !Kt[e1][f2] || !Kt[e2][f1] || !Kt[e2][f2]) continue;
                         zf++;
-                        vector<int> b(24);
-                        for (int w = 0; w < 24; w++) { int adj = (w < 12) ? (w == e1 || w == e2) : (w - 12 == f1 || w - 12 == f2); b[w] = md(1 - 2 * adj - pv[w]); }
-                        bool okR = true; for (auto& kv : Kfull) { int sdot = 0; for (int w = 0; w < 24; w++) sdot += b[w] * kv[w]; if (sdot % 7) { okR = false; break; } }
+                        bool okR = true;
+                        for (int t = 0; t < nK && okR; t++) { int sdot = c0[t] - 2 * (re[t][a] + rf[t][b2]); if (md(sdot)) okR = false; }
                         if (!okR) { rfail++; continue; }
-                        vector<int> bJ(r), hb(r, 0); for (int i = 0; i < r; i++) bJ[i] = b[piv[i]];
-                        for (int i = 0; i < r; i++) { int sdot = 0; for (int j = 0; j < r; j++) sdot += H[i][j] * bJ[j]; hb[i] = sdot % 7; }
-                        int nrm = 0; for (int i = 0; i < r; i++) nrm += bJ[i] * hb[i]; nrm %= 7;
+                        // adjacency coordinates inside J
+                        int aj[4], na = 0; int wl[4] = {e1, e2, 12 + f1, 12 + f2};
+                        for (int q = 0; q < 4; q++) if (jidx[wl[q]] >= 0) aj[na++] = jidx[wl[q]];
+                        // b_J = c_J - 2 adj_J ; norm = cHc - 4 c.H.adj + 4 adj.H.adj
+                        int cHa = 0, aHa = 0; for (int q = 0; q < na; q++) { cHa += Hc[aj[q]]; for (int q2 = 0; q2 < na; q2++) aHa += H[aj[q]][aj[q2]]; }
+                        int nrm = md(cHc - 4 * cHa + 4 * aHa);
+                        auto mk = [&](int tsign) {
+                            vector<int> bJ = cJ; for (int q = 0; q < na; q++) bJ[aj[q]] = md(bJ[aj[q]] - 2);
+                            vector<int> hb(r); for (int i = 0; i < r; i++) { int s0 = Hc[i]; for (int q = 0; q < na; q++) s0 -= 2 * H[i][aj[q]]; hb[i] = md(s0); }
+                            OPTS[li].push_back({ei, fi, tsign, bJ, hb, e1, e2, f1, f2}); };
                         if (r == m) {
                             if (nrm != 5) { nfail++; continue; }
-                            OPTS[li].push_back({ei, fi, 0, bJ, hb, e1, e2, f1, f2});
+                            mk(0);
                         } else {
-                            // t^2 * eps = 5 - nrm
                             int rhs = md(5 - nrm); int t2 = rhs * inv7[eps] % 7;
-                            if (t2 == 0) OPTS[li].push_back({ei, fi, 0, bJ, hb, e1, e2, f1, f2});
-                            else if (issq[t2]) { int tau = 0; for (int t = 1; t < 7; t++) if (t * t % 7 == t2) { tau = t; break; }
-                                OPTS[li].push_back({ei, fi, tau, bJ, hb, e1, e2, f1, f2}); OPTS[li].push_back({ei, fi, 7 - tau, bJ, hb, e1, e2, f1, f2}); }
+                            if (t2 == 0) mk(0);
+                            else if (issq[t2]) { int tau = 0; for (int t = 1; t < 7; t++) if (t * t % 7 == t2) { tau = t; break; } mk(tau); mk(7 - tau); }
                             else { nfail++; continue; }
                         }
                     }
@@ -251,33 +299,12 @@ int main(int argc, char** argv) {
             }
             char dl[32] = ""; if (r == m - 1) snprintf(dl, sizeof dl, " delta=%s", delta == 1 ? "sq" : "nsq");
             if (emptylab >= 0) { printf("cfg %d: rank %d k=%d disc=%s%s EMPTY(label %d) zf=%ld Rfail=%ld Nfail=%ld\n", cfg, r, 22 - r, discsq ? "sq" : "nsq", dl, emptylab, zf, rfail, nfail); fflush(stdout); continue; }
-            // compat
-            COMPAT.assign(NL, {});
+            // compat rows are computed lazily
+            COMPAT.assign(NL, {}); ROWDONE.assign(NL, {});
+            for (int l = 0; l < NL; l++) { COMPAT[l].assign(OPTS[l].size(), vector<BS>()); ROWDONE[l].assign(OPTS[l].size(), 0); }
+            G_r = r; G_m = m; G_eps = eps; G_cpairs = 0; G_ctot = 0;
             long compat_pairs = 0, compat_tot = 0;
-            for (int l = 0; l < NL; l++) {
-                COMPAT[l].assign(OPTS[l].size(), vector<BS>(NL));
-                vector<Pt> lu = {pt(LABELS[l].first), pt(LABELS[l].second)};
-                for (int l2 = 0; l2 < NL; l2++) if (l2 != l) {
-                    vector<Pt> lu2 = {pt(LABELS[l2].first), pt(LABELS[l2].second)};
-                    int p0 = pval(lu, lu2);
-                    int shl = 0; for (int a : {LABELS[l].first, LABELS[l].second}) for (int bq : {LABELS[l2].first, LABELS[l2].second}) shl += (a == bq);
-                    int vNon = md(1 - p0), vAdj = md(-1 - p0);
-                    for (int o = 0; o < (int)OPTS[l].size(); o++) {
-                        const Opt& A1 = OPTS[l][o];
-                        for (int o2 = 0; o2 < (int)OPTS[l2].size(); o2++) {
-                            const Opt& B1 = OPTS[l2][o2];
-                            int val = 0; for (int i = 0; i < r; i++) val += A1.bJ[i] * B1.hb[i];
-                            if (r == m - 1) val += A1.tsign * B1.tsign * eps;
-                            val %= 7;
-                            int c = shl + (A1.pa == B1.pa) + (A1.pa == B1.pb) + (A1.pb == B1.pa) + (A1.pb == B1.pb)
-                                        + (A1.fa == B1.fa) + (A1.fa == B1.fb) + (A1.fb == B1.fa) + (A1.fb == B1.fb);
-                            bool ok = (val == vNon && c <= 2) || (val == vAdj && c <= 1);
-                            compat_tot++;
-                            if (ok) { COMPAT[l][o][l2].set(o2); compat_pairs++; }
-                        }
-                    }
-                }
-            }
+            if (getenv("RIGID_DUMP")) for (int l = 0; l < NL; l++) for (int o = 0; o < (int)OPTS[l].size(); o++) compute_row(l, o);
             if (getenv("RIGID_DUMP")) {
                 FILE* dp = fopen(getenv("RIGID_DUMP"), "w");
                 fprintf(dp, "rank %d disc %d\n", r, discsq);
@@ -294,6 +321,7 @@ int main(int argc, char** argv) {
             vector<char> assigned(NL, 0), usedE(66, 0), usedF(66, 0); vector<int> sol(NL, -1);
             nodes = 0; limit_hit = false;
             bool found = search(dom, assigned, usedE, usedF, 0, sol);
+            compat_pairs = G_cpairs; compat_tot = G_ctot;
             printf("cfg %d: rank %d k=%d disc=%s%s opts/label=%.1f compat=%.3f nodes=%ld -> %s\n", cfg, r, 22 - r, discsq ? "sq" : "nsq", dl,
                    (double)totopt / NL, compat_tot ? (double)compat_pairs / compat_tot : 0.0, nodes, found ? "FEASIBLE" : (limit_hit ? "LIMIT" : "INFEASIBLE"));
             fflush(stdout);

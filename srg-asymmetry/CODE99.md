@@ -824,6 +824,8 @@ constraint problem on the 60 labels, and every constraint involves at most two o
   - it runs the relation test twice, once through b_u and once through Lemma 10.4(c), with 0 disagreements on
     113 646 options;
   - it computes the products by a generic linear solve.
+- `code99_rigidity_check.py` (d) tests the product formulas themselves, apart from the 99-graph, on random quadratic
+  spaces over GF(7). It covers both a rigid span and a span with a one-dimensional radical; 0 mismatches.
 
 *Results.*
 - **g = 32, a second time.** Proposition 10.6 left 1518 leaves of rank 18 for CP-SAT. Theorem 10.8 alone excludes
@@ -848,13 +850,17 @@ constraint problem on the 60 labels, and every constraint involves at most two o
 - Corank 4, the g = 32 rung, is structural: blocks, and the symmetry noted above.
 
 *The next rung.* At g = 34 every line pair has rank ≤ 20.
-- In the enumeration of Theorem 10.2 that is about 5·10⁹ configurations, against about 6.5·10⁵ for g = 32.
-- Theorem 10.8 decides each in about a millisecond. So g = 34 is a computation of order 10³ CPU-hours with the present
-  code. The leaves of rank ≤ 18, which may span a degenerate space at m = 20, need one hyperplane of K at a time on
-  top of that.
+- In the enumeration of Theorem 10.2 (2178 pair-orbits, all φ), that is about 3·10⁹ configurations, against about
+  10⁶ for g = 32.
+- Theorem 10.8 decides each in about 2 ms with the present code. 1714 random sign-valid configurations of rank 20 were
+  all excluded in 3.6 seconds; 1512 of them failed at the first branching. So g = 34 is a computation of order 10³
+  CPU-hours.
+- The leaves of rank ≤ 18 need more work on top of that. At m = 20 their residuals may span a degenerate space, so
+  they must be taken one hyperplane of K at a time.
 - The open question is no longer whether single configurations can be decided.
 - At g = 36 every pair of rank 22 is rigid, but there is no relation filter, and essentially all ~10¹² configurations
-  would have to be decided.
+  would have to be decided. Theorem 10.8 still decides them one at a time: 20 random configurations of rank 22 at
+  m = 22 were all excluded, after 2.5·10³ to 4·10⁵ search nodes (about 6 seconds each).
 
 **What follows.** Let M be the 60 × 36 incidence matrix of the sets N(u) ∩ (N(v) ∪ X_x ∪ X_x′) ∖ {v, x, x′}.
 - MᵀM is fixed by (μ, ν, φ) (Lemma 10.5) and has rational rank 34.

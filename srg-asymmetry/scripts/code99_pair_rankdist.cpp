@@ -1,4 +1,6 @@
-// distribution of k = dim(sum-zero ker E) = 22 - rank for uniformly random (mu, nu, phi), and SIGN-validity
+// distribution of k = dim(sum-zero ker E) = 22 - rank for uniformly random (mu, nu, phi), and SIGN-validity.
+// Usage: ./rankdist N seed            (distribution)
+//        ./rankdist N seed k out     (print the sign-valid configurations with that k as "mu nu phi")
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
@@ -36,7 +38,8 @@ int main(int argc,char**argv){
       if(nx<0||ny<0){neg=true;break;} }
     for(int S=0;S<12&&!neg;S++) for(int T=0;T<12;T++){ int kt=(phi[S]==T)?1-(S==T):2-(S==T)-(phi[mu[S]]==T)-(phi[S]==nu[T]); if(kt<0){neg=true;break;} }
     kd[k]++; if(!neg) kdsign[k]++;
+    if(!neg && k==atoi(argv[3]) && argc>4){ for(int i=0;i<12;i++) printf("%d ",mu[i]); for(int i=0;i<12;i++) printf("%d ",nu[i]); for(int i=0;i<12;i++) printf("%d ",phi[i]); printf("\n"); }
   }
-  printf("random configurations: %ld\n",N);
+  if(argc>4) return 0; printf("random configurations: %ld\n",N);
   for(auto&kv:kd) printf("k=%d (rank %d): %ld  frac %.3e   sign-valid %ld\n",kv.first,22-kv.first,kv.second,(double)kv.second/N,kdsign[kv.first]);
 }

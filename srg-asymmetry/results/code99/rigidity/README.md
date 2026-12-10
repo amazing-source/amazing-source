@@ -28,7 +28,13 @@ Build: `g++ -O2 -o rigidity scripts/code99_rigidity.cpp` (likewise for the other
 - `rung32_sample60k.txt`, `blocks_rung32_sample60k.txt`: block shapes of 60 000 random leaves of the run.
 - `rung32_empty_sample4000.txt`, `deaths_rung32_empty4000.txt`, `killer_examples.txt`: killer statistics for 4000
   random leaves that the label filter excludes.
-- `rankdist.txt`: corank distribution for 3·10⁶ uniform configurations.
+- `rankdist.txt`: corank distribution for 3·10⁶ uniform configurations (`./rankdist 3000000 7`).
+- `rank20_random.txt` (`./rankdist 700000 99 2 out`): 1714 uniform sign-valid configurations of rank 20.
+  `rank20_random_rigidity.txt` (`./rigidity rank20_random.txt 20`): all excluded (179 by the norm condition, 1535 with
+  no assignment; 1512 at the first branching), about 2.4 s in total.
+- `rank22_random.txt` (`./rankdist 40 123 0 out | head -20`): 20 uniform sign-valid configurations of rank 22, run at
+  m = 22 (g = 36, where such pairs are rigid and carry no relation). `rank22_random_rigidity.txt`
+  (`./rigidity rank22_random.txt 22`): all excluded, with 2.5·10³ to 4·10⁵ search nodes each.
 
 For rank m − 1 the discriminant class of W_v^⊥ enters; the engine tries both classes unless told which (third
 argument 1 = square, −1 = non-square), so its exclusions do not depend on that class.

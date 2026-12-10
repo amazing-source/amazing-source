@@ -149,7 +149,49 @@ def check_c(cfgpath, dumppath):
     return ok
 
 
+def check_d(instances=30, seed=3):
+    """(d) The linear algebra of Theorem 10.8 on synthetic quadratic spaces over GF(7), independent of the 99-graph:
+    rigid case (24 vectors spanning a non-degenerate 20-space) and the case of a span with a 1-dimensional radical
+    (24 vectors spanning rho^perp, rho isotropic): predicted products z_u.z_u' from the Gram rows alone, against the
+    true ones.  Radical case: t_u = b_u.kappa0, g_u = b_u - t_u c, a_u = (|z_u|^2 - g_u G^+ g_u)/(2 t_u),
+    z_u.z_u' = g_u G^+ g_u' + a_u t_u' + t_u a_u'."""
+    rng = np.random.default_rng(seed); n = 20; bad_r = bad_d = done = 0
+    for _ in range(instances):
+        while True:
+            A = rng.integers(0, p, (n, n)); D = (A + A.T) % p
+            if rank7(D) == n: break
+        Z = rng.integers(0, p, (24, n)); G = Z @ D @ Z.T % p
+        if rank7(G) == n:
+            U = rng.integers(0, p, (6, n)); B = U @ D @ Z.T % p
+            for i in range(6):
+                lam = solve(G, B[i])
+                for j in range(6): bad_r += (int(lam @ B[j]) - int(U[i] @ D @ U[j])) % p != 0
+        while True:
+            rho = rng.integers(0, p, n)
+            if rho.any() and int(rho @ D @ rho) % p == 0: break
+        Vb = np.array(nullspace_mod((D @ rho % p).reshape(1, -1)), dtype=np.int64) % p
+        Z = rng.integers(0, p, (24, n - 1)) @ Vb % p
+        if rank7(Z) != n - 1: continue
+        G = Z @ D @ Z.T % p
+        rel = np.array(nullspace_mod(Z.T), dtype=np.int64) % p; kerG = np.array(nullspace_mod(G), dtype=np.int64) % p
+        k0 = next(v for v in kerG if rank7(np.vstack([rel, v])) > rank7(rel))
+        c = solve(np.vstack([rel, k0]), np.array([0] * len(rel) + [1]))
+        U = rng.integers(0, p, (6, n)); B = U @ D @ Z.T % p
+        t = [int(B[i] @ k0) % p for i in range(6)]; gs = [(B[i] - t[i] * c) % p for i in range(6)]
+        lam = [solve(G, g) for g in gs]
+        a = [((int(U[i] @ D @ U[i]) - int(lam[i] @ gs[i])) * pow(2 * t[i] % p, -1, p)) % p if t[i] else None for i in range(6)]
+        for i in range(6):
+            for j in range(6):
+                if a[i] is None or a[j] is None: continue
+                bad_d += (int(lam[i] @ gs[j]) + a[i] * t[j] + t[i] * a[j] - int(U[i] @ D @ U[j])) % p != 0
+        done += 1
+    ok = bad_r == 0 and bad_d == 0
+    print(f'(d) synthetic quadratic spaces ({done} instances): rigid products wrong {bad_r}, radical products wrong {bad_d} -> '
+          f'{"PASS" if ok else "FAIL"}')
+    return ok
+
+
 if __name__ == '__main__':
-    ok = check_ab()
+    ok = check_d() and check_ab()
     if len(sys.argv) == 3: ok = check_c(sys.argv[1], sys.argv[2]) and ok
     print('ALL PASS' if ok else 'SOME CHECK FAILED')

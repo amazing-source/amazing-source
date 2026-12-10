@@ -1,3 +1,4 @@
+(d) synthetic quadratic spaces (30 instances): rigid products wrong 0, radical products wrong 0 -> PASS
 (a) 1500 random configurations: E symmetric fails 0; G = -2(E + ww^T) fails 0 -> PASS
 (b) block decomposition / rank formula fails 0; sum(alpha) = sum(beta) on ker E fails 0 -> PASS
 (c) relation test: Gram rows vs Lemma 10.4(c) disagree on 0 of 113646 options; option lists differing from C++: 0 of 60; compatibility counts differing: 0 of 3540 -> PASS
