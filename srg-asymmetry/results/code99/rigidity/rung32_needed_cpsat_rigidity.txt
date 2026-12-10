@@ -1,0 +1,1920 @@
+cfg 1: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153154 Nfail=192
+cfg 2: rank 18 k=4 disc=sq EMPTY(label 0) zf=192320 Rfail=192020 Nfail=245
+cfg 3: rank 18 k=4 disc=sq EMPTY(label 5) zf=192320 Rfail=192020 Nfail=245
+cfg 4: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153154 Nfail=192
+cfg 5: rank 18 k=4 disc=nsq EMPTY(label 0) zf=155960 Rfail=155666 Nfail=232
+cfg 6: rank 18 k=4 disc=nsq EMPTY(label 0) zf=155960 Rfail=155666 Nfail=232
+cfg 7: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215477 Nfail=453
+cfg 8: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215477 Nfail=453
+cfg 9: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215477 Nfail=453
+cfg 10: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215477 Nfail=453
+cfg 11: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215582 Nfail=384
+cfg 12: rank 18 k=4 disc=sq EMPTY(label 1) zf=192320 Rfail=192056 Nfail=228
+cfg 13: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215697 Nfail=254
+cfg 14: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215697 Nfail=254
+cfg 15: rank 18 k=4 disc=sq EMPTY(label 1) zf=192320 Rfail=192056 Nfail=228
+cfg 16: rank 18 k=4 disc=sq EMPTY(label 1) zf=155720 Rfail=155558 Nfail=146
+cfg 17: rank 18 k=4 disc=sq EMPTY(label 0) zf=155720 Rfail=155558 Nfail=146
+cfg 18: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215883 Nfail=109
+cfg 19: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215883 Nfail=109
+cfg 20: rank 18 k=4 disc=nsq EMPTY(label 4) zf=119574 Rfail=119376 Nfail=138
+cfg 21: rank 18 k=4 disc=nsq EMPTY(label 7) zf=119574 Rfail=119376 Nfail=138
+cfg 22: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215589 Nfail=379
+cfg 23: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215589 Nfail=379
+cfg 24: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184480 Nfail=156
+cfg 25: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184480 Nfail=156
+cfg 26: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215763 Nfail=207
+cfg 27: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215763 Nfail=207
+cfg 28: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215763 Nfail=207
+cfg 29: rank 18 k=4 disc=sq EMPTY(label 2) zf=216000 Rfail=215763 Nfail=207
+cfg 30: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184250 Nfail=304
+cfg 31: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184250 Nfail=368
+cfg 32: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184250 Nfail=304
+cfg 33: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184460 Nfail=157
+cfg 34: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184460 Nfail=157
+cfg 35: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184452 Nfail=172
+cfg 36: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184452 Nfail=172
+cfg 37: rank 18 k=4 disc=sq EMPTY(label 1) zf=129368 Rfail=129012 Nfail=229
+cfg 38: rank 18 k=4 disc=nsq EMPTY(label 4) zf=129604 Rfail=129291 Nfail=243
+cfg 39: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129068 Nfail=231
+cfg 40: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129312 Nfail=247
+cfg 41: rank 18 k=4 disc=sq EMPTY(label 2) zf=129368 Rfail=129012 Nfail=229
+cfg 42: rank 18 k=4 disc=sq EMPTY(label 3) zf=184420 Rfail=183763 Nfail=593
+cfg 43: rank 18 k=4 disc=nsq EMPTY(label 2) zf=129604 Rfail=129291 Nfail=243
+cfg 44: rank 18 k=4 disc=nsq EMPTY(label 2) zf=129368 Rfail=129068 Nfail=231
+cfg 45: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 46: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184079 Nfail=513
+cfg 47: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=785
+cfg 48: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=759
+cfg 49: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184076 Nfail=513
+cfg 50: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163872 Nfail=495
+cfg 51: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=816
+cfg 52: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129312 Nfail=247
+cfg 53: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183927 Nfail=623
+cfg 54: rank 18 k=4 disc=sq EMPTY(label 1) zf=163964 Rfail=163363 Nfail=519
+cfg 55: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=792
+cfg 56: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184132 Nfail=416
+cfg 57: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184076 Nfail=513
+cfg 58: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184068 Nfail=520
+cfg 59: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184068 Nfail=520
+cfg 60: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 61: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145291 Rfail=144758 Nfail=453
+cfg 62: rank 18 k=4 disc=nsq EMPTY(label 4) zf=163964 Rfail=163363 Nfail=527
+cfg 63: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184007 Nfail=525
+cfg 64: rank 18 k=4 disc=nsq EMPTY(label 0) zf=163964 Rfail=163380 Nfail=502
+cfg 65: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=647
+cfg 66: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=642
+cfg 67: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184066 Nfail=521
+cfg 68: rank 18 k=4 disc=sq EMPTY(label 6) zf=184664 Rfail=184115 Nfail=485
+cfg 69: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129291 Nfail=243
+cfg 70: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=468
+cfg 71: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163872 Nfail=490
+cfg 72: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184115 Nfail=485
+cfg 73: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145372 Rfail=144876 Nfail=404
+cfg 74: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129291 Nfail=243
+cfg 75: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129068 Nfail=231
+cfg 76: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=581
+cfg 77: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=818
+cfg 78: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=624
+cfg 79: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163380 Nfail=502
+cfg 80: rank 18 k=4 disc=nsq EMPTY(label 13) zf=184664 Rfail=183724 Nfail=775
+cfg 81: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129291 Nfail=243
+cfg 82: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163872 Nfail=490
+cfg 83: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=184118 Nfail=468
+cfg 84: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184066 Nfail=521
+cfg 85: rank 18 k=4 disc=nsq EMPTY(label 6) zf=164464 Rfail=163908 Nfail=481
+cfg 86: rank 18 k=4 disc=nsq EMPTY(label 12) zf=184664 Rfail=183742 Nfail=759
+cfg 87: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183990 Nfail=597
+cfg 88: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129604 Rfail=129291 Nfail=243
+cfg 89: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184079 Nfail=513
+cfg 90: rank 18 k=4 disc=nsq EMPTY(label 2) zf=145372 Rfail=144884 Nfail=400
+cfg 91: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=802
+cfg 92: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129312 Nfail=247
+cfg 93: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163872 Nfail=495
+cfg 94: rank 18 k=4 disc=sq EMPTY(label 1) zf=129368 Rfail=129012 Nfail=229
+cfg 95: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183724 Nfail=819
+cfg 96: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183742 Nfail=785
+cfg 97: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 98: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=184132 Nfail=416
+cfg 99: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=623
+cfg 100: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183742 Nfail=792
+cfg 101: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=647
+cfg 102: rank 18 k=4 disc=nsq EMPTY(label 21) zf=184664 Rfail=184007 Nfail=525
+cfg 103: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=642
+cfg 104: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=581
+cfg 105: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183927 Nfail=624
+cfg 106: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=818
+cfg 107: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145291 Rfail=144758 Nfail=453
+cfg 108: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145372 Rfail=144884 Nfail=400
+cfg 109: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145372 Rfail=144876 Nfail=404
+cfg 110: rank 18 k=4 disc=sq EMPTY(label 3) zf=163964 Rfail=163363 Nfail=519
+cfg 111: rank 18 k=4 disc=nsq EMPTY(label 24) zf=163964 Rfail=163363 Nfail=527
+cfg 112: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163380 Nfail=502
+cfg 113: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163872 Nfail=495
+cfg 114: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163872 Nfail=495
+cfg 115: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163872 Nfail=490
+cfg 116: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163872 Nfail=490
+cfg 117: rank 18 k=4 disc=nsq EMPTY(label 5) zf=145291 Rfail=144758 Nfail=453
+cfg 118: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 119: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163380 Nfail=502
+cfg 120: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145372 Rfail=144884 Nfail=400
+cfg 121: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145372 Rfail=144876 Nfail=404
+cfg 122: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163908 Nfail=481
+cfg 123: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=647
+cfg 124: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183927 Nfail=623
+cfg 125: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183927 Nfail=581
+cfg 126: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184132 Nfail=416
+cfg 127: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=785
+cfg 128: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183927 Nfail=624
+cfg 129: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 130: rank 18 k=4 disc=nsq EMPTY(label 23) zf=184664 Rfail=184007 Nfail=525
+cfg 131: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=818
+cfg 132: rank 18 k=4 disc=sq EMPTY(label 1) zf=129368 Rfail=129012 Nfail=229
+cfg 133: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 134: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183742 Nfail=792
+cfg 135: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=642
+cfg 136: rank 18 k=4 disc=sq EMPTY(label 6) zf=184664 Rfail=183742 Nfail=759
+cfg 137: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183927 Nfail=581
+cfg 138: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=802
+cfg 139: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183990 Nfail=597
+cfg 140: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183927 Nfail=581
+cfg 141: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=759
+cfg 142: rank 18 k=4 disc=sq EMPTY(label 8) zf=184664 Rfail=183742 Nfail=792
+cfg 143: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183927 Nfail=624
+cfg 144: rank 18 k=4 disc=sq EMPTY(label 8) zf=184664 Rfail=183927 Nfail=623
+cfg 145: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=785
+cfg 146: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163872 Nfail=495
+cfg 147: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=816
+cfg 148: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 149: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=647
+cfg 150: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184076 Nfail=513
+cfg 151: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=759
+cfg 152: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183927 Nfail=581
+cfg 153: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184115 Nfail=485
+cfg 154: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=184118 Nfail=468
+cfg 155: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184068 Nfail=520
+cfg 156: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=785
+cfg 157: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183927 Nfail=623
+cfg 158: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 159: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184079 Nfail=513
+cfg 160: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183919 Nfail=647
+cfg 161: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=184066 Nfail=521
+cfg 162: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=818
+cfg 163: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183919 Nfail=642
+cfg 164: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129312 Nfail=247
+cfg 165: rank 18 k=4 disc=nsq EMPTY(label 3) zf=145372 Rfail=144884 Nfail=400
+cfg 166: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=802
+cfg 167: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163872 Nfail=495
+cfg 168: rank 18 k=4 disc=nsq EMPTY(label 5) zf=163964 Rfail=163380 Nfail=502
+cfg 169: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163872 Nfail=495
+cfg 170: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183990 Nfail=597
+cfg 171: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=802
+cfg 172: rank 18 k=4 disc=nsq EMPTY(label 6) zf=145372 Rfail=144884 Nfail=400
+cfg 173: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163380 Nfail=502
+cfg 174: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129312 Nfail=247
+cfg 175: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129291 Nfail=243
+cfg 176: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 177: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183990 Nfail=597
+cfg 178: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184079 Nfail=513
+cfg 179: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=642
+cfg 180: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=818
+cfg 181: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183919 Nfail=647
+cfg 182: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 183: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=184132 Nfail=416
+cfg 184: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184132 Nfail=416
+cfg 185: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=468
+cfg 186: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145291 Rfail=144758 Nfail=453
+cfg 187: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 188: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184079 Nfail=513
+cfg 189: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184115 Nfail=485
+cfg 190: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=816
+cfg 191: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184076 Nfail=513
+cfg 192: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=775
+cfg 193: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 194: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163872 Nfail=495
+cfg 195: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163872 Nfail=490
+cfg 196: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163872 Nfail=495
+cfg 197: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163872 Nfail=490
+cfg 198: rank 18 k=4 disc=nsq EMPTY(label 7) zf=163964 Rfail=163363 Nfail=527
+cfg 199: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184007 Nfail=525
+cfg 200: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184007 Nfail=525
+cfg 201: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163380 Nfail=502
+cfg 202: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183919 Nfail=647
+cfg 203: rank 18 k=4 disc=sq EMPTY(label 7) zf=184664 Rfail=183724 Nfail=819
+cfg 204: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184079 Nfail=513
+cfg 205: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184066 Nfail=521
+cfg 206: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183919 Nfail=642
+cfg 207: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183724 Nfail=818
+cfg 208: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184066 Nfail=521
+cfg 209: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 210: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184068 Nfail=520
+cfg 211: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=785
+cfg 212: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183927 Nfail=623
+cfg 213: rank 18 k=4 disc=sq EMPTY(label 0) zf=163964 Rfail=163363 Nfail=519
+cfg 214: rank 18 k=4 disc=sq EMPTY(label 1) zf=184420 Rfail=183763 Nfail=593
+cfg 215: rank 18 k=4 disc=nsq EMPTY(label 0) zf=163964 Rfail=163363 Nfail=527
+cfg 216: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184007 Nfail=525
+cfg 217: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184007 Nfail=525
+cfg 218: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184066 Nfail=521
+cfg 219: rank 18 k=4 disc=nsq EMPTY(label 2) zf=145372 Rfail=144876 Nfail=404
+cfg 220: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184068 Nfail=520
+cfg 221: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184068 Nfail=520
+cfg 222: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184068 Nfail=520
+cfg 223: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163908 Nfail=481
+cfg 224: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145372 Rfail=144884 Nfail=400
+cfg 225: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183927 Nfail=623
+cfg 226: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=785
+cfg 227: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163380 Nfail=502
+cfg 228: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=581
+cfg 229: rank 18 k=4 disc=sq EMPTY(label 7) zf=184664 Rfail=183927 Nfail=624
+cfg 230: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=818
+cfg 231: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129291 Nfail=243
+cfg 232: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129068 Nfail=231
+cfg 233: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129604 Rfail=129291 Nfail=243
+cfg 234: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163872 Nfail=490
+cfg 235: rank 18 k=4 disc=nsq EMPTY(label 6) zf=184664 Rfail=184118 Nfail=468
+cfg 236: rank 18 k=4 disc=nsq EMPTY(label 3) zf=145372 Rfail=144876 Nfail=404
+cfg 237: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=775
+cfg 238: rank 18 k=4 disc=sq EMPTY(label 1) zf=129368 Rfail=129012 Nfail=229
+cfg 239: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 240: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183742 Nfail=792
+cfg 241: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=642
+cfg 242: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=624
+cfg 243: rank 18 k=4 disc=sq EMPTY(label 6) zf=184664 Rfail=183742 Nfail=792
+cfg 244: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184076 Nfail=513
+cfg 245: rank 18 k=4 disc=nsq EMPTY(label 4) zf=163964 Rfail=163380 Nfail=502
+cfg 246: rank 18 k=4 disc=nsq EMPTY(label 6) zf=184664 Rfail=183724 Nfail=775
+cfg 247: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163872 Nfail=490
+cfg 248: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184079 Nfail=513
+cfg 249: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=818
+cfg 250: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=642
+cfg 251: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=184068 Nfail=520
+cfg 252: rank 18 k=4 disc=nsq EMPTY(label 6) zf=145372 Rfail=144876 Nfail=404
+cfg 253: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184079 Nfail=513
+cfg 254: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=816
+cfg 255: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=775
+cfg 256: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184115 Nfail=485
+cfg 257: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184076 Nfail=513
+cfg 258: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184118 Nfail=468
+cfg 259: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=581
+cfg 260: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 261: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184115 Nfail=485
+cfg 262: rank 18 k=4 disc=sq EMPTY(label 13) zf=184664 Rfail=184068 Nfail=520
+cfg 263: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129604 Rfail=129291 Nfail=243
+cfg 264: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=184066 Nfail=521
+cfg 265: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=468
+cfg 266: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184115 Nfail=485
+cfg 267: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184115 Nfail=485
+cfg 268: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163872 Nfail=490
+cfg 269: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184066 Nfail=521
+cfg 270: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=468
+cfg 271: rank 18 k=4 disc=sq EMPTY(label 6) zf=184664 Rfail=184115 Nfail=485
+cfg 272: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=759
+cfg 273: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163908 Nfail=481
+cfg 274: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184076 Nfail=513
+cfg 275: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184115 Nfail=485
+cfg 276: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129604 Rfail=129291 Nfail=243
+cfg 277: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163872 Nfail=490
+cfg 278: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=468
+cfg 279: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184066 Nfail=521
+cfg 280: rank 18 k=4 disc=nsq EMPTY(label 7) zf=129368 Rfail=129068 Nfail=231
+cfg 281: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129068 Nfail=231
+cfg 282: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184066 Nfail=521
+cfg 283: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145291 Rfail=144758 Nfail=453
+cfg 284: rank 18 k=4 disc=nsq EMPTY(label 6) zf=184664 Rfail=184118 Nfail=468
+cfg 285: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 286: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=183742 Nfail=802
+cfg 287: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184076 Nfail=513
+cfg 288: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163363 Nfail=527
+cfg 289: rank 18 k=4 disc=nsq EMPTY(label 2) zf=163964 Rfail=163380 Nfail=502
+cfg 290: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=647
+cfg 291: rank 18 k=4 disc=nsq EMPTY(label 4) zf=184664 Rfail=184007 Nfail=525
+cfg 292: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183919 Nfail=642
+cfg 293: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 294: rank 18 k=4 disc=nsq EMPTY(label 0) zf=145291 Rfail=144758 Nfail=453
+cfg 295: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 296: rank 18 k=4 disc=nsq EMPTY(label 7) zf=184664 Rfail=184007 Nfail=525
+cfg 297: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=818
+cfg 298: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=183742 Nfail=759
+cfg 299: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184079 Nfail=513
+cfg 300: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184079 Nfail=513
+cfg 301: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163872 Nfail=490
+cfg 302: rank 18 k=4 disc=nsq EMPTY(label 3) zf=129604 Rfail=129291 Nfail=243
+cfg 303: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=184118 Nfail=468
+cfg 304: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163908 Nfail=481
+cfg 305: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184115 Nfail=485
+cfg 306: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184076 Nfail=513
+cfg 307: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184066 Nfail=521
+cfg 308: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163872 Nfail=490
+cfg 309: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183919 Nfail=642
+cfg 310: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=818
+cfg 311: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=183724 Nfail=775
+cfg 312: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184079 Nfail=513
+cfg 313: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184132 Nfail=416
+cfg 314: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184132 Nfail=416
+cfg 315: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163872 Nfail=495
+cfg 316: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183990 Nfail=597
+cfg 317: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163872 Nfail=495
+cfg 318: rank 18 k=4 disc=sq EMPTY(label 7) zf=184664 Rfail=183919 Nfail=647
+cfg 319: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 320: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=816
+cfg 321: rank 18 k=4 disc=sq EMPTY(label 5) zf=163964 Rfail=163363 Nfail=519
+cfg 322: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=623
+cfg 323: rank 18 k=4 disc=nsq EMPTY(label 4) zf=184664 Rfail=184132 Nfail=416
+cfg 324: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183742 Nfail=792
+cfg 325: rank 18 k=4 disc=nsq EMPTY(label 3) zf=129604 Rfail=129312 Nfail=247
+cfg 326: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=184068 Nfail=520
+cfg 327: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=184068 Nfail=520
+cfg 328: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184076 Nfail=513
+cfg 329: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=785
+cfg 330: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184132 Nfail=416
+cfg 331: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183927 Nfail=624
+cfg 332: rank 18 k=4 disc=sq EMPTY(label 9) zf=184664 Rfail=183927 Nfail=624
+cfg 333: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=792
+cfg 334: rank 18 k=4 disc=sq EMPTY(label 2) zf=184420 Rfail=183763 Nfail=593
+cfg 335: rank 18 k=4 disc=sq EMPTY(label 0) zf=184420 Rfail=183763 Nfail=593
+cfg 336: rank 18 k=4 disc=sq EMPTY(label 0) zf=163964 Rfail=163363 Nfail=519
+cfg 337: rank 18 k=4 disc=sq EMPTY(label 1) zf=184420 Rfail=183763 Nfail=593
+cfg 338: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184132 Nfail=416
+cfg 339: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184132 Nfail=416
+cfg 340: rank 18 k=4 disc=nsq EMPTY(label 4) zf=184664 Rfail=183742 Nfail=759
+cfg 341: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 342: rank 18 k=4 disc=nsq EMPTY(label 0) zf=163964 Rfail=163380 Nfail=502
+cfg 343: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183742 Nfail=792
+cfg 344: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184076 Nfail=513
+cfg 345: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=624
+cfg 346: rank 18 k=4 disc=nsq EMPTY(label 0) zf=163964 Rfail=163363 Nfail=527
+cfg 347: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184007 Nfail=525
+cfg 348: rank 18 k=4 disc=sq EMPTY(label 1) zf=163964 Rfail=163363 Nfail=519
+cfg 349: rank 18 k=4 disc=nsq EMPTY(label 4) zf=184664 Rfail=184007 Nfail=525
+cfg 350: rank 18 k=4 disc=sq EMPTY(label 0) zf=184420 Rfail=183763 Nfail=593
+cfg 351: rank 18 k=4 disc=nsq EMPTY(label 0) zf=163964 Rfail=163380 Nfail=502
+cfg 352: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=624
+cfg 353: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=792
+cfg 354: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=785
+cfg 355: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183927 Nfail=623
+cfg 356: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183742 Nfail=785
+cfg 357: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=819
+cfg 358: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 359: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184076 Nfail=513
+cfg 360: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184079 Nfail=513
+cfg 361: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163872 Nfail=495
+cfg 362: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183724 Nfail=816
+cfg 363: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183927 Nfail=623
+cfg 364: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=647
+cfg 365: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183927 Nfail=581
+cfg 366: rank 18 k=4 disc=sq EMPTY(label 12) zf=184664 Rfail=183919 Nfail=647
+cfg 367: rank 18 k=4 disc=sq EMPTY(label 17) zf=184664 Rfail=183927 Nfail=623
+cfg 368: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183927 Nfail=581
+cfg 369: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=785
+cfg 370: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=624
+cfg 371: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184132 Nfail=416
+cfg 372: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=792
+cfg 373: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=624
+cfg 374: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=184007 Nfail=525
+cfg 375: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=819
+cfg 376: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=818
+cfg 377: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184115 Nfail=485
+cfg 378: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=468
+cfg 379: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=184066 Nfail=521
+cfg 380: rank 18 k=4 disc=sq EMPTY(label 2) zf=129368 Rfail=129012 Nfail=229
+cfg 381: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=759
+cfg 382: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=642
+cfg 383: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183742 Nfail=792
+cfg 384: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=623
+cfg 385: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=785
+cfg 386: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=184068 Nfail=520
+cfg 387: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=818
+cfg 388: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=642
+cfg 389: rank 18 k=4 disc=sq EMPTY(label 3) zf=184664 Rfail=183724 Nfail=819
+cfg 390: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183919 Nfail=647
+cfg 391: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183990 Nfail=597
+cfg 392: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183927 Nfail=581
+cfg 393: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 394: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=183742 Nfail=802
+cfg 395: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183742 Nfail=759
+cfg 396: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183927 Nfail=581
+cfg 397: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215413 Nfail=503
+cfg 398: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215413 Nfail=503
+cfg 399: rank 18 k=4 disc=nsq EMPTY(label 0) zf=171520 Rfail=171268 Nfail=203
+cfg 400: rank 18 k=4 disc=nsq EMPTY(label 2) zf=171520 Rfail=171268 Nfail=203
+cfg 401: rank 18 k=4 disc=sq EMPTY(label 1) zf=192320 Rfail=192048 Nfail=236
+cfg 402: rank 18 k=4 disc=sq EMPTY(label 0) zf=192320 Rfail=192048 Nfail=236
+cfg 403: rank 18 k=4 disc=sq EMPTY(label 0) zf=192320 Rfail=192048 Nfail=236
+cfg 404: rank 18 k=4 disc=sq EMPTY(label 1) zf=192320 Rfail=192048 Nfail=236
+cfg 405: rank 18 k=4 disc=nsq EMPTY(label 0) zf=171520 Rfail=171268 Nfail=203
+cfg 406: rank 18 k=4 disc=nsq EMPTY(label 0) zf=171520 Rfail=171268 Nfail=203
+cfg 407: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215763 Nfail=207
+cfg 408: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215763 Nfail=207
+cfg 409: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215763 Nfail=207
+cfg 410: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215763 Nfail=207
+cfg 411: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215413 Nfail=503
+cfg 412: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215413 Nfail=503
+cfg 413: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184312 Nfail=285
+cfg 414: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184664 Rfail=184312 Nfail=285
+cfg 415: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184664 Rfail=184312 Nfail=285
+cfg 416: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184312 Nfail=285
+cfg 417: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215710 Nfail=222
+cfg 418: rank 18 k=4 disc=sq EMPTY(label 2) zf=216000 Rfail=215710 Nfail=222
+cfg 419: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215710 Nfail=222
+cfg 420: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215786 Nfail=192
+cfg 421: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215786 Nfail=192
+cfg 422: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=164330 Nfail=113
+cfg 423: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215786 Nfail=192
+cfg 424: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=164330 Nfail=113
+cfg 425: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215786 Nfail=192
+cfg 426: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=164330 Nfail=113
+cfg 427: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=164330 Nfail=113
+cfg 428: rank 18 k=4 disc=nsq EMPTY(label 1) zf=92512 Rfail=92242 Nfail=234
+cfg 429: rank 18 k=4 disc=nsq EMPTY(label 0) zf=92512 Rfail=92242 Nfail=234
+cfg 430: rank 18 k=4 disc=sq EMPTY(label 0) zf=130216 Rfail=129966 Nfail=214
+cfg 431: rank 18 k=4 disc=nsq EMPTY(label 1) zf=181192 Rfail=181023 Nfail=123
+cfg 432: rank 18 k=4 disc=nsq EMPTY(label 0) zf=181192 Rfail=181071 Nfail=101
+cfg 433: rank 18 k=4 disc=nsq EMPTY(label 1) zf=109840 Rfail=109310 Nfail=438
+cfg 434: rank 18 k=4 disc=nsq EMPTY(label 0) zf=92576 Rfail=92244 Nfail=258
+cfg 435: rank 18 k=4 disc=nsq EMPTY(label 0) zf=92576 Rfail=92280 Nfail=230
+cfg 436: rank 18 k=4 disc=sq EMPTY(label 0) zf=131728 Rfail=131474 Nfail=224
+cfg 437: rank 18 k=4 disc=sq EMPTY(label 0) zf=106446 Rfail=106124 Nfail=284
+cfg 438: rank 18 k=4 disc=sq EMPTY(label 0) zf=106446 Rfail=106124 Nfail=284
+cfg 439: rank 18 k=4 disc=nsq EMPTY(label 2) zf=104882 Rfail=104538 Nfail=274
+cfg 440: rank 18 k=4 disc=nsq EMPTY(label 4) zf=104882 Rfail=104538 Nfail=274
+cfg 441: rank 18 k=4 disc=nsq EMPTY(label 0) zf=109840 Rfail=109324 Nfail=448
+cfg 442: rank 18 k=4 disc=sq EMPTY(label 0) zf=100442 Rfail=100218 Nfail=188
+cfg 443: rank 18 k=4 disc=nsq EMPTY(label 0) zf=109840 Rfail=109348 Nfail=456
+cfg 444: rank 18 k=4 disc=nsq EMPTY(label 0) zf=116552 Rfail=116236 Nfail=244
+cfg 445: rank 18 k=4 disc=nsq EMPTY(label 0) zf=155976 Rfail=155830 Nfail=124
+cfg 446: rank 18 k=4 disc=nsq EMPTY(label 0) zf=155976 Rfail=155830 Nfail=124
+cfg 447: rank 18 k=4 disc=nsq EMPTY(label 0) zf=155976 Rfail=155830 Nfail=124
+cfg 448: rank 18 k=4 disc=nsq EMPTY(label 0) zf=155976 Rfail=155830 Nfail=124
+cfg 449: rank 18 k=4 disc=sq EMPTY(label 0) zf=143460 Rfail=143259 Nfail=192
+cfg 450: rank 18 k=4 disc=nsq EMPTY(label 0) zf=181192 Rfail=181023 Nfail=123
+cfg 451: rank 18 k=4 disc=nsq EMPTY(label 0) zf=181192 Rfail=181071 Nfail=101
+cfg 452: rank 18 k=4 disc=nsq EMPTY(label 0) zf=100676 Rfail=100364 Nfail=280
+cfg 453: rank 18 k=4 disc=nsq EMPTY(label 0) zf=100676 Rfail=100364 Nfail=280
+cfg 454: rank 18 k=4 disc=sq EMPTY(label 0) zf=103663 Rfail=103363 Nfail=250
+cfg 455: rank 18 k=4 disc=sq EMPTY(label 0) zf=103663 Rfail=103363 Nfail=250
+cfg 456: rank 18 k=4 disc=sq EMPTY(label 0) zf=117968 Rfail=117708 Nfail=226
+cfg 457: rank 18 k=4 disc=sq EMPTY(label 0) zf=117968 Rfail=117708 Nfail=226
+cfg 458: rank 18 k=4 disc=nsq EMPTY(label 0) zf=113330 Rfail=113070 Nfail=224
+cfg 459: rank 18 k=4 disc=nsq EMPTY(label 0) zf=117874 Rfail=117632 Nfail=230
+cfg 460: rank 18 k=4 disc=nsq EMPTY(label 0) zf=130250 Rfail=129978 Nfail=234
+cfg 461: rank 18 k=4 disc=sq EMPTY(label 0) zf=143600 Rfail=143474 Nfail=109
+cfg 462: rank 18 k=4 disc=sq EMPTY(label 0) zf=162728 Rfail=162594 Nfail=115
+cfg 463: rank 18 k=4 disc=nsq EMPTY(label 2) zf=139772 Rfail=139468 Nfail=256
+cfg 464: rank 18 k=4 disc=nsq EMPTY(label 0) zf=139772 Rfail=139468 Nfail=256
+cfg 465: rank 18 k=4 disc=nsq EMPTY(label 0) zf=100662 Rfail=100128 Nfail=460
+cfg 466: rank 18 k=4 disc=nsq EMPTY(label 0) zf=100662 Rfail=100128 Nfail=460
+cfg 467: rank 18 k=4 disc=sq EMPTY(label 0) zf=115248 Rfail=114896 Nfail=304
+cfg 468: rank 18 k=4 disc=sq EMPTY(label 1) zf=115248 Rfail=114896 Nfail=304
+cfg 469: rank 18 k=4 disc=nsq EMPTY(label 0) zf=103334 Rfail=103040 Nfail=260
+cfg 470: rank 18 k=4 disc=nsq EMPTY(label 0) zf=103334 Rfail=103040 Nfail=260
+cfg 471: rank 18 k=4 disc=sq EMPTY(label 3) zf=115080 Rfail=114740 Nfail=288
+cfg 472: rank 18 k=4 disc=sq EMPTY(label 1) zf=115080 Rfail=114740 Nfail=288
+cfg 473: rank 18 k=4 disc=sq EMPTY(label 0) zf=115080 Rfail=114740 Nfail=288
+cfg 474: rank 18 k=4 disc=sq EMPTY(label 1) zf=115080 Rfail=114740 Nfail=288
+cfg 475: rank 18 k=4 disc=nsq EMPTY(label 1) zf=85735 Rfail=85447 Nfail=240
+cfg 476: rank 18 k=4 disc=nsq EMPTY(label 1) zf=85735 Rfail=85447 Nfail=240
+cfg 477: rank 18 k=4 disc=nsq EMPTY(label 0) zf=103334 Rfail=103040 Nfail=260
+cfg 478: rank 18 k=4 disc=nsq EMPTY(label 0) zf=103334 Rfail=103040 Nfail=260
+cfg 479: rank 18 k=4 disc=nsq EMPTY(label 4) zf=194000 Rfail=193731 Nfail=225
+cfg 480: rank 18 k=4 disc=nsq EMPTY(label 1) zf=194000 Rfail=193731 Nfail=225
+cfg 481: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 482: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 483: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114348 Nfail=235
+cfg 484: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114348 Nfail=235
+cfg 485: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114355 Nfail=240
+cfg 486: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114355 Nfail=240
+cfg 487: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 488: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 489: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146831 Nfail=381
+cfg 490: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146831 Nfail=381
+cfg 491: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146783 Nfail=432
+cfg 492: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146783 Nfail=432
+cfg 493: rank 18 k=4 disc=nsq EMPTY(label 2) zf=129115 Rfail=128696 Nfail=334
+cfg 494: rank 18 k=4 disc=nsq EMPTY(label 2) zf=129115 Rfail=128696 Nfail=334
+cfg 495: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 496: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 497: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 498: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 499: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 500: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 501: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 502: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 503: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 504: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 505: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163902 Nfail=484
+cfg 506: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163902 Nfail=484
+cfg 507: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163932 Nfail=445
+cfg 508: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163932 Nfail=445
+cfg 509: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 510: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 511: rank 18 k=4 disc=sq EMPTY(label 3) zf=144880 Rfail=144384 Nfail=418
+cfg 512: rank 18 k=4 disc=sq EMPTY(label 3) zf=144880 Rfail=144384 Nfail=418
+cfg 513: rank 18 k=4 disc=nsq EMPTY(label 16) zf=147286 Rfail=146787 Nfail=413
+cfg 514: rank 18 k=4 disc=nsq EMPTY(label 16) zf=147286 Rfail=146787 Nfail=413
+cfg 515: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 516: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 517: rank 18 k=4 disc=sq EMPTY(label 5) zf=144880 Rfail=144384 Nfail=418
+cfg 518: rank 18 k=4 disc=sq EMPTY(label 5) zf=144880 Rfail=144384 Nfail=418
+cfg 519: rank 18 k=4 disc=nsq EMPTY(label 2) zf=129115 Rfail=128655 Nfail=373
+cfg 520: rank 18 k=4 disc=nsq EMPTY(label 2) zf=129115 Rfail=128655 Nfail=373
+cfg 521: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146795 Nfail=403
+cfg 522: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146795 Nfail=403
+cfg 523: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 524: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 525: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163862 Nfail=498
+cfg 526: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163862 Nfail=498
+cfg 527: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114355 Nfail=240
+cfg 528: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163932 Nfail=445
+cfg 529: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114355 Nfail=240
+cfg 530: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163932 Nfail=445
+cfg 531: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114348 Nfail=235
+cfg 532: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114348 Nfail=235
+cfg 533: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 534: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 535: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114355 Nfail=240
+cfg 536: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114355 Nfail=240
+cfg 537: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163922 Nfail=468
+cfg 538: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163922 Nfail=468
+cfg 539: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 540: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163970 Nfail=421
+cfg 541: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 542: rank 18 k=4 disc=sq EMPTY(label 4) zf=114624 Rfail=114348 Nfail=235
+cfg 543: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 544: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163970 Nfail=421
+cfg 545: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 546: rank 18 k=4 disc=sq EMPTY(label 4) zf=114624 Rfail=114348 Nfail=235
+cfg 547: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128696 Nfail=334
+cfg 548: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128696 Nfail=334
+cfg 549: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128655 Nfail=373
+cfg 550: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128655 Nfail=373
+cfg 551: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128655 Nfail=373
+cfg 552: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128655 Nfail=373
+cfg 553: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 554: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 555: rank 18 k=4 disc=nsq EMPTY(label 3) zf=129115 Rfail=128655 Nfail=373
+cfg 556: rank 18 k=4 disc=nsq EMPTY(label 3) zf=129115 Rfail=128655 Nfail=373
+cfg 557: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 558: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 559: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 560: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 561: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 562: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 563: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 564: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 565: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 566: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 567: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 568: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 569: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 570: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 571: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 572: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 573: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 574: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 575: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 576: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 577: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146793 Nfail=426
+cfg 578: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146793 Nfail=426
+cfg 579: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146793 Nfail=426
+cfg 580: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146793 Nfail=426
+cfg 581: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146831 Nfail=381
+cfg 582: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146831 Nfail=381
+cfg 583: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146783 Nfail=426
+cfg 584: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146783 Nfail=426
+cfg 585: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 586: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 587: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 588: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 589: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 590: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 591: rank 18 k=4 disc=nsq EMPTY(label 4) zf=147286 Rfail=146831 Nfail=381
+cfg 592: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 593: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 594: rank 18 k=4 disc=nsq EMPTY(label 4) zf=147286 Rfail=146831 Nfail=381
+cfg 595: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 596: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 597: rank 18 k=4 disc=nsq EMPTY(label 3) zf=129115 Rfail=128696 Nfail=334
+cfg 598: rank 18 k=4 disc=nsq EMPTY(label 3) zf=129115 Rfail=128696 Nfail=334
+cfg 599: rank 18 k=4 disc=nsq EMPTY(label 4) zf=129115 Rfail=128655 Nfail=373
+cfg 600: rank 18 k=4 disc=nsq EMPTY(label 4) zf=129115 Rfail=128655 Nfail=373
+cfg 601: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146783 Nfail=432
+cfg 602: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146783 Nfail=432
+cfg 603: rank 18 k=4 disc=nsq EMPTY(label 5) zf=147286 Rfail=146783 Nfail=432
+cfg 604: rank 18 k=4 disc=nsq EMPTY(label 5) zf=147286 Rfail=146783 Nfail=432
+cfg 605: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146831 Nfail=381
+cfg 606: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146831 Nfail=381
+cfg 607: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146783 Nfail=426
+cfg 608: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146783 Nfail=426
+cfg 609: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163970 Nfail=421
+cfg 610: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 611: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163970 Nfail=421
+cfg 612: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 613: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 614: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 615: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 616: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 617: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163970 Nfail=421
+cfg 618: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163970 Nfail=421
+cfg 619: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 620: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 621: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 622: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 623: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114348 Nfail=235
+cfg 624: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114348 Nfail=235
+cfg 625: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 626: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 627: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146831 Nfail=381
+cfg 628: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146831 Nfail=381
+cfg 629: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 630: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 631: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 632: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 633: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 634: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 635: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 636: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 637: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146831 Nfail=381
+cfg 638: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146831 Nfail=381
+cfg 639: rank 18 k=4 disc=sq EMPTY(label 4) zf=114624 Rfail=114355 Nfail=240
+cfg 640: rank 18 k=4 disc=sq EMPTY(label 4) zf=114624 Rfail=114355 Nfail=240
+cfg 641: rank 18 k=4 disc=nsq EMPTY(label 9) zf=129115 Rfail=128655 Nfail=373
+cfg 642: rank 18 k=4 disc=nsq EMPTY(label 8) zf=129115 Rfail=128655 Nfail=373
+cfg 643: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 644: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 645: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163932 Nfail=445
+cfg 646: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163932 Nfail=445
+cfg 647: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 648: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 649: rank 18 k=4 disc=nsq EMPTY(label 9) zf=147286 Rfail=146795 Nfail=403
+cfg 650: rank 18 k=4 disc=nsq EMPTY(label 8) zf=147286 Rfail=146795 Nfail=403
+cfg 651: rank 18 k=4 disc=nsq EMPTY(label 7) zf=164464 Rfail=163932 Nfail=445
+cfg 652: rank 18 k=4 disc=nsq EMPTY(label 7) zf=164464 Rfail=163932 Nfail=445
+cfg 653: rank 18 k=4 disc=nsq EMPTY(label 5) zf=164464 Rfail=163932 Nfail=445
+cfg 654: rank 18 k=4 disc=nsq EMPTY(label 5) zf=164464 Rfail=163932 Nfail=445
+cfg 655: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 656: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 657: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 658: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 659: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163902 Nfail=484
+cfg 660: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163902 Nfail=484
+cfg 661: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=534
+cfg 662: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=534
+cfg 663: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 664: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 665: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 666: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 667: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146831 Nfail=381
+cfg 668: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146831 Nfail=381
+cfg 669: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163862 Nfail=498
+cfg 670: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 671: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146787 Nfail=413
+cfg 672: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163862 Nfail=498
+cfg 673: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128696 Nfail=334
+cfg 674: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146787 Nfail=413
+cfg 675: rank 18 k=4 disc=sq EMPTY(label 2) zf=144880 Rfail=144384 Nfail=418
+cfg 676: rank 18 k=4 disc=sq EMPTY(label 2) zf=144880 Rfail=144384 Nfail=418
+cfg 677: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 678: rank 18 k=4 disc=sq EMPTY(label 0) zf=144880 Rfail=144384 Nfail=418
+cfg 679: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114348 Nfail=235
+cfg 680: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114348 Nfail=235
+cfg 681: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 682: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 683: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 684: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146787 Nfail=413
+cfg 685: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 686: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 687: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 688: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 689: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 690: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 691: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=534
+cfg 692: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=534
+cfg 693: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 694: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 695: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146793 Nfail=426
+cfg 696: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146793 Nfail=426
+cfg 697: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146793 Nfail=426
+cfg 698: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146793 Nfail=426
+cfg 699: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 700: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 701: rank 18 k=4 disc=nsq EMPTY(label 7) zf=147286 Rfail=146793 Nfail=426
+cfg 702: rank 18 k=4 disc=nsq EMPTY(label 7) zf=147286 Rfail=146793 Nfail=426
+cfg 703: rank 18 k=4 disc=nsq EMPTY(label 6) zf=147286 Rfail=146795 Nfail=403
+cfg 704: rank 18 k=4 disc=nsq EMPTY(label 6) zf=147286 Rfail=146795 Nfail=403
+cfg 705: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 706: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 707: rank 18 k=4 disc=nsq EMPTY(label 4) zf=147286 Rfail=146787 Nfail=413
+cfg 708: rank 18 k=4 disc=nsq EMPTY(label 4) zf=147286 Rfail=146787 Nfail=413
+cfg 709: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114348 Nfail=235
+cfg 710: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 711: rank 18 k=4 disc=sq EMPTY(label 2) zf=114624 Rfail=114348 Nfail=235
+cfg 712: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163970 Nfail=421
+cfg 713: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 714: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 715: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146783 Nfail=432
+cfg 716: rank 18 k=4 disc=nsq EMPTY(label 3) zf=147286 Rfail=146783 Nfail=432
+cfg 717: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163902 Nfail=484
+cfg 718: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 719: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146795 Nfail=403
+cfg 720: rank 18 k=4 disc=nsq EMPTY(label 2) zf=164464 Rfail=163902 Nfail=484
+cfg 721: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146793 Nfail=426
+cfg 722: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146795 Nfail=403
+cfg 723: rank 18 k=4 disc=nsq EMPTY(label 6) zf=147286 Rfail=146783 Nfail=426
+cfg 724: rank 18 k=4 disc=nsq EMPTY(label 6) zf=147286 Rfail=146783 Nfail=426
+cfg 725: rank 18 k=4 disc=nsq EMPTY(label 12) zf=166484 Rfail=165871 Nfail=534
+cfg 726: rank 18 k=4 disc=nsq EMPTY(label 12) zf=166484 Rfail=165871 Nfail=534
+cfg 727: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163932 Nfail=445
+cfg 728: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163932 Nfail=445
+cfg 729: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 730: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 731: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 732: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 733: rank 18 k=4 disc=nsq EMPTY(label 6) zf=147286 Rfail=146795 Nfail=403
+cfg 734: rank 18 k=4 disc=nsq EMPTY(label 6) zf=147286 Rfail=146795 Nfail=403
+cfg 735: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146787 Nfail=413
+cfg 736: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146787 Nfail=413
+cfg 737: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146787 Nfail=413
+cfg 738: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146787 Nfail=413
+cfg 739: rank 18 k=4 disc=nsq EMPTY(label 4) zf=147286 Rfail=146795 Nfail=403
+cfg 740: rank 18 k=4 disc=nsq EMPTY(label 4) zf=147286 Rfail=146795 Nfail=403
+cfg 741: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163932 Nfail=445
+cfg 742: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163932 Nfail=445
+cfg 743: rank 18 k=4 disc=nsq EMPTY(label 6) zf=164464 Rfail=163932 Nfail=445
+cfg 744: rank 18 k=4 disc=nsq EMPTY(label 6) zf=164464 Rfail=163932 Nfail=445
+cfg 745: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 746: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114355 Nfail=240
+cfg 747: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 748: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 749: rank 18 k=4 disc=nsq EMPTY(label 4) zf=129115 Rfail=128696 Nfail=334
+cfg 750: rank 18 k=4 disc=nsq EMPTY(label 4) zf=129115 Rfail=128696 Nfail=334
+cfg 751: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163862 Nfail=498
+cfg 752: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146831 Nfail=381
+cfg 753: rank 18 k=4 disc=nsq EMPTY(label 6) zf=166484 Rfail=165871 Nfail=534
+cfg 754: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163902 Nfail=484
+cfg 755: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163862 Nfail=498
+cfg 756: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146831 Nfail=381
+cfg 757: rank 18 k=4 disc=nsq EMPTY(label 6) zf=166484 Rfail=165871 Nfail=534
+cfg 758: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163902 Nfail=484
+cfg 759: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 760: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 761: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 762: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 763: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163862 Nfail=498
+cfg 764: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163862 Nfail=498
+cfg 765: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 766: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 767: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 768: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 769: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 770: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 771: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 772: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=534
+cfg 773: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 774: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 775: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=534
+cfg 776: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 777: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=534
+cfg 778: rank 18 k=4 disc=nsq EMPTY(label 0) zf=166484 Rfail=165871 Nfail=536
+cfg 779: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 780: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 781: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 782: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 783: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146783 Nfail=432
+cfg 784: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146783 Nfail=432
+cfg 785: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146831 Nfail=381
+cfg 786: rank 18 k=4 disc=nsq EMPTY(label 1) zf=147286 Rfail=146831 Nfail=381
+cfg 787: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128696 Nfail=334
+cfg 788: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128696 Nfail=334
+cfg 789: rank 18 k=4 disc=sq EMPTY(label 3) zf=164464 Rfail=163970 Nfail=421
+cfg 790: rank 18 k=4 disc=sq EMPTY(label 3) zf=164464 Rfail=163970 Nfail=421
+cfg 791: rank 18 k=4 disc=sq EMPTY(label 2) zf=144880 Rfail=144384 Nfail=418
+cfg 792: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 793: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 794: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 795: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 796: rank 18 k=4 disc=sq EMPTY(label 2) zf=144880 Rfail=144384 Nfail=418
+cfg 797: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 798: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=432
+cfg 799: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 800: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 801: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 802: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114355 Nfail=240
+cfg 803: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163970 Nfail=421
+cfg 804: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 805: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 806: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146783 Nfail=432
+cfg 807: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 808: rank 18 k=4 disc=sq EMPTY(label 4) zf=144880 Rfail=144384 Nfail=418
+cfg 809: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 810: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 811: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146831 Nfail=381
+cfg 812: rank 18 k=4 disc=nsq EMPTY(label 4) zf=166484 Rfail=165871 Nfail=534
+cfg 813: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 814: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 815: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 816: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163902 Nfail=484
+cfg 817: rank 18 k=4 disc=nsq EMPTY(label 8) zf=147286 Rfail=146793 Nfail=426
+cfg 818: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128696 Nfail=334
+cfg 819: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163862 Nfail=498
+cfg 820: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146787 Nfail=413
+cfg 821: rank 18 k=4 disc=sq EMPTY(label 2) zf=144880 Rfail=144384 Nfail=418
+cfg 822: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163970 Nfail=421
+cfg 823: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 824: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163932 Nfail=445
+cfg 825: rank 18 k=4 disc=nsq EMPTY(label 7) zf=164464 Rfail=163932 Nfail=445
+cfg 826: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 827: rank 18 k=4 disc=sq EMPTY(label 1) zf=114624 Rfail=114355 Nfail=240
+cfg 828: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163970 Nfail=421
+cfg 829: rank 18 k=4 disc=sq EMPTY(label 0) zf=114624 Rfail=114348 Nfail=235
+cfg 830: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146783 Nfail=426
+cfg 831: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146783 Nfail=432
+cfg 832: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129115 Rfail=128655 Nfail=373
+cfg 833: rank 18 k=4 disc=sq EMPTY(label 4) zf=144880 Rfail=144384 Nfail=418
+cfg 834: rank 18 k=4 disc=nsq EMPTY(label 0) zf=144880 Rfail=144688 Nfail=156
+cfg 835: rank 18 k=4 disc=nsq EMPTY(label 1) zf=166484 Rfail=165871 Nfail=536
+cfg 836: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146831 Nfail=381
+cfg 837: rank 18 k=4 disc=nsq EMPTY(label 4) zf=166484 Rfail=165871 Nfail=534
+cfg 838: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163902 Nfail=484
+cfg 839: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163862 Nfail=498
+cfg 840: rank 18 k=4 disc=nsq EMPTY(label 0) zf=147286 Rfail=146795 Nfail=403
+cfg 841: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163902 Nfail=484
+cfg 842: rank 18 k=4 disc=nsq EMPTY(label 8) zf=147286 Rfail=146793 Nfail=426
+cfg 843: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129115 Rfail=128696 Nfail=334
+cfg 844: rank 18 k=4 disc=nsq EMPTY(label 3) zf=164464 Rfail=163862 Nfail=498
+cfg 845: rank 18 k=4 disc=nsq EMPTY(label 2) zf=147286 Rfail=146787 Nfail=413
+cfg 846: rank 18 k=4 disc=sq EMPTY(label 2) zf=144880 Rfail=144384 Nfail=418
+cfg 847: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163970 Nfail=421
+cfg 848: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163922 Nfail=468
+cfg 849: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163932 Nfail=445
+cfg 850: rank 18 k=4 disc=nsq EMPTY(label 7) zf=164464 Rfail=163932 Nfail=445
+cfg 851: rank 16 not rigid at m=18 (skipped)
+cfg 852: rank 16 not rigid at m=18 (skipped)
+cfg 853: rank 16 not rigid at m=18 (skipped)
+cfg 854: rank 16 not rigid at m=18 (skipped)
+cfg 855: rank 16 not rigid at m=18 (skipped)
+cfg 856: rank 16 not rigid at m=18 (skipped)
+cfg 857: rank 16 not rigid at m=18 (skipped)
+cfg 858: rank 16 not rigid at m=18 (skipped)
+cfg 859: rank 16 not rigid at m=18 (skipped)
+cfg 860: rank 16 not rigid at m=18 (skipped)
+cfg 861: rank 16 not rigid at m=18 (skipped)
+cfg 862: rank 16 not rigid at m=18 (skipped)
+cfg 863: rank 18 k=4 disc=nsq EMPTY(label 8) zf=216000 Rfail=215606 Nfail=300
+cfg 864: rank 16 not rigid at m=18 (skipped)
+cfg 865: rank 16 not rigid at m=18 (skipped)
+cfg 866: rank 16 not rigid at m=18 (skipped)
+cfg 867: rank 16 not rigid at m=18 (skipped)
+cfg 868: rank 16 not rigid at m=18 (skipped)
+cfg 869: rank 16 not rigid at m=18 (skipped)
+cfg 870: rank 16 not rigid at m=18 (skipped)
+cfg 871: rank 16 not rigid at m=18 (skipped)
+cfg 872: rank 16 not rigid at m=18 (skipped)
+cfg 873: rank 16 not rigid at m=18 (skipped)
+cfg 874: rank 16 not rigid at m=18 (skipped)
+cfg 875: rank 16 not rigid at m=18 (skipped)
+cfg 876: rank 16 not rigid at m=18 (skipped)
+cfg 877: rank 16 not rigid at m=18 (skipped)
+cfg 878: rank 16 not rigid at m=18 (skipped)
+cfg 879: rank 16 not rigid at m=18 (skipped)
+cfg 880: rank 16 not rigid at m=18 (skipped)
+cfg 881: rank 16 not rigid at m=18 (skipped)
+cfg 882: rank 16 not rigid at m=18 (skipped)
+cfg 883: rank 16 not rigid at m=18 (skipped)
+cfg 884: rank 16 not rigid at m=18 (skipped)
+cfg 885: rank 16 not rigid at m=18 (skipped)
+cfg 886: rank 16 not rigid at m=18 (skipped)
+cfg 887: rank 16 not rigid at m=18 (skipped)
+cfg 888: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215710 Nfail=256
+cfg 889: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215710 Nfail=256
+cfg 890: rank 16 not rigid at m=18 (skipped)
+cfg 891: rank 16 not rigid at m=18 (skipped)
+cfg 892: rank 16 not rigid at m=18 (skipped)
+cfg 893: rank 16 not rigid at m=18 (skipped)
+cfg 894: rank 16 not rigid at m=18 (skipped)
+cfg 895: rank 16 not rigid at m=18 (skipped)
+cfg 896: rank 16 not rigid at m=18 (skipped)
+cfg 897: rank 16 not rigid at m=18 (skipped)
+cfg 898: rank 16 not rigid at m=18 (skipped)
+cfg 899: rank 16 not rigid at m=18 (skipped)
+cfg 900: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 901: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 902: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 903: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 904: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 905: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 906: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 907: rank 18 k=4 disc=nsq EMPTY(label 0) zf=137288 Rfail=137081 Nfail=176
+cfg 908: rank 16 not rigid at m=18 (skipped)
+cfg 909: rank 16 not rigid at m=18 (skipped)
+cfg 910: rank 16 not rigid at m=18 (skipped)
+cfg 911: rank 16 not rigid at m=18 (skipped)
+cfg 912: rank 16 not rigid at m=18 (skipped)
+cfg 913: rank 16 not rigid at m=18 (skipped)
+cfg 914: rank 16 not rigid at m=18 (skipped)
+cfg 915: rank 16 not rigid at m=18 (skipped)
+cfg 916: rank 16 not rigid at m=18 (skipped)
+cfg 917: rank 16 not rigid at m=18 (skipped)
+cfg 918: rank 16 not rigid at m=18 (skipped)
+cfg 919: rank 16 not rigid at m=18 (skipped)
+cfg 920: rank 16 not rigid at m=18 (skipped)
+cfg 921: rank 16 not rigid at m=18 (skipped)
+cfg 922: rank 16 not rigid at m=18 (skipped)
+cfg 923: rank 16 not rigid at m=18 (skipped)
+cfg 924: rank 16 not rigid at m=18 (skipped)
+cfg 925: rank 16 not rigid at m=18 (skipped)
+cfg 926: rank 16 not rigid at m=18 (skipped)
+cfg 927: rank 16 not rigid at m=18 (skipped)
+cfg 928: rank 16 not rigid at m=18 (skipped)
+cfg 929: rank 16 not rigid at m=18 (skipped)
+cfg 930: rank 16 not rigid at m=18 (skipped)
+cfg 931: rank 16 not rigid at m=18 (skipped)
+cfg 932: rank 16 not rigid at m=18 (skipped)
+cfg 933: rank 16 not rigid at m=18 (skipped)
+cfg 934: rank 16 not rigid at m=18 (skipped)
+cfg 935: rank 16 not rigid at m=18 (skipped)
+cfg 936: rank 16 not rigid at m=18 (skipped)
+cfg 937: rank 16 not rigid at m=18 (skipped)
+cfg 938: rank 16 not rigid at m=18 (skipped)
+cfg 939: rank 16 not rigid at m=18 (skipped)
+cfg 940: rank 16 not rigid at m=18 (skipped)
+cfg 941: rank 16 not rigid at m=18 (skipped)
+cfg 942: rank 16 not rigid at m=18 (skipped)
+cfg 943: rank 16 not rigid at m=18 (skipped)
+cfg 944: rank 16 not rigid at m=18 (skipped)
+cfg 945: rank 16 not rigid at m=18 (skipped)
+cfg 946: rank 16 not rigid at m=18 (skipped)
+cfg 947: rank 16 not rigid at m=18 (skipped)
+cfg 948: rank 16 not rigid at m=18 (skipped)
+cfg 949: rank 16 not rigid at m=18 (skipped)
+cfg 950: rank 16 not rigid at m=18 (skipped)
+cfg 951: rank 16 not rigid at m=18 (skipped)
+cfg 952: rank 16 not rigid at m=18 (skipped)
+cfg 953: rank 16 not rigid at m=18 (skipped)
+cfg 954: rank 16 not rigid at m=18 (skipped)
+cfg 955: rank 16 not rigid at m=18 (skipped)
+cfg 956: rank 16 not rigid at m=18 (skipped)
+cfg 957: rank 16 not rigid at m=18 (skipped)
+cfg 958: rank 16 not rigid at m=18 (skipped)
+cfg 959: rank 16 not rigid at m=18 (skipped)
+cfg 960: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184476 Nfail=162
+cfg 961: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184476 Nfail=162
+cfg 962: rank 16 not rigid at m=18 (skipped)
+cfg 963: rank 16 not rigid at m=18 (skipped)
+cfg 964: rank 16 not rigid at m=18 (skipped)
+cfg 965: rank 16 not rigid at m=18 (skipped)
+cfg 966: rank 16 not rigid at m=18 (skipped)
+cfg 967: rank 16 not rigid at m=18 (skipped)
+cfg 968: rank 16 not rigid at m=18 (skipped)
+cfg 969: rank 16 not rigid at m=18 (skipped)
+cfg 970: rank 16 not rigid at m=18 (skipped)
+cfg 971: rank 16 not rigid at m=18 (skipped)
+cfg 972: rank 16 not rigid at m=18 (skipped)
+cfg 973: rank 16 not rigid at m=18 (skipped)
+cfg 974: rank 16 not rigid at m=18 (skipped)
+cfg 975: rank 16 not rigid at m=18 (skipped)
+cfg 976: rank 16 not rigid at m=18 (skipped)
+cfg 977: rank 16 not rigid at m=18 (skipped)
+cfg 978: rank 16 not rigid at m=18 (skipped)
+cfg 979: rank 16 not rigid at m=18 (skipped)
+cfg 980: rank 16 not rigid at m=18 (skipped)
+cfg 981: rank 16 not rigid at m=18 (skipped)
+cfg 982: rank 16 not rigid at m=18 (skipped)
+cfg 983: rank 16 not rigid at m=18 (skipped)
+cfg 984: rank 16 not rigid at m=18 (skipped)
+cfg 985: rank 16 not rigid at m=18 (skipped)
+cfg 986: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215714 Nfail=246
+cfg 987: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215714 Nfail=246
+cfg 988: rank 16 not rigid at m=18 (skipped)
+cfg 989: rank 16 not rigid at m=18 (skipped)
+cfg 990: rank 16 not rigid at m=18 (skipped)
+cfg 991: rank 16 not rigid at m=18 (skipped)
+cfg 992: rank 16 not rigid at m=18 (skipped)
+cfg 993: rank 16 not rigid at m=18 (skipped)
+cfg 994: rank 16 not rigid at m=18 (skipped)
+cfg 995: rank 16 not rigid at m=18 (skipped)
+cfg 996: rank 16 not rigid at m=18 (skipped)
+cfg 997: rank 16 not rigid at m=18 (skipped)
+cfg 998: rank 16 not rigid at m=18 (skipped)
+cfg 999: rank 16 not rigid at m=18 (skipped)
+cfg 1000: rank 16 not rigid at m=18 (skipped)
+cfg 1001: rank 16 not rigid at m=18 (skipped)
+cfg 1002: rank 16 not rigid at m=18 (skipped)
+cfg 1003: rank 16 not rigid at m=18 (skipped)
+cfg 1004: rank 16 not rigid at m=18 (skipped)
+cfg 1005: rank 16 not rigid at m=18 (skipped)
+cfg 1006: rank 16 not rigid at m=18 (skipped)
+cfg 1007: rank 16 not rigid at m=18 (skipped)
+cfg 1008: rank 16 not rigid at m=18 (skipped)
+cfg 1009: rank 16 not rigid at m=18 (skipped)
+cfg 1010: rank 16 not rigid at m=18 (skipped)
+cfg 1011: rank 15 not rigid at m=18 (skipped)
+cfg 1012: rank 16 not rigid at m=18 (skipped)
+cfg 1013: rank 15 not rigid at m=18 (skipped)
+cfg 1014: rank 16 not rigid at m=18 (skipped)
+cfg 1015: rank 16 not rigid at m=18 (skipped)
+cfg 1016: rank 16 not rigid at m=18 (skipped)
+cfg 1017: rank 16 not rigid at m=18 (skipped)
+cfg 1018: rank 16 not rigid at m=18 (skipped)
+cfg 1019: rank 16 not rigid at m=18 (skipped)
+cfg 1020: rank 16 not rigid at m=18 (skipped)
+cfg 1021: rank 16 not rigid at m=18 (skipped)
+cfg 1022: rank 16 not rigid at m=18 (skipped)
+cfg 1023: rank 16 not rigid at m=18 (skipped)
+cfg 1024: rank 16 not rigid at m=18 (skipped)
+cfg 1025: rank 16 not rigid at m=18 (skipped)
+cfg 1026: rank 16 not rigid at m=18 (skipped)
+cfg 1027: rank 16 not rigid at m=18 (skipped)
+cfg 1028: rank 16 not rigid at m=18 (skipped)
+cfg 1029: rank 16 not rigid at m=18 (skipped)
+cfg 1030: rank 18 k=4 disc=sq EMPTY(label 0) zf=192320 Rfail=192020 Nfail=247
+cfg 1031: rank 18 k=4 disc=sq EMPTY(label 0) zf=192320 Rfail=192020 Nfail=247
+cfg 1032: rank 18 k=4 disc=sq EMPTY(label 0) zf=192320 Rfail=192020 Nfail=247
+cfg 1033: rank 18 k=4 disc=sq EMPTY(label 0) zf=192320 Rfail=192020 Nfail=247
+cfg 1034: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1035: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1036: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1037: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1038: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1039: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1040: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1041: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1042: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1043: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1044: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1045: rank 18 k=4 disc=sq EMPTY(label 3) zf=192320 Rfail=192020 Nfail=247
+cfg 1046: rank 16 not rigid at m=18 (skipped)
+cfg 1047: rank 16 not rigid at m=18 (skipped)
+cfg 1048: rank 16 not rigid at m=18 (skipped)
+cfg 1049: rank 16 not rigid at m=18 (skipped)
+cfg 1050: rank 16 not rigid at m=18 (skipped)
+cfg 1051: rank 16 not rigid at m=18 (skipped)
+cfg 1052: rank 16 not rigid at m=18 (skipped)
+cfg 1053: rank 16 not rigid at m=18 (skipped)
+cfg 1054: rank 16 not rigid at m=18 (skipped)
+cfg 1055: rank 16 not rigid at m=18 (skipped)
+cfg 1056: rank 16 not rigid at m=18 (skipped)
+cfg 1057: rank 16 not rigid at m=18 (skipped)
+cfg 1058: rank 16 not rigid at m=18 (skipped)
+cfg 1059: rank 16 not rigid at m=18 (skipped)
+cfg 1060: rank 16 not rigid at m=18 (skipped)
+cfg 1061: rank 15 not rigid at m=18 (skipped)
+cfg 1062: rank 16 not rigid at m=18 (skipped)
+cfg 1063: rank 15 not rigid at m=18 (skipped)
+cfg 1064: rank 16 not rigid at m=18 (skipped)
+cfg 1065: rank 16 not rigid at m=18 (skipped)
+cfg 1066: rank 16 not rigid at m=18 (skipped)
+cfg 1067: rank 16 not rigid at m=18 (skipped)
+cfg 1068: rank 16 not rigid at m=18 (skipped)
+cfg 1069: rank 16 not rigid at m=18 (skipped)
+cfg 1070: rank 16 not rigid at m=18 (skipped)
+cfg 1071: rank 15 not rigid at m=18 (skipped)
+cfg 1072: rank 16 not rigid at m=18 (skipped)
+cfg 1073: rank 15 not rigid at m=18 (skipped)
+cfg 1074: rank 16 not rigid at m=18 (skipped)
+cfg 1075: rank 16 not rigid at m=18 (skipped)
+cfg 1076: rank 16 not rigid at m=18 (skipped)
+cfg 1077: rank 16 not rigid at m=18 (skipped)
+cfg 1078: rank 16 not rigid at m=18 (skipped)
+cfg 1079: rank 16 not rigid at m=18 (skipped)
+cfg 1080: rank 16 not rigid at m=18 (skipped)
+cfg 1081: rank 16 not rigid at m=18 (skipped)
+cfg 1082: rank 16 not rigid at m=18 (skipped)
+cfg 1083: rank 16 not rigid at m=18 (skipped)
+cfg 1084: rank 16 not rigid at m=18 (skipped)
+cfg 1085: rank 16 not rigid at m=18 (skipped)
+cfg 1086: rank 16 not rigid at m=18 (skipped)
+cfg 1087: rank 16 not rigid at m=18 (skipped)
+cfg 1088: rank 16 not rigid at m=18 (skipped)
+cfg 1089: rank 16 not rigid at m=18 (skipped)
+cfg 1090: rank 16 not rigid at m=18 (skipped)
+cfg 1091: rank 16 not rigid at m=18 (skipped)
+cfg 1092: rank 16 not rigid at m=18 (skipped)
+cfg 1093: rank 16 not rigid at m=18 (skipped)
+cfg 1094: rank 16 not rigid at m=18 (skipped)
+cfg 1095: rank 16 not rigid at m=18 (skipped)
+cfg 1096: rank 16 not rigid at m=18 (skipped)
+cfg 1097: rank 16 not rigid at m=18 (skipped)
+cfg 1098: rank 16 not rigid at m=18 (skipped)
+cfg 1099: rank 16 not rigid at m=18 (skipped)
+cfg 1100: rank 16 not rigid at m=18 (skipped)
+cfg 1101: rank 15 not rigid at m=18 (skipped)
+cfg 1102: rank 16 not rigid at m=18 (skipped)
+cfg 1103: rank 15 not rigid at m=18 (skipped)
+cfg 1104: rank 16 not rigid at m=18 (skipped)
+cfg 1105: rank 16 not rigid at m=18 (skipped)
+cfg 1106: rank 16 not rigid at m=18 (skipped)
+cfg 1107: rank 16 not rigid at m=18 (skipped)
+cfg 1108: rank 16 not rigid at m=18 (skipped)
+cfg 1109: rank 16 not rigid at m=18 (skipped)
+cfg 1110: rank 16 not rigid at m=18 (skipped)
+cfg 1111: rank 16 not rigid at m=18 (skipped)
+cfg 1112: rank 16 not rigid at m=18 (skipped)
+cfg 1113: rank 16 not rigid at m=18 (skipped)
+cfg 1114: rank 16 not rigid at m=18 (skipped)
+cfg 1115: rank 16 not rigid at m=18 (skipped)
+cfg 1116: rank 16 not rigid at m=18 (skipped)
+cfg 1117: rank 16 not rigid at m=18 (skipped)
+cfg 1118: rank 16 not rigid at m=18 (skipped)
+cfg 1119: rank 16 not rigid at m=18 (skipped)
+cfg 1120: rank 16 not rigid at m=18 (skipped)
+cfg 1121: rank 16 not rigid at m=18 (skipped)
+cfg 1122: rank 16 not rigid at m=18 (skipped)
+cfg 1123: rank 16 not rigid at m=18 (skipped)
+cfg 1124: rank 16 not rigid at m=18 (skipped)
+cfg 1125: rank 16 not rigid at m=18 (skipped)
+cfg 1126: rank 16 not rigid at m=18 (skipped)
+cfg 1127: rank 16 not rigid at m=18 (skipped)
+cfg 1128: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129368 Rfail=129078 Nfail=232
+cfg 1129: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129368 Rfail=129078 Nfail=232
+cfg 1130: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129368 Rfail=129078 Nfail=232
+cfg 1131: rank 18 k=4 disc=nsq EMPTY(label 1) zf=129368 Rfail=129078 Nfail=232
+cfg 1132: rank 16 not rigid at m=18 (skipped)
+cfg 1133: rank 16 not rigid at m=18 (skipped)
+cfg 1134: rank 18 k=4 disc=nsq EMPTY(label 8) zf=184420 Rfail=183744 Nfail=547
+cfg 1135: rank 18 k=4 disc=nsq EMPTY(label 9) zf=184420 Rfail=183744 Nfail=547
+cfg 1136: rank 18 k=4 disc=nsq EMPTY(label 6) zf=184420 Rfail=183744 Nfail=547
+cfg 1137: rank 18 k=4 disc=nsq EMPTY(label 7) zf=184420 Rfail=183744 Nfail=547
+cfg 1138: rank 16 not rigid at m=18 (skipped)
+cfg 1139: rank 16 not rigid at m=18 (skipped)
+cfg 1140: rank 16 not rigid at m=18 (skipped)
+cfg 1141: rank 16 not rigid at m=18 (skipped)
+cfg 1142: rank 16 not rigid at m=18 (skipped)
+cfg 1143: rank 16 not rigid at m=18 (skipped)
+cfg 1144: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1145: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1146: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1147: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1148: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1149: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1150: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1151: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1152: rank 16 not rigid at m=18 (skipped)
+cfg 1153: rank 16 not rigid at m=18 (skipped)
+cfg 1154: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1155: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1156: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1157: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1158: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1159: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1160: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1161: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1162: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1163: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1164: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1165: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1166: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1167: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1168: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1169: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1170: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=184118 Nfail=466
+cfg 1171: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=184118 Nfail=466
+cfg 1172: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=184118 Nfail=466
+cfg 1173: rank 18 k=4 disc=sq EMPTY(label 4) zf=184664 Rfail=184118 Nfail=466
+cfg 1174: rank 16 not rigid at m=18 (skipped)
+cfg 1175: rank 16 not rigid at m=18 (skipped)
+cfg 1176: rank 16 not rigid at m=18 (skipped)
+cfg 1177: rank 16 not rigid at m=18 (skipped)
+cfg 1178: rank 16 not rigid at m=18 (skipped)
+cfg 1179: rank 16 not rigid at m=18 (skipped)
+cfg 1180: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1181: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1182: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1183: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1184: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1185: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1186: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1187: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1188: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1189: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1190: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1191: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1192: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1193: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1194: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1195: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183982 Nfail=599
+cfg 1196: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1197: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184125 Nfail=393
+cfg 1198: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1199: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1200: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1201: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183982 Nfail=599
+cfg 1202: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184125 Nfail=393
+cfg 1203: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1204: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1205: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1206: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1207: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183982 Nfail=599
+cfg 1208: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1209: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184125 Nfail=393
+cfg 1210: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1211: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1212: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1213: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183982 Nfail=599
+cfg 1214: rank 18 k=4 disc=nsq EMPTY(label 2) zf=184664 Rfail=184125 Nfail=393
+cfg 1215: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1216: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163928 Nfail=449
+cfg 1217: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163928 Nfail=449
+cfg 1218: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163928 Nfail=449
+cfg 1219: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163928 Nfail=449
+cfg 1220: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163954 Nfail=437
+cfg 1221: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163954 Nfail=437
+cfg 1222: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163954 Nfail=437
+cfg 1223: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163954 Nfail=437
+cfg 1224: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1225: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1226: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1227: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1228: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1229: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1230: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1231: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1232: rank 16 not rigid at m=18 (skipped)
+cfg 1233: rank 16 not rigid at m=18 (skipped)
+cfg 1234: rank 16 not rigid at m=18 (skipped)
+cfg 1235: rank 16 not rigid at m=18 (skipped)
+cfg 1236: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1237: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1238: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1239: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1240: rank 16 not rigid at m=18 (skipped)
+cfg 1241: rank 16 not rigid at m=18 (skipped)
+cfg 1242: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1243: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1244: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1245: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1246: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1247: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1248: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1249: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1250: rank 16 not rigid at m=18 (skipped)
+cfg 1251: rank 16 not rigid at m=18 (skipped)
+cfg 1252: rank 16 not rigid at m=18 (skipped)
+cfg 1253: rank 16 not rigid at m=18 (skipped)
+cfg 1254: rank 16 not rigid at m=18 (skipped)
+cfg 1255: rank 16 not rigid at m=18 (skipped)
+cfg 1256: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1257: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1258: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1259: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1260: rank 16 not rigid at m=18 (skipped)
+cfg 1261: rank 16 not rigid at m=18 (skipped)
+cfg 1262: rank 16 not rigid at m=18 (skipped)
+cfg 1263: rank 16 not rigid at m=18 (skipped)
+cfg 1264: rank 16 not rigid at m=18 (skipped)
+cfg 1265: rank 16 not rigid at m=18 (skipped)
+cfg 1266: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1267: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1268: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1269: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1270: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1271: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1272: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1273: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1274: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1275: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1276: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1277: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1278: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1279: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1280: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1281: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1282: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1283: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1284: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1285: rank 18 k=4 disc=sq EMPTY(label 0) zf=164464 Rfail=163954 Nfail=437
+cfg 1286: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1287: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1288: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1289: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1290: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1291: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163928 Nfail=449
+cfg 1292: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1293: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163928 Nfail=449
+cfg 1294: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1295: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163928 Nfail=449
+cfg 1296: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1297: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163928 Nfail=449
+cfg 1298: rank 16 not rigid at m=18 (skipped)
+cfg 1299: rank 15 not rigid at m=18 (skipped)
+cfg 1300: rank 16 not rigid at m=18 (skipped)
+cfg 1301: rank 15 not rigid at m=18 (skipped)
+cfg 1302: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1303: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1304: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1305: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1306: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1307: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1308: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1309: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1310: rank 18 k=4 disc=nsq EMPTY(label 5) zf=164464 Rfail=163930 Nfail=451
+cfg 1311: rank 18 k=4 disc=nsq EMPTY(label 5) zf=164464 Rfail=163930 Nfail=451
+cfg 1312: rank 18 k=4 disc=nsq EMPTY(label 5) zf=164464 Rfail=163930 Nfail=451
+cfg 1313: rank 18 k=4 disc=nsq EMPTY(label 5) zf=164464 Rfail=163930 Nfail=451
+cfg 1314: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1315: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1316: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1317: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1318: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163904 Nfail=484
+cfg 1319: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163904 Nfail=484
+cfg 1320: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163904 Nfail=484
+cfg 1321: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163904 Nfail=484
+cfg 1322: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1323: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1324: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1325: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163930 Nfail=451
+cfg 1326: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1327: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1328: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1329: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1330: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163930 Nfail=451
+cfg 1331: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1332: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1333: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1334: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1335: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163930 Nfail=451
+cfg 1336: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1337: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1338: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=184118 Nfail=466
+cfg 1339: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163904 Nfail=484
+cfg 1340: rank 18 k=4 disc=nsq EMPTY(label 4) zf=164464 Rfail=163930 Nfail=451
+cfg 1341: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1342: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1343: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1344: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1345: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1346: rank 16 not rigid at m=18 (skipped)
+cfg 1347: rank 16 not rigid at m=18 (skipped)
+cfg 1348: rank 16 not rigid at m=18 (skipped)
+cfg 1349: rank 16 not rigid at m=18 (skipped)
+cfg 1350: rank 16 not rigid at m=18 (skipped)
+cfg 1351: rank 16 not rigid at m=18 (skipped)
+cfg 1352: rank 16 not rigid at m=18 (skipped)
+cfg 1353: rank 16 not rigid at m=18 (skipped)
+cfg 1354: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183982 Nfail=599
+cfg 1355: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183982 Nfail=599
+cfg 1356: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183982 Nfail=599
+cfg 1357: rank 18 k=4 disc=sq EMPTY(label 0) zf=184664 Rfail=183982 Nfail=599
+cfg 1358: rank 16 not rigid at m=18 (skipped)
+cfg 1359: rank 16 not rigid at m=18 (skipped)
+cfg 1360: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1361: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1362: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1363: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1364: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1365: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1366: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1367: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1368: rank 16 not rigid at m=18 (skipped)
+cfg 1369: rank 16 not rigid at m=18 (skipped)
+cfg 1370: rank 16 not rigid at m=18 (skipped)
+cfg 1371: rank 16 not rigid at m=18 (skipped)
+cfg 1372: rank 16 not rigid at m=18 (skipped)
+cfg 1373: rank 16 not rigid at m=18 (skipped)
+cfg 1374: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1375: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1376: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1377: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1378: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1379: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1380: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1381: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1382: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1383: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1384: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1385: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1386: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1387: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1388: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1389: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1390: rank 16 not rigid at m=18 (skipped)
+cfg 1391: rank 16 not rigid at m=18 (skipped)
+cfg 1392: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184420 Rfail=183744 Nfail=547
+cfg 1393: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184420 Rfail=183744 Nfail=547
+cfg 1394: rank 16 not rigid at m=18 (skipped)
+cfg 1395: rank 16 not rigid at m=18 (skipped)
+cfg 1396: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184420 Rfail=183744 Nfail=547
+cfg 1397: rank 18 k=4 disc=nsq EMPTY(label 3) zf=184420 Rfail=183744 Nfail=547
+cfg 1398: rank 16 not rigid at m=18 (skipped)
+cfg 1399: rank 15 not rigid at m=18 (skipped)
+cfg 1400: rank 16 not rigid at m=18 (skipped)
+cfg 1401: rank 15 not rigid at m=18 (skipped)
+cfg 1402: rank 16 not rigid at m=18 (skipped)
+cfg 1403: rank 16 not rigid at m=18 (skipped)
+cfg 1404: rank 16 not rigid at m=18 (skipped)
+cfg 1405: rank 16 not rigid at m=18 (skipped)
+cfg 1406: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1407: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1408: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1409: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1410: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1411: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1412: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184420 Rfail=183744 Nfail=547
+cfg 1413: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1414: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1415: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184420 Rfail=183744 Nfail=547
+cfg 1416: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1417: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1418: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184420 Rfail=183744 Nfail=547
+cfg 1419: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1420: rank 18 k=4 disc=nsq EMPTY(label 3) zf=216000 Rfail=215606 Nfail=300
+cfg 1421: rank 18 k=4 disc=nsq EMPTY(label 0) zf=184420 Rfail=183744 Nfail=547
+cfg 1422: rank 16 not rigid at m=18 (skipped)
+cfg 1423: rank 15 not rigid at m=18 (skipped)
+cfg 1424: rank 16 not rigid at m=18 (skipped)
+cfg 1425: rank 15 not rigid at m=18 (skipped)
+cfg 1426: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1427: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1428: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1429: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1430: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1431: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1432: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1433: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1434: rank 16 not rigid at m=18 (skipped)
+cfg 1435: rank 16 not rigid at m=18 (skipped)
+cfg 1436: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1437: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1438: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1439: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1440: rank 16 not rigid at m=18 (skipped)
+cfg 1441: rank 16 not rigid at m=18 (skipped)
+cfg 1442: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1443: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1444: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1445: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1446: rank 16 not rigid at m=18 (skipped)
+cfg 1447: rank 16 not rigid at m=18 (skipped)
+cfg 1448: rank 16 not rigid at m=18 (skipped)
+cfg 1449: rank 16 not rigid at m=18 (skipped)
+cfg 1450: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1451: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1452: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1453: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=183724 Nfail=820
+cfg 1454: rank 16 not rigid at m=18 (skipped)
+cfg 1455: rank 16 not rigid at m=18 (skipped)
+cfg 1456: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1457: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1458: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1459: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1460: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1461: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1462: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1463: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1464: rank 16 not rigid at m=18 (skipped)
+cfg 1465: rank 16 not rigid at m=18 (skipped)
+cfg 1466: rank 16 not rigid at m=18 (skipped)
+cfg 1467: rank 16 not rigid at m=18 (skipped)
+cfg 1468: rank 16 not rigid at m=18 (skipped)
+cfg 1469: rank 16 not rigid at m=18 (skipped)
+cfg 1470: rank 16 not rigid at m=18 (skipped)
+cfg 1471: rank 16 not rigid at m=18 (skipped)
+cfg 1472: rank 16 not rigid at m=18 (skipped)
+cfg 1473: rank 16 not rigid at m=18 (skipped)
+cfg 1474: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1475: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=184118 Nfail=466
+cfg 1476: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1477: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1478: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1479: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1480: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=184118 Nfail=466
+cfg 1481: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1482: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1483: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1484: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1485: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1486: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1487: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1488: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=184118 Nfail=466
+cfg 1489: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1490: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1491: rank 18 k=4 disc=sq EMPTY(label 4) zf=164464 Rfail=163954 Nfail=437
+cfg 1492: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1493: rank 18 k=4 disc=sq EMPTY(label 5) zf=184664 Rfail=184118 Nfail=466
+cfg 1494: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1495: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1496: rank 18 k=4 disc=sq EMPTY(label 3) zf=164464 Rfail=163954 Nfail=437
+cfg 1497: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1498: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1499: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1500: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1501: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1502: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163954 Nfail=437
+cfg 1503: rank 18 k=4 disc=sq EMPTY(label 10) zf=184664 Rfail=184118 Nfail=466
+cfg 1504: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1505: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1506: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1507: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1508: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1509: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1510: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1511: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1512: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163928 Nfail=449
+cfg 1513: rank 18 k=4 disc=sq EMPTY(label 7) zf=164464 Rfail=163954 Nfail=437
+cfg 1514: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1515: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1516: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1517: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1518: rank 18 k=4 disc=nsq EMPTY(label 10) zf=184664 Rfail=184125 Nfail=393
+cfg 1519: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1520: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184420 Rfail=183744 Nfail=547
+cfg 1521: rank 18 k=4 disc=sq EMPTY(label 7) zf=164464 Rfail=163928 Nfail=449
+cfg 1522: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1523: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1524: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1525: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1526: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1527: rank 18 k=4 disc=sq EMPTY(label 3) zf=164464 Rfail=163954 Nfail=437
+cfg 1528: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1529: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1530: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1531: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1532: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1533: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163954 Nfail=437
+cfg 1534: rank 18 k=4 disc=sq EMPTY(label 10) zf=184664 Rfail=184118 Nfail=466
+cfg 1535: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1536: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1537: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1538: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1539: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1540: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1541: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1542: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1543: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163928 Nfail=449
+cfg 1544: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163954 Nfail=437
+cfg 1545: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1546: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1547: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1548: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1549: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163928 Nfail=449
+cfg 1550: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1551: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1552: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1553: rank 18 k=4 disc=nsq EMPTY(label 10) zf=184664 Rfail=184125 Nfail=393
+cfg 1554: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1555: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184420 Rfail=183744 Nfail=547
+cfg 1556: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1557: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1558: rank 18 k=4 disc=sq EMPTY(label 3) zf=164464 Rfail=163954 Nfail=437
+cfg 1559: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1560: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1561: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1562: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1563: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1564: rank 18 k=4 disc=sq EMPTY(label 10) zf=184664 Rfail=184118 Nfail=466
+cfg 1565: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163954 Nfail=437
+cfg 1566: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1567: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1568: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1569: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1570: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1571: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1572: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1573: rank 18 k=4 disc=sq EMPTY(label 6) zf=164464 Rfail=163928 Nfail=449
+cfg 1574: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1575: rank 18 k=4 disc=sq EMPTY(label 9) zf=164464 Rfail=163954 Nfail=437
+cfg 1576: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1577: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1578: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1579: rank 18 k=4 disc=nsq EMPTY(label 10) zf=184664 Rfail=184125 Nfail=393
+cfg 1580: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1581: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184420 Rfail=183744 Nfail=547
+cfg 1582: rank 18 k=4 disc=sq EMPTY(label 9) zf=164464 Rfail=163928 Nfail=449
+cfg 1583: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1584: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1585: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1586: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1587: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183919 Nfail=590
+cfg 1588: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184125 Nfail=393
+cfg 1589: rank 18 k=4 disc=sq EMPTY(label 3) zf=164464 Rfail=163954 Nfail=437
+cfg 1590: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163930 Nfail=451
+cfg 1591: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183982 Nfail=599
+cfg 1592: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1593: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1594: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1595: rank 18 k=4 disc=sq EMPTY(label 10) zf=184664 Rfail=184118 Nfail=466
+cfg 1596: rank 18 k=4 disc=sq EMPTY(label 1) zf=164464 Rfail=163954 Nfail=437
+cfg 1597: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1598: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1599: rank 18 k=4 disc=nsq EMPTY(label 5) zf=216000 Rfail=215606 Nfail=300
+cfg 1600: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1601: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215298 Nfail=636
+cfg 1602: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1603: rank 18 k=4 disc=nsq EMPTY(label 0) zf=164464 Rfail=163930 Nfail=451
+cfg 1604: rank 18 k=4 disc=sq EMPTY(label 7) zf=164464 Rfail=163928 Nfail=449
+cfg 1605: rank 18 k=4 disc=nsq EMPTY(label 1) zf=164464 Rfail=163904 Nfail=484
+cfg 1606: rank 18 k=4 disc=sq EMPTY(label 8) zf=164464 Rfail=163954 Nfail=437
+cfg 1607: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=184118 Nfail=466
+cfg 1608: rank 18 k=4 disc=sq EMPTY(label 2) zf=184664 Rfail=183919 Nfail=590
+cfg 1609: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=776
+cfg 1610: rank 18 k=4 disc=sq EMPTY(label 8) zf=164464 Rfail=163928 Nfail=449
+cfg 1611: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1612: rank 18 k=4 disc=sq EMPTY(label 2) zf=164464 Rfail=163928 Nfail=449
+cfg 1613: rank 18 k=4 disc=sq EMPTY(label 1) zf=184664 Rfail=183724 Nfail=820
+cfg 1614: rank 18 k=4 disc=nsq EMPTY(label 10) zf=184664 Rfail=184125 Nfail=393
+cfg 1615: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184125 Nfail=393
+cfg 1616: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184420 Rfail=183744 Nfail=547
+cfg 1617: rank 18 k=4 disc=nsq EMPTY(label 0) zf=129368 Rfail=129078 Nfail=232
+cfg 1618: rank 18 k=4 disc=nsq EMPTY(label 0) zf=63904 Rfail=63128 Nfail=648
+cfg 1619: rank 18 k=4 disc=nsq EMPTY(label 0) zf=63904 Rfail=63120 Nfail=664
+cfg 1620: rank 18 k=4 disc=nsq EMPTY(label 2) zf=78151 Rfail=77363 Nfail=672
+cfg 1621: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80575 Rfail=79767 Nfail=732
+cfg 1622: rank 18 k=4 disc=nsq EMPTY(label 1) zf=96112 Rfail=95316 Nfail=692
+cfg 1623: rank 18 k=4 disc=nsq EMPTY(label 0) zf=79530 Rfail=78830 Nfail=592
+cfg 1624: rank 18 k=4 disc=nsq EMPTY(label 1) zf=71976 Rfail=71376 Nfail=492
+cfg 1625: rank 18 k=4 disc=nsq EMPTY(label 3) zf=80575 Rfail=79767 Nfail=732
+cfg 1626: rank 18 k=4 disc=nsq EMPTY(label 0) zf=78151 Rfail=77363 Nfail=672
+cfg 1627: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96112 Rfail=95316 Nfail=692
+cfg 1628: rank 18 k=4 disc=nsq EMPTY(label 0) zf=79530 Rfail=78830 Nfail=592
+cfg 1629: rank 18 k=4 disc=nsq EMPTY(label 1) zf=71976 Rfail=71376 Nfail=492
+cfg 1630: rank 18 k=4 disc=nsq EMPTY(label 0) zf=74405 Rfail=73733 Nfail=568
+cfg 1631: rank 16 not rigid at m=18 (skipped)
+cfg 1632: rank 16 not rigid at m=18 (skipped)
+cfg 1633: rank 16 not rigid at m=18 (skipped)
+cfg 1634: rank 16 not rigid at m=18 (skipped)
+cfg 1635: rank 16 not rigid at m=18 (skipped)
+cfg 1636: rank 16 not rigid at m=18 (skipped)
+cfg 1637: rank 16 not rigid at m=18 (skipped)
+cfg 1638: rank 16 not rigid at m=18 (skipped)
+cfg 1639: rank 16 not rigid at m=18 (skipped)
+cfg 1640: rank 16 not rigid at m=18 (skipped)
+cfg 1641: rank 16 not rigid at m=18 (skipped)
+cfg 1642: rank 16 not rigid at m=18 (skipped)
+cfg 1643: rank 16 not rigid at m=18 (skipped)
+cfg 1644: rank 16 not rigid at m=18 (skipped)
+cfg 1645: rank 16 not rigid at m=18 (skipped)
+cfg 1646: rank 16 not rigid at m=18 (skipped)
+cfg 1647: rank 16 not rigid at m=18 (skipped)
+cfg 1648: rank 16 not rigid at m=18 (skipped)
+cfg 1649: rank 16 not rigid at m=18 (skipped)
+cfg 1650: rank 16 not rigid at m=18 (skipped)
+cfg 1651: rank 16 not rigid at m=18 (skipped)
+cfg 1652: rank 15 not rigid at m=18 (skipped)
+cfg 1653: rank 16 not rigid at m=18 (skipped)
+cfg 1654: rank 15 not rigid at m=18 (skipped)
+cfg 1655: rank 16 not rigid at m=18 (skipped)
+cfg 1656: rank 16 not rigid at m=18 (skipped)
+cfg 1657: rank 16 not rigid at m=18 (skipped)
+cfg 1658: rank 16 not rigid at m=18 (skipped)
+cfg 1659: rank 16 not rigid at m=18 (skipped)
+cfg 1660: rank 16 not rigid at m=18 (skipped)
+cfg 1661: rank 16 not rigid at m=18 (skipped)
+cfg 1662: rank 16 not rigid at m=18 (skipped)
+cfg 1663: rank 16 not rigid at m=18 (skipped)
+cfg 1664: rank 16 not rigid at m=18 (skipped)
+cfg 1665: rank 16 not rigid at m=18 (skipped)
+cfg 1666: rank 16 not rigid at m=18 (skipped)
+cfg 1667: rank 16 not rigid at m=18 (skipped)
+cfg 1668: rank 16 not rigid at m=18 (skipped)
+cfg 1669: rank 18 k=4 disc=sq EMPTY(label 0) zf=192240 Rfail=192060 Nfail=164
+cfg 1670: rank 18 k=4 disc=sq EMPTY(label 0) zf=192240 Rfail=192060 Nfail=164
+cfg 1671: rank 16 not rigid at m=18 (skipped)
+cfg 1672: rank 16 not rigid at m=18 (skipped)
+cfg 1673: rank 16 not rigid at m=18 (skipped)
+cfg 1674: rank 16 not rigid at m=18 (skipped)
+cfg 1675: rank 16 not rigid at m=18 (skipped)
+cfg 1676: rank 16 not rigid at m=18 (skipped)
+cfg 1677: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1678: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1679: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184024 Nfail=492
+cfg 1680: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215298 Nfail=636
+cfg 1681: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184024 Nfail=492
+cfg 1682: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215182 Nfail=658
+cfg 1683: rank 18 k=4 disc=nsq EMPTY(label 1) zf=74818 Rfail=74186 Nfail=504
+cfg 1684: rank 18 k=4 disc=nsq EMPTY(label 0) zf=69832 Rfail=68008 Nfail=1728
+cfg 1685: rank 18 k=4 disc=nsq EMPTY(label 0) zf=74818 Rfail=74186 Nfail=504
+cfg 1686: rank 18 k=4 disc=nsq EMPTY(label 0) zf=69832 Rfail=68008 Nfail=1728
+cfg 1687: rank 18 k=4 disc=nsq EMPTY(label 0) zf=109840 Rfail=109310 Nfail=448
+cfg 1688: rank 18 k=4 disc=sq EMPTY(label 1) zf=216000 Rfail=215550 Nfail=394
+cfg 1689: rank 18 k=4 disc=sq EMPTY(label 0) zf=216000 Rfail=215550 Nfail=394
+cfg 1690: rank 16 not rigid at m=18 (skipped)
+cfg 1691: rank 16 not rigid at m=18 (skipped)
+cfg 1692: rank 18 k=4 disc=nsq EMPTY(label 5) zf=184664 Rfail=184026 Nfail=480
+cfg 1693: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215194 Nfail=640
+cfg 1694: rank 18 k=4 disc=nsq EMPTY(label 1) zf=184664 Rfail=184026 Nfail=480
+cfg 1695: rank 18 k=4 disc=nsq EMPTY(label 1) zf=216000 Rfail=215194 Nfail=640
+cfg 1696: rank 16 not rigid at m=18 (skipped)
+cfg 1697: rank 16 not rigid at m=18 (skipped)
+cfg 1698: rank 16 not rigid at m=18 (skipped)
+cfg 1699: rank 16 not rigid at m=18 (skipped)
+cfg 1700: rank 16 not rigid at m=18 (skipped)
+cfg 1701: rank 16 not rigid at m=18 (skipped)
+cfg 1702: rank 16 not rigid at m=18 (skipped)
+cfg 1703: rank 16 not rigid at m=18 (skipped)
+cfg 1704: rank 16 not rigid at m=18 (skipped)
+cfg 1705: rank 16 not rigid at m=18 (skipped)
+cfg 1706: rank 16 not rigid at m=18 (skipped)
+cfg 1707: rank 16 not rigid at m=18 (skipped)
+cfg 1708: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80160 Rfail=78784 Nfail=1232
+cfg 1709: rank 18 k=4 disc=sq EMPTY(label 0) zf=68428 Rfail=67420 Nfail=816
+cfg 1710: rank 18 k=4 disc=sq EMPTY(label 2) zf=68428 Rfail=67420 Nfail=816
+cfg 1711: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80160 Rfail=78784 Nfail=1216
+cfg 1712: rank 18 k=4 disc=sq opts/label=10.4 compat=0.219 nodes=1 -> INFEASIBLE
+cfg 1713: rank 18 k=4 disc=sq EMPTY(label 3) zf=68428 Rfail=67420 Nfail=816
+cfg 1714: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80160 Rfail=78784 Nfail=1232
+cfg 1715: rank 18 k=4 disc=sq EMPTY(label 2) zf=68428 Rfail=67420 Nfail=816
+cfg 1716: rank 18 k=4 disc=sq opts/label=10.4 compat=0.219 nodes=1 -> INFEASIBLE
+cfg 1717: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96176 Rfail=94672 Nfail=1232
+cfg 1718: rank 18 k=4 disc=nsq EMPTY(label 0) zf=81838 Rfail=81142 Nfail=592
+cfg 1719: rank 18 k=4 disc=nsq EMPTY(label 0) zf=69849 Rfail=68025 Nfail=1728
+cfg 1720: rank 18 k=4 disc=nsq EMPTY(label 0) zf=69849 Rfail=68025 Nfail=1728
+cfg 1721: rank 18 k=4 disc=nsq EMPTY(label 0) zf=81838 Rfail=81142 Nfail=592
+cfg 1722: rank 18 k=4 disc=nsq EMPTY(label 0) zf=69621 Rfail=68965 Nfail=580
+cfg 1723: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96176 Rfail=94672 Nfail=1144
+cfg 1724: rank 18 k=4 disc=nsq EMPTY(label 1) zf=96176 Rfail=94672 Nfail=1144
+cfg 1725: rank 18 k=4 disc=nsq EMPTY(label 2) zf=96176 Rfail=94672 Nfail=1232
+cfg 1726: rank 18 k=4 disc=nsq EMPTY(label 0) zf=69621 Rfail=68965 Nfail=580
+cfg 1727: rank 18 k=4 disc=sq EMPTY(label 0) zf=81850 Rfail=81038 Nfail=700
+cfg 1728: rank 18 k=4 disc=sq EMPTY(label 0) zf=96112 Rfail=95152 Nfail=884
+cfg 1729: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96176 Rfail=95256 Nfail=740
+cfg 1730: rank 18 k=4 disc=nsq EMPTY(label 0) zf=71017 Rfail=70133 Nfail=788
+cfg 1731: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80756 Rfail=79344 Nfail=1264
+cfg 1732: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1733: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1734: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1735: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1736: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1737: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1738: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1739: rank 18 k=4 disc=nsq EMPTY(label 0) zf=153372 Rfail=153150 Nfail=186
+cfg 1740: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96112 Rfail=95324 Nfail=688
+cfg 1741: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96112 Rfail=95324 Nfail=688
+cfg 1742: rank 18 k=4 disc=sq EMPTY(label 5) zf=56914 Rfail=56186 Nfail=512
+cfg 1743: rank 18 k=4 disc=sq EMPTY(label 0) zf=97392 Rfail=96544 Nfail=752
+cfg 1744: rank 18 k=4 disc=sq EMPTY(label 1) zf=82948 Rfail=81980 Nfail=840
+cfg 1745: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1746: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1747: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1748: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1749: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1750: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1751: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1752: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1753: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1754: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1755: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1756: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1757: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1758: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1759: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1760: rank 18 k=4 disc=sq EMPTY(label 0) zf=83823 Rfail=83537 Nfail=232
+cfg 1761: rank 18 k=4 disc=nsq EMPTY(label 0) zf=146008 Rfail=145878 Nfail=106
+cfg 1762: rank 18 k=4 disc=nsq EMPTY(label 0) zf=146008 Rfail=145878 Nfail=106
+cfg 1763: rank 18 k=4 disc=nsq EMPTY(label 0) zf=146008 Rfail=145878 Nfail=106
+cfg 1764: rank 18 k=4 disc=nsq EMPTY(label 0) zf=146008 Rfail=145878 Nfail=106
+cfg 1765: rank 18 k=4 disc=nsq EMPTY(label 0) zf=66352 Rfail=64832 Nfail=1296
+cfg 1766: rank 18 k=4 disc=sq EMPTY(label 0) zf=96048 Rfail=94976 Nfail=960
+cfg 1767: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=94872 Nfail=1088
+cfg 1768: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=95136 Nfail=824
+cfg 1769: rank 18 k=4 disc=sq EMPTY(label 3) zf=66352 Rfail=65328 Nfail=800
+cfg 1770: rank 18 k=4 disc=sq EMPTY(label 0) zf=66352 Rfail=65384 Nfail=792
+cfg 1771: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=95136 Nfail=824
+cfg 1772: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=94872 Nfail=1088
+cfg 1773: rank 18 k=4 disc=sq EMPTY(label 2) zf=66352 Rfail=65384 Nfail=792
+cfg 1774: rank 18 k=4 disc=sq EMPTY(label 0) zf=66352 Rfail=65328 Nfail=800
+cfg 1775: rank 18 k=4 disc=nsq EMPTY(label 0) zf=109840 Rfail=109324 Nfail=432
+cfg 1776: rank 18 k=4 disc=nsq EMPTY(label 0) zf=109840 Rfail=109348 Nfail=432
+cfg 1777: rank 18 k=4 disc=nsq EMPTY(label 0) zf=70928 Rfail=70200 Nfail=604
+cfg 1778: rank 18 k=4 disc=nsq EMPTY(label 3) zf=76979 Rfail=76123 Nfail=764
+cfg 1779: rank 18 k=4 disc=nsq EMPTY(label 0) zf=65844 Rfail=64984 Nfail=736
+cfg 1780: rank 18 k=4 disc=nsq EMPTY(label 1) zf=76959 Rfail=76171 Nfail=696
+cfg 1781: rank 18 k=4 disc=sq EMPTY(label 0) zf=73366 Rfail=72678 Nfail=584
+cfg 1782: rank 18 k=4 disc=sq EMPTY(label 0) zf=73366 Rfail=72678 Nfail=584
+cfg 1783: rank 18 k=4 disc=nsq EMPTY(label 0) zf=81694 Rfail=80894 Nfail=708
+cfg 1784: rank 18 k=4 disc=nsq EMPTY(label 0) zf=75913 Rfail=75089 Nfail=704
+cfg 1785: rank 18 k=4 disc=nsq EMPTY(label 1) zf=96112 Rfail=95144 Nfail=820
+cfg 1786: rank 18 k=4 disc=nsq EMPTY(label 2) zf=104352 Rfail=103096 Nfail=1000
+cfg 1787: rank 18 k=4 disc=nsq EMPTY(label 0) zf=81694 Rfail=80802 Nfail=776
+cfg 1788: rank 18 k=4 disc=nsq EMPTY(label 0) zf=75915 Rfail=75087 Nfail=712
+cfg 1789: rank 18 k=4 disc=sq EMPTY(label 0) zf=83168 Rfail=81932 Nfail=1124
+cfg 1790: rank 18 k=4 disc=nsq EMPTY(label 0) zf=76959 Rfail=76171 Nfail=696
+cfg 1791: rank 18 k=4 disc=nsq EMPTY(label 0) zf=81694 Rfail=80738 Nfail=860
+cfg 1792: rank 18 k=4 disc=nsq EMPTY(label 3) zf=97392 Rfail=95168 Nfail=1952
+cfg 1793: rank 18 k=4 disc=nsq EMPTY(label 2) zf=96112 Rfail=95208 Nfail=788
+cfg 1794: rank 18 k=4 disc=nsq EMPTY(label 0) zf=75915 Rfail=75087 Nfail=712
+cfg 1795: rank 18 k=4 disc=nsq EMPTY(label 0) zf=81694 Rfail=80802 Nfail=776
+cfg 1796: rank 18 k=4 disc=nsq EMPTY(label 1) zf=65844 Rfail=64984 Nfail=736
+cfg 1797: rank 18 k=4 disc=sq EMPTY(label 0) zf=83168 Rfail=82064 Nfail=1024
+cfg 1798: rank 18 k=4 disc=nsq EMPTY(label 1) zf=96112 Rfail=95208 Nfail=788
+cfg 1799: rank 18 k=4 disc=nsq EMPTY(label 2) zf=104352 Rfail=103096 Nfail=1000
+cfg 1800: rank 18 k=4 disc=nsq EMPTY(label 0) zf=76979 Rfail=76123 Nfail=764
+cfg 1801: rank 18 k=4 disc=nsq EMPTY(label 1) zf=70928 Rfail=70200 Nfail=604
+cfg 1802: rank 18 k=4 disc=sq EMPTY(label 0) zf=104352 Rfail=103488 Nfail=844
+cfg 1803: rank 18 k=4 disc=nsq EMPTY(label 0) zf=97392 Rfail=95168 Nfail=1952
+cfg 1804: rank 18 k=4 disc=nsq EMPTY(label 1) zf=81694 Rfail=80738 Nfail=860
+cfg 1805: rank 18 k=4 disc=nsq EMPTY(label 1) zf=75913 Rfail=75089 Nfail=704
+cfg 1806: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96112 Rfail=95144 Nfail=820
+cfg 1807: rank 18 k=4 disc=nsq EMPTY(label 0) zf=81694 Rfail=80894 Nfail=708
+cfg 1808: rank 18 k=4 disc=sq EMPTY(label 2) zf=85056 Rfail=83784 Nfail=1040
+cfg 1809: rank 18 k=4 disc=nsq EMPTY(label 0) zf=73034 Rfail=72202 Nfail=660
+cfg 1810: rank 18 k=4 disc=nsq EMPTY(label 4) zf=58435 Rfail=57827 Nfail=524
+cfg 1811: rank 18 k=4 disc=nsq EMPTY(label 0) zf=77090 Rfail=76334 Nfail=632
+cfg 1812: rank 18 k=4 disc=nsq EMPTY(label 2) zf=77090 Rfail=76334 Nfail=632
+cfg 1813: rank 18 k=4 disc=nsq EMPTY(label 0) zf=58435 Rfail=57827 Nfail=524
+cfg 1814: rank 18 k=4 disc=nsq EMPTY(label 0) zf=97392 Rfail=96532 Nfail=756
+cfg 1815: rank 18 k=4 disc=nsq EMPTY(label 0) zf=73034 Rfail=72202 Nfail=660
+cfg 1816: rank 18 k=4 disc=nsq EMPTY(label 1) zf=97392 Rfail=96532 Nfail=756
+cfg 1817: rank 18 k=4 disc=sq EMPTY(label 0) zf=83396 Rfail=82560 Nfail=776
+cfg 1818: rank 18 k=4 disc=nsq EMPTY(label 1) zf=88300 Rfail=87004 Nfail=1056
+cfg 1819: rank 18 k=4 disc=sq EMPTY(label 0) zf=83396 Rfail=82560 Nfail=776
+cfg 1820: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=94880 Nfail=936
+cfg 1821: rank 18 k=4 disc=nsq EMPTY(label 3) zf=80672 Rfail=79376 Nfail=1144
+cfg 1822: rank 18 k=4 disc=nsq EMPTY(label 1) zf=96048 Rfail=94968 Nfail=928
+cfg 1823: rank 18 k=4 disc=nsq EMPTY(label 0) zf=83012 Rfail=80980 Nfail=1888
+cfg 1824: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=94832 Nfail=1072
+cfg 1825: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=94968 Nfail=928
+cfg 1826: rank 18 k=4 disc=nsq EMPTY(label 1) zf=80672 Rfail=79376 Nfail=1144
+cfg 1827: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=94880 Nfail=936
+cfg 1828: rank 18 k=4 disc=sq EMPTY(label 0) zf=96048 Rfail=95152 Nfail=864
+cfg 1829: rank 18 k=4 disc=nsq EMPTY(label 0) zf=83012 Rfail=80980 Nfail=1888
+cfg 1830: rank 18 k=4 disc=sq EMPTY(label 0) zf=88116 Rfail=87392 Nfail=604
+cfg 1831: rank 18 k=4 disc=sq EMPTY(label 1) zf=88116 Rfail=87392 Nfail=604
+cfg 1832: rank 18 k=4 disc=sq EMPTY(label 0) zf=88116 Rfail=87392 Nfail=604
+cfg 1833: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=110448 Nfail=2024
+cfg 1834: rank 18 k=4 disc=sq EMPTY(label 1) zf=88116 Rfail=87392 Nfail=604
+cfg 1835: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=110448 Nfail=2024
+cfg 1836: rank 18 k=4 disc=sq EMPTY(label 2) zf=82948 Rfail=80868 Nfail=1632
+cfg 1837: rank 18 k=4 disc=nsq EMPTY(label 0) zf=89572 Rfail=88800 Nfail=656
+cfg 1838: rank 18 k=4 disc=sq EMPTY(label 0) zf=93568 Rfail=92716 Nfail=788
+cfg 1839: rank 18 k=4 disc=sq EMPTY(label 0) zf=73344 Rfail=72408 Nfail=860
+cfg 1840: rank 18 k=4 disc=sq EMPTY(label 0) zf=96176 Rfail=95448 Nfail=636
+cfg 1841: rank 18 k=4 disc=nsq EMPTY(label 0) zf=83168 Rfail=82428 Nfail=644
+cfg 1842: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=110448 Nfail=2248
+cfg 1843: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=110448 Nfail=2248
+cfg 1844: rank 18 k=4 disc=sq EMPTY(label 0) zf=93568 Rfail=92716 Nfail=788
+cfg 1845: rank 18 k=4 disc=sq EMPTY(label 0) zf=96176 Rfail=95448 Nfail=636
+cfg 1846: rank 18 k=4 disc=nsq EMPTY(label 2) zf=97392 Rfail=95136 Nfail=1852
+cfg 1847: rank 18 k=4 disc=nsq EMPTY(label 0) zf=89572 Rfail=88800 Nfail=656
+cfg 1848: rank 18 k=4 disc=sq EMPTY(label 0) zf=73344 Rfail=72408 Nfail=860
+cfg 1849: rank 18 k=4 disc=nsq EMPTY(label 0) zf=97392 Rfail=95136 Nfail=1852
+cfg 1850: rank 18 k=4 disc=sq EMPTY(label 0) zf=56914 Rfail=56186 Nfail=512
+cfg 1851: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96112 Rfail=95324 Nfail=688
+cfg 1852: rank 18 k=4 disc=nsq EMPTY(label 2) zf=96112 Rfail=95324 Nfail=688
+cfg 1853: rank 18 k=4 disc=sq EMPTY(label 0) zf=97392 Rfail=96544 Nfail=752
+cfg 1854: rank 18 k=4 disc=sq EMPTY(label 0) zf=82948 Rfail=81980 Nfail=840
+cfg 1855: rank 18 k=4 disc=sq EMPTY(label 0) zf=37336 Rfail=36776 Nfail=320
+cfg 1856: rank 18 k=4 disc=nsq EMPTY(label 1) zf=80544 Rfail=79828 Nfail=568
+cfg 1857: rank 18 k=4 disc=nsq EMPTY(label 1) zf=80544 Rfail=79828 Nfail=568
+cfg 1858: rank 18 k=4 disc=nsq EMPTY(label 3) zf=104352 Rfail=103272 Nfail=716
+cfg 1859: rank 18 k=4 disc=nsq EMPTY(label 0) zf=66352 Rfail=64832 Nfail=1296
+cfg 1860: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=95296 Nfail=672
+cfg 1861: rank 18 k=4 disc=sq EMPTY(label 0) zf=96048 Rfail=94976 Nfail=960
+cfg 1862: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=111856 Nfail=984
+cfg 1863: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80544 Rfail=79828 Nfail=568
+cfg 1864: rank 18 k=4 disc=nsq EMPTY(label 1) zf=97392 Rfail=96104 Nfail=1060
+cfg 1865: rank 18 k=4 disc=nsq EMPTY(label 6) zf=104352 Rfail=103272 Nfail=716
+cfg 1866: rank 18 k=4 disc=nsq EMPTY(label 1) zf=97392 Rfail=96104 Nfail=1060
+cfg 1867: rank 18 k=4 disc=sq EMPTY(label 0) zf=96048 Rfail=94976 Nfail=960
+cfg 1868: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=111856 Nfail=984
+cfg 1869: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80544 Rfail=79828 Nfail=568
+cfg 1870: rank 18 k=4 disc=sq EMPTY(label 0) zf=66056 Rfail=64976 Nfail=944
+cfg 1871: rank 18 k=4 disc=sq EMPTY(label 0) zf=66056 Rfail=64976 Nfail=944
+cfg 1872: rank 18 k=4 disc=sq EMPTY(label 0) zf=81644 Rfail=80924 Nfail=616
+cfg 1873: rank 18 k=4 disc=sq EMPTY(label 0) zf=81694 Rfail=80926 Nfail=644
+cfg 1874: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80544 Rfail=79828 Nfail=568
+cfg 1875: rank 18 k=4 disc=nsq EMPTY(label 1) zf=80544 Rfail=79828 Nfail=568
+cfg 1876: rank 18 k=4 disc=sq EMPTY(label 0) zf=81694 Rfail=80926 Nfail=644
+cfg 1877: rank 18 k=4 disc=sq EMPTY(label 2) zf=81694 Rfail=80926 Nfail=644
+cfg 1878: rank 18 k=4 disc=nsq EMPTY(label 2) zf=104352 Rfail=103272 Nfail=716
+cfg 1879: rank 18 k=4 disc=nsq EMPTY(label 2) zf=104352 Rfail=103272 Nfail=716
+cfg 1880: rank 18 k=4 disc=nsq EMPTY(label 0) zf=97392 Rfail=96104 Nfail=1060
+cfg 1881: rank 18 k=4 disc=sq EMPTY(label 1) zf=66352 Rfail=65384 Nfail=792
+cfg 1882: rank 18 k=4 disc=sq EMPTY(label 0) zf=66352 Rfail=65328 Nfail=800
+cfg 1883: rank 18 k=4 disc=nsq EMPTY(label 1) zf=70007 Rfail=69367 Nfail=592
+cfg 1884: rank 18 k=4 disc=sq EMPTY(label 0) zf=66056 Rfail=64976 Nfail=944
+cfg 1885: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=95136 Nfail=824
+cfg 1886: rank 18 k=4 disc=nsq EMPTY(label 1) zf=96048 Rfail=94872 Nfail=1088
+cfg 1887: rank 18 k=4 disc=sq EMPTY(label 0) zf=81694 Rfail=80926 Nfail=644
+cfg 1888: rank 18 k=4 disc=sq EMPTY(label 1) zf=81644 Rfail=80924 Nfail=616
+cfg 1889: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=111856 Nfail=984
+cfg 1890: rank 18 k=4 disc=sq EMPTY(label 1) zf=66352 Rfail=65328 Nfail=800
+cfg 1891: rank 18 k=4 disc=sq EMPTY(label 1) zf=66352 Rfail=65384 Nfail=792
+cfg 1892: rank 18 k=4 disc=sq EMPTY(label 0) zf=66056 Rfail=64976 Nfail=944
+cfg 1893: rank 18 k=4 disc=sq EMPTY(label 0) zf=81694 Rfail=80926 Nfail=644
+cfg 1894: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=94872 Nfail=1088
+cfg 1895: rank 18 k=4 disc=nsq EMPTY(label 0) zf=96048 Rfail=95136 Nfail=824
+cfg 1896: rank 18 k=4 disc=sq EMPTY(label 0) zf=112896 Rfail=111856 Nfail=984
+cfg 1897: rank 18 k=4 disc=nsq EMPTY(label 1) zf=70007 Rfail=69367 Nfail=592
+cfg 1898: rank 18 k=4 disc=sq EMPTY(label 1) zf=81644 Rfail=80924 Nfail=616
+cfg 1899: rank 18 k=4 disc=nsq EMPTY(label 0) zf=70007 Rfail=69367 Nfail=592
+cfg 1900: rank 18 k=4 disc=sq EMPTY(label 0) zf=81644 Rfail=80924 Nfail=616
+cfg 1901: rank 18 k=4 disc=nsq EMPTY(label 0) zf=80544 Rfail=79828 Nfail=568
+cfg 1902: rank 18 k=4 disc=sq EMPTY(label 0) zf=81694 Rfail=80926 Nfail=644
+cfg 1903: rank 18 k=4 disc=nsq EMPTY(label 0) zf=97392 Rfail=96104 Nfail=1060
+cfg 1904: rank 18 k=4 disc=nsq EMPTY(label 1) zf=80544 Rfail=79828 Nfail=568
+cfg 1905: rank 18 k=4 disc=nsq EMPTY(label 0) zf=70007 Rfail=69367 Nfail=592
+cfg 1906: rank 18 k=4 disc=sq EMPTY(label 0) zf=81694 Rfail=80926 Nfail=644
+cfg 1907: rank 18 k=4 disc=sq EMPTY(label 2) zf=81694 Rfail=80926 Nfail=644
+cfg 1908: rank 16 not rigid at m=18 (skipped)
+cfg 1909: rank 16 not rigid at m=18 (skipped)
+cfg 1910: rank 18 k=4 disc=nsq EMPTY(label 0) zf=82867 Rfail=81803 Nfail=808
+cfg 1911: rank 16 not rigid at m=18 (skipped)
+cfg 1912: rank 16 not rigid at m=18 (skipped)
+cfg 1913: rank 16 not rigid at m=18 (skipped)
+cfg 1914: rank 16 not rigid at m=18 (skipped)
+cfg 1915: rank 16 not rigid at m=18 (skipped)
+cfg 1916: rank 18 k=4 disc=nsq EMPTY(label 1) zf=82867 Rfail=81803 Nfail=808
+cfg 1917: rank 18 k=4 disc=sq EMPTY(label 1) zf=56916 Rfail=55204 Nfail=1136
+cfg 1918: rank 18 k=4 disc=nsq EMPTY(label 1) zf=82867 Rfail=81803 Nfail=808
+cfg 1919: rank 18 k=4 disc=nsq EMPTY(label 0) zf=82867 Rfail=81803 Nfail=808
+cfg 1920: rank 16 not rigid at m=18 (skipped)

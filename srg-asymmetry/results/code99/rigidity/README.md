@@ -1,0 +1,34 @@
+# Rigidity of a line pair, and the anatomy of the g = 32 exclusions (CODE99 §10)
+
+Scripts (in `scripts/`):
+
+| script | what it does |
+|---|---|
+| `code99_rigidity.cpp` | Theorem 10.8: for a pair of rank m or m − 1, the residual of each outer vertex is fixed by its option; norm and pairwise products give a binary constraint problem over the 60 labels, solved by forward checking |
+| `code99_rigidity_check.py` | (a) E symmetric and G = −2(E + wwᵀ); (b) block decomposition of ker E; (c) option lists and compatibility counts of the C++ engine recomputed independently |
+| `code99_pair_blocks.cpp` | block shapes (orbits of ⟨μ, ν, φ, ′⟩) and dim ker E_B for leaves |
+| `code99_pair_deaths.cpp` | single killer relations and the smallest killing subspace (duality: W kills a label iff W^⊥ misses its option set) |
+| `code99_pair_rankdist.cpp` | corank distribution of G for uniform (μ, ν, φ) |
+
+Build: `g++ -O2 -o rigidity scripts/code99_rigidity.cpp` (likewise for the others).
+
+## Files
+
+- `rigidity_check.txt`: output of `code99_rigidity_check.py check_config.txt <dump>`, all PASS. The dump comes from
+  `RIGID_DUMP=<dump> ./rigidity check_config.txt 20`.
+- `undecided34.txt`: the 46 configurations of rank 20 (m = 20, g = 34) that CP-SAT left undecided after 300 s each
+  (random sampling with `sample34.py`, columns k μ ν φ).
+  `undecided34_rigidity.txt` (`./rigidity undecided34.txt 20`): 4 have a label with no option satisfying the norm
+  condition, 42 have no assignment. Total time under one second.
+- `rung32_needed_cpsat.txt`: the 1920 leaves of the g = 32 run that the label filter did not exclude (1518 of rank
+  18 that went to CP-SAT, 402 of rank 15–16 handled by the hyperplane check).
+  `rung32_needed_cpsat_rigidity.txt` (`./rigidity --leaves ../two_star_dfs_all.dat rung32_needed_cpsat.txt 18`): all
+  1518 of rank 18 excluded again (1516 by the norm condition, 2 with no assignment); the 402 of rank ≤ 16 are not
+  rigid at m = 18 and are not decided here.
+- `rung32_sample60k.txt`, `blocks_rung32_sample60k.txt`: block shapes of 60 000 random leaves of the run.
+- `rung32_empty_sample4000.txt`, `deaths_rung32_empty4000.txt`, `killer_examples.txt`: killer statistics for 4000
+  random leaves that the label filter excludes.
+- `rankdist.txt`: corank distribution for 3·10⁶ uniform configurations.
+
+For rank m − 1 the discriminant class of W_v^⊥ enters; the engine tries both classes unless told which (third
+argument 1 = square, −1 = non-square), so its exclusions do not depend on that class.

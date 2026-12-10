@@ -1,0 +1,28 @@
+configurations: 60000   (ker E = sum of block kernels fails in 0)
+dim ker E - k (and whether k = 22 - r): [1,yes]:60000
+block structures (lines:dim ker E_B ...) by count:
+     30704  EMPTY  4:2 2:3 | r=18
+     10343  SIGN  4:2 2:3 | r=18
+      4305  EMPTY  6:5 | r=18
+      3991  EMPTY  4:3 2:2 | r=18
+      3399  SIGN  4:3 2:2 | r=18
+      2353  SIGN  5:4 1:1 | r=18
+      1911  EMPTY  5:4 1:1 | r=18
+      1184  EMPTY  4:3 2:3 | r=17
+       692  SIGN  6:5 | r=18
+       274  EMPTY  4:4 2:1 | r=18
+       267  SIGN  4:3 2:3 | r=17
+       207  SURVIVE  6:5 | r=18
+       130  SIGN  4:4 2:1 | r=18
+        88  EMPTY  6:6 | r=17
+        53  EMPTY  4:4 2:2 | r=17
+        24  SIGN  4:4 2:2 | r=17
+        17  EMPTY  5:5 1:1 | r=17
+        16  SIGN  5:5 1:1 | r=17
+        16  CODIM1  4:4 2:3 | r=16
+        11  EMPTY  4:5 2:1 | r=17
+         8  SURVIVE  5:4 1:1 | r=18
+         4  SIGN  4:5 2:1 | r=17
+         2  CODIM1  4:5 2:3 | r=15
+         1  CODIM1  4:5 2:2 | r=16
+distinct structures: 24

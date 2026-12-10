@@ -1,0 +1,5 @@
+random configurations: 3000000
+k=0 (rank 22): 2560952  frac 8.537e-01   sign-valid 2018638
+k=1 (rank 21): 429540  frac 1.432e-01   sign-valid 337299
+k=2 (rank 20): 9450  frac 3.150e-03   sign-valid 7330
+k=3 (rank 19): 58  frac 1.933e-05   sign-valid 34

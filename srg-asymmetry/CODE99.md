@@ -753,11 +753,108 @@ small k.
 - With Proposition 10.6 this settles m = 12, 14 and 16 (Theorem 10.2).
 - m = 18 needs the configurations of rank ≤ 18 (Corollary 10.3).
 - At m = 20, two or three forced relations leave tens of options per label, so the skeleton itself must decide.
+  Theorem 10.8 below decides it, configuration by configuration.
 - At m = 22 a pair of rank 22 needs no relation. So pairs of stars alone cannot exclude g ≥ 36. Beyond that one needs
   three or four stars, which must carry at least 3 and at least 11 relations at g = 42.
 
 *Symmetry* (observed). Every configuration of rank 14 or 15 found has a nontrivial stabiliser in S₆ ≀ Z₂, of order 4
 to 64. Random configurations have trivial stabilisers. Low joint rank seems to come with local symmetry.
+
+### Where the exclusions come from, and rigidity
+
+Added 10 December (second part).
+
+**Proposition 10.7** (proved; closed form and blocks). Write the equations of Lemma 10.4(b) as a 24 × 24 matrix E
+acting on (α, β), with rows E1(P) and then E2(P):
+
+    E = [ M_μ + B        Φ + 3I + B ]
+        [ Φᵀ + 3I + B    M_ν + B    ]
+
+Here B is the line pairing P ↦ P′, M_μ and M_ν are the star matchings, and Φ_{P,Q} = [Q = φ(P)].
+- E is symmetric, and G = −2(E + wwᵀ) with w = (𝟙, −𝟙).
+  - On one star, G is −2J − 2(M + B) (Lemma 7.2).
+  - Between the two stars, the products of Theorem 4.2(c) give 2J − 2(Φ + 3I + B).
+- Ew = −3w and E(𝟙, 𝟙) = 0, so ker G = ⟨w⟩ ⊕ ker E. Summing the rows E1 shows Σα = Σβ on ker E.
+- The equations at P involve only the orbit of P under ⟨μ, ν, φ, ′⟩. Call these orbits *blocks*. Then:
+  - ker E is the direct sum of the kernels of the blocks;
+  - each block B carries the vector (𝟙_B, 𝟙_B);
+  - rank G = 23 − Σ_B dim ker E_B. ∎
+
+*Checks.* `scripts/code99_rigidity_check.py` (a) and (b) run on 1500 random configurations.
+`scripts/code99_pair_blocks.cpp` runs on 60 000 leaves of the g = 32 run.
+
+*Where the exclusions at g = 32 come from* (observed; `results/code99/rigidity/`).
+- Low rank there is structural. Of 60 000 random leaves of rank ≤ 18:
+  - 84% split into a block of four lines and a block of two lines;
+  - 9% are a single block;
+  - 7% split into five lines and one line.
+- Take 4000 random leaves that Proposition 10.6 excludes.
+  - In 85% of them a single relation is enough: one vector of K empties a label by itself.
+  - Three quarters have exactly 8 such killers. Two are single-star relations of support 4 on the 2-line block, the
+    kind Theorem 7.3 forbids. The others combine these with block indicators.
+  - The remaining leaves need a 2-dimensional (6%) or 3-dimensional (8.5%) subspace of K. 0.1% need all of K.
+
+**Theorem 10.8** (proved; rigidity). Let u range over the 60 outer vertices, one per label. For the 24 vertices w of the
+pair, put b_u(w) = z_u·z_w = 1 − 2[u ~ w] − w₀(u)·w₀(w).
+- b_u depends only on the label of u and on π(u), π′(u).
+- b_u ⊥ ker G is Lemma 10.4(c).
+
+(a) If rank G = m, then z_u·z_{u′} = b_uᵀ G⁺ b_{u′} for every generalized inverse G⁺. Hence:
+- b_uᵀ G⁺ b_u = 5 (Theorem 4.2(b));
+- b_uᵀ G⁺ b_{u′} + w₀(u)·w₀(u′) ∈ {1, −1}, with −1 exactly when u ~ u′ (Theorem 4.1);
+- u and u′ have at most one common neighbour in N(v) ∪ X_x ∪ X_x′ if they are adjacent, and at most two otherwise.
+
+(b) Suppose rank G = m − 1. Then the residuals span a non-degenerate hyperplane V of W_v^⊥ (setting of Theorem 10.2).
+Write z_u = v_u + t_u e, with e ⊥ V and e·e = ε, where disc V · ε = disc W_v^⊥.
+- The norm condition becomes t_u² ε = 5 − b_uᵀ G⁺ b_u.
+- Each product gains the term t_u t_{u′} ε.
+
+*Proof.*
+- In (a) the span has dimension at least rank G = m, so it is W_v^⊥ and is non-degenerate.
+- Write z_u = Σ λ_w z_w. Then Gλ = b_u and z_u·z_{u′} = λᵀ b_{u′}. This does not depend on the choice of λ, because
+  b_{u′} ⊥ ker G.
+- (b) is the same computation inside V.
+- The last bullet of (a) is λ = 1, μ = 2. ∎
+
+*The engine.* Add the conditions of Lemma 10.5: π and π′ are bijections, and the zero filters hold. The result is a
+constraint problem on the 60 labels, and every constraint involves at most two of them.
+- `scripts/code99_rigidity.cpp` solves it by forward checking.
+- `code99_rigidity_check.py` (c) recomputes every option list and every compatibility count of one instance with
+  independent code:
+  - it runs the relation test twice, once through b_u and once through Lemma 10.4(c), with 0 disagreements on
+    113 646 options;
+  - it computes the products by a generic linear solve.
+
+*Results.*
+- **g = 32, a second time.** Proposition 10.6 left 1518 leaves of rank 18 for CP-SAT. Theorem 10.8 alone excludes
+  all of them:
+  - 1516 have a label with no option satisfying the norm condition;
+  - 2 have no assignment.
+
+  This is a second exclusion of those leaves that does not use CP-SAT.
+- **m = 20.** Random sampling found 46 configurations of rank 20 that CP-SAT could not decide in 300 seconds each.
+  Theorem 10.8 excludes all 46 in under a second in total:
+  - 4 by the norm condition;
+  - 42 with no assignment, most of them at the first branching.
+
+*How rare low rank is* (observed; `scripts/code99_pair_rankdist.cpp`, 3·10⁶ uniform configurations).
+
+| corank of G | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| observed frequency | 0.854 | 0.143 | 0.0032 | 1.9·10⁻⁵ |
+| random symmetric matrix over GF(7) | 0.854 | 0.142 | 0.0030 | 0.9·10⁻⁵ |
+
+- Coranks 1 and 2 behave like those of a random matrix, so there is no structure to classify.
+- Corank 4, the g = 32 rung, is structural: blocks, and the symmetry noted above.
+
+*The next rung.* At g = 34 every line pair has rank ≤ 20.
+- In the enumeration of Theorem 10.2 that is about 5·10⁹ configurations, against about 6.5·10⁵ for g = 32.
+- Theorem 10.8 decides each in about a millisecond. So g = 34 is a computation of order 10³ CPU-hours with the present
+  code. The leaves of rank ≤ 18, which may span a degenerate space at m = 20, need one hyperplane of K at a time on
+  top of that.
+- The open question is no longer whether single configurations can be decided.
+- At g = 36 every pair of rank 22 is rigid, but there is no relation filter, and essentially all ~10¹² configurations
+  would have to be decided.
 
 **What follows.** Let M be the 60 × 36 incidence matrix of the sets N(u) ∩ (N(v) ∪ X_x ∪ X_x′) ∖ {v, x, x′}.
 - MᵀM is fixed by (μ, ν, φ) (Lemma 10.5) and has rational rank 34.
@@ -774,6 +871,8 @@ to 64. Random configurations have trivial stabilisers. Low joint rank seems to c
 - Status: for fixed (μ, ν, φ), CP-SAT neither finds nor excludes a joint skeleton within ten minutes in the instances
   tried, including the Hamming-type configuration. Configurations that violate the signs in Lemma 10.5 are
   infeasible at once, for example φ(P) = P′ with flat μ.
+- When the pair is rigid (rank m), Theorem 10.8 closes this gap. The norm and product conditions are what CP-SAT was
+  missing.
 
 ## Reproduce
 
@@ -799,6 +898,11 @@ to 64. Random configurations have trivial stabilisers. Low joint rank seems to c
     ./two_star_dfs_leaves 16 results/code99/two_star_dfs_all.dat <list of "x b">   # all leaves of rank <= 16
     python3 scripts/code99_pair_forced.py           # Theorem 10.2: every rank <= 16 leaf excluded (pair_forced.txt)
     python3 scripts/code99_pair_relations.py        # §10: Lemma 10.4(b), aggregates, Lemma 10.5 on srg(243,22,1,2)
+    g++ -O2 -o rigidity scripts/code99_rigidity.cpp  # Theorem 10.8 (results/code99/rigidity/README.md)
+    ./rigidity results/code99/rigidity/undecided34.txt 20      # the 46 CP-SAT-undecided m = 20 samples: all excluded
+    ./rigidity --leaves results/code99/two_star_dfs_all.dat results/code99/rigidity/rung32_needed_cpsat.txt 18
+    RIGID_DUMP=dump.txt ./rigidity results/code99/rigidity/check_config.txt 20
+    python3 scripts/code99_rigidity_check.py results/code99/rigidity/check_config.txt dump.txt   # Prop 10.7, Thm 10.8 checks
     python3 scripts/todd_coxeter.py                 # coset enumeration, self-test
     python3 scripts/code99_uniform_rules.py         # §8: Theorem 8.1 (F21, Z7 and random rules)
     python3 scripts/code99_twisted147.py 2000       # §8: G_147 and closing its ball (strong; weak 2000 s)
