@@ -184,15 +184,25 @@ invariant.
     - The code of any 99-graph has dimension at least 26 (Theorem 7.4). The reason: around every
       vertex, the μ = 2 structure forbids exact linear relations among a star's residuals, so each
       star needs 11 dimensions. Twisted ("low-rank") stars cost more, not less.
-    - §10: 32 ≤ g ≤ 42. g ≥ 32 comes from exhaustive searches over the two stars on a line, of every
-      transport type, plus a filter: a configuration of rank r ≥ m − 1 must make all of its kernel into
-      relations, and then some vertex of the μ-skeleton has no admissible pair of neighbours (Theorem 10.2,
-      Proposition 10.6, `scripts/code99_two_star_dfs_all.c`, `scripts/code99_pair_forced.py`). Pairs of stars
-      alone cannot pass g = 36; beyond that it takes three or four stars. g ≤ 42 comes from Milgram's
-      formula, since at g = 44 the 7-part of the discriminant would be trivial (Theorem 10.1). Relations among the residuals of two stars are dual codewords, and their equations
-      and the joint μ-skeleton are explicit, checked on srg(243,22,1,2) (Lemmas 10.4, 10.5). Without
-      relations across the two stars of a line, g ≥ 36; three stars without relations would need
-      g ≥ 45. Whether the local structure allows such relations is open.
+    - §10: 34 ≤ g ≤ 42.
+      - The lower bound comes from exhaustive searches over the two stars on a line, of every transport type,
+        plus a filter. A configuration of rank r ≥ m − 1 must make all of its kernel into relations, and then
+        some vertex of the μ-skeleton has no admissible pair of neighbours. This gives g ≥ 32 (Theorem 10.2,
+        Proposition 10.6, `scripts/code99_two_star_dfs_all.c`, `scripts/code99_pair_forced.py`).
+      - g ≥ 34 runs the same search over all 2 977 359 configurations of rank ≤ 18 (Corollary 10.3,
+        `results/code99/rung32/`).
+      - The configurations the filter leaves, the Hamming configuration among them, fall to *rigidity*
+        (Theorem 10.8). When a pair's rank equals the residual dimension, every other residual is fixed by its
+        adjacencies, and the norm and product conditions over-determine them. Rigidity alone also excludes all
+        2 972 776 configurations of rank 17 and 18. It decided in under a second the m = 20 configurations
+        CP-SAT could not.
+      - g ≤ 42 comes from Milgram's formula, since at g = 44 the 7-part of the discriminant would be trivial
+        (Theorem 10.1).
+      - Relations among the residuals of two stars are dual codewords. Their equations and the joint μ-skeleton
+        are explicit, checked on srg(243,22,1,2) (Lemmas 10.4, 10.5), and the pair Gram matrix has a closed form
+        (Proposition 10.7).
+      - g = 34 is a finite computation of order 10³ CPU-hours with these tools. At g ≥ 36 every pair is rigid, but
+        there are too many configurations; that needs a uniform argument.
     - The Golay/BvLS mechanism (flat cover plus perfect code) cannot produce a 99-graph. Its twisted
       generalisation, a uniform group rule, collapses except for one geometry found here: G₁₄₇, a
       Cayley graph of F₇² ⋊ C₃ on a parabola. G₁₄₇ looks exactly like a 99-graph up to radius 2 but closes at

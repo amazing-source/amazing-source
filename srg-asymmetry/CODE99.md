@@ -30,7 +30,7 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
    space over GF(7), with pairwise products ±1 and vanishing frame operator. Every closed
    neighbourhood spans a non-degenerate 14-space, and every vertex at distance 2 projects onto it with
    norm 2.
-6. **The dimension of the code** (§4, §7, §10): **32 ≤ g ≤ 42**. Exact searches first excluded g ≤ 20
+6. **The dimension of the code** (§4, §7, §10): **34 ≤ g ≤ 42**. Exact searches first excluded g ≤ 20
    (Theorem 4.3). The structural argument of §7 supersedes them (Theorem 7.4):
    - the twelve residuals of every star need at least 11 dimensions;
    - parity then gives g ≥ 26;
@@ -38,8 +38,13 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
 
    Two stars on one line need at least 14 dimensions together, by an exhaustive search over all transport
    types. Every configuration of rank at most 16 would force so many relations across its two stars that some
-   vertex of the μ-skeleton has no admissible neighbours. So g ≥ 32 (Theorem 10.2). g ≤ 44 is the opposite
-   bound, and Milgram's formula excludes g = 44 (Theorem 10.1).
+   vertex of the μ-skeleton has no admissible neighbours. So g ≥ 32 (Theorem 10.2).
+
+   The same holds for the configurations of rank at most 18, about 3·10⁶ of them. The few the filter leaves are
+   excluded by rigidity: when a pair's rank equals the residual dimension, every other residual is fixed by its
+   adjacencies, and their products are over-determined. So g ≥ 34 (Corollary 10.3, Theorem 10.8).
+
+   g ≤ 44 is the opposite bound, and Milgram's formula excludes g = 44 (Theorem 10.1).
 7. **Golay and Berlekamp–van Lint–Seidel** (§5). The λ = 1, μ = 2 family has n = 1 + 2N², with N the
    number of lines per point.
    - The two members that exist (N = 2 and N = 11) are coset graphs of perfect ternary codes, because
@@ -620,7 +625,7 @@ turn it into an srg(99,14,1,2)?
   - a 99-graph can be neither, and it is not 3-colourable, so the forcing mechanism of T(q) is unavailable;
   - automorphisms of a 99-graph are exactly the permutations π with π(C) ⊆ C^⊥.
 
-## 10. Pairs of stars: 32 ≤ g ≤ 42, and relations among residuals
+## 10. Pairs of stars: 34 ≤ g ≤ 42, and relations among residuals
 
 Added 10 December. These results come from parallel exploratory searches in this session.
 - Theorem 10.1 is a corollary of Theorem 3.2 noticed there.
@@ -680,11 +685,44 @@ Milgram's formula requires the total Gauss sum e^{2πi·44/8} = −1. At g = 44 
 - Theorem 10.2 does not use Theorem 7.3. With it, the rank-14 family also dies at once: it puts three sum-zero
   relations on one star of type 2³, where Theorem 7.3 allows two.
 
-**Corollary 10.3** (the next rung). At g = 32 (m = 18), every line pair has rank ≤ 18.
+**Corollary 10.3** (computed; the next rung). g ≥ 34.
+
+*Proof.* Suppose g = 32, so m = 18. Then every line pair has rank ≤ 18.
 - Ranks 17 and 18 force all of the sum-zero kernel: 5 or 4 relations.
 - Ranks 15 and 16 force a hyperplane of it, and rank 14 a subspace of codimension at most 2.
-- A sample of 12 pair-orbits has about 377 configurations of rank ≤ 18 each. So the same method needs about 8·10⁵
-  configurations.
+
+**Enumeration.** `scripts/code99_two_star_dfs_leaves.c` with threshold 18 lists every configuration of rank ≤ 18
+over the 2178 star-swap-reduced pair-orbits. There are 2 977 359:
+
+| rank | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|
+| configurations | 8 | 145 | 4430 | 195 418 | 2 777 358 |
+
+The counts of rank ≤ 16 agree with the separate run behind Theorem 10.2.
+
+**Filter.** `scripts/code99_rung32_filter.py` applies Proposition 10.6.
+- 1 552 423 violate the signs of Lemma 10.5.
+- 1 411 748 of rank 17 or 18 have a label with no admissible option.
+- 3061 of rank ≤ 16 fail for the whole kernel and for every relation space of the allowed codimension: 8 of
+  rank 14 at codimension 2, and 3053 of rank 15 or 16 at codimension 1.
+- 10 070 of rank 17 or 18 pass (one of them is the Hamming configuration below), and 57 of rank 16 pass for some
+  hyperplane.
+
+  The last 133 434 leaves, from pair-orbit (7, 70) on, were filtered with a C++ port of the same test,
+  `scripts/code99_rung32_codimcheck.cpp`. In Python the codimension-2 search on the rank-14 leaves does not finish.
+  The port agrees with the Python verdicts on all 8307 leaves compared (2947 random ones and 5360 of that range).
+
+**The leaves the filter leaves.**
+- `scripts/code99_rung32_codim.py` excludes all 57 rank-16 survivors, hyperplane by hyperplane.
+- Theorem 10.8 excludes all 10 070 others: 10 063 have a label with no option of norm 5, and 7 have no assignment.
+- CP-SAT on the joint skeleton (`scripts/code99_rung32_survivors.py`, 120 seconds each) is not enough by itself here:
+  it times out on the most symmetric survivors.
+
+**Second exclusion.** Independently, Theorem 10.8 excludes every one of the 2 972 776 configurations of rank 17 or 18
+(`results/code99/rung32/README.md`).
+
+`scripts/code99_rung32_verify.py` checks that the filter log holds exactly one verdict per enumerated configuration,
+and that every survivor is excluded. g is even (Theorem 3.2), so g ≥ 34. ∎
 
 The Hamming stars (flat transports, φ the identity) have rank 17: this is the H(7,3) ball of §7.
 
@@ -751,7 +789,8 @@ small k.
 
 *The ladder.* At residual dimension m, a line pair of rank r carries at least 22 − ⌊(m + r)/2⌋ sum-zero relations.
 - With Proposition 10.6 this settles m = 12, 14 and 16 (Theorem 10.2).
-- m = 18 needs the configurations of rank ≤ 18 (Corollary 10.3).
+- m = 18 is settled over the configurations of rank ≤ 18, with Theorem 10.8 for the few the filter leaves
+  (Corollary 10.3).
 - At m = 20, two or three forced relations leave tens of options per label, so the skeleton itself must decide.
   Theorem 10.8 below decides it, configuration by configuration.
 - At m = 22 a pair of rank 22 needs no relation. So pairs of stars alone cannot exclude g ≥ 36. Beyond that one needs
@@ -828,12 +867,17 @@ constraint problem on the 60 labels, and every constraint involves at most two o
   spaces over GF(7). It covers both a rigid span and a span with a one-dimensional radical; 0 mismatches.
 
 *Results.*
-- **g = 32, a second time.** Proposition 10.6 left 1518 leaves of rank 18 for CP-SAT. Theorem 10.8 alone excludes
-  all of them:
-  - 1516 have a label with no option satisfying the norm condition;
-  - 2 have no assignment.
+- **g = 32.** Theorem 10.8 alone excludes every configuration of rank 17 or 18 in the enumeration of Corollary 10.3,
+  2 972 776 of them:
+  - 1 550 958 violate the signs of Lemma 10.5;
+  - the others have a label with no option satisfying the norm condition, except 7 that have no assignment.
 
-  This is a second exclusion of those leaves that does not use CP-SAT.
+  The rank-17 configurations are excluded for both discriminant classes of W_v^⊥. This includes the 10 070 that
+  Proposition 10.6 does not exclude. CP-SAT times out on the most symmetric of these.
+- **The Hamming configuration** (flat transports, φ the identity, rank 17) is the hardest case.
+  - Every option satisfies all of its relations, so Proposition 10.6 lets it through.
+  - CP-SAT does not decide it in 120 seconds.
+  - Theorem 10.8 excludes it after 1057 search nodes.
 - **m = 20.** Random sampling found 46 configurations of rank 20 that CP-SAT could not decide in 300 seconds each.
   Theorem 10.8 excludes all 46 in under a second in total:
   - 4 by the norm condition;
@@ -850,10 +894,10 @@ constraint problem on the 60 labels, and every constraint involves at most two o
 - Corank 4, the g = 32 rung, is structural: blocks, and the symmetry noted above.
 
 *The next rung.* At g = 34 every line pair has rank ≤ 20.
-- In the enumeration of Theorem 10.2 (2178 pair-orbits, all φ), that is about 3·10⁹ configurations, against about
-  10⁶ for g = 32.
+- In the enumeration of Theorem 10.2 (2178 pair-orbits, all φ), that is about 3·10⁹ configurations, against
+  3·10⁶ for g = 32 (Corollary 10.3).
 - Theorem 10.8 decides each in about 2 ms with the present code. 1714 random sign-valid configurations of rank 20 were
-  all excluded in 3.6 seconds; 1512 of them failed at the first branching. So g = 34 is a computation of order 10³
+  all excluded in 2.4 seconds; 1512 of them failed at the first branching. So g = 34 is a computation of order 10³
   CPU-hours.
 - The leaves of rank ≤ 18 need more work on top of that. At m = 20 their residuals may span a degenerate space, so
   they must be taken one hyperplane of K at a time.
@@ -903,6 +947,12 @@ constraint problem on the 60 labels, and every constraint involves at most two o
     gcc -O2 -o two_star_dfs_leaves scripts/code99_two_star_dfs_leaves.c
     ./two_star_dfs_leaves 16 results/code99/two_star_dfs_all.dat <list of "x b">   # all leaves of rank <= 16
     python3 scripts/code99_pair_forced.py           # Theorem 10.2: every rank <= 16 leaf excluded (pair_forced.txt)
+    ./two_star_dfs_leaves 18 results/code99/two_star_dfs_all.dat results/code99/rung32/partI.txt > leaves18_partI.txt   # Corollary 10.3, I = 0,1,2
+    python3 scripts/code99_rung32_filter.py WORKDIR    # Proposition 10.6 at m = 18 (filter18_log.txt)
+    g++ -O2 -o codimcheck scripts/code99_rung32_codimcheck.cpp   # C++ port of the filter (rank-14 codim-2 search)
+    python3 scripts/code99_rung32_codim.py WORKDIR/survivors_codim.txt   # SURVIVE(codim1) leaves
+    ./rigidity --leaves results/code99/two_star_dfs_all.dat results/code99/rung32/survivors.txt 18   # SURVIVE leaves
+    python3 scripts/code99_rung32_verify.py WORKDIR filter18_log.txt survivors.txt survivors_rigidity.txt   # completeness
     python3 scripts/code99_pair_relations.py        # §10: Lemma 10.4(b), aggregates, Lemma 10.5 on srg(243,22,1,2)
     g++ -O2 -o rigidity scripts/code99_rigidity.cpp  # Theorem 10.8 (results/code99/rigidity/README.md)
     ./rigidity results/code99/rigidity/undecided34.txt 20      # the 46 CP-SAT-undecided m = 20 samples: all excluded

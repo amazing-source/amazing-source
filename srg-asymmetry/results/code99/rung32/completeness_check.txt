@@ -1,0 +1,18 @@
+(1) leaves 2977359 (distinct 2977359), filter verdicts 2977359 (distinct 2977359), multisets equal: True
+(2) pair-orbits 2178, with DONE line 2178, missing 0
+(3) SURVIVE leaves 10070: checked 6377, INFEASIBLE 6351; SURVIVE(codim) leaves 57: decided 57, DEAD 57
+(4) by rank and verdict:
+    rank 14 CODIM2: 8
+    rank 15 CODIM1: 115
+    rank 15 SIGN: 30
+    rank 16 CODIM1: 2938
+    rank 16 SIGN: 1435
+    rank 16 SURVIVE(codim1): 57
+    rank 17 EMPTY: 126900
+    rank 17 SIGN: 68517
+    rank 17 SURVIVE: 1
+    rank 18 EMPTY: 1284848
+    rank 18 SIGN: 1482441
+    rank 18 SURVIVE: 10069
+(3b) Theorem 10.8 on the survivor list: 10070 leaves, excluded 10070; SURVIVE leaves excluded by it: 10070
+ALL LEAVES EXCLUDED
