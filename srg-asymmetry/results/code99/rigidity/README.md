@@ -47,4 +47,13 @@ argument 1 = square, −1 = non-square), so its exclusions do not depend on that
   `rank22_random800_star0.txt` (`RIGID_SUB=star:0 ./rigidity rank22_random800.txt 22`, run in four quarters): the
   first 729 that were run (187, 183, 173 and 186 of the four quarters of 200) are all infeasible. At g = 36, a generic
   line cannot accommodate the 10 outer vertices of even one star.
+- `rank21_random200.txt`: 200 random sign-valid configurations of rank 21 (`./rankdist 3000 7 1 out | head -200`).
+  `rank21_random200_star0.txt`:
+  - `RIGID_SUB=star:0 ./rigidity rank21_random200.txt 22 -1 2000000` on the first 62, with the class δ = −1 that
+    g = 36 forces: 61 infeasible. The 62nd (configuration 25, an outlier with 1031 options per label against a typical
+    380) hits the node limit.
+  - The first 13 with the other class (δ = +1): 13 infeasible.
+
+  So rank-21 lines are no looser than rank-22 lines at g = 36. An earlier note said otherwise; it came from a run on
+  such an outlier that hit the node limit.
 

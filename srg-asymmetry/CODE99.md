@@ -963,8 +963,15 @@ n-dimensional correction. Once n outer vertices are chosen, the correction is fi
 `RIGID_SUB=star:P`).
 - For a line pair of rank 22, already the 10 outer vertices of a single star cannot be placed. This holds for 729 of
   729 random sign-valid configurations, and for 40 of 40 with φ fixing the star's two points.
-- Lines of rank 21 have one free coordinate and about 1300 options per label, and a single star is then placeable in
-  general. There the contradiction needs more stars.
+- Lines of rank 21 (one free coordinate) are no looser (`rank21_random200_star0.txt`).
+  - With the class δ = −1 that g = 36 forces, they have about 380 options per label (265 to 460).
+  - A single star is infeasible for 61 of the first 62 random sign-valid configurations of `rank21_random200.txt`. The
+    62nd, an outlier with about 1000 options per label, is undecided after 2·10⁶ nodes. The other class gives 13 of 13.
+  - Each extra corank adds a free coordinate, a factor 7 in options, and removes one through a relation condition. So
+    the number of options stays near 400.
+
+  *Corrected 10 December.* An earlier version said that a single star is placeable at rank 21 in general. That came
+  from a run that hit its node limit on such an outlier.
 - Counting conditions against freedom suggests the contradiction needs about 10, 20, 25 and 30 outer vertices at
   g = 36, 38, 40 and 42, all within the 60 of one line.
 
