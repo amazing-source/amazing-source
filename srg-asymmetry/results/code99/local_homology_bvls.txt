@@ -1,0 +1,7 @@
+global: rank_p(A - rI) = 67;  (A-rI)^2 == 2J mod p: True
+local: |D2| = 220, A2 regular of degree {np.int64(20)}, each D2 vertex in {np.int64(2)} stars
+(1) M^T M invertible mod p: False;  U A2-invariant (rank [M | A2 M] = rank M): True
+(2) dim V = 198;  N maps V into V: True;  N^2 = 0 on V: True
+(3) eigenvalues of A2 compressed to V (with the 22 zeros of U): {-5.0: 88, 0.0: 22, 4.0: 110}
+(4) local rank m = rank_p(N on V) = 44;  global rank - (k+1) = 44
+(5) local homology dim = 110;  global homology dim (on 1-perp) = 110  (rank on 1-perp 66)

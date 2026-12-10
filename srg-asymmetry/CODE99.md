@@ -906,6 +906,74 @@ constraint problem on the 60 labels, and every constraint involves at most two o
   would have to be decided. Theorem 10.8 still decides them one at a time: 20 random configurations of rank 22 at
   m = 22 were all excluded, after 2.5·10³ to 4·10⁵ search nodes (about 6 seconds each).
 
+### What g ≥ 36 means
+
+**Theorem 10.9** (proved; local homology). Fix a vertex v.
+- Let V be the 70-dimensional space of vectors on the 84 distance-2 vertices whose sum over every star vanishes.
+- Let A₂ be the graph on the distance-2 vertices and N = A₂ + 4I.
+
+Then:
+- (a) N maps V into itself, is self-adjoint, and N² ≡ 0 on V modulo 7.
+- (b) The residual Gram on V is −2N. So W_v^⊥ ≅ V/ker N, and m = g − 14 = rank N.
+- (c) The relations among residuals beyond the star sums form ker N. The neighbourhood relations
+  4z_w + Σ_{w′∼w} z_{w′} = 0 span im N. The rest, ker N / im N, has dimension 70 − 2m = 98 − 2g. It is the same
+  space at every vertex, namely C^⊥/(C ⊕ ⟨𝟙⟩).
+- (d) Over Q, A₂ has on V only the eigenvalues 3 (multiplicity 40) and −4 (30). The homology of (c) splits into the
+  7-unimodular parts of the two eigenlattices, of dimensions 54 − g and 44 − g.
+
+*Proof.*
+- (a) The μ-skeleton counts give (A₂ + 4I)M = M(3I − B + J), where M is the vertex–star incidence. So the star space
+  U = col M is invariant.
+- M^TM has eigenvalues 24, 10 and 12, all prime to 7. So F₇^84 = U ⊕ V, and V = U^⊥ is invariant too.
+- On V, A₂² + A₂ − 12I = 2J − MM^T vanishes, and A₂ − 3I ≡ A₂ + 4I modulo 7.
+- (b) Z = −2(A₂ + 4I) − 2M(3I + B)M^T + 4J by Theorem 4.2(c), and the last two terms vanish on V.
+- (c) Use rank₇(A + 4I) = g + 1 and restrict to the distance-2 coordinates.
+- (d) The eigenvalues follow from (a). The splitting is the glue of the eigenlattices of V ∩ Z^84, which is
+  7-unimodular. ∎
+
+So g ≥ 36 means at most 26 extra relations, with the −4 part at most 8-dimensional; at g = 42 it is 2-dimensional.
+g = 44 would make it 0, which Theorem 10.1 excludes.
+
+*Check* (`scripts/code99_local_homology_check.py`, `results/code99/local_homology_bvls.txt`). On srg(243,22,1,2) at
+p = 3, with eigenvalues 4 and −5:
+- U is invariant and N² = 0 on V;
+- the spectrum on V is exactly {4^110, −5^88};
+- the local rank is 44 = global rank − 23;
+- the local homology has dimension 110, the global value.
+
+*Remark* (Laplacians). E = 7I − L, where L is the Laplacian of the weighted graph on the 24 star vertices whose edge
+weights are the coefficients of Lemma 10.4(b). Every vertex of that graph has weighted degree 7.
+- So G ≡ 2L − 2wwᵀ modulo 7. A pair's corank is the 7-rank of the sandpile group of this transport graph, plus its
+  number of components minus one.
+- The blocks of Proposition 10.7 are its components.
+- Coranks 1 and 2 behave like those of sandpile groups of random graphs.
+- Likewise Z ≡ 2L′ + 4J for the whole distance-2 structure.
+
+**Proposition 10.10** (proved; rigidity up to g − 36 dimensions). A line pair has rank at most 22 = 24 − 2. Suppose its
+rank is 22.
+- Its residuals span a non-degenerate 22-space V₀.
+- Every outer residual is z_u = v_u + w_u, with v_u fixed by the option of u (Theorem 10.8) and w_u ∈ V₀^⊥, of
+  dimension n = g − 36.
+- The matrix (w_u·w_{u′}) = Z_RR − B G⁺ Bᵀ has rank at most n.
+
+So every g from 36 to 42 is the same finite problem: a line configuration, the options of its 60 outer vertices, and an
+n-dimensional correction. Once n outer vertices are chosen, the correction is fixed up to binary choices.
+
+*The obstruction at g = 36 is local* (observed; `results/code99/rigidity/rank22_random800_star0.txt`, engine option
+`RIGID_SUB=star:P`).
+- For a line pair of rank 22, already the 10 outer vertices of a single star cannot be placed. This holds for 729 of
+  729 random sign-valid configurations, and for 40 of 40 with φ fixing the star's two points.
+- Lines of rank 21 have one free coordinate and about 1300 options per label, and a single star is then placeable in
+  general. There the contradiction needs more stars.
+- Counting conditions against freedom suggests the contradiction needs about 10, 20, 25 and 30 outer vertices at
+  g = 36, 38, 40 and 42, all within the 60 of one line.
+
+*What remains.* The cost does not grow with g. It is the number of line configurations, about 10¹² up to symmetry, and
+it is the same for every g ≥ 36. A proof for g ≥ 36 must avoid enumerating them, in one of two ways:
+- classify the rare lines that admit a star;
+- or prove, for every configuration, a lower bound on the rank of three or four stars around a vertex. These ranks
+  must be at most m.
+
 **What follows.** Let M be the 60 × 36 incidence matrix of the sets N(u) ∩ (N(v) ∪ X_x ∪ X_x′) ∖ {v, x, x′}.
 - MᵀM is fixed by (μ, ν, φ) (Lemma 10.5) and has rational rank 34.
   - The 36 equations MᵀM·w = 0, obtained by summing Lemma 10.4(c), are implied by (b) (checked on 1500
@@ -959,6 +1027,8 @@ constraint problem on the 60 labels, and every constraint involves at most two o
     ./rigidity --leaves results/code99/two_star_dfs_all.dat results/code99/rigidity/rung32_needed_cpsat.txt 18
     RIGID_DUMP=dump.txt ./rigidity results/code99/rigidity/check_config.txt 20
     python3 scripts/code99_rigidity_check.py results/code99/rigidity/check_config.txt dump.txt   # Prop 10.7, Thm 10.8 checks
+    python3 scripts/code99_local_homology_check.py   # Theorem 10.9 on srg(243,22,1,2) at p = 3
+    RIGID_SUB=star:0 ./rigidity results/code99/rigidity/rank22_random800.txt 22   # one star at g = 36 (Prop 10.10 remark)
     python3 scripts/todd_coxeter.py                 # coset enumeration, self-test
     python3 scripts/code99_uniform_rules.py         # §8: Theorem 8.1 (F21, Z7 and random rules)
     python3 scripts/code99_twisted147.py 2000       # §8: G_147 and closing its ball (strong; weak 2000 s)

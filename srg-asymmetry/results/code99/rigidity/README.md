@@ -38,3 +38,13 @@ Build: `g++ -O2 -o rigidity scripts/code99_rigidity.cpp` (likewise for the other
 
 For rank m − 1 the discriminant class of W_v^⊥ enters; the engine tries both classes unless told which (third
 argument 1 = square, −1 = non-square), so its exclusions do not depend on that class.
+
+## g ≥ 36 (CODE99 Theorem 10.9, Proposition 10.10)
+
+- `RIGID_SUB=star:P` (or `line:j`, comma-separated) restricts the engine to the outer labels of one star or line. The
+  bijectivity of π, π′ is then only required as injectivity.
+- `rank22_random800.txt` (`./rankdist 1300 2026 0 out | head -800`): 800 random sign-valid configurations of rank 22.
+  `rank22_random800_star0.txt` (`RIGID_SUB=star:0 ./rigidity rank22_random800.txt 22`, run in four quarters): the
+  first 729 that were run (187, 183, 173 and 186 of the four quarters of 200) are all infeasible. At g = 36, a generic
+  line cannot accommodate the 10 outer vertices of even one star.
+

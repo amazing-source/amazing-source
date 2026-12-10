@@ -81,7 +81,7 @@ bool inverse(vector<vector<int>> A, vector<vector<int>>& Inv, int& det) {
 }
 
 struct Opt { int e, f; int tsign; vector<int> bJ, hb; int pa, pb, fa, fb; };
-static const int MAXO = 1024;
+static const int MAXO = 4096;
 typedef bitset<MAXO> BS;
 
 int NL; vector<pair<int,int>> LABELS, PAIRS; vector<vector<Opt>> OPTS;
@@ -90,12 +90,13 @@ vector<vector<char>> ROWDONE; int G_r, G_m, G_eps; long G_cpairs, G_ctot;
 static int pval(const vector<array<int,2>>& l1, const vector<array<int,2>>& l2);
 static array<int,2> pt(int Pp);
 void compute_row(int l, int o);
-long nodes, nodelimit; bool limit_hit;
+long nodes, nodelimit; bool limit_hit; vector<char> SUBSET; bool SUBMODE = false;
 vector<int> pairidx_e_of, pairidx_f_of;
 
 bool search(vector<BS>& dom, vector<char>& assigned, vector<char>& usedE, vector<char>& usedF, int depth, vector<int>& sol) {
     if (++nodes > nodelimit) { limit_hit = true; return false; }
     if (depth == NL) return true;
+    if (SUBMODE) { bool all = true; for (int l = 0; l < NL; l++) if (!assigned[l]) { all = false; break; } if (all) return true; }
     // coverage: every non-adjacent pair must remain available for pi (bijection) — checked via counts
     int best = -1, bsz = 1 << 30;
     for (int l = 0; l < NL; l++) if (!assigned[l]) { int c = dom[l].count(); if (c < bsz) { bsz = c; best = l; } }
@@ -107,8 +108,8 @@ bool search(vector<BS>& dom, vector<char>& assigned, vector<char>& usedE, vector
             for (int o = dom[l]._Find_first(); o < (int)OPTS[l].size(); o = dom[l]._Find_next(o)) { covE[OPTS[l][o].e] = 1; covF[OPTS[l][o].f] = 1; }
         }
         for (int i = 0; i < 66; i++) {
-            if (pairidx_e_of[i] && !usedE[i] && !covE[i]) return false;
-            if (pairidx_f_of[i] && !usedF[i] && !covF[i]) return false;
+            if (!SUBMODE && pairidx_e_of[i] && !usedE[i] && !covE[i]) return false;
+            if (!SUBMODE && pairidx_f_of[i] && !usedF[i] && !covF[i]) return false;
         }
     }
     int l = best; assigned[l] = 1;
@@ -184,6 +185,22 @@ int main(int argc, char** argv) {
     nodelimit = argc > 4 ? atol(argv[4]) : 50000000L;
     for (int a = 0; a < 12; a++) for (int b = a + 1; b < 12; b++) { PAIRS.push_back({a, b}); if (a / 2 != b / 2) LABELS.push_back({a, b}); }
     NL = LABELS.size();
+    if (getenv("RIGID_SUB")) {
+        SUBMODE = true; SUBSET.assign(NL, 0); string spec = getenv("RIGID_SUB");
+        // comma-separated list of "line:j" / "star:P"
+        size_t pos = 0;
+        while (pos < spec.size()) {
+            size_t e = spec.find(',', pos); if (e == string::npos) e = spec.size();
+            string tok = spec.substr(pos, e - pos); pos = e + 1;
+            int val = atoi(tok.substr(tok.find(':') + 1).c_str());
+            for (int l = 0; l < NL; l++) {
+                int a = LABELS[l].first, b = LABELS[l].second;
+                if (tok.rfind("line:", 0) == 0 && (a / 2 == val - 1 || b / 2 == val - 1)) SUBSET[l] = 1;
+                if (tok.rfind("star:", 0) == 0 && (a == val || b == val)) SUBSET[l] = 1;
+            }
+        }
+        int cnt = 0; for (char c : SUBSET) cnt += c; fprintf(stderr, "subset mode: %d labels\n", cnt);
+    }
     auto pairindex = [&](int a, int b) { if (a > b) swap(a, b); for (int i = 0; i < 66; i++) if (PAIRS[i].first == a && PAIRS[i].second == b) return i; return -1; };
     char line[2048]; int cfg = 0;
     while (fgets(line, sizeof line, f)) {
@@ -294,7 +311,7 @@ int main(int argc, char** argv) {
                     }
                 }
                 totopt += OPTS[li].size();
-                if (OPTS[li].empty() && emptylab < 0) emptylab = li;
+                if (OPTS[li].empty() && emptylab < 0 && (!SUBMODE || SUBSET[li])) emptylab = li;
                 if ((int)OPTS[li].size() > MAXO) { printf("cfg %d: too many options (%zu)\n", cfg, OPTS[li].size()); return 1; }
             }
             char dl[32] = ""; if (r == m - 1) snprintf(dl, sizeof dl, " delta=%s", delta == 1 ? "sq" : "nsq");
@@ -319,6 +336,7 @@ int main(int argc, char** argv) {
             pairidx_e_of.assign(66, 0); pairidx_f_of.assign(66, 0);
             for (int i = 0; i < 66; i++) { if (mu[PAIRS[i].first] != PAIRS[i].second) pairidx_e_of[i] = 1; if (nu[PAIRS[i].first] != PAIRS[i].second) pairidx_f_of[i] = 1; }
             vector<char> assigned(NL, 0), usedE(66, 0), usedF(66, 0); vector<int> sol(NL, -1);
+            if (SUBMODE) for (int l = 0; l < NL; l++) if (!SUBSET[l]) { assigned[l] = 1; dom[l].reset(); }
             nodes = 0; limit_hit = false;
             bool found = search(dom, assigned, usedE, usedF, 0, sol);
             compat_pairs = G_cpairs; compat_tot = G_ctot;
