@@ -30,14 +30,16 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
    space over GF(7), with pairwise products ±1 and vanishing frame operator. Every closed
    neighbourhood spans a non-degenerate 14-space, and every vertex at distance 2 projects onto it with
    norm 2.
-6. **The dimension of the code** (§4, §7, §10): **28 ≤ g ≤ 42**. Exact searches first excluded g ≤ 20
+6. **The dimension of the code** (§4, §7, §10): **30 ≤ g ≤ 42**. Exact searches first excluded g ≤ 20
    (Theorem 4.3). The structural argument of §7 supersedes them (Theorem 7.4):
    - the twelve residuals of every star need at least 11 dimensions;
    - parity then gives g ≥ 26;
    - if g = 26, every line-to-line transport in the graph is odd.
 
-   Two odd stars on one line need at least 15 dimensions together, by an exhaustive search, so g ≥ 28
-   (Theorem 10.2). g ≤ 44 is the opposite bound, and Milgram's formula excludes g = 44 (Theorem 10.1).
+   Two stars on one line need at least 15 dimensions together, by an exhaustive search over all transport
+   types. The one exception, a family of rank 14, would force three relations on a line-pairing star, which
+   §7 forbids. So g ≥ 30 (Theorem 10.2). g ≤ 44 is the opposite bound, and Milgram's formula excludes
+   g = 44 (Theorem 10.1).
 7. **Golay and Berlekamp–van Lint–Seidel** (§5). The λ = 1, μ = 2 family has n = 1 + 2N², with N the
    number of lines per point.
    - The two members that exist (N = 2 and N = 11) are coset graphs of perfect ternary codes, because
@@ -618,11 +620,11 @@ turn it into an srg(99,14,1,2)?
   - a 99-graph can be neither, and it is not 3-colourable, so the forcing mechanism of T(q) is unavailable;
   - automorphisms of a 99-graph are exactly the permutations π with π(C) ⊆ C^⊥.
 
-## 10. Pairs of stars: 28 ≤ g ≤ 42, and relations among residuals
+## 10. Pairs of stars: 30 ≤ g ≤ 42, and relations among residuals
 
 Added 10 December. Both theorems come from parallel exploratory searches in this session. Theorem 10.1 is a
-corollary of Theorem 3.2 noticed there. Theorem 10.2 is an exhaustive computation, re-run and re-implemented
-independently with a different symmetry reduction.
+corollary of Theorem 3.2 noticed there. Theorem 10.2 rests on two exhaustive computations: the odd case was
+re-implemented independently, and the general case was code-reviewed and re-run.
 
 **Theorem 10.1** (proved). g ≤ 42.
 
@@ -630,28 +632,59 @@ independently with a different symmetry reduction.
 Milgram's formula requires the total Gauss sum e^{2πi·44/8} = −1. At g = 44 the 7-part is trivial, so the total is
 1 ≠ −1. With g ≤ 44 and g even, g ≤ 42. ∎
 
-**Theorem 10.2** (computed; uses Theorem 7.3). g ≥ 28.
+**Theorem 10.2** (computed; uses Theorem 7.3). g ≥ 30.
 
-*Proof.* Suppose g = 26. Then m = 12, and every transport is odd (Theorem 7.4). Take a vertex v and a line
-{v, x, x′}.
-- The 24 residuals of X_x ∪ X_x′ lie in W_v^⊥, a non-degenerate space of dimension m. So their Gram matrix
-  G = (1 − 2A − P0) mod 7 has rank at most 12. Here the diagonal is 5 and P0 holds the products w₀·w₀′ of
+*Setting.* Take a vertex v and a line {v, x, x′}.
+- The 24 residuals of X_x ∪ X_x′ lie in W_v^⊥, a non-degenerate space of dimension m = g − 14. So their Gram matrix
+  G = (1 − 2A − P0) mod 7 has rank at most m. Here the diagonal is 5 and P0 holds the products w₀·w₀′ of
   Theorem 4.2(c).
 - A consists of three matchings: the star matching at x, the star matching at x′, and the perfect matching φ between
   the two stars given by μ-skeleton (c).
-- The search `scripts/code99_two_star_dfs.c` is exhaustive:
-  - the star matching at x runs over its 4 odd orbits under S₆ ≀ Z₂ (which fixes P0 and acts on both stars at once);
-  - the star matching at x′ runs over all 3105 odd matchings;
-  - φ is found by depth-first search, pruned by the rank of a Schur complement.
-- It finds no configuration of rank at most 12 (3.7 million nodes). An independent implementation with a different
-  reduction agrees (12.3 million nodes). ∎
+- If the residuals span a space of dimension d, then d ≥ rank G, and its radical of dimension d − rank G costs:
+  m ≥ 2d − rank G (§7).
 
-**Corollary 10.3** (computed).
-- Two odd stars on one line always have joint residual rank at least 15. This is the same search with threshold 14,
-  about 64 million nodes (`results/code99/two_star_dfs_T14.txt`).
-- So if g = 28, no vertex has two odd transports on one line.
-- Any two edges of a line share a vertex, so then every line carries at most one edge of odd transport.
-- The Hamming stars (flat transports, φ the identity) have rank 17: this is the H(7,3) ball of §7.
+*Proof.*
+- **Odd stars** (the first step).
+  - At g = 26 every transport is odd (Theorem 7.4).
+  - The search `scripts/code99_two_star_dfs.c` is exhaustive over odd pairs:
+    - the star matching at x runs over its 4 odd orbits under S₆ ≀ Z₂, which fixes P0 and acts on both stars at once;
+    - the star matching at x′ runs over all 3105 odd matchings;
+    - φ is found by depth-first search, pruned by the rank of a Schur complement.
+  - Every odd pair has rank ≥ 15. With threshold 12 the search takes 3.7 million nodes, and an independent
+    implementation with a different reduction agrees. With threshold 14 it takes 64 million nodes
+    (`results/code99/two_star_dfs_T12.txt`, `two_star_dfs_T14.txt`).
+  - So g ≠ 26.
+- **All types.** The search `scripts/code99_two_star_dfs_all.c` covers every transport type:
+  - the star matching at x runs over the 11 orbit representatives;
+  - the star matching at x′ runs over the orbits of their stabilisers (3580 pair-orbits);
+  - φ is found by depth-first search, pivoting on the star of larger Gram rank.
+
+  Every configuration has rank ≥ 15 except one family: both transports of type 2³, equal star matchings, and the 8
+  bijections φ of one orbit, all of rank exactly 14 (`results/code99/two_star_dfs_all_T14.txt`). The run without the
+  star-swap reduction agrees with the reduced run.
+- **The family at g = 28.**
+  - At g = 28 we have m = 14, so every line pair would lie in that family.
+  - There rank G = 14 = m. So the residuals span W_v^⊥ with no radical, and every vector of ker G (dimension 10) is a
+    relation.
+  - Among them is a 3-dimensional space of sum-zero relations on X_x alone. Theorem 7.3 allows at most 2 on a star of
+    type 2³. So g ≠ 28.
+- g is even (Theorem 3.2), so g ≥ 30. ∎
+
+The search for all types was written in this session's parallel runs, code-reviewed, and re-run. The kernel structure
+of the rank-14 family (rank 14; kernel dimension 10; dimension 4 on each star, 3 of them sum-zero) was recomputed
+directly.
+
+**Corollary 10.3** (computed; the next rung).
+- At g = 30 (m = 16), every line pair has rank 14, 15 or 16.
+- Rank 15 occurs only for the type pairs (4 2, 4 2), (4 2, 2³), (3 3, 3 3), (3 2 1, 3 2 1), (2³, 2³), (2³, 2²1²) and
+  (2²1², 2²1²) (`results/code99/two_star_dfs_all_T15.txt`).
+- For ranks 15 and 16, the inequality m ≥ 2d − rank forces d = rank. So the span has no radical, and all of ker G
+  consists of relations: 7 or 6 beyond the two star sums. Most of them must run across the two stars, because Theorem
+  7.3 bounds the relations on a single star.
+- Whether a joint skeleton (Lemma 10.5 below) can carry them is the next rung. If no such configuration can, then
+  g ≥ 32.
+
+The Hamming stars (flat transports, φ the identity) have rank 17: this is the H(7,3) ball of §7.
 
 *Remark.* An informal, unreviewed online research log (GitHub, YesterdaysLemon/conway-99-research, README
 "Wave 66", 2026) states the same range, rank₇(2A − J + I) ∈ {28, 30, …, 42}, by way of the difference lattice of the
@@ -733,6 +766,10 @@ neighbours are listed in the formula. ∎
     gcc -O2 -o two_star_dfs scripts/code99_two_star_dfs.c
     ./two_star_dfs 12 results/code99/two_star_dfs_odd.dat   # Theorem 10.2, seconds (results/code99/two_star_dfs_T12.txt)
     ./two_star_dfs 14 results/code99/two_star_dfs_odd.dat   # Corollary 10.3, about an hour (two_star_dfs_T14.txt)
+    python3 scripts/code99_two_star_dfs_all_prep.py results/code99/two_star_dfs_all.dat
+    gcc -O2 -o two_star_dfs_all scripts/code99_two_star_dfs_all.c
+    ./two_star_dfs_all 14 results/code99/two_star_dfs_all.dat 0 11 0 99999 0   # Theorem 10.2, minutes (two_star_dfs_all_T14.txt)
+    ./two_star_dfs_all 15 results/code99/two_star_dfs_all.dat 0 11             # Corollary 10.3 (two_star_dfs_all_T15.txt)
     python3 scripts/code99_pair_relations.py        # §10: Lemma 10.4(b), aggregates, Lemma 10.5 on srg(243,22,1,2)
     python3 scripts/todd_coxeter.py                 # coset enumeration, self-test
     python3 scripts/code99_uniform_rules.py         # §8: Theorem 8.1 (F21, Z7 and random rules)

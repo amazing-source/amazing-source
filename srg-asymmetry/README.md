@@ -184,10 +184,12 @@ invariant.
     - The code of any 99-graph has dimension at least 26 (Theorem 7.4). The reason: around every
       vertex, the μ = 2 structure forbids exact linear relations among a star's residuals, so each
       star needs 11 dimensions. Twisted ("low-rank") stars cost more, not less.
-    - §10: 28 ≤ g ≤ 42. g ≥ 28 comes from an exhaustive search: two odd stars on one line need at least
-      15 dimensions together (Theorem 10.2, Corollary 10.3, `scripts/code99_two_star_dfs.c`). g ≤ 42
-      comes from Milgram's formula, since at g = 44 the 7-part of the discriminant would be trivial
-      (Theorem 10.1). Relations among the residuals of two stars are dual codewords, and their equations
+    - §10: 30 ≤ g ≤ 42. g ≥ 30 comes from exhaustive searches over the two stars on a line, of every
+      transport type: their 24 residuals need at least 15 dimensions, except one family of rank 14. That
+      family would force three relations on a line-pairing star, which §7 forbids (Theorem 10.2,
+      `scripts/code99_two_star_dfs.c`, `scripts/code99_two_star_dfs_all.c`). At g = 30 every line pair
+      of rank 15 or 16 must carry 6 or 7 relations across its stars (Corollary 10.3). g ≤ 42 comes from
+      Milgram's formula, since at g = 44 the 7-part of the discriminant would be trivial (Theorem 10.1). Relations among the residuals of two stars are dual codewords, and their equations
       and the joint μ-skeleton are explicit, checked on srg(243,22,1,2) (Lemmas 10.4, 10.5). Without
       relations across the two stars of a line, g ≥ 36; three stars without relations would need
       g ≥ 45. Whether the local structure allows such relations is open.
