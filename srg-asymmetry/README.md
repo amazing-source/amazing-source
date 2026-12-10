@@ -447,14 +447,16 @@ invariant.
       its own (Corollary 54.5). A count of isotropic codes makes this very unlikely for a start not built from a
       graph. Every simplex has 7-rank at least 2 (Proposition 57.1), and the count tolerates starts of 7-rank 2, or
       3 when g ≥ 36 (§57).
-  - Part 12, no start of 7-rank 2:
+  - Part 12, no start of 7-rank 2 or 3:
     - The rows of a simplex that agree mod 7 up to sign form classes, and so do its vertices. Through the roots of
       A₉₉, classes of size at least 2 on the two sides are matched. Inside a class the rows differ by ±7 in two
-      columns, and each class obeys two exact equations (Lemma 59.1). These have 208 solutions: a class has at most 6
-      rows, and its rows put most of the 100 vertices on one or two residues mod 7 (Lemma 59.2).
-    - So no simplex has 7-rank 2, and every simplex has 7-rank at least 3 (Theorem 60.1,
-      `scripts/descent_rank.py`, exact checks D13). By the count of §57, a start must then have 7-rank exactly 3,
-      and the graph's code dimension at least 36.
+      columns, and each class obeys two exact equations (Lemma 59.1). These have 208 solutions, and a class has at
+      most 6 rows (Lemma 59.2). Every row of every simplex puts at least 80 of the 100 vertices on two residues mod 7
+      (Lemma 59.3, an exact linear program).
+    - So no simplex has 7-rank 2 or 3, and every simplex has 7-rank at least 4 (Theorems 60.1 and 60.2,
+      `scripts/descent_rank.py`, exact checks D13). The count of §57 then tolerates no start. Under the ratchet
+      (Conjecture 54.4), a reflection walk from a start not built from a graph reaches one only with heuristic
+      probability below 7^−25, so a descent has to break the ratchet.
 
 ## The asymmetry computation
 

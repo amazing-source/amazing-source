@@ -1,4 +1,4 @@
-"""D13: no simplex has 7-rank 2 (DESCENT.md Part 12).
+"""D13: no simplex has 7-rank 2 or 3 (DESCENT.md Part 12).
 
 Every check can fail; each line ends in PASS or FAIL and the script exits 1 on any FAIL. INFO lines are
 observations.
@@ -26,6 +26,13 @@ one vertex class when columns a, b of V are equal mod 7 (vertex 0 is the zero co
     most 3 * 6 + 21 = 39 < 99 rows.
 (e) Optional (--search, needs ortools, about a minute): CP-SAT confirms independently that the class-level equations
     of a 7-rank-2 simplex have no solution with 4 classes whose off-diagonal values lie in [-3, 3].
+(f) Every row (Lemma 59.3): its values x (= k mod 10) satisfy sum x^2 = 4900 and sum x = 0. An exact LP (vertex
+    enumeration in rational arithmetic) shows that at least 80 vertices have residue 1 or 5 mod 7 for type 1, at least
+    86 have residue 0 or 3 for type 3, and at least 88 have residue 2 or 5 for type 5. Checked on every row of the
+    simplices of (a) and of every simplex along the walks of Part 11.
+(g) Rank 3 (Theorem 60.2): two row classes of type 1 and size >= 2 with independent points would force a vertex class of
+    ceil(46 / 7) = 7 > 6 vertices, so at most 3 vertex classes have 3 or more vertices. Three rows with independent
+    points put at least 40 vertices on 8 points, which carry at most 3 * 6 + 5 * 2 = 28.
 
 Usage: python3 -I descent_rank.py           (about 30 s)
        python3 -I descent_rank.py --search  (adds (e))
@@ -145,9 +152,43 @@ def row_distributions(k, xm, maxval=99):
     return out
 
 
+def lp_bulk(k, S, maxv=70):
+    """exact LP minimum of #vertices with residue in S, over n_x >= 0 with sum n = 100, sum n x^2 = 4900, sum n x = 0
+    (x = k mod 10): the optimum is at a vertex with at most 3 nonzero n_x"""
+    from fractions import Fraction
+    from itertools import combinations
+    vals = [x for x in range(-maxv, maxv + 1) if x % 10 == k % 10]
+    best = None
+    for size in (1, 2, 3):
+        for T in combinations(vals, size):
+            A = [[Fraction(c) for c in row] for row in ([1] * size, [x * x for x in T], list(T))]
+            b = [Fraction(100), Fraction(4900), Fraction(0)]
+            M = [A[i] + [b[i]] for i in range(3)]
+            r, ok = 0, True
+            for c in range(size):
+                piv = next((i for i in range(r, 3) if M[i][c] != 0), None)
+                if piv is None:
+                    ok = False
+                    break
+                M[r], M[piv] = M[piv], M[r]
+                for i in range(3):
+                    if i != r and M[i][c] != 0:
+                        f = M[i][c] / M[r][c]
+                        M[i] = [a - f * bb for a, bb in zip(M[i], M[r])]
+                r += 1
+            if not ok or any(M[i][size] != 0 for i in range(r, 3)):
+                continue
+            sol = [M[i][size] / M[i][i] for i in range(size)]
+            if any(v < 0 for v in sol):
+                continue
+            obj = sum(v for x, v in zip(T, sol) if x % 7 in S)
+            best = obj if best is None or obj < best else best
+    return best
+
+
 def main():
     t0 = time.time()
-    print('D13: no simplex of 7-rank 2 (DESCENT.md Part 12)')
+    print('D13: no simplex of 7-rank 2 or 3 (DESCENT.md Part 12)')
 
     # (a)
     sims = [('V_0 of FREY_SEARCH.md Theorem 4.3', D.frey_simplex(D.paley_conference50()))]
@@ -216,6 +257,40 @@ def main():
     rows_max = 3 * max(maxsize.values()) + (24 - 3)
     check('D13(d) so the row classes of size >= 2 share one direction: at most 3 of them, and at most '
           f'3 * 6 + 21 = {rows_max} < 99 rows (Theorem 60.1)', rows_max < 99)
+
+    # (f)
+    BULK = {1: ({1, 5}, 80), 3: ({0, 3}, 86), 5: ({2, 5}, 88)}
+    lp = {k: lp_bulk(k, S_) for k, (S_, c) in BULK.items()}
+    check('D13(f) every row puts >= 80 vertices on residues {1, 5} (type 1), >= 86 on {0, 3} (type 3), '
+          '>= 88 on {2, 5} (type 5): exact LP (Lemma 59.3)', all(lp[k] >= BULK[k][1] for k in BULK),
+          str({k: str(v) for k, v in lp.items()}))
+    least, nrows = {1: 10 ** 9, 3: 10 ** 9, 5: 10 ** 9}, 0
+    walk_sims = list(sims)
+    for w in C11.read_walks():
+        V = S[w['start']]
+        for kind, ex, rk, rho in w['steps']:
+            V = D.reflect(V, rho)
+            walk_sims.append((w['name'], V.copy()))
+    for name, V in walk_sims:
+        t = V.sum(1) // 10
+        for x in np.hstack([t[:, None], t[:, None] - 10 * V]):
+            k = int(x[0]) % 10
+            if k in (7, 9):
+                x, k = -x, 10 - k
+            least[k] = min(least[k], int(np.isin(x % 7, list(BULK[k][0])).sum()))
+            nrows += 1
+    check(f'D13(f) on {nrows} rows of {len(walk_sims)} simplices the bounds hold', all(least[k] >= BULK[k][1] for k in BULK),
+          f'least counts {least}')
+
+    # (g)
+    big_pair = math.ceil((2 * bulk[1][1] - 100) / 7)
+    carry8 = 3 * max(maxsize.values()) + 5 * 2
+    from itertools import combinations_with_replacement
+    tri = {abc: sum(BULK[x][1] for x in abc) - 200 for abc in combinations_with_replacement((1, 3, 5), 3)}
+    check('D13(g) rank 3: two type-1 row classes of size >= 2 with independent points force a vertex class of '
+          f'{big_pair} > 6 vertices, so at most 3 vertex classes have 3 or more vertices', big_pair > max(maxsize.values()))
+    check('D13(g) rank 3: three rows with independent points put at least 40 vertices on 8 points, which carry at most '
+          f'{carry8} (Theorem 60.2)', min(tri.values()) > carry8, str(tri))
 
     # (e)
     if '--search' in sys.argv:

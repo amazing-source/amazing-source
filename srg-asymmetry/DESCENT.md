@@ -18,7 +18,8 @@ this test. Part 10 finds a start that passes it, with the hub 7·𝟏 of a graph
 Part 11 enumerates all the moves of the walks from it. The start stays below, so the walk lives in a cone above the
 start and runs dry about thirteen up-steps up, near excess 1950. A graph reachable from the start would have the
 start's 21-dimensional code inside its own, which a start not built from a graph is unlikely to meet. Part 12 shows
-that no simplex has 7-rank 2, so every start fixes at least 3 dimensions of the code.
+that no simplex has 7-rank 2 or 3. So every start fixes at least 4 dimensions of the code, and then the count of
+Part 11 tolerates no start at all.
 
 ## 0. Short answer
 
@@ -2652,8 +2653,9 @@ walk `beam` of the table above.
     commits to nothing; here the start has already committed to 21 dimensions.
 - **How low can the 7-rank of a start be?** For a start of 7-rank u the same count gives about
   7^(u(g + (u + 1)/2 − 99)). Against the 99! placements this tolerates u = 2 for every g, and u = 3 only when
-  g ≥ 36. Proposition 57.1 shows that the 7-rank of a simplex is at least 2, and Part 12 shows that it is at least 3
-  (Theorem 60.1). Whether 3 is reached is open; the starts found so far have 7-rank 16 (§8), 32 (§42) and 21 (§49).
+  g ≥ 36. Proposition 57.1 shows that the 7-rank of a simplex is at least 2, and Part 12 shows that it is at least 4
+  (Theorems 60.1 and 60.2), so no start passes the count. The starts found so far have 7-rank 16 (§8), 32 (§42) and
+  21 (§49).
 
 **Proposition 57.1** (proved). Every simplex has 7-rank at least 2.
 
@@ -2678,7 +2680,7 @@ M·f_i ⊆ Z, so it is the frame of a simplex, and its 7-rank is the dimension o
 
 - **Next.** Look for 99 orthogonal vectors of norm 49 in M⁺ whose residues mod 7 span a plane or a 3-space, and then
   for the hub classes (0, 99, 0) of §41 among them. Or find steps that break the ratchet, such as the steps of
-  index 49 of §20.
+  index 49 of §20. (Part 12: no such vectors exist.)
 
 ## 58. What is new in Part 11
 
@@ -2696,21 +2698,25 @@ M·f_i ⊆ Z, so it is the frame of a simplex, and its 7-rank is the dimension o
 - Standard ingredients: Schnorr–Euchner enumeration after BKZ reduction (fpylll), Kneser neighbours, glue codes of
   A_n, CP-SAT.
 
-# Part 12. No start of 7-rank 2
+# Part 12. No start of 7-rank 2 or 3
 
-Part 11 found that a start commits the walk to its code mod 7, and that a count of isotropic codes tolerates a start
-of 7-rank 2 for every g, but one of 7-rank 3 only when the graph's code has dimension g ≥ 36 (§57). Proposition 57.1
-showed that the 7-rank is at least 2. This part shows that it is at least 3.
+Part 11 found that a start commits the walk to its code mod 7. A count of isotropic codes tolerates a start of 7-rank
+2 for every g, one of 7-rank 3 only when the graph's code has dimension g ≥ 36, and none of higher 7-rank (§57).
+Proposition 57.1 showed that the 7-rank is at least 2. This part shows that it is at least 4.
 - **Rows and vertices come in matched classes.** The rows of a simplex that agree mod 7 up to sign form classes,
   and so do the vertices of its simplex. A class of size at least 2 on one side is matched with a class of the same
   size on the other. Inside a class the rows differ only by ±7 in two columns, and each class obeys two exact
   equations (Lemma 59.1).
-- **Classes are small and lopsided.** The equations have 208 solutions in all. A class has at most 6 rows. Each of
-  its rows takes one residue mod 7 on at least 73 of the 100 vertices, or two residues on at least 90 (Lemma 59.2).
-- **No simplex has 7-rank 2** (Theorem 60.1). In rank 2 these residue sets are lines of a plane over F₇, and two
-  classes would force a class of at least 24 vertices. With a single class there is no room for 99 rows.
-- **So a start must have 7-rank exactly 3**, and the count of §57 asks the graph for g ≥ 36. Whether simplices of
-  7-rank 3 exist is open (§61).
+- **Classes are small, and every row is lopsided.** The equations have 208 solutions in all, and a class has at most
+  6 rows (Lemma 59.2). Every row of every simplex puts at least 80 of the 100 vertices on two residues mod 7, by an
+  exact linear program (Lemma 59.3).
+- **No simplex has 7-rank 2 or 3** (Theorems 60.1 and 60.2).
+  - In rank 2 the residue sets are lines of a plane over F₇. Two classes would force a class of at least 24
+    vertices, and a single class leaves no room for 99 rows.
+  - In rank 3 three rows with independent points put at least 40 vertices on 8 points, which can carry only 28.
+- **So every start commits to at least 4 dimensions**, and the count of §57 tolerates none of them: under Conjecture
+  54.4, a reflection walk from a start not built from a graph reaches a graph with heuristic probability below
+  7^−25 (§61).
 
 ## 59. Row classes and vertex classes
 
@@ -2783,7 +2789,16 @@ the distributions of the values X_R(C) on the 100 vertices. The values are ≡ k
 *The search.* Since |C_m| x_m² ≤ 140|x_m|, |x_m| ≤ 70, and every value has |x| ≤ 98. D13(b) runs through all
 distributions with these bounds.
 
-## 60. No simplex of 7-rank 2
+**Lemma 59.3** (proved by an exact linear program; checked, D13(f)). Every row of every simplex, of type 1, 3 or 5,
+puts at least 80 vertices on the residues 1 and 5 mod 7 (type 1), at least 86 on 0 and 3 (type 3), and at least 88 on
+2 and 5 (type 5).
+- The values x of a row are ≡ k (mod 10) and satisfy Σ_a x² = 4900 and Σ_a x = 0, so |x| ≤ 70.
+- The least number of vertices on the given residues is at least the minimum of the linear program in the counts n_x
+  ≥ 0 with these three equations. That minimum is attained at a vertex with at most three nonzero n_x.
+- D13(f) runs through all of them in rational arithmetic. The minima are exactly 80, 86 and 88, and the bounds hold
+  on all 8415 rows of the 85 simplices of Parts 3 and 10 to 11. Type 3 attains 86 there.
+
+## 60. No simplex of 7-rank 2 or 3
 
 **Theorem 60.1** (proved; checked, D13(c), (d)). No simplex has 7-rank 2. With Proposition 57.1, every simplex has
 7-rank at least 3.
@@ -2804,36 +2819,56 @@ mod 7 are those whose points lie on one line of M⁺/K, in a direction fixed by 
 
 - The class structure turns VᵀV = 49(I + J) into equations on k × k matrices, for k classes. D13(e) uses CP-SAT on
   them as an independent check: with 4 classes and off-diagonal values in [−3, 3], rank 2 has no solution.
-- In rank 3 the residue sets are planes of F₇³, and two planes in independent directions meet in a line of 7 points.
-  The argument still shows that the row classes of type 1 and size at least 2 share one direction: two of them
-  would force a vertex class of at least ⌈46/7⌉ = 7 > 6 vertices. It does not settle rank 3.
+
+**Theorem 60.2** (proved; checked, D13(g)). No simplex has 7-rank 3. So every simplex has 7-rank at least 4.
+
+*Proof.* Let r = 3. Now L/K and M⁺/K are 3-spaces over F₇, and the residue sets of a row are unions of parallel
+planes.
+- *Few large vertex classes.* A vertex class of at least 3 vertices is matched with a row class of at least 3 rows
+  (Lemma 59.1(a)), which has type 1 by Lemma 59.2.
+  - Two such row classes with independent points have residue-1 planes with at least 73 vertices each. The planes
+    meet in a line of 7 points carrying at least 46 vertices, so some vertex class has ⌈46/7⌉ = 7 > 6 vertices.
+  - So their points lie on one line through 0: there are at most 3 of them. Hence at most 3 vertex classes have 3
+    or more vertices, each at most 6, and every other vertex class has at most 2.
+- *Three independent rows.* The frame vectors span L, so some three rows have independent points.
+  - By Lemma 59.3 each of them has two parallel planes carrying at least 80 vertices.
+  - The three pairs of planes meet in 2 · 2 · 2 = 8 points, carrying at least 80 + 80 + 80 − 200 = 40 vertices; at
+    least 46 to 64 when some row has type 3 or 5 (D13(g)).
+  - But 8 points carry at most 3 · 6 + 5 · 2 = 28 vertices. ∎
+
+The argument stops at rank 4. There, two residue-1 planes of type-1 classes meet in 49 points. Four independent rows
+put only 4 · 80 − 300 = 20 vertices on 16 points.
 
 ## 61. What it means for the descent
 
-- **The frozen row, in its last form.** Parts 3 to 9 found starts whose first row cannot move. Part 10 found a
-  start with the hub of a graph, and Part 11 found that its code cannot be taken back. Theorem 60.1 shows that every
-  start fixes at least 3 dimensions of the code.
-- **What the count now asks.** Under Conjecture 54.4 for the start, the count of §57 asks for two things:
-  - a start of 7-rank exactly 3, and
-  - a graph whose code has dimension at least 36 (it lies between 26 and 44, CODE99.md).
-
-  If the 99-graph had g ≤ 35, no start of this kind could reach it, heuristically. The starts known so far have
-  7-rank 16, 21 and 32.
+- **The frozen row, in its last form.** Parts 3 to 9 found starts whose first row cannot move. Part 10 found a start
+  with the hub of a graph, and Part 11 found that its code cannot be taken back. Theorems 60.1 and 60.2 show that
+  every start fixes at least 4 dimensions of the code. In the 99-world no start leaves the code free; in the 50-world
+  the start 7I has 7-rank 0.
+- **The count tolerates no start.** For a start of 7-rank u ≥ 4, the count of §57 expects about 7^(4g − 201)
+  labelled graphs in its cone when u = 4. That is at most 7^−25 for every g ≤ 44, and larger u gives less. So under
+  Conjecture 54.4, a walk of reflections from a start that is not built from a graph reaches a 99-graph only with
+  heuristic probability below 7^−25.
+- **The ratchet is the obstruction.** Conjecture 54.4 holds on every walk tried. By Proposition 54.3(c), it fails
+  exactly at a simplex where A + 7Z⁹⁹ has a vector of norm 14 outside I + 7Z⁹⁹. That is a down-move whose word, read
+  in the start's frame, has a part in C_{V₀}, so that the walk gives back part of the start's code.
 - **Next.**
-  - Find a simplex of 7-rank 3 with the hub of a graph, or show that there is none. By Lemma 59.2 its row classes are
-    small, and its rows sit on planes of F₇³.
-  - Bound g for the 99-graph.
-  - Find steps that break the ratchet, such as the steps of index 49 of §20.
+  - Look for simplices, reachable from a start, with such a down-move, or prove that there are none.
+  - Steps of index 49 (§20) leave the frame picture of Parts 7 and 8 altogether.
+  - Does some simplex have 7-rank 4?
 
 ## 62. What is new in Part 12
 
 - Lemma 59.1: row classes and vertex classes of a simplex, matched through the roots of A₉₉. Rows in a class differ
   by ±7 in two columns, and each class obeys the row equations.
-- Lemma 59.2: the 208 solutions of the row equations. A class has at most 6 rows, and its rows put most vertices on
-  one or two residues mod 7.
-- Theorem 60.1: no simplex has 7-rank 2, so every simplex has 7-rank at least 3.
-- §61: a start must have 7-rank exactly 3, and the count of §57 then asks the graph for g ≥ 36.
-- Standard ingredients: root systems of type A and their isometries, the glue of A₉₉, Kneser neighbours.
+- Lemma 59.2: the 208 solutions of the row equations; a class has at most 6 rows.
+- Lemma 59.3: every row of every simplex puts at least 80 of the 100 vertices on two residues mod 7, by an exact
+  linear program.
+- Theorems 60.1 and 60.2: no simplex has 7-rank 2 or 3, so every simplex has 7-rank at least 4.
+- §61: the count of §57 then tolerates no start. Under Conjecture 54.4, the reflection descent from a start not built
+  from a graph is heuristically blocked, so a descent has to break the ratchet itself.
+- Standard ingredients: root systems of type A and their isometries, the glue of A₉₉, Kneser neighbours, linear
+  programming.
 
 ## Reproduce
 
@@ -2860,4 +2895,4 @@ mod 7 are those whose points lie on one line of M⁺/K, in a direction fixed by 
     python3 -I scripts/descent_cone11.py walk V2288 1 40 0    # one walk of §55 (the others: walk V 3 40 0.3, walk V2420 2 40 0.3)
     python3 -I scripts/descent_cone11.py cone sec50 3 10 10   # the beam search of §55, about 20 minutes and 5 GB
     python3 -I scripts/descent_cone11.py lift 1500 1          # the lift of §56, 25 minutes (needs ortools)
-    python3 -I scripts/descent_rank.py           # D13(a)-(d), about 30 s (--search adds (e), about a minute, needs ortools)
+    python3 -I scripts/descent_rank.py           # D13(a)-(d), (f), (g), about 30 s (--search adds (e), about a minute, needs ortools)
