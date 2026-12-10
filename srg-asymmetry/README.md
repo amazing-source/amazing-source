@@ -203,6 +203,16 @@ invariant.
         (Proposition 10.7).
       - g = 34 is a finite computation of order 10³ CPU-hours with these tools. At g ≥ 36 every pair is rigid, but
         there are too many configurations; that needs a uniform argument.
+      - Sixteen levers for g ≥ 36 were tested in parallel ("Levers tested", `results/code99/explore2/`). None
+        reaches it.
+        - No divisibility-against-size argument can work. Every integer built from the spectrum has a size that does
+          not see g, and those whose 7-part grows with g would need integral eigenvectors far shorter than μ ≤ 2
+          allows.
+        - New exact facts: the local eigenlattices have determinants 2²¹·7^(g−14) and 3⁸·5⁶·7^(g−14).
+        - An eigenvector of any induced subgraph extends to the whole graph. So a line plus one star must carry an
+          extra exact eigenvector, and two lines must carry ten.
+        - At g ≥ 38 deciding even one line defeats exhaustive search.
+        - Symmetric lines fail exactly like random ones at g = 36.
     - The Golay/BvLS mechanism (flat cover plus perfect code) cannot produce a 99-graph. Its twisted
       generalisation, a uniform group rule, collapses except for one geometry found here: G₁₄₇, a
       Cayley graph of F₇² ⋊ C₃ on a parabola. G₁₄₇ looks exactly like a 99-graph up to radius 2 but closes at

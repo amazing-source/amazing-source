@@ -1,0 +1,18 @@
+subset mode: 10 labels
+cfg 1: rank 20 disc=sq delta=nsq opts/label=462.0 maxprefix=7/10 nodes=50665 LIMIT
+cfg 2: rank 20 disc=sq delta=nsq opts/label=383.5 maxprefix=7/10 nodes=50227 LIMIT
+cfg 3: rank 20 disc=sq delta=nsq opts/label=427.3 maxprefix=7/10 nodes=50588 LIMIT
+cfg 4: rank 20 disc=sq delta=nsq opts/label=343.9 maxprefix=7/10 nodes=55440 LIMIT
+cfg 5: rank 20 disc=sq delta=nsq opts/label=405.5 maxprefix=7/10 nodes=84593 LIMIT
+cfg 6: rank 20 disc=nsq delta=nsq opts/label=359.7 maxprefix=7/10 nodes=50410 LIMIT
+cfg 7: rank 20 disc=nsq delta=nsq opts/label=418.6 maxprefix=7/10 nodes=50396 LIMIT
+cfg 8: rank 20 disc=sq delta=nsq opts/label=393.8 maxprefix=7/10 nodes=61213 LIMIT
+cfg 9: rank 20 disc=nsq delta=nsq opts/label=388.5 maxprefix=6/10 nodes=50032 LIMIT
+cfg 10: rank 20 disc=sq delta=nsq opts/label=333.5 maxprefix=7/10 nodes=52483 LIMIT
+cfg 11: rank 20 disc=sq delta=nsq opts/label=326.4 maxprefix=7/10 nodes=61110 LIMIT
+cfg 12: rank 20 disc=nsq delta=nsq opts/label=817.2 maxprefix=7/10 nodes=50139 LIMIT
+cfg 13: rank 20 disc=nsq delta=nsq opts/label=417.1 maxprefix=7/10 nodes=61261 LIMIT
+cfg 14: rank 20 disc=sq delta=nsq opts/label=336.4 maxprefix=7/10 nodes=47466 
+cfg 15: rank 20 disc=sq delta=nsq opts/label=350.8 maxprefix=6/10 nodes=50036 LIMIT
+cfg 16: rank 20 disc=nsq delta=nsq opts/label=430.4 maxprefix=7/10 nodes=50437 LIMIT
+cfg 17: rank 20 disc=sq delta=nsq opts/label=322.2 maxprefix=6/10 nodes=20743 

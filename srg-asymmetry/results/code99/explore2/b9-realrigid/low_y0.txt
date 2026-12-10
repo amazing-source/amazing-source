@@ -1,0 +1,123 @@
+nodeAt: 1 1 1 2 135 31 14 303 33 10 1
+pair 1 y 0 FEASIBLE nsingle 10020 nrho 1 nodes 532 deepest 10 marginal 0
+WIT 10 11 3 2 7 9 8 4 6 5 0 1 10 11 9 4 3 6 5 8 7 2 0 1 11 1 2 7 6 8 3 9 4 5 10 0 0 5 8 10 11 6 0 4 9 1 7 2 3 8 9 1 8 6 7 8 10 5 7 7 11 0 2 3 5 1 6 2 5 8 11 6 9 2 4 0 4 9 10 3 7 3 4 2 6 3 5 4 9
+nodeAt: 2 2 2 3 136 40 282 758 51 13 2
+pair 2 y 0 FEASIBLE nsingle 5991 nrho 1 nodes 759 deepest 10 marginal 0
+WIT 1 0 3 2 5 4 11 10 9 8 7 6 1 0 5 4 3 2 11 10 9 8 7 6 9 1 5 4 11 2 6 7 8 0 3 10 0 5 4 3 2 1 0 10 9 11 7 6 8 10 11 4 9 4 7 6 8 2 4 0 7 0 6 3 10 3 11 5 8 9 10 5 11 2 5 6 10 3 6 2 7 5 8 4 11 7 8 2 3
+nodeAt: 16 17 19 51 369 3375 20828 14907 3694 13 2
+pair 3 y 0 LIMIT nsingle 19674 nrho 14 nodes 42014 deepest 8 marginal 15
+nodeAt: 30 35 33 73 815 8381 39665 28179 8065 13 2
+pair 4 y 0 LIMIT nsingle 12946 nrho 14 nodes 42014 deepest 8 marginal 14
+nodeAt: 44 49 47 91 1098 10358 51124 49730 14735 13 2
+pair 5 y 0 LIMIT nsingle 20793 nrho 14 nodes 42014 deepest 8 marginal 6
+nodeAt: 58 63 61 112 1308 16260 69695 57755 23964 13 2
+pair 6 y 0 LIMIT nsingle 26544 nrho 14 nodes 42014 deepest 8 marginal 5
+nodeAt: 72 77 75 132 1674 24232 84777 69153 31084 13 2
+pair 7 y 0 LIMIT nsingle 24793 nrho 14 nodes 42014 deepest 8 marginal 13
+nodeAt: 73 78 76 133 1675 24233 84779 69159 31086 14 3
+pair 8 y 0 FEASIBLE nsingle 13950 nrho 1 nodes 18 deepest 10 marginal 2
+WIT 3 8 4 0 2 6 5 9 1 7 11 10 5 4 6 8 1 0 2 9 3 7 11 10 9 5 7 8 3 4 0 2 6 1 10 11 0 3 11 7 0 9 8 10 2 5 4 6 1 8 10 5 7 0 1 2 10 4 6 6 10 2 5 2 11 5 11 8 9 9 11 4 6 7 10 4 8 8 9 3 11 4 7 3 7 2 3 0 1
+nodeAt: 87 92 90 163 2475 32325 105788 79553 32719 14 3
+pair 9 y 0 LIMIT nsingle 8838 nrho 14 nodes 42014 deepest 8 marginal 14
+nodeAt: 101 106 104 200 3079 40878 119798 93179 37847 14 3
+pair 10 y 0 LIMIT nsingle 20076 nrho 14 nodes 42014 deepest 8 marginal 8
+nodeAt: 115 120 118 219 3522 45418 129864 109453 48463 14 3
+pair 11 y 0 LIMIT nsingle 23958 nrho 14 nodes 42014 deepest 8 marginal 17
+nodeAt: 129 134 132 239 3945 49955 142317 125111 57330 14 3
+pair 12 y 0 LIMIT nsingle 18604 nrho 14 nodes 42014 deepest 8 marginal 8
+nodeAt: 143 148 146 254 4054 52187 153353 147587 63420 14 3
+pair 13 y 0 LIMIT nsingle 14421 nrho 14 nodes 42014 deepest 8 marginal 5
+nodeAt: 157 162 161 342 5604 54070 161634 164875 76287 14 3
+pair 14 y 0 LIMIT nsingle 20479 nrho 14 nodes 42014 deepest 8 marginal 13
+nodeAt: 171 176 175 357 5740 58307 175526 181859 82981 14 3
+pair 15 y 0 LIMIT nsingle 19957 nrho 14 nodes 42014 deepest 8 marginal 13
+nodeAt: 185 190 190 446 7340 64427 187804 196139 90571 14 3
+pair 16 y 0 LIMIT nsingle 23307 nrho 14 nodes 42014 deepest 8 marginal 16
+nodeAt: 199 204 204 460 7395 66894 202063 211849 100024 14 3
+pair 17 y 0 LIMIT nsingle 20495 nrho 14 nodes 42014 deepest 8 marginal 17
+nodeAt: 213 218 218 496 8156 71444 216676 225010 108861 14 3
+pair 18 y 0 LIMIT nsingle 21405 nrho 14 nodes 42014 deepest 8 marginal 19
+nodeAt: 227 232 232 544 8771 78302 232823 239365 112796 14 3
+pair 19 y 0 LIMIT nsingle 20893 nrho 14 nodes 42014 deepest 8 marginal 11
+nodeAt: 241 246 246 572 10765 84415 245501 256425 116881 14 3
+pair 20 y 0 LIMIT nsingle 26601 nrho 14 nodes 42014 deepest 8 marginal 18
+nodeAt: 255 260 260 619 11361 90703 256343 274399 123092 14 3
+pair 21 y 0 LIMIT nsingle 22490 nrho 14 nodes 42014 deepest 8 marginal 18
+nodeAt: 269 274 274 643 11947 98774 266214 291584 129313 14 3
+pair 22 y 0 LIMIT nsingle 23093 nrho 14 nodes 42014 deepest 8 marginal 7
+nodeAt: 283 288 288 657 11983 100008 275685 308142 143958 14 3
+pair 23 y 0 LIMIT nsingle 25577 nrho 14 nodes 42014 deepest 8 marginal 16
+nodeAt: 297 302 303 734 13248 108944 295156 317401 146907 14 3
+pair 24 y 0 LIMIT nsingle 22883 nrho 14 nodes 42014 deepest 8 marginal 9
+nodeAt: 311 316 317 752 13675 113734 306309 336694 153184 14 3
+pair 25 y 0 LIMIT nsingle 27261 nrho 14 nodes 42014 deepest 8 marginal 15
+nodeAt: 325 330 331 781 13949 115301 320954 352649 162672 14 3
+pair 26 y 0 LIMIT nsingle 26805 nrho 14 nodes 42014 deepest 8 marginal 17
+nodeAt: 339 344 345 798 14174 118997 335802 367383 171110 14 3
+pair 27 y 0 LIMIT nsingle 19264 nrho 14 nodes 42014 deepest 8 marginal 13
+nodeAt: 353 358 359 820 14717 124700 348803 385150 176032 14 3
+pair 28 y 0 LIMIT nsingle 16035 nrho 14 nodes 42014 deepest 8 marginal 9
+nodeAt: 367 372 374 890 16394 129434 360581 401189 183691 14 3
+pair 29 y 0 LIMIT nsingle 22036 nrho 14 nodes 42014 deepest 8 marginal 17
+nodeAt: 381 386 388 925 19467 132204 374849 416288 190404 14 3
+pair 30 y 0 LIMIT nsingle 18993 nrho 14 nodes 42014 deepest 8 marginal 16
+nodeAt: 395 400 402 953 20553 134449 390047 433516 196577 14 3
+pair 31 y 0 LIMIT nsingle 22202 nrho 14 nodes 42014 deepest 8 marginal 11
+nodeAt: 409 414 416 975 20847 136432 404056 447334 208409 14 3
+pair 32 y 0 LIMIT nsingle 23433 nrho 14 nodes 42014 deepest 8 marginal 11
+nodeAt: 423 428 430 990 20949 139671 419378 464908 214115 14 3
+pair 33 y 0 LIMIT nsingle 27319 nrho 14 nodes 42014 deepest 8 marginal 16
+nodeAt: 437 442 445 1043 21484 143871 434464 479882 221224 14 3
+pair 34 y 0 LIMIT nsingle 23260 nrho 14 nodes 42014 deepest 8 marginal 9
+nodeAt: 451 456 459 1058 21656 148230 444534 497651 230797 14 3
+pair 35 y 0 LIMIT nsingle 18625 nrho 14 nodes 42014 deepest 8 marginal 16
+nodeAt: 465 470 473 1076 22079 150484 461457 510045 240743 14 3
+pair 36 y 0 LIMIT nsingle 29068 nrho 14 nodes 42014 deepest 8 marginal 16
+nodeAt: 479 484 487 1097 22496 155651 477482 521867 249249 14 3
+pair 37 y 0 LIMIT nsingle 22014 nrho 14 nodes 42014 deepest 8 marginal 13
+nodeAt: 493 498 501 1117 22922 158822 492570 539990 254379 14 3
+pair 38 y 0 LIMIT nsingle 18993 nrho 15 nodes 42014 deepest 8 marginal 7
+nodeAt: 507 512 515 1138 23256 163787 506898 558266 258413 14 3
+pair 39 y 0 LIMIT nsingle 26178 nrho 14 nodes 42014 deepest 8 marginal 12
+nodeAt: 521 526 529 1164 23822 169371 519205 576903 263251 14 3
+pair 40 y 0 LIMIT nsingle 20122 nrho 16 nodes 42014 deepest 8 marginal 22
+nodeAt: 535 540 543 1189 24416 173397 533732 593700 269240 14 3
+pair 41 y 0 LIMIT nsingle 21620 nrho 14 nodes 42014 deepest 8 marginal 18
+nodeAt: 549 554 557 1206 24796 180210 549599 609292 272529 14 3
+pair 42 y 0 LIMIT nsingle 21739 nrho 14 nodes 42014 deepest 8 marginal 10
+nodeAt: 563 568 571 1221 25058 184846 561626 627668 279171 14 3
+pair 43 y 0 LIMIT nsingle 28313 nrho 14 nodes 42014 deepest 8 marginal 31
+nodeAt: 577 582 585 1259 26059 193856 572858 644640 282876 14 3
+pair 44 y 0 LIMIT nsingle 18785 nrho 14 nodes 42014 deepest 8 marginal 18
+nodeAt: 591 596 599 1380 27676 203718 588996 657064 284672 14 3
+pair 45 y 0 LIMIT nsingle 23577 nrho 18 nodes 42014 deepest 8 marginal 17
+nodeAt: 605 610 613 1398 28159 206270 605816 674935 288886 14 3
+pair 46 y 0 LIMIT nsingle 20451 nrho 14 nodes 42014 deepest 8 marginal 18
+nodeAt: 619 624 627 1413 28359 209883 618629 690425 298713 14 3
+pair 47 y 0 LIMIT nsingle 25007 nrho 14 nodes 42014 deepest 8 marginal 8
+nodeAt: 633 638 641 1467 29010 213553 632911 706528 305911 14 3
+pair 48 y 0 LIMIT nsingle 19006 nrho 14 nodes 42014 deepest 8 marginal 11
+nodeAt: 647 652 661 1646 31058 219405 645212 722430 311581 14 3
+pair 49 y 0 LIMIT nsingle 13618 nrho 14 nodes 42014 deepest 8 marginal 13
+nodeAt: 661 677 730 4155 39503 231138 653505 730754 313345 14 3
+pair 50 y 0 LIMIT nsingle 14702 nrho 14 nodes 41189 deepest 8 marginal 14
+nodeAt: 675 691 744 4170 39605 232671 667942 750917 319053 14 3
+pair 51 y 0 LIMIT nsingle 25816 nrho 14 nodes 42014 deepest 8 marginal 8
+nodeAt: 689 705 760 4363 43275 241849 684473 761170 321184 14 3
+pair 52 y 0 LIMIT nsingle 12669 nrho 15 nodes 42014 deepest 8 marginal 12
+nodeAt: 703 719 774 4380 43679 252050 693207 780981 323975 14 3
+pair 53 y 0 LIMIT nsingle 17490 nrho 14 nodes 42014 deepest 8 marginal 14
+nodeAt: 717 734 788 4402 44185 255954 707487 800662 327539 14 3
+pair 54 y 0 LIMIT nsingle 19960 nrho 14 nodes 42014 deepest 8 marginal 16
+nodeAt: 731 748 802 4491 51964 260033 722951 810911 331837 14 3
+pair 55 y 0 LIMIT nsingle 23076 nrho 14 nodes 42014 deepest 8 marginal 14
+nodeAt: 745 762 819 4611 52721 265092 735927 827544 338247 14 3
+pair 56 y 0 LIMIT nsingle 24666 nrho 14 nodes 42014 deepest 8 marginal 10
+nodeAt: 759 776 833 4630 53881 266135 743972 845457 352025 14 3
+pair 57 y 0 LIMIT nsingle 25882 nrho 14 nodes 42014 deepest 8 marginal 25
+nodeAt: 773 790 849 4680 54568 275028 760983 857472 355325 14 3
+pair 58 y 0 LIMIT nsingle 19929 nrho 14 nodes 42014 deepest 8 marginal 15
+nodeAt: 787 804 863 4703 55009 279754 775878 871249 363421 14 3
+pair 59 y 0 LIMIT nsingle 18449 nrho 14 nodes 42014 deepest 8 marginal 10
+nodeAt: 801 818 878 4759 55859 287397 790566 882709 370681 14 3
+pair 60 y 0 LIMIT nsingle 20670 nrho 14 nodes 42014 deepest 8 marginal 7

@@ -79,6 +79,11 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
     If a line with no line-pairing star carries no relation across its two stars, then g ≥ 36. Three
     stars without relations would need g ≥ 45. So a 99-graph needs such relations; whether the local
     structure allows them is open.
+11. **Levers tested for g ≥ 36** (§10, end). Sixteen exploratory searches; none reaches g ≥ 36.
+    - A divisibility-against-size ("better integer") argument cannot work: g is invisible at the archimedean place.
+    - Every eigenvector of an induced subgraph is an eigenvector of the graph. So a line plus one star must carry one
+      extra exact eigenvector, and two lines must carry ten.
+    - At g ≥ 38, deciding a single line already defeats exhaustive search.
 
 Status labels as in FOUR_VERTEX.md: **proved**, **observed** (computation), **cited**.
 
@@ -972,11 +977,12 @@ n-dimensional correction. Once n outer vertices are chosen, the correction is fi
 
   *Corrected 10 December.* An earlier version said that a single star is placeable at rank 21 in general. That came
   from a run that hit its node limit on such an outlier.
-- Counting conditions against freedom suggests the contradiction needs about 10, 20, 25 and 30 outer vertices at
-  g = 36, 38, 40 and 42, all within the 60 of one line.
+- A first-moment count of conditions against freedom puts the contradiction at about 10, 15, 20 and 25 outer vertices
+  for g = 36, 38, 40 and 42, all within the 60 of one line ("Levers tested" below).
 
-*What remains.* The cost does not grow with g. It is the number of line configurations, about 10¹² up to symmetry, and
-it is the same for every g ≥ 36. A proof for g ≥ 36 must avoid enumerating them, in one of two ways:
+*What remains.* The number of line configurations, about 10¹² up to symmetry, is the same for every g ≥ 36. The cost
+of deciding one is not: at g ≥ 38 a single line already defeats exhaustive search ("Levers tested" below). A proof for
+g ≥ 36 must avoid enumerating them, in one of two ways:
 - classify the rare lines that admit a star;
 - or prove, for every configuration, a lower bound on the rank of three or four stars around a vertex. These ranks
   must be at most m.
@@ -998,6 +1004,113 @@ it is the same for every g ≥ 36. A proof for g ≥ 36 must avoid enumerating t
   infeasible at once, for example φ(P) = P′ with flat μ.
 - When the pair is rigid (rank m), Theorem 10.8 closes this gap. The norm and product conditions are what CP-SAT was
   missing.
+
+### Levers tested
+
+Added 10 December (third part). Sixteen parallel exploratory searches tested levers for g ≥ 36 (`results/code99/explore2/`,
+with the shared brief and every agent's scripts). None reaches g ≥ 36. "Observed" below means an exploratory
+computation with basic checks on Paley(9), BvLS, H(7,3) and G₁₄₇, unless a script in `scripts/` is cited.
+
+**The arithmetic lever: why divisibility against size fails.** The model is Chebyshev's argument, the lever behind
+Alpöge's proof of the Riemann hypothesis (November 2026): a nonzero integer whose forced divisibility exceeds its size.
+- *Local determinants* (proved; found independently three times; `scripts/code99_local_lattice.py`). Let m = g − 14.
+  - V ∩ Z⁸⁴ has determinant det(U ∩ Z⁸⁴) = 2²¹·3⁸·5⁶, independent of g.
+  - A₂ splits it into eigenlattices L₃(v) of rank 40 and L₋₄(v) of rank 30. At 2 the eigenvalue 3 is alone in its
+    residue class among {12, −2, 0, 3, −4}, and at 3 and 5 the eigenvalue −4 is, so each of these primes goes to one
+    side.
+  - At 7 the glue has index 7^m, since N² = 7N on V.
+  - Hence det L₋₄(v) = 2²¹·7^m and det L₃(v) = 3⁸·5⁶·7^m.
+- *Direction principle* (proved; `explore2/a1-inventory`).
+  - Minors, characteristic coefficients, resultants and Gram determinants of matrices congruent to S modulo 7 have
+    7-adic valuation at least k − g − 1, which decreases with g. Their archimedean size is fixed by the spectrum, which
+    does not see g. So they bound g only from below.
+  - Eigenlattice determinants (det L_s = 9·7^g, det L₋₄(v) = 2²¹·7^m) do grow with g. An upper bound from them needs a
+    full set of integral eigenvectors of geometric-mean norm below 5.2 (L_s at g = 36), resp. 6.8 (L₋₄(v) at m = 22).
+    λ = 1 and μ ≤ 2 forbid that: a CP-SAT relaxation of the local constraints gives norms at least 14 (eigenvalue −4)
+    and 12 (eigenvalue 3), and BvLS's shortest eigenvectors have norm 18 to 30 (observed).
+  - So g is invisible at the archimedean place. An upper bound on g must come from relations modulo 7, which is the
+    rank and rigidity route above, not from size. This is also why Milgram's formula, which works through Gauss sums
+    and not through size, is the one arithmetic lever that bites (Theorem 10.1).
+- *Consistent by construction.*
+  - Proved: local Milgram on the even lattices L₃(v) and L₋₄(v) gives i^m·ε = 1, which is the global relation again.
+    The 2-, 3- and 11-adic Smith structure of A, A − 3I and A + 4I does not depend on g. δ = (−1)^{g/2+1}, and W_v^⊥ is
+    hyperbolic for every even g.
+  - Observed: the Delsarte LP of C, with all forced words and C ⊆ C^⊥, is feasible for every even g from 34 to 42, in
+    exact rational arithmetic and with slack of order 7^g.
+- *A free filter* (observed). At g = 36 a rank-22 pair spans W_v^⊥, so its discriminant must be a non-square. Half of
+  the rank-22 configurations fail this. `code99_rigidity.cpp` computes the class but does not yet use it at r = m.
+
+**Counting** (proved identities, observed sizes; `scripts/code99_config_identities.py`).
+- Over the configurations of a graph, ΣF = 3·Flat and Σ#{P : φ(P) = P} = 2·Flat. Here F counts the flat slots on the
+  three edges of the line, and Flat = 4158 − n₃ is the global flat-slot count. The script checks both on Paley(9),
+  BvLS, T(7) and T(5) × H(2,3).
+- Every induced-subgraph count up to order 8 is pinned within a few percent, and the generic twisted configuration
+  satisfies all of them. So no averaging argument yields an unavoidable class smaller than about 5·10¹¹.
+
+**Three stars** (proved closed form, observed statistics; `explore2/b1-triple`, `b2-symmin`).
+- For a line pair of rank 22 and a third star X_y, the triple rank is 22 + rank Σ. Here Σ is a 10 × 10 Schur
+  complement with 𝟙 in its kernel.
+- So g = 36 requires Σ = 0 for every triple, and g = 38, 40 and 42 require rank Σ ≤ 2, 4 and 6.
+- The generic triple rank is 31. The extra corank behaves like that of a random symmetric matrix over GF(7), over
+  19 456 legal triples.
+- The lowest triple rank found, symmetric families included, is 27. That triple also fails the real condition below
+  (λ₂ = 3.40).
+
+**Deciding single lines** (observed; `explore2/b3-symplace`, `b4-rank21`, `b5-ncorr`).
+- *g = 36.*
+  - Symmetric rank-22 lines place no star either: 160 of 161 infeasible, the last undecided, for stabilisers of order
+    2 to 24.
+  - Structured families (flat matchings, φ = id or ′, transports of type 2³) also fail.
+  - So at the level of a star, consistency does not select symmetry. Symmetry only lowers the rank: the largest
+    stabilisers seen are 24 at rank 22, 144 at rank 21 and 768 at rank 20.
+  - Rank-21 lines behave the same (above). A prototype for rank 20 with a non-degenerate span gives 30 of 30
+    infeasible; the degenerate case is not covered.
+- *g ≥ 38.*
+  - A CSP for the correction of Proposition 10.10, validated on planted solutions, places single stars at n = 2, 4
+    and 6.
+  - Its refutation trees for a full line are estimated at 10¹³ to 10³⁸ nodes per configuration.
+  - A first-moment count gives about 2700 options per label and 1.68 admissible adjacency values per pair. It puts the
+    contradiction at about 10, 15, 20 and 25 outer vertices for g = 36, 38, 40 and 42, and the expected number of
+    solutions for all 60 below 10⁻⁶⁵⁰.
+  - So the contradiction is certain heuristically but out of reach of search.
+
+**The real side** (proved statements, observed tests; `scripts/code99_real_side.py`, `explore2/b8-interlace`,
+`b9-realrigid`).
+- *Proposition* (proved). Let H be a set of vertices.
+  - If x lives on H with A_H x = 3x and Σx = 0, then x, extended by zero, is an eigenvector of A. The reason:
+    P_r = (44I + 11A − 2J)/77, so the compression (I − P_r)_{HH} = (33I − 11A_H + 2J)/77 depends only on A_H, is
+    positive semidefinite, and has xᵀ(33I − 11A_H + 2J)x = 0. The same holds for −4 without the sum condition.
+  - Hence 27I − 9A_H + J is positive semidefinite of rank at most 44, and 44I + 11A_H − 2J of rank at most 54.
+  - The script checks the analogue on BvLS: every eigenvector of a random induced subgraph is global, and their number
+    equals the bound.
+- Each closed neighbourhood inside H supplies one such vector, f_u = (A + 4I)e_u. Take H to be N[v] with the stars of
+  k lines.
+  - That gives 2k vectors, against the |H| − 45 required.
+  - So one line needs nothing, a line plus one star needs one extra exact eigenvector, and two lines need ten.
+- Real rigidity.
+  - The 39 vertices of a line pair span 36 dimensions on each side.
+  - Every outer vertex is its projection plus a correction in R⁸ (the −4 side) or R¹⁸ (the 3 side). The Gram matrices
+    of the corrections are positive semidefinite of rank at most 8 and 18.
+  - This holds for every g.
+- Tests.
+  - Random legal completions of a line plus one star all violate positive semidefiniteness: 27 of 27, with λ₂ between
+    3.28 and 3.52. G₁₄₇ fails at that stage too.
+  - Completions that pass do exist. When the pair's real rank drops to 35 (0.2% of rank-21 and 1.9% of rank-20 pairs),
+    exact witnesses are found at once. For generic pairs a count suggests 10⁴ to 10⁶ exact completions.
+  - In dimension the real test is the 7-adic one at n = 8, that is at "g = 44", plus positivity. It does not reach
+    g ≥ 36 on its own.
+
+**Positive control** (observed; `explore2/b7-bvls`).
+- Every line of BvLS is flat (μ = ν = ′, φ = id).
+- On BvLS a necessary rank test keeps the true line-plus-star configuration and rejects 180 of 180 random ones.
+- So tests like the 729/729 at g = 36 do separate true configurations from generic ones. What they cannot reach is
+  the rare configurations.
+
+**Where this leaves g ≥ 36.** Every lever that sees only parameters or sizes is consistent by construction. Every local
+test decides generic configurations heuristically, but cannot be run on all of them. What remains is the two routes
+above:
+- classify the rare lines (low rank, symmetric, or real-degenerate) that survive the local tests;
+- or find a structural reason why Σ ≠ 0.
 
 ## Reproduce
 
@@ -1036,6 +1149,10 @@ it is the same for every g ≥ 36. A proof for g ≥ 36 must avoid enumerating t
     python3 scripts/code99_rigidity_check.py results/code99/rigidity/check_config.txt dump.txt   # Prop 10.7, Thm 10.8 checks
     python3 scripts/code99_local_homology_check.py   # Theorem 10.9 on srg(243,22,1,2) at p = 3
     RIGID_SUB=star:0 ./rigidity results/code99/rigidity/rank22_random800.txt 22   # one star at g = 36 (Prop 10.10 remark)
+    RIGID_SUB=star:0 ./rigidity results/code99/rigidity/rank21_random200.txt 22 -1 2000000   # rank-21 lines at g = 36
+    python3 scripts/code99_local_lattice.py          # §10 "Levers tested": det(V cap Z^84) = 2^21 3^8 5^6
+    python3 scripts/code99_config_identities.py small   # counting identities (also: bvls, mixed)
+    python3 scripts/code99_real_side.py              # the real side: induced eigenvectors are global (BvLS), pair ranks
     python3 scripts/todd_coxeter.py                 # coset enumeration, self-test
     python3 scripts/code99_uniform_rules.py         # §8: Theorem 8.1 (F21, Z7 and random rules)
     python3 scripts/code99_twisted147.py 2000       # §8: G_147 and closing its ball (strong; weak 2000 s)

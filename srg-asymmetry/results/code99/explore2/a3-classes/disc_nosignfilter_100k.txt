@@ -1,0 +1,7 @@
+rank 19  disc-class +1 : 1
+rank 20  disc-class -1 : 162
+rank 20  disc-class +1 : 165
+rank 21  disc-class -1 : 7205
+rank 21  disc-class +1 : 7211
+rank 22  disc-class -1 : 42669
+rank 22  disc-class +1 : 42587

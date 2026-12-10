@@ -1,0 +1,13 @@
+subset mode: 10 labels
+cfg 1: rank 22 disc=sq opts(sub)=5000 plane_forced=ell forced:LIM(100001) other:LIM(100001)
+cfg 2: rank 22 disc=nsq opts(sub)=5000 plane_forced=hyp forced:LIM(100001) other:LIM(100001)
+cfg 3: rank 22 disc=nsq opts(sub)=5000 plane_forced=hyp forced:LIM(100001) other:LIM(100001)
+cfg 4: rank 22 disc=nsq opts(sub)=5000 plane_forced=hyp forced:LIM(100001) other:LIM(100001)
+cfg 5: rank 22 disc=nsq opts(sub)=5000 plane_forced=hyp forced:LIM(100001) other:LIM(100001)
+cfg 6: rank 22 disc=nsq opts(sub)=5000 plane_forced=hyp forced:LIM(100001) other:LIM(100001)
+
+real	2m35.808s
+user	1m4.324s
+sys	0m0.343s
+
+[exited with code 0]

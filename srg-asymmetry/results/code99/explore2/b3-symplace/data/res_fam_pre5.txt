@@ -1,0 +1,37 @@
+cfg 1: rank 21 k=1 disc=nsq delta=sq opts/label=406.0 compat=0.241 nodes=100065 -> INFEASIBLE
+cfg 1: rank 21 k=1 disc=nsq delta=nsq opts/label=382.0 compat=0.239 nodes=154632 -> INFEASIBLE
+cfg 2: rank 21 k=1 disc=sq delta=sq opts/label=318.8 compat=0.243 nodes=46303 -> INFEASIBLE
+cfg 2: rank 21 k=1 disc=sq delta=nsq opts/label=324.4 compat=0.241 nodes=35197 -> INFEASIBLE
+cfg 3: rank 21 k=1 disc=nsq delta=sq opts/label=406.0 compat=0.241 nodes=103653 -> INFEASIBLE
+cfg 3: rank 21 k=1 disc=nsq delta=nsq opts/label=382.0 compat=0.241 nodes=44041 -> INFEASIBLE
+cfg 4: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=359 -> INFEASIBLE
+cfg 5: rank 21 k=1 disc=sq delta=sq opts/label=290.4 compat=0.241 nodes=27556 -> INFEASIBLE
+cfg 5: rank 21 k=1 disc=sq delta=nsq opts/label=324.0 compat=0.241 nodes=36374 -> INFEASIBLE
+cfg 6: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=357 -> INFEASIBLE
+cfg 7: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=354 -> INFEASIBLE
+cfg 8: rank 21 k=1 disc=sq delta=sq opts/label=318.8 compat=0.243 nodes=30713 -> INFEASIBLE
+cfg 8: rank 21 k=1 disc=sq delta=nsq opts/label=324.4 compat=0.241 nodes=39573 -> INFEASIBLE
+cfg 9: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=349 -> INFEASIBLE
+cfg 10: rank 21 k=1 disc=nsq delta=sq opts/label=406.0 compat=0.241 nodes=103281 -> INFEASIBLE
+cfg 10: rank 21 k=1 disc=nsq delta=nsq opts/label=382.0 compat=0.241 nodes=44205 -> INFEASIBLE
+cfg 11: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=358 -> INFEASIBLE
+cfg 12: rank 21 k=1 disc=nsq delta=sq opts/label=406.0 compat=0.241 nodes=103335 -> INFEASIBLE
+cfg 12: rank 21 k=1 disc=nsq delta=nsq opts/label=382.0 compat=0.241 nodes=44053 -> INFEASIBLE
+cfg 13: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=352 -> INFEASIBLE
+cfg 14: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=360 -> INFEASIBLE
+cfg 15: rank 21 k=1 disc=nsq delta=sq opts/label=406.0 compat=0.241 nodes=100003 -> INFEASIBLE
+cfg 15: rank 21 k=1 disc=nsq delta=nsq opts/label=382.0 compat=0.239 nodes=154702 -> INFEASIBLE
+cfg 16: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=352 -> INFEASIBLE
+cfg 17: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=358 -> INFEASIBLE
+cfg 18: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=358 -> INFEASIBLE
+cfg 19: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=360 -> INFEASIBLE
+cfg 20: rank 21 k=1 disc=sq delta=sq opts/label=318.8 compat=0.243 nodes=30767 -> INFEASIBLE
+cfg 20: rank 21 k=1 disc=sq delta=nsq opts/label=324.4 compat=0.241 nodes=39429 -> INFEASIBLE
+cfg 21: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=354 -> INFEASIBLE
+cfg 22: rank 22 k=0 disc=sq opts/label=75.6 compat=0.241 nodes=360 -> INFEASIBLE
+cfg 23: rank 21 k=1 disc=sq delta=sq opts/label=290.4 compat=0.241 nodes=27934 -> INFEASIBLE
+cfg 23: rank 21 k=1 disc=sq delta=nsq opts/label=324.0 compat=0.241 nodes=36837 -> INFEASIBLE
+cfg 24: rank 21 k=1 disc=sq delta=sq opts/label=318.8 compat=0.243 nodes=46043 -> INFEASIBLE
+cfg 24: rank 21 k=1 disc=sq delta=nsq opts/label=324.4 compat=0.241 nodes=35005 -> INFEASIBLE
+cfg 25: rank 21 k=1 disc=sq delta=sq opts/label=318.8 compat=0.243 nodes=30663 -> INFEASIBLE
+cfg 25: rank 21 k=1 disc=sq delta=nsq opts/label=324.4 compat=0.241 nodes=39589 -> INFEASIBLE

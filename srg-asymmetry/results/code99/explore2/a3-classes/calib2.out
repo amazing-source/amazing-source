@@ -1,0 +1,4 @@
+global L_s(-5) rank 110 v3(det)= 169 unit det class mod 3 = 1 | Jordan {0: (10, -1), 1: (34, 1), 2: (65, 1), 5: (1, -1)}
+global L_r(4) rank 132 v3(det)= 168 unit det class mod 3 = 1 | Jordan {0: (32, 1), 1: (34, 1), 2: (65, -1), 4: (1, -1)}
+local L_-5(v) rank 88 v3(det)= 132 unit det class mod 3 = 1 | Jordan {0: (10, -1), 1: (34, 1), 2: (34, 1), 3: (10, -1)}
+local L_4(v) rank 110 v3(det)= 132 unit det class mod 3 = -1 | Jordan {0: (32, 1), 1: (34, 1), 2: (34, 1), 3: (10, -1)}

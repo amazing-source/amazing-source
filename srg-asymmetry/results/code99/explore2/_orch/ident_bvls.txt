@@ -1,0 +1,3 @@
+BvLS(243): n=243 N=11 lines=891 configs=2673 slots=26730 flat=26730 n3=0 prisms=8910
+  sum F = 80190  vs 3*Flat = 80190   [True]
+  sum fixphi = 53460  vs 6*prisms = 53460   [True];  flat==3*prisms: True

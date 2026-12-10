@@ -1,0 +1,1 @@
+E[X]=1.118808e+22  stderr 1.003e+21  (X = signvalid*#rho*#cross, y=0)

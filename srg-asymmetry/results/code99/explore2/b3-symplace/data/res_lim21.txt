@@ -1,0 +1,14 @@
+cfg 1: rank 21 k=1 disc=sq delta=sq opts/label=878.3 compat=0.243 nodes=1370045 -> INFEASIBLE
+cfg 1: rank 21 k=1 disc=sq delta=nsq opts/label=879.7 compat=0.243 nodes=1501379 -> INFEASIBLE
+cfg 2: rank 21 k=1 disc=sq delta=sq opts/label=1017.6 compat=0.243 nodes=4909541 -> INFEASIBLE
+cfg 2: rank 21 k=1 disc=sq delta=nsq opts/label=1056.0 compat=0.243 nodes=6000001 -> LIMIT
+cfg 3: rank 21 k=1 disc=sq delta=sq opts/label=717.2 compat=0.240 nodes=1818517 -> INFEASIBLE
+cfg 3: rank 21 k=1 disc=sq delta=nsq opts/label=717.8 compat=0.240 nodes=1763988 -> INFEASIBLE
+cfg 4: rank 21 k=1 disc=sq delta=sq opts/label=717.6 compat=0.242 nodes=987329 -> INFEASIBLE
+cfg 4: rank 21 k=1 disc=sq delta=nsq opts/label=652.8 compat=0.242 nodes=440191 -> INFEASIBLE
+cfg 5: rank 21 k=1 disc=nsq delta=sq opts/label=671.8 compat=0.241 nodes=945173 -> INFEASIBLE
+cfg 5: rank 21 k=1 disc=nsq delta=nsq opts/label=680.5 compat=0.241 nodes=1092169 -> INFEASIBLE
+cfg 6: rank 21 k=1 disc=sq delta=sq opts/label=1120.7 compat=0.243 nodes=3800756 -> INFEASIBLE
+cfg 6: rank 21 k=1 disc=sq delta=nsq opts/label=1173.7 compat=0.243 nodes=4009486 -> INFEASIBLE
+cfg 7: rank 21 k=1 disc=nsq delta=sq opts/label=636.2 compat=0.241 nodes=1045676 -> INFEASIBLE
+cfg 7: rank 21 k=1 disc=nsq delta=nsq opts/label=587.0 compat=0.241 nodes=648560 -> INFEASIBLE

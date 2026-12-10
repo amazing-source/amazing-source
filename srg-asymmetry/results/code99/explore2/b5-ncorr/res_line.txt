@@ -1,0 +1,2 @@
+cfg 1: r=22 n=2 delta=1 disc(V0)=sq line:1 targets=20 opts/label=3284.0 nodes=30001 maxdepth=7 verified=1 -> LIMIT
+cfg 2: r=22 n=2 delta=1 disc(V0)=nsq line:1 targets=20 opts/label=3014.8 nodes=30001 maxdepth=8 verified=1 -> LIMIT

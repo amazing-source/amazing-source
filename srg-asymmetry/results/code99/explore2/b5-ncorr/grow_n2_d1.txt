@@ -1,0 +1,5 @@
+cfg 1: r=22 n=2 delta=1 disc(V0)=sq prefix:10 targets=10 opts/label=3284.0 nodes=50105 maxdepth=10 verified=1 -> FEASIBLE
+cfg 1: r=22 n=2 delta=1 disc(V0)=sq prefix:11 targets=11 opts/label=3294.5 nodes=2935184 maxdepth=11 verified=1 -> FEASIBLE
+cfg 1: r=22 n=2 delta=1 disc(V0)=sq prefix:12 targets=12 opts/label=3303.3 nodes=4000001 maxdepth=9 verified=1 -> LIMIT
+cfg 2: r=22 n=2 delta=1 disc(V0)=nsq prefix:10 targets=10 opts/label=3243.8 nodes=146250 maxdepth=10 verified=1 -> FEASIBLE
+cfg 2: r=22 n=2 delta=1 disc(V0)=nsq prefix:11 targets=11 opts/label=3258.1 nodes=858444 maxdepth=11 verified=1 -> FEASIBLE

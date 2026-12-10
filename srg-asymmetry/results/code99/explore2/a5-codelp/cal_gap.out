@@ -1,0 +1,7 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+66 forced feasible 109.4
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+A 26 forced 29106 -> try 2.9e+07: feasible
+A 26 forced 29106 -> try 2.9e+10: feasible

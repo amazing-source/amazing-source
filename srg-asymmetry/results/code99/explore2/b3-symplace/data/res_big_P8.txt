@@ -1,0 +1,2 @@
+cfg 1: rank 22 k=0 disc=nsq opts/label=327.5 compat=0.241 nodes=128555 -> INFEASIBLE
+cfg 2: rank 22 k=0 disc=nsq opts/label=280.2 compat=0.242 nodes=17461 -> INFEASIBLE
