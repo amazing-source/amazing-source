@@ -19,7 +19,9 @@ Part 11 enumerates all the moves of the walks from it. The start stays below, so
 start and runs dry about thirteen up-steps up, near excess 1950. A graph reachable from the start would have the
 start's 21-dimensional code inside its own, which a start not built from a graph is unlikely to meet. Part 12 shows
 that no simplex has 7-rank 2 or 3. So every start fixes at least 4 dimensions of the code, and then the count of
-Part 11 tolerates no start at all.
+Part 11 tolerates no start at all. Part 13 shows that the ratchet breaks: two reflections lose the start, so the count
+no longer applies. The walks still stall, though. At every stall most of the remaining excess is forced by the
+residues of the simplex mod 7. In the 50-world all of it is, and the 26-world stalls the same way.
 
 ## 0. Short answer
 
@@ -2555,6 +2557,8 @@ down-steps.
 **Conjecture 54.4.** The start of §49, and each of the lifts of §50 and §56, lies below every simplex reachable
 from it by reflections.
 
+*Part 13: false.* Two reflections at the start of §49 lose it (Proposition 63.1, checks D14).
+
 **Corollary 54.5** (proved, under Conjecture 54.4). Let a walk of reflections from the start reach the simplex
 D S_Γ P of a 99-graph Γ with Seidel matrix S_Γ (§1), of 7-rank g.
 - (a) The code C_Γ of S_Γ mod 7, with the vertices placed on the coordinates by P, contains C_{V₀}. So
@@ -2848,7 +2852,8 @@ put only 4 · 80 − 300 = 20 vertices on 16 points.
 - **The count tolerates no start.** For a start of 7-rank u ≥ 4, the count of §57 expects about 7^(4g − 201)
   labelled graphs in its cone when u = 4. That is at most 7^−25 for every g ≤ 44, and larger u gives less. So under
   Conjecture 54.4, a walk of reflections from a start that is not built from a graph reaches a 99-graph only with
-  heuristic probability below 7^−25.
+  heuristic probability below 7^−25. *(Part 13: the conjecture is false. The count binds only walks that keep the
+  start below, and rotations (§63) do not.)*
 - **The ratchet is the obstruction.** Conjecture 54.4 holds on every walk tried. By Proposition 54.3(c), it fails
   exactly at a simplex where A + 7Z⁹⁹ has a vector of norm 14 outside I + 7Z⁹⁹. That is a down-move whose word, read
   in the start's frame, has a part in C_{V₀}, so that the walk gives back part of the start's code.
@@ -2866,9 +2871,116 @@ put only 4 · 80 − 300 = 20 vertices on 16 points.
   linear program.
 - Theorems 60.1 and 60.2: no simplex has 7-rank 2 or 3, so every simplex has 7-rank at least 4.
 - §61: the count of §57 then tolerates no start. Under Conjecture 54.4, the reflection descent from a start not built
-  from a graph is heuristically blocked, so a descent has to break the ratchet itself.
+  from a graph is heuristically blocked, so a descent has to break the ratchet itself. (Part 13 breaks it.)
 - Standard ingredients: root systems of type A and their isometries, the glue of A₉₉, Kneser neighbours, linear
   programming.
+
+# Part 13. The ratchet breaks, and what stops the walks
+
+Conjecture 54.4 is false: two reflections at the start of Part 10 lose the start (§63). This frees the code, and
+with it the count of §57. The walks still stall far from a graph. Experiments in the 99-world and in two small
+worlds locate the stall. At the simplices the walks reach, nearly all of the excess is forced by the residues of the
+simplex mod 7 (§64). The 50-world stalls the same way, with its plateau entirely forced by residues, and the 26-world
+stalls too (§65).
+
+Provenance: the results of this part came from parallel exploratory runs in this session (subagents). The rotation,
+the residue bound and the count of short code words are re-checked by D14 (`scripts/descent_rotation.py`); the rest is
+reported as observed.
+
+## 63. Rotations
+
+**Proposition 63.1** (proved; the two-step break). Let V₀ be a start with code C = C_{V₀}. Let q and x be moves of
+V₀ (norm 14, V₀ᵀq ≡ V₀ᵀx ≡ 0 mod 7) with q·x ≡ 0 (mod 7). Suppose q mod 7 ∉ C, and x + aq ∈ (C + 7Z⁹⁹) ∖ 7Z⁹⁹ for
+some a ∈ F₇. Then the up-step along q, followed by the move s_q x, loses the start.
+
+*Proof.* After the up-step along q, the simplex is A₁ = C ⊕ ⟨q̄⟩ in the start's frame, with I = ⟨q̄⟩
+(Proposition 54.3). s_q x ≡ x ≡ c − aq̄ (mod 7), with c ∈ C ∖ {0}. So s_q x lies in A₁ + 7Z⁹⁹, which makes it a
+down-move. It does not lie in I + 7Z⁹⁹, because c ∉ ⟨q̄⟩. By Proposition 54.3(c), taking it loses the start. ∎
+
+So a break is a linear relation among moves of the start modulo its code. It is a property of the code, not of
+reachability.
+
+*The example* (D14(a)–(c)). At the start V of §49 (excess 2596):
+- two orthogonal moves q, x on disjoint sets of 14 coordinates have q + x of norm 28 in C + 7Z⁹⁹;
+- V₁ = s_q V is a simplex of 7-rank 22 and excess 2594;
+- V₂ = s_x V₁ is a symmetric simplex with V₂𝟏 = −70·𝟏, 7-rank 21 and excess 2592;
+- rank([V₂; V] mod 7) = 22, so the start no longer lies below, and dim(C_V + C_{V₂}) = 22.
+
+*Supply.*
+- C_V + 7Z⁹⁹ has exactly 110 vectors of norm 28 up to sign (±1 on 28 coordinates), and no shorter nonzero vectors
+  (D14(e)).
+- The same 110 appear at all 265 lifts of §50 that were scored. They are explained by the order-11 structure: the
+  multiples ζ^i(1 − ζ^k)·w_j of the two Hermitian columns of §48, of weight 2·14 because their autocorrelation is
+  flat.
+- Their splits into two orthogonal moves number 11 at V, 407 at the lift of excess 2288, and at most 121 at the other
+  scored lifts.
+- The start V₀ of FREY_SEARCH.md has no code vector of norm between 1 and 48, so there a break needs a relation among at
+  least 5 moves.
+
+*Chains.*
+- Rotations repeat. Along a chain the code drifts away from the start's: dim(C_k ∩ C_V) falls by about one per
+  rotation (21 to 13 after 11 rotations from one lift, and to 16 after 9 from the lift of excess 2288).
+- The excess stays within about ±60. The best chain lowered it from 2596 to 2536.
+- So rotations move the code freely at constant 7-rank but do not by themselves lower the excess. Corollary 54.5 and
+  the count of §57 and §61 do not constrain walks that rotate.
+
+## 64. The excess forced by the residues
+
+**Proposition 64.1** (proved). For every simplex V, E(V) ≥ F(V) := 2·#{entries ≡ ±2 (mod 7)} + 6·#{entries ≡ ±3
+(mod 7)}.
+
+*Proof.* An entry v ≡ ±2 has |v| ≥ 2, so |v|(|v| − 1) ≥ 2. An entry v ≡ ±3 has |v| ≥ 3, so |v|(|v| − 1) ≥ 6. ∎
+
+So a simplex near a graph is almost ternary mod 7. A graph's simplex has F = 0.
+
+*Observations.*
+- **Share of F.** F is 39–47% of the excess at the starts (D14(d)), and about 90% at the best simplices reached, at
+  7-rank 31–34 (1818 of 1968 at one of them).
+- **Along walks.** On all six recorded walks F rises at every up-step, by about 55 per unit of 7-rank: from 902–1210
+  at 7-rank 21 to 1592–1808 at 7-rank 32–34.
+- **At V₃** (7-rank 24, F = 1466; the complete move list of §53):
+  - none of the 2 203 362 up-moves lowers F (minimum +12, mean +93);
+  - the 3 down-moves lower it by 76 to 92.
+- **Not a theorem.** In the 26- and 50-worlds, F-lowering up-moves exist at most ranks. What holds in the 99-world is
+  an effect of the density of bad residues, about 7% of the entries.
+- **Best excess reached:** 1812 at 7-rank 31 and 1832 (§55). With all 7-neighbour step types and rotations, 1868.
+  With up-walks and rotations at dead ends, 2120. Steering by F instead of E trades one against the other and does
+  not bring both down.
+
+## 65. Calibration in the small worlds
+
+- **The 26-world** (VᵀV = 25I, p = 5).
+  - Moves have norm 5 or 10, and each changes the 5-rank by one. C_V is totally isotropic, so the 5-rank is at most 13.
+  - Excess-guided walks from 5I climb to 5-rank 13 and stop at excess 102–104. At the stall a complete enumeration
+    finds 6 moves, all down-moves, all raising the excess.
+  - The target, the Paley conference matrix of order 26, has 5-rank 9. It has exactly 1560 moves, all up-moves, each
+    raising the excess by 40.
+- **The 50-world.**
+  - From 7I the best excess is 550, at 7-rank 22, and there E = F exactly. The plateau is entirely residue-forced.
+  - Commuting-set search, exact depth-2 look-ahead and kicks oscillate between 550 and 564.
+  - The same tools return to the Paley matrix from a kick of 4 moves away from it.
+- So the stall has the same form in all three worlds. The walk climbs in rank until the residues of the simplex mod p
+  force the remaining excess.
+
+## 66. What it means for the descent
+
+- **The ratchet was real but not a law.** It held on greedy walks because a break needs a deliberate split of a short
+  code word. Rotations free the code (§63).
+- **The obstruction is the code.** At a stall, the remaining excess is the part forced by the residues of the
+  simplex mod p: almost all of it in the 99-world, all of it in the 50-world (§64, §65).
+- **What a graph needs.** A graph's simplex is ternary mod 7 (F = 0). From the known starts, walks climb in 7-rank
+  and in F together. At the simplices reached, up-moves do not lower F. Reaching a graph needs a start with small F,
+  or steps that lower F. Up-moves are not such steps at the simplices we reach.
+- **The code side.** CODE99.md §10 shows 28 ≤ g ≤ 42 for the code of a 99-graph. It also treats relations among the
+  residuals of stars, which are the local form of the same code constraint.
+
+## 67. What is new in Part 13
+
+- Proposition 63.1 and the rotation of D14: Conjecture 54.4 is false. The supply of short code words, and chains of
+  rotations.
+- Proposition 64.1, the residue-forced part of the excess, and the observations of §64.
+- §65: the calibration of the stall in the 26- and 50-worlds.
+- Standard ingredients: Kneser neighbours, short vectors of code lattices (fpylll), meet-in-the-middle splitting.
 
 ## Reproduce
 
@@ -2896,3 +3008,4 @@ put only 4 · 80 − 300 = 20 vertices on 16 points.
     python3 -I scripts/descent_cone11.py cone sec50 3 10 10   # the beam search of §55, about 20 minutes and 5 GB
     python3 -I scripts/descent_cone11.py lift 1500 1          # the lift of §56, 25 minutes (needs ortools)
     python3 -I scripts/descent_rank.py           # D13(a)-(d), (f), (g), about 30 s (--search adds (e), about a minute, needs ortools)
+    python3 -I scripts/descent_rotation.py       # D14(a)-(d), a few seconds (--full adds (e), needs fpylll)

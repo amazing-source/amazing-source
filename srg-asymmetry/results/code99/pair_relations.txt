@@ -1,0 +1,5 @@
+(a) E1,E2 = ker G_XX on sum-zero vectors: 1500/1500 PASS
+(b) aggregate R-equations implied by E1,E2: 1500/1500 PASS
+(c) rank_Q(M^T M) = 34 and rank_7(M^T M) <= 34 - k: 1197/1197 sign-valid configurations PASS
+    (k, rank_7 M^T M) counts: [((0, 34), 996), ((1, 32), 21), ((1, 33), 176), ((2, 32), 4)]
+(d) skeleton counts and pairwise bounds on srg(243,22,1,2): 24248/24248 PASS

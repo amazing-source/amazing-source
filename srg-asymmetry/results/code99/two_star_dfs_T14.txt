@@ -1,0 +1,10 @@
+# CODE99 Corollary 10.3: ./code99_two_star_dfs 14 two_star_dfs_odd.dat, one run per Mx representative
+# (rep 0 run on 10 Dec, reps 1-3 run on 10 Dec, same code and data; leaves = configurations of rank <= 14)
+Mx rep 0: star rank 11
+Mx rep 0 done nodes 17695857 leaves 0 best 99
+Mx rep 1: star rank 11
+Mx rep 1 done nodes 18037561 leaves 0 best 99
+Mx rep 2: star rank 11
+Mx rep 2 done nodes 15910629 leaves 0 best 99
+Mx rep 3: star rank 11
+Mx rep 3 done nodes 12313212 leaves 0 best 99

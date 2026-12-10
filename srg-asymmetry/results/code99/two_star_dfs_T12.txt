@@ -1,0 +1,9 @@
+# CODE99 Theorem 10.2: ./code99_two_star_dfs 12 two_star_dfs_odd.dat (no configuration of two odd stars with joint rank <= 12)
+Mx rep 0: star rank 11
+Mx rep 0 done nodes 350463 leaves 0 best 99
+Mx rep 1: star rank 11
+Mx rep 1 done nodes 841002 leaves 0 best 99
+Mx rep 2: star rank 11
+Mx rep 2 done nodes 1156695 leaves 0 best 99
+Mx rep 3: star rank 11
+Mx rep 3 done nodes 1309458 leaves 0 best 99

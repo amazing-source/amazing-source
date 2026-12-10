@@ -1,0 +1,22 @@
+D14(a) the rotation at the start V
+  [PASS] start V: simplex, symmetric, V 1 = -70 1, excess 2596, 7-rank 21
+  [PASS] q, x have norm 14, q.x = 0, and both are moves at V (V^T q = V^T x = 0 mod 7)
+  [PASS] c = q + x has norm 28 and lies in C_V + 7Z^99
+  [PASS] q mod 7 is outside C_V (q is an up-move)
+D14(b) up along q, then down along x
+  [PASS] V1 = s_q V is a simplex of 7-rank 22: excess 2594
+  [PASS] x is a move at V1 and a down-move there (x mod 7 in C_{V1})
+  [PASS] V2 = s_x V1: simplex, symmetric, V2 1 = -70 1, 7-rank 21, excess 2592: excess 2592, 7-rank 21
+D14(c) the start no longer lies below
+  [PASS] rank([V2; V] mod 7) = 22 > 21 = rank V2 (ker V2bar not inside ker Vbar)
+  [PASS] dim(C_V + C_{V2}) = 22: the walk gave back part of the start code
+D14(d) the residue-forced bound E >= 2 #(+-2) + 6 #(+-3)
+  [INFO] V: excess 2596, residue-forced part 1210 (47%)
+  [INFO] V2420: excess 2420, residue-forced part 1034 (43%)
+  [INFO] V2288: excess 2288, residue-forced part 902 (39%)
+  [INFO] V1: excess 2594, residue-forced part 1208 (47%)
+  [INFO] V2: excess 2592, residue-forced part 1206 (47%)
+  [PASS] E >= F on all five simplices
+D14(e) short vectors of the code lattice at V
+  [PASS] C_V + 7Z^99 has 110 vectors of norm 28 up to sign and none of smaller nonzero norm: 110 of norm 28, 0 smaller
+D14: ALL CHECKS PASS

@@ -30,13 +30,14 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
    space over GF(7), with pairwise products ±1 and vanishing frame operator. Every closed
    neighbourhood spans a non-degenerate 14-space, and every vertex at distance 2 projects onto it with
    norm 2.
-6. **The dimension of the code** (§4, §7): **g ≥ 26**. Exact searches first excluded g ≤ 20
+6. **The dimension of the code** (§4, §7, §10): **28 ≤ g ≤ 42**. Exact searches first excluded g ≤ 20
    (Theorem 4.3). The structural argument of §7 supersedes them (Theorem 7.4):
    - the twelve residuals of every star need at least 11 dimensions;
    - parity then gives g ≥ 26;
    - if g = 26, every line-to-line transport in the graph is odd.
 
-   g ≤ 44 is the opposite bound.
+   Two odd stars on one line need at least 15 dimensions together, by an exhaustive search, so g ≥ 28
+   (Theorem 10.2). g ≤ 44 is the opposite bound, and Milgram's formula excludes g = 44 (Theorem 10.1).
 7. **Golay and Berlekamp–van Lint–Seidel** (§5). The λ = 1, μ = 2 family has n = 1 + 2N², with N the
    number of lines per point.
    - The two members that exist (N = 2 and N = 11) are coset graphs of perfect ternary codes, because
@@ -65,6 +66,12 @@ masses and the chosen codewords come from an srg(99,14,1,2). Does such a code ex
      closes at diameter 3.
    - So twisting shrinks the closed geometry (2187 → 147 → 99), and a 99-graph would need an
      inhomogeneous twist: its labelled local pattern must vary from vertex to vertex.
+10. **Relations among the residuals of two stars** (§10). A linear relation among residuals is a
+    dual codeword supported on the closed neighbourhood and the stars. For the two stars on a line its
+    equations and the joint μ-skeleton are explicit, and they are checked on the real srg(243,22,1,2).
+    If a line with no line-pairing star carries no relation across its two stars, then g ≥ 36. Three
+    stars without relations would need g ≥ 45. So a 99-graph needs such relations; whether the local
+    structure allows them is open.
 
 Status labels as in FOUR_VERTEX.md: **proved**, **observed** (computation), **cited**.
 
@@ -611,6 +618,105 @@ turn it into an srg(99,14,1,2)?
   - a 99-graph can be neither, and it is not 3-colourable, so the forcing mechanism of T(q) is unavailable;
   - automorphisms of a 99-graph are exactly the permutations π with π(C) ⊆ C^⊥.
 
+## 10. Pairs of stars: 28 ≤ g ≤ 42, and relations among residuals
+
+Added 10 December. Both theorems come from parallel exploratory searches in this session. Theorem 10.1 is a
+corollary of Theorem 3.2 noticed there. Theorem 10.2 is an exhaustive computation, re-run and re-implemented
+independently with a different symmetry reduction.
+
+**Theorem 10.1** (proved). g ≤ 42.
+
+*Proof.* In the proof of Theorem 3.2, disc Λ_s ≅ (Z/9)^43 ⊕ (Z/7)^{44−g}. Each Z/9 factor has Gauss sum 1, and
+Milgram's formula requires the total Gauss sum e^{2πi·44/8} = −1. At g = 44 the 7-part is trivial, so the total is
+1 ≠ −1. With g ≤ 44 and g even, g ≤ 42. ∎
+
+**Theorem 10.2** (computed; uses Theorem 7.3). g ≥ 28.
+
+*Proof.* Suppose g = 26. Then m = 12, and every transport is odd (Theorem 7.4). Take a vertex v and a line
+{v, x, x′}.
+- The 24 residuals of X_x ∪ X_x′ lie in W_v^⊥, a non-degenerate space of dimension m. So their Gram matrix
+  G = (1 − 2A − P0) mod 7 has rank at most 12. Here the diagonal is 5 and P0 holds the products w₀·w₀′ of
+  Theorem 4.2(c).
+- A consists of three matchings: the star matching at x, the star matching at x′, and the perfect matching φ between
+  the two stars given by μ-skeleton (c).
+- The search `scripts/code99_two_star_dfs.c` is exhaustive:
+  - the star matching at x runs over its 4 odd orbits under S₆ ≀ Z₂ (which fixes P0 and acts on both stars at once);
+  - the star matching at x′ runs over all 3105 odd matchings;
+  - φ is found by depth-first search, pruned by the rank of a Schur complement.
+- It finds no configuration of rank at most 12 (3.7 million nodes). An independent implementation with a different
+  reduction agrees (12.3 million nodes). ∎
+
+**Corollary 10.3** (computed).
+- Two odd stars on one line always have joint residual rank at least 15. This is the same search with threshold 14,
+  about 64 million nodes (`results/code99/two_star_dfs_T14.txt`).
+- So if g = 28, no vertex has two odd transports on one line.
+- Any two edges of a line share a vertex, so then every line carries at most one edge of odd transport.
+- The Hamming stars (flat transports, φ the identity) have rank 17: this is the H(7,3) ball of §7.
+
+*Remark.* An informal, unreviewed online research log (GitHub, YesterdaysLemon/conway-99-research, README
+"Wave 66", 2026) states the same range, rank₇(2A − J + I) ∈ {28, 30, …, 42}, by way of the difference lattice of the
+99 equiangular lines. We found no proof of either end there; the arguments above are independent.
+
+### Relations among the residuals of two stars
+
+A linear relation among the residuals z_w (w ∈ X) is a vector c ∈ ker S supported on N[v] ∪ X.
+- By Theorem 4.1 the y_v span a non-degenerate space, so Σ c_w y_w = 0 exactly when Sc = 0.
+- Since S = J − 2(A + 4I) mod 7, the condition reads (A + 4I)c = 4(Σc)𝟏.
+- For X = X_x ∪ X_x′, write α_P and β_P for the coefficients of (x;P) and (x′;P), where P runs over the 12 points
+  of N(v) off the line vx.
+- Each star sum is a relation, so we may take Σα = Σβ = 0.
+
+**Lemma 10.4** (proved; the equations of a pair relation). Let μ and ν be the star matchings at x and x′, as
+involutions of the 12 points, and let φ be the cross matching: (x;P) ~ (x′;φ(P)).
+- (a) Take c = Σ α_P(e_{(x;P)} + 3e_P + e_{P′}) + Σ β_P(e_{(x′;P)} + 3e_P + e_{P′}). It satisfies the equations at
+  N[v], uniquely up to the word 4e_v + a_v. So c_P = 3α_P + α_{P′} + 3β_P + β_{P′} on the 12 points, and c vanishes
+  on v, x and x′.
+- (b) At the star vertices:
+  - α_{μ(P)} + α_{P′} + β_{φ(P)} + 3β_P + β_{P′} = 0;
+  - β_{ν(P)} + β_{P′} + α_{φ⁻¹(P)} + 3α_P + α_{P′} = 0.
+
+  Together these cut out exactly ker G on sum-zero vectors.
+- (c) At each of the 60 vertices u at distance 2 from v that are adjacent to neither x nor x′:
+  α(π(u)) + β(π′(u)) + c_P + c_Q = 0. Here {P, Q} is the label of u, and π(u) ⊂ X_x, π′(u) ⊂ X_x′ are its two
+  pairs of neighbours in the stars.
+
+**Lemma 10.5** (proved; the joint μ-skeleton). λ = 1 and μ = 2 force the following.
+- π and π′ are bijections onto the non-adjacent pairs of the two stars.
+- N_x(y, S) := #{u : y ∈ label(u), S ∈ π(u)} is
+  - 2 − [S = y′] − [μ(S) = y] − [φ(S) = y] for S ≠ y;
+  - 1 − [φ(S) = S] for S = y.
+
+  The same holds for π′, with ν and φ⁻¹.
+- K(S, T) := #{u : S ∈ π(u), T ∈ π′(u)} is
+  - 2 − [S = T] − [φμ(S) = T] − [φ(S) = ν(T)] in general;
+  - 1 − [S = T] when φ(S) = T.
+- If the labels of two such vertices share a point, their π-pairs and their π′-pairs do not both meet. Similar bounds
+  hold between u and the star vertices.
+
+*Proof.* Each count is the number of common neighbours of two vertices of N[v] ∪ X_x ∪ X_x′. All their other common
+neighbours are listed in the formula. ∎
+
+*Checks* (`scripts/code99_pair_relations.py`, `results/code99/pair_relations.txt`):
+- Lemma 10.4(b) agrees with ker G on 1500 random configurations.
+- All of Lemma 10.5 holds on the real srg(243,22,1,2), which has the same λ, μ and diameter: 24 248 checks.
+- Everything was re-derived independently, and tested on a second construction of that graph.
+
+**What follows.** Let M be the 60 × 36 incidence matrix of the sets N(u) ∩ (N(v) ∪ X_x ∪ X_x′) ∖ {v, x, x′}.
+- MᵀM is fixed by (μ, ν, φ) (Lemma 10.5) and has rational rank 34.
+  - The 36 equations MᵀM·w = 0, obtained by summing Lemma 10.4(c), are implied by (b) (checked on 1500
+    configurations).
+  - So the equations at the 60 vertices constrain a relation only through the skeleton itself, not through counts.
+- MMᵀ = 2J + 12I − A_R − A_R², where A_R is the 8-regular graph on those 60 vertices. So (μ, ν, φ) also fixes the
+  spectrum of A_R, up to choosing a root of θ² + θ = 12 − λ for each eigenvalue λ of MᵀM.
+- Suppose a line through v has both transports of type other than 2³, and no relation with α ≠ 0 modulo the star
+  sums. Then the 24 residuals span 22 dimensions, so m ≥ 22 and g ≥ 36.
+- Three stars (two on a line and one more) span 31 dimensions unless they carry further relations, and 31 would force
+  g ≥ 45. So a 99-graph needs relations among the residuals of a few stars. The open question is whether the joint
+  skeleton allows them.
+- Status: for fixed (μ, ν, φ), CP-SAT neither finds nor excludes a joint skeleton within ten minutes in the instances
+  tried, including the Hamming-type configuration. Configurations that violate the signs in Lemma 10.5 are
+  infeasible at once, for example φ(P) = P′ with flat μ.
+
 ## Reproduce
 
     python3 scripts/code99_local.py                 # Theorem 4.2: rank 14, relation, norms 2, products
@@ -623,6 +729,11 @@ turn it into an srg(99,14,1,2)?
     python3 scripts/code99_star_relations_sat.py    # §7: independent SAT check of Theorem 7.3 (--all adds 2^3)
                                                     #     (results/code99/star_relations_sat_222.log)
     python3 scripts/code99_two_star_rank.py         # §7: joint rank of two stars on a line (observation)
+    python3 scripts/code99_two_star_dfs_prep.py odd results/code99/two_star_dfs_odd.dat
+    gcc -O2 -o two_star_dfs scripts/code99_two_star_dfs.c
+    ./two_star_dfs 12 results/code99/two_star_dfs_odd.dat   # Theorem 10.2, seconds (results/code99/two_star_dfs_T12.txt)
+    ./two_star_dfs 14 results/code99/two_star_dfs_odd.dat   # Corollary 10.3, about an hour (two_star_dfs_T14.txt)
+    python3 scripts/code99_pair_relations.py        # §10: Lemma 10.4(b), aggregates, Lemma 10.5 on srg(243,22,1,2)
     python3 scripts/todd_coxeter.py                 # coset enumeration, self-test
     python3 scripts/code99_uniform_rules.py         # §8: Theorem 8.1 (F21, Z7 and random rules)
     python3 scripts/code99_twisted147.py 2000       # §8: G_147 and closing its ball (strong; weak 2000 s)
@@ -634,4 +745,5 @@ Combin. Theory 5 (1968); Delsarte–Goethals, J. Combin. Theory A 18 (1975); Tie
 Math. 24 (1973); van Lint (1973); Berlekamp–van Lint–Seidel, in *A Survey of Combinatorial Theory*
 (1973); Milgram (see Milnor–Husemoller, *Symmetric Bilinear Forms*); Conway–Sloane, *Sphere
 Packings, Lattices and Groups*; Behbahani–Lam, Discrete Math. 311 (2011); Crnković–Maksimović,
-Contrib. Discrete Math. 15 (2020); Cesarz–Woldar, Algebr. Comb. 8 (2025).
+Contrib. Discrete Math. 15 (2020); Cesarz–Woldar, Algebr. Comb. 8 (2025); Greaves–Iverson–Jasper–Mixon,
+arXiv:2012.13642 (Theorem 4.6, g ≤ 44); informal: GitHub YesterdaysLemon/conway-99-research, "Wave 66" (§10 Remark).

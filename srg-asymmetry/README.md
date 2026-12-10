@@ -184,6 +184,13 @@ invariant.
     - The code of any 99-graph has dimension at least 26 (Theorem 7.4). The reason: around every
       vertex, the μ = 2 structure forbids exact linear relations among a star's residuals, so each
       star needs 11 dimensions. Twisted ("low-rank") stars cost more, not less.
+    - §10: 28 ≤ g ≤ 42. g ≥ 28 comes from an exhaustive search: two odd stars on one line need at least
+      15 dimensions together (Theorem 10.2, Corollary 10.3, `scripts/code99_two_star_dfs.c`). g ≤ 42
+      comes from Milgram's formula, since at g = 44 the 7-part of the discriminant would be trivial
+      (Theorem 10.1). Relations among the residuals of two stars are dual codewords, and their equations
+      and the joint μ-skeleton are explicit, checked on srg(243,22,1,2) (Lemmas 10.4, 10.5). Without
+      relations across the two stars of a line, g ≥ 36; three stars without relations would need
+      g ≥ 45. Whether the local structure allows such relations is open.
     - The Golay/BvLS mechanism (flat cover plus perfect code) cannot produce a 99-graph. Its twisted
       generalisation, a uniform group rule, collapses except for one geometry found here: G₁₄₇, a
       Cayley graph of F₇² ⋊ C₃ on a parabola. G₁₄₇ looks exactly like a 99-graph up to radius 2 but closes at
@@ -443,10 +450,10 @@ invariant.
       walk reaches excess 1832 from 2288. The beam search from 2596 reaches 1952, and its up-moves give out at
       7-rank 34 to 35 (§55, `scripts/descent_cone11.py`, exact checks D12). CP-SAT finds a start of excess 2288,
       and no lift of the pair has excess below 1716 (§56).
-    - If the start stays below (Conjecture 54.4), a reachable 99-graph has the start's code, of dimension 21, inside
-      its own (Corollary 54.5). A count of isotropic codes makes this very unlikely for a start not built from a
-      graph. Every simplex has 7-rank at least 2 (Proposition 57.1), and the count tolerates starts of 7-rank 2, or
-      3 when g ≥ 36 (§57).
+    - If the start stays below (Conjecture 54.4, false by Part 13), a reachable 99-graph has the start's code, of
+      dimension 21, inside its own (Corollary 54.5). A count of isotropic codes makes this very unlikely for a start
+      not built from a graph. Every simplex has 7-rank at least 2 (Proposition 57.1), and the count tolerates starts
+      of 7-rank 2, or 3 when g ≥ 36 (§57).
   - Part 12, no start of 7-rank 2 or 3:
     - The rows of a simplex that agree mod 7 up to sign form classes, and so do its vertices. Through the roots of
       A₉₉, classes of size at least 2 on the two sides are matched. Inside a class the rows differ by ±7 in two
@@ -457,6 +464,16 @@ invariant.
       `scripts/descent_rank.py`, exact checks D13). The count of §57 then tolerates no start. Under the ratchet
       (Conjecture 54.4), a reflection walk from a start not built from a graph reaches one only with heuristic
       probability below 7^−25, so a descent has to break the ratchet.
+  - Part 13, the ratchet breaks, and what stops the walks:
+    - Two orthogonal moves of the start whose sum is a code vector of norm 28 give an up-step and then a down-step
+      that loses the start (Proposition 63.1). At the start of §49 the result is a simplex of 7-rank 21 and excess
+      2592 with a different code (`scripts/descent_rotation.py`, exact checks D14). So Conjecture 54.4 is false,
+      and rotations move the code freely at constant 7-rank.
+    - E ≥ 2·#(entries ≡ ±2 mod 7) + 6·#(entries ≡ ±3 mod 7) (Proposition 64.1). This residue-forced part is about
+      90% of the excess at the best simplices reached (best excess 1812). It rose at every up-step of every recorded
+      walk. At the stalled simplex of §53, no up-move lowers it.
+    - The same stall appears in the 26- and 50-worlds. In the 50-world the plateau (excess 550) is entirely
+      residue-forced. The obstruction the walks meet is the code: a graph's simplex is ternary mod 7.
 
 ## The asymmetry computation
 
