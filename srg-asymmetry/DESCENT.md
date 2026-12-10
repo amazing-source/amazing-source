@@ -17,7 +17,8 @@ whose hub entries are all ≡ ±3 (mod 10). Starts without a frozen row exist, b
 this test. Part 10 finds a start that passes it, with the hub 7·𝟏 of a graph, from a cyclic group of order 11.
 Part 11 enumerates all the moves of the walks from it. The start stays below, so the walk lives in a cone above the
 start and runs dry about thirteen up-steps up, near excess 1950. A graph reachable from the start would have the
-start's 21-dimensional code inside its own, which a start not built from a graph is unlikely to meet.
+start's 21-dimensional code inside its own, which a start not built from a graph is unlikely to meet. Part 12 shows
+that no simplex has 7-rank 2, so every start fixes at least 3 dimensions of the code.
 
 ## 0. Short answer
 
@@ -2651,8 +2652,8 @@ walk `beam` of the table above.
     commits to nothing; here the start has already committed to 21 dimensions.
 - **How low can the 7-rank of a start be?** For a start of 7-rank u the same count gives about
   7^(u(g + (u + 1)/2 − 99)). Against the 99! placements this tolerates u = 2 for every g, and u = 3 only when
-  g ≥ 36. Proposition 57.1 shows that 2 is the least 7-rank of any simplex. Whether 2 or 3 is reached is open; the
-  starts found so far have 7-rank 16 (§8), 32 (§42) and 21 (§49).
+  g ≥ 36. Proposition 57.1 shows that the 7-rank of a simplex is at least 2, and Part 12 shows that it is at least 3
+  (Theorem 60.1). Whether 3 is reached is open; the starts found so far have 7-rank 16 (§8), 32 (§42) and 21 (§49).
 
 **Proposition 57.1** (proved). Every simplex has 7-rank at least 2.
 
@@ -2695,6 +2696,145 @@ M·f_i ⊆ Z, so it is the frame of a simplex, and its 7-rank is the dimension o
 - Standard ingredients: Schnorr–Euchner enumeration after BKZ reduction (fpylll), Kneser neighbours, glue codes of
   A_n, CP-SAT.
 
+# Part 12. No start of 7-rank 2
+
+Part 11 found that a start commits the walk to its code mod 7, and that a count of isotropic codes tolerates a start
+of 7-rank 2 for every g, but one of 7-rank 3 only when the graph's code has dimension g ≥ 36 (§57). Proposition 57.1
+showed that the 7-rank is at least 2. This part shows that it is at least 3.
+- **Rows and vertices come in matched classes.** The rows of a simplex that agree mod 7 up to sign form classes,
+  and so do the vertices of its simplex. A class of size at least 2 on one side is matched with a class of the same
+  size on the other. Inside a class the rows differ only by ±7 in two columns, and each class obeys two exact
+  equations (Lemma 59.1).
+- **Classes are small and lopsided.** The equations have 208 solutions in all. A class has at most 6 rows. Each of
+  its rows takes one residue mod 7 on at least 73 of the 100 vertices, or two residues on at least 90 (Lemma 59.2).
+- **No simplex has 7-rank 2** (Theorem 60.1). In rank 2 these residue sets are lines of a plane over F₇, and two
+  classes would force a class of at least 24 vertices. With a single class there is no room for 99 rows.
+- **So a start must have 7-rank exactly 3**, and the count of §57 asks the graph for g ≥ 36. Whether simplices of
+  7-rank 3 exist is open (§61).
+
+## 59. Row classes and vertex classes
+
+**Short answer.** Fix a simplex V with frame L = Z⁹⁹. The roots of K = L ∩ A₉₉^[10] are counted twice, once from the
+rows of V and once from its vertices. This matches the classes of size at least 2 on the two sides, makes V constant
+on blocks, and gives two equations per class (Lemma 59.1). The equations have few solutions (Lemma 59.2).
+
+*Setting.*
+- As in Proposition 57.1: M = Λ/7 is A₉₉, with vertex vectors Y₀, …, Y₉₉ (Y_a·Y_b = δ_ab − 1/100), roots Y_a − Y_b
+  and star basis Y₀ − Y_j. M⁺ = A₉₉^[10] is its unimodular overlattice, and K = L ∩ M⁺ has index 7^r in L and in M⁺.
+- Since L and M⁺ are unimodular, K* = L + M⁺, and L/K and M⁺/K are dual F₇-spaces of dimension r under the pairing
+  ⟨m, l⟩ = 7(m·l) mod 7.
+- The columns of V are 7(Y₀ − Y_j) in the frame. So with the frame vectors e_i and f_i = 7e_i ∈ M⁺, the entry V_ij
+  is f_i·(Y₀ − Y_j). In the coordinates of A₉₉^[10] ⊆ (1/10)Z¹⁰⁰, 10f_i has the coordinates
+  x_i0 = t_i and x_ij = t_i − 10V_ij, where t = V𝟏/10 is the hub.
+- So Σ_a x_ia² = 4900 and Σ_a x_ia = 0. All x_ia have one residue k_i mod 10, the *type* of row i. It is odd,
+  because 49 is odd.
+- *Classes.* Rows i, i′ are in one *row class* when e_i ∓ e_i′ ∈ K, that is, when row i′ of V is ± row i mod 7.
+  Vertices a, b are in one *vertex class* when Y_a − Y_b ∈ K, that is, when columns a and b of V agree mod 7; vertex
+  0 stands for the zero column.
+- *Points.* Row i has the point ξ_i = e_i + K ∈ L/K, nonzero because M⁺ has no vector of norm 1. Vertex a has the
+  point p_a = (Y_a − Y₀) + K ∈ M⁺/K. Since f_ia − f_i0 = 7(Y_a − Y₀)·e_i, x_ia ≡ x_i0 + 3⟨p_a, ξ_i⟩ (mod 7).
+  For each row the residue mod 7 is thus an affine function of the vertex point, with nonzero linear part.
+
+**Lemma 59.1** (proved; checked, D13(a)).
+- (a) The row classes of size at least 2 are matched with the vertex classes of size at least 2, by bijections
+  σ: R → C and signs s with e_i − e_i′ = s(Y_σ(i) − Y_σ(i′)), once the rows of each class are signed alike. There
+  is one more vertex class of size 1 than row classes of size 1.
+- (b) Two rows of a class R differ only at their matched vertices: x_ia − x_i′a = 70s(δ_a,σ(i) − δ_a,σ(i′)). In V,
+  rows i and i′ differ in the two columns σ(i) and σ(i′), by −7s and 7s, unless vertex 0 lies in the matched class.
+  Likewise two vertices of a class differ only in their matched rows.
+- (c) So on each vertex class C, the rows of R take one value X_R(C). The one exception is that row i has
+  X_R(C_m) + 70s at σ(i), where C_m is the class matched with R.
+- (d) *The row equations.* For a row class R of size at least 2, put x_m = X_R(C_m). Then s = −sign(x_m), and
+  Σ_C |C| X_R(C)² = 140|x_m| and Σ_C |C| X_R(C) = 70 sign(x_m).
+
+*Proof.*
+- (a) The vectors of norm 2 in K are read off in two ways.
+  - In L they are the ±e_i ± e_i′ with ξ_i = ∓ξ_i′, which form a root system A_{|R|−1} for each row class R.
+  - In M⁺ the vectors of norm 2 are the 9900 roots of A₉₉ (proof of Proposition 57.1). Those in K are the
+    Y_a − Y_b with p_a = p_b, which form A_{|C|−1} for each vertex class C.
+  - Both decompositions are into irreducible components, so the components correspond.
+  - An isometry between root systems of type A maps the vertex vectors of one to the vertex vectors of the other, up
+    to one sign. The rows number 99 and the vertices 100, which gives the count of classes of size 1.
+- (b) f_i − f_i′ = 7(e_i − e_i′) = 7s(Y_σ(i) − Y_σ(i′)), whose coordinate at a is 7s(δ_a,σ(i) − δ_a,σ(i′)). Read
+  the other way, Y_a − Y_a′ = s(e_τ(a) − e_τ(a′)) with τ = σ⁻¹. So f_ia − f_ia′ = 7s(δ_i,τ(a) − δ_i,τ(a′)).
+- (c) By (b), each row is constant on a vertex class except at the vertex matched with it, and the rows of R agree
+  except at their matched vertices. On C_m the value is the same at every vertex. For |R| ≥ 3, take a third row of
+  R. For |R| = 2, the two relations of (b) give it.
+- (d) Σ_a x_ia² = Σ_C |C| X_R(C)² + 140s x_m + 4900 = 4900, and Σ_a x_ia = Σ_C |C| X_R(C) + 70s = 0. The first shows
+  s x_m < 0. ∎
+
+*Example.* The start V₀ of FREY_SEARCH.md Theorem 4.3 (Parts 3 to 8) has 7-rank 16.
+- Rows j and j + 49 differ by 7 and −7 in columns j and j + 49, since the blocks xI + A and A − yI differ by 7I.
+  So they form 49 row classes of size 2.
+  These are matched with the 49 vertex pairs {j, j + 49}.
+- The classes have type 5. Each row takes the value 5 on 49 vertices and −5 on 49, and x_m = ±35.
+
+**Lemma 59.2** (computed exactly; D13(b)). The row equations of a class R of size at least 2 were solved over
+the distributions of the values X_R(C) on the 100 vertices. The values are ≡ k (mod 10), with k = 1, 3 or 5; the types
+7 and 9 are 3 and 1 after negating the rows.
+- There are 192, 14 and 2 solutions for k = 1, 3, 5.
+- In all of them the matched vertex class has at most 6 vertices, and exactly 2 for k = 3 and 5. So a row class has
+  at most 6 rows.
+- *Residues mod 7.*
+  - Type 1: at least 73 vertices have x ≡ 1 (x = 1).
+  - Type 3: at least 65 have x ≡ 3 (x = 3), and at least 25 have x ≡ 0 (x = −7).
+  - Type 5: exactly 49 have x ≡ 5 and 49 have x ≡ 2 (x = ±5); the two others have x = ±35.
+
+*The search.* Since |C_m| x_m² ≤ 140|x_m|, |x_m| ≤ 70, and every value has |x| ≤ 98. D13(b) runs through all
+distributions with these bounds.
+
+## 60. No simplex of 7-rank 2
+
+**Theorem 60.1** (proved; checked, D13(c), (d)). No simplex has 7-rank 2. With Proposition 57.1, every simplex has
+7-rank at least 3.
+
+*Proof.* Let r = 2, so that L/K and M⁺/K are planes over F₇. By §59, the vertices on which a row has a given residue
+mod 7 are those whose points lie on one line of M⁺/K, in a direction fixed by the row's point.
+- *Two classes in independent directions.* Let R and R′ be row classes of size at least 2 whose points are
+  independent. Lemma 59.2 gives each of their rows one or two parallel lines carrying many vertices.
+  - Lines of the two directions meet in one point each, so these lines meet in 1, 2 or 4 points.
+  - One of these points carries at least 46, 38 or 30 vertices when the types are 1 and 1, 1 and 3, or 3 and 3. It
+    carries at least 36, 32 or 24 when they are 1 and 5, 3 and 5, or 5 and 5 (D13(c)). So some vertex class has at
+    least 24 vertices.
+  - By Lemma 59.1(a) it is matched with a row class of at least 24 rows, against Lemma 59.2.
+- *One direction.* So all row classes of size at least 2 have points on one line through 0, ±ξ, ±2ξ or ±3ξ. There
+  are at most 3 of them, with at most 18 rows. There are at most 24 row classes in all, one for each point of
+  L/K \ 0 up to sign.
+- So V has at most 18 + 21 = 39 rows, not 99. ∎
+
+- The class structure turns VᵀV = 49(I + J) into equations on k × k matrices, for k classes. D13(e) uses CP-SAT on
+  them as an independent check: with 4 classes and off-diagonal values in [−3, 3], rank 2 has no solution.
+- In rank 3 the residue sets are planes of F₇³, and two planes in independent directions meet in a line of 7 points.
+  The argument still shows that the row classes of type 1 and size at least 2 share one direction: two of them
+  would force a vertex class of at least ⌈46/7⌉ = 7 > 6 vertices. It does not settle rank 3.
+
+## 61. What it means for the descent
+
+- **The frozen row, in its last form.** Parts 3 to 9 found starts whose first row cannot move. Part 10 found a
+  start with the hub of a graph, and Part 11 found that its code cannot be taken back. Theorem 60.1 shows that every
+  start fixes at least 3 dimensions of the code.
+- **What the count now asks.** Under Conjecture 54.4 for the start, the count of §57 asks for two things:
+  - a start of 7-rank exactly 3, and
+  - a graph whose code has dimension at least 36 (it lies between 26 and 44, CODE99.md).
+
+  If the 99-graph had g ≤ 35, no start of this kind could reach it, heuristically. The starts known so far have
+  7-rank 16, 21 and 32.
+- **Next.**
+  - Find a simplex of 7-rank 3 with the hub of a graph, or show that there is none. By Lemma 59.2 its row classes are
+    small, and its rows sit on planes of F₇³.
+  - Bound g for the 99-graph.
+  - Find steps that break the ratchet, such as the steps of index 49 of §20.
+
+## 62. What is new in Part 12
+
+- Lemma 59.1: row classes and vertex classes of a simplex, matched through the roots of A₉₉. Rows in a class differ
+  by ±7 in two columns, and each class obeys the row equations.
+- Lemma 59.2: the 208 solutions of the row equations. A class has at most 6 rows, and its rows put most vertices on
+  one or two residues mod 7.
+- Theorem 60.1: no simplex has 7-rank 2, so every simplex has 7-rank at least 3.
+- §61: a start must have 7-rank exactly 3, and the count of §57 then asks the graph for g ≥ 36.
+- Standard ingredients: root systems of type A and their isometries, the glue of A₉₉, Kneser neighbours.
+
 ## Reproduce
 
     python3 -I scripts/descent.py                # D1(a)-(e), about 30 s; prints the report
@@ -2720,3 +2860,4 @@ M·f_i ⊆ Z, so it is the frame of a simplex, and its 7-rank is the dimension o
     python3 -I scripts/descent_cone11.py walk V2288 1 40 0    # one walk of §55 (the others: walk V 3 40 0.3, walk V2420 2 40 0.3)
     python3 -I scripts/descent_cone11.py cone sec50 3 10 10   # the beam search of §55, about 20 minutes and 5 GB
     python3 -I scripts/descent_cone11.py lift 1500 1          # the lift of §56, 25 minutes (needs ortools)
+    python3 -I scripts/descent_rank.py           # D13(a)-(d), about 30 s (--search adds (e), about a minute, needs ortools)

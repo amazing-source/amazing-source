@@ -1,0 +1,22 @@
+D13: no simplex of 7-rank 2 (DESCENT.md Part 12)
+  [INFO] V_0 of FREY_SEARCH.md Theorem 4.3: 7-rank 16, 49 row classes of size >= 2
+  [INFO] the start V: 7-rank 21, 0 row classes of size >= 2
+  [INFO] the start V2420: 7-rank 21, 0 row classes of size >= 2
+  [INFO] the start V2288: 7-rank 21, 0 row classes of size >= 2
+  [INFO] the end of walk sec50: 7-rank 24, 0 row classes of size >= 2
+  [INFO] the end of walk sec50b: 7-rank 25, 0 row classes of size >= 2
+  [INFO] the end of walk V2288_s1: 7-rank 32, 0 row classes of size >= 2
+  [INFO] the end of walk V_s3: 7-rank 30, 0 row classes of size >= 2
+  [INFO] the end of walk V2420_s2: 7-rank 30, 0 row classes of size >= 2
+  [INFO] the end of walk beam: 7-rank 34, 0 row classes of size >= 2
+  [PASS] D13(a) on 10 simplices: the row classes and vertex classes of size >= 2 have the same sizes, with one more vertex class of size 1 (Lemma 59.1)
+  [PASS] D13(a) two rows of a class differ in exactly two columns, by 7 and -7 (Lemma 59.1)
+  [PASS] D13(a) every row class of size >= 2 satisfies sum |C| X^2 = 140 |x_m| and sum |C| X = 70 sign(x_m)
+  [PASS] D13(a) V_0 has 49 row classes of size 2 (rows j and j + 49), of type 5 with x_m = +-35
+  [PASS] D13(b) the row equations have 192, 14 and 2 solutions for the types 1, 3, 5 (Lemma 59.2): {1: 192, 3: 14, 5: 2}
+  [PASS] D13(b) a row class of size >= 2 has at most 6 rows (type 1 only; types 3 and 5: exactly 2): {1: 6, 3: 2, 5: 2}
+  [PASS] D13(b) residues: type 1 has >= 73 vertices on residue 1; type 3 >= 65 on 3 and >= 25 on 0; type 5 has 49 on 2 and 49 on 5: {1: {1: 73}, 3: {0: 25, 3: 65}, 5: {0: 2, 2: 49, 5: 49}}
+  [PASS] D13(c) two row classes of size >= 2 with independent points force a vertex class of >= 24 vertices (Theorem 60.1): {(1, 1): 46, (1, 3): 38, (1, 5): 36, (3, 1): 38, (3, 3): 30, (3, 5): 32, (5, 1): 36, (5, 3): 32, (5, 5): 24}
+  [PASS] D13(d) so the row classes of size >= 2 share one direction: at most 3 of them, and at most 3 * 6 + 21 = 39 < 99 rows (Theorem 60.1)
+  [PASS] D13(e) CP-SAT: the class-level equations of a 7-rank-2 simplex have no solution with 4 classes and off-diagonal values in [-3, 3]
+ALL CHECKS PASS  (76s)
