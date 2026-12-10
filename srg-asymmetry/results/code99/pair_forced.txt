@@ -1,0 +1,3 @@
+(a) leaves with the listed rank: 4583/4583 PASS
+(b) rank 15-16 leaves excluded: 4575/4575 (1465 by the signs of Lemma 10.5) PASS
+(c) rank-14 leaves excluded for W = K and for every hyperplane W: 8/8 PASS

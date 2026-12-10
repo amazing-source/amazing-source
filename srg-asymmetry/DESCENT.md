@@ -2979,9 +2979,9 @@ So a simplex near a graph is almost ternary mod 7. A graph's simplex has F = 0.
   and in F together. At the simplices reached, up-moves do not lower F. Reaching a graph needs a start with small F,
   or steps that lower F. Up-moves are not such steps at the simplices we reach.
 - **Where a start must be.** In the 50-world the basin is decided by code overlap (§65). Read for the 99-world, a
-  start would have to carry most of a graph's mod-7 code, of dimension 30 to 42 (CODE99.md Theorem 10.2). So the
+  start would have to carry most of a graph's mod-7 code, of dimension 32 to 42 (CODE99.md Theorem 10.2). So the
   start is essentially the code of a graph. The search has to be for the code, and the descent is only its last step.
-- **The code side.** CODE99.md §10 shows 30 ≤ g ≤ 42 for the code of a 99-graph. It also treats relations among the
+- **The code side.** CODE99.md §10 shows 32 ≤ g ≤ 42 for the code of a 99-graph. It also treats relations among the
   residuals of stars, which are the local form of the same code constraint.
 
 ## 67. What is new in Part 13
