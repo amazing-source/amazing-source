@@ -1,0 +1,7 @@
+SUM 0 1064 0 2 OK | orbit acc=4 R22=3 DISC=0 R21=0 R20=1 R19-=0 chk=2ea8ca8e46b6fd82 | part R22=1 R21=0 R20=1 R19-(deferred)=0 | r22 n=1 inf=1 non=0 | low n=1 inf=1 non=0 | rc=0,0,0
+SUM 0 1064 1 2 OK | orbit acc=4 R22=3 DISC=0 R21=0 R20=1 R19-=0 chk=2ea8ca8e46b6fd82 | part R22=2 R21=0 R20=0 R19-(deferred)=0 | r22 n=2 inf=2 non=0 | low n=0 inf=0 non=0 | rc=0,0,0
+SUM 0 6 0 100000 OK | orbit acc=254311125 R22=109369547 DISC=107803089 R21=36349988 R20=785500 R19-=3001 chk=bb70ed6f50cbf2ce | part R22=1100 R21=362 R20=4 R19-(deferred)=0 | r22 n=1100 inf=1100 non=0 | low n=366 inf=366 non=0 | rc=0,0,0
+SUM 0 6 77777 100000 OK | orbit acc=254311125 R22=109369547 DISC=107803089 R21=36349988 R20=785500 R19-=3001 chk=bb70ed6f50cbf2ce | part R22=1090 R21=367 R20=8 R19-(deferred)=0 | r22 n=1090 inf=1090 non=0 | low n=375 inf=375 non=0 | rc=0,0,0
+SUM 1 670 0 1 OK | orbit acc=4 R22=0 DISC=0 R21=4 R20=0 R19-=0 chk=1a6d1a9e30680013 | part R22=0 R21=4 R20=0 R19-(deferred)=0 | r22 n=0 inf=0 non=0 | low n=4 inf=4 non=0 | rc=0,0,0
+SUM 2 426 0 400 OK | orbit acc=617014 R22=258374 DISC=261159 R21=93058 R20=3923 R19-=500 chk=025af28ede06fa8e | part R22=617 R21=259 R20=12 R19-(deferred)=2 | r22 n=617 inf=617 non=0 | low n=271 inf=271 non=0 | rc=0,0,0
+SUM 2 426 399 400 OK | orbit acc=617014 R22=258374 DISC=261159 R21=93058 R20=3923 R19-=500 chk=025af28ede06fa8e | part R22=649 R21=228 R20=11 R19-(deferred)=1 | r22 n=649 inf=649 non=0 | low n=239 inf=239 non=0 | rc=0,0,0
