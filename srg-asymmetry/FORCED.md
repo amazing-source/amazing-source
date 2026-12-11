@@ -122,7 +122,7 @@ matching brute force exactly (`scripts/forced/traces.py`, `cyc.cpp`).
 
 *Checks:*
 - On the 9-vertex graph the engine reproduces brute force at every length, including 0 cycles of length 10, 11 and 12.
-- On the 243-vertex graph it reproduces brute force for lengths 3 to 7. The length-8 brute-force check is still running.
+- On the 243-vertex graph it reproduces brute force for lengths 3 to 8, including 2,308,389,435 eight-cycles.
 - hom(prism) = 12P + 72 on the 9-vertex graph and 12P + 10,692 on the 243-vertex graph. Both equal brute force (144 and 117,612) at their actual P.
 
 **How the 6-cycles split: everything is fixed by one free number, the prism count P** [D]. Each type was
