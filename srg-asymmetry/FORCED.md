@@ -11,7 +11,7 @@ at distance 1 and 2, written out. Anything that follows from the definition is f
 always grow. Its boundary is Section 12: what is not forced.
 
 **Status key**
-- **[D]** Follows directly from the definition. Elementary, and checked here; the numbers were computed two ways by `scripts/forced_counts.py`.
+- **[D]** Follows directly from the definition. Elementary, and checked here; the numbers were computed two ways by `scripts/forced/forced_counts.py`.
 - **[P]** Proved by hand in the record, `CODE99.md` or the notes, and checked line by line where marked.
 - **[C]** Computer-assisted with a replay that passed here.
 - **[S]** Solver verdict without a portable certificate.
@@ -29,6 +29,8 @@ always grow. Its boundary is Section 12: what is not forced.
 | A Seidel matrix S = J − I − 2A with S² = 49(I + J) | [D] |
 | 99 equal-length vectors in R⁴⁴ (the −4 eigenspace) with only two inner products between distinct vectors; likewise in R⁵⁴ (the 3 eigenspace) | [D] |
 | 99 isotropic points of an elliptic orthogonal space over GF(7), with pairwise products ±1 and vanishing frame operator | [P] CODE99 §4 |
+| A distance-regular graph with intersection array {14, 12; 1, 2} | [D] |
+| Its complement is srg(99, 84, 71, 72) | [D] |
 
 ## 2. Forced global numbers
 
@@ -76,9 +78,41 @@ triangles, 3-stars, 3-paths).
 | K₄ | 0 |
 | **total** | C(99,4) = 3,764,376 |
 
+**Forced 5-vertex counts** [D]. The cycle formula was checked by brute force on both real siblings:
+36 five-cycles on 9 vertices and 438,372 on 243 vertices, exactly as predicted (`scripts/forced/`).
+
+| Pattern | Count |
+|---|---|
+| 5-cycles (as subgraphs) | **41,580** |
+| of which induced pentagons | **33,264** |
+| of which houses (a triangle on a square) | **8,316** |
+| of which 5-cycles with 2 or more chords | 0 |
+| bowties (two triangles sharing one vertex) | 2,079 |
+| induced K₁,₄ | 55,440 |
+| cricket (a vertex with 4 neighbours, exactly 2 of them adjacent) | 41,580 |
+
+**Walks** [D]. A^L is a combination of I, A and J, so the number of walks of length L between two vertices
+depends only on whether they are equal, adjacent or not. For length 3 the counts are 14 (closed), 39
+(between neighbours) and 26 (between non-neighbours); in general tr A^L = 14^L + 54·3^L + 44·(−4)^L.
+
+**6-cycles** [D]. The total number of 6-cycles is also forced: every other kind of closed 6-walk lives on
+a pattern whose count is fixed. How those 6-cycles split between induced hexagons and prisms is free.
+
 Larger patterns are not all fixed: prisms (6 vertices) and grids (9 vertices) vary (Section 10). The
 counts of all patterns up to 10 vertices are tied together by exact linear equations (the census)
 [P, S034-96, R37].
+
+**Interlacing** [D]. Every induced subgraph on m vertices has eigenvalue 3 at least m − 45 times and
+eigenvalue −4 at least m − 55 times. So any 46 vertices already carry the eigenvalue 3. The 60 far
+vertices of any triangle carry 3 at least 15 times and −4 at least 5 times.
+
+**Star complements** [L, Cvetković–Rowlinson–Simić]. There is a set of 45 vertices whose induced subgraph H
+does not have eigenvalue 3, and H determines the whole graph. Each of the other 54 vertices is fixed by
+its 0/1 adjacency vector b into H, and these vectors satisfy:
+- bᵀ(3I − A_H)⁻¹b = 3 for each vertex;
+- b_uᵀ(3I − A_H)⁻¹b_v = −1 if u and v are adjacent, and 0 if not.
+
+The same holds for eigenvalue −4 with a set of 55 vertices.
 
 ## 3. At every vertex x
 
@@ -91,6 +125,8 @@ counts of all patterns up to 10 vertices are tied together by exact linear equat
 | **The far graph** (the 84 far vertices with their edges) is 12-regular. It consists of exactly **140 triangles** (each far vertex lies in 5) plus a **2-regular graph F_x** (84 edges, a union of cycles) drawn by the triangles through the neighbours of x | [D] |
 | **Far-graph eigenvalues:** 12 (×1), 3 (×40), 0 (×7), −2 (×6), −4 (×30). Derived here from A₂B + BA₁ + B = 2J and A(0,0,w) = (0,0,A₂w); checked by the first, second and third moments (the third gives exactly 140 triangles) | [D] |
 | 84 squares pass through x | [D] |
+| The partition {x}, neighbours, far set is equitable, with quotient [[0,14,0],[1,1,12],[0,2,12]] | [D] |
+| The same far-graph theorem, applied to the 243-vertex sibling, predicts 20, 4 (×110), 0 (×11), −2 (×10), −5 (×88). That is exactly its computed spectrum | [D], checked |
 | Of the 231 triangles: 7 pass through x, 84 touch x in exactly one point, 140 miss x entirely. No triangle touches x in two points | [D] |
 | A good labelling mod 3 that vanishes on x and its neighbours has weight 54, 60 or 66 (weight 48 is impossible), and such labellings form a space of dimension at most 3 | [P] ternary note, checked here |
 
@@ -122,6 +158,8 @@ counts of all patterns up to 10 vertices are tied together by exact linear equat
 | For u ∈ Y_a and v ∈ Y_b (a ≠ b), the number of far vertices joined to both is 2 − B_uv − (B²)_uv | [D] grid note §1 |
 | The number of grids on T is 0, 1, 2, 3, 4 or 6, never 5 | [P] grid note §2, checked here |
 | A point outside T is adjacent to at most one point of T | [D] |
+| The partition T, neighbours, far vertices is equitable, with quotient [[2,12,0],[1,3,10],[0,6,8]] (eigenvalues 14, 3, −4) | [D] |
+| **Far graph of a triangle.** The 60 far vertices form an 8-regular graph. Its spectrum is determined by the 36-vertex neighbour graph B: it consists of 8; then −1 − θ for each eigenvalue θ ≠ 3 of B on vectors summing to zero on each group; and 3 or −4 for everything else. Checked exactly on the 243-vertex sibling | [D], checked |
 
 ## 7. Arithmetic, codes and lattices
 
