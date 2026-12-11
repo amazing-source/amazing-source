@@ -95,8 +95,27 @@ triangles, 3-stars, 3-paths).
 depends only on whether they are equal, adjacent or not. For length 3 the counts are 14 (closed), 39
 (between neighbours) and 26 (between non-neighbours); in general tr A^L = 14^L + 54·3^L + 44·(−4)^L.
 
-**6-cycles** [D]. The total number of 6-cycles is also forced: every other kind of closed 6-walk lives on
-a pattern whose count is fixed. How those 6-cycles split between induced hexagons and prisms is free.
+**6-cycles and 7-cycles** [D]. There are exactly **429,660** 6-cycles and **4,340,952** 7-cycles. These
+were computed by the trace decomposition tr A^L = Σ_H (copies of H) × (closed L-walks covering H). The same
+computation gives 60 / 72 on the 9-vertex graph and 7,466,580 / 127,127,880 on the 243-vertex graph,
+matching brute force exactly (`scripts/forced/traces.py`, `cyc.cpp`).
+
+**How the 6-cycles split: everything is fixed by one free number, the prism count P** [D]. Each type was
+derived by hand. In the 243-vertex graph every chord-count bucket matches brute force.
+
+| 6-vertex type containing a 6-cycle | Count |
+|---|---|
+| induced hexagon | 213,444 − 3P |
+| hexagon + one short chord (a triangle on an induced pentagon) | 158,004 + 6P |
+| hexagon + one long chord (two squares sharing a side: a "domino") | 37,422 + 3P |
+| two short chords at one vertex (a bowtie closed by a path) | 8,316 |
+| two opposite short chords (a square with ears on opposite sides, ear tips not adjacent) | 4,158 − 3P |
+| one short + one long chord | 8,316 − 6P |
+| prism (3 chords, 3 hexagons each) | P |
+
+So **induced hexagons + 3 × prisms = 213,444** exactly. With P ≤ 852 there are between 210,888 and
+213,444 induced hexagons. Every row stays non-negative for all P ≤ 852, so nothing new is cut. All 6-cycle
+patterns move together with P alone.
 
 Larger patterns are not all fixed: prisms (6 vertices) and grids (9 vertices) vary (Section 10). The
 counts of all patterns up to 10 vertices are tied together by exact linear equations (the census)
@@ -147,6 +166,15 @@ The same holds for eigenvalue −4 with a set of 55 vertices.
 | Exactly 2 common neighbours, non-adjacent, giving exactly one induced square with diagonal uw | [D] |
 | 71 vertices are adjacent to neither u nor w | [D] |
 | **Closure.** Repeatedly adding every vertex with 2 neighbours already in the set produces either a 3×3 grid or the whole graph | [P] grid note §9; [L] Ibrahim–LaFayette–McCall |
+
+## 5b. At every square Q = a–b–c–d
+
+| Fact | Status |
+|---|---|
+| Each side lies in exactly one triangle, giving 4 distinct **tips**, one per side. Each tip touches exactly the 2 corners of its side | [D] |
+| Tips of neighbouring sides are never adjacent. Tips of opposite sides are adjacent **exactly when Q and those two triangles form a prism**. So Q lies in at most 2 prisms, and in at most 1 grid | [D] |
+| **Layers:** 4 tips; 40 vertices touching exactly one corner (10 per corner); 51 vertices touching no corner. No vertex touches two opposite corners | [D], checked on 9 (4/0/1) and 243 (4/72/163) |
+| 44 squares share a side with Q, and 244 share exactly one corner | [D] |
 
 ## 6. At every triangle T = {t₀, t₁, t₂}
 
