@@ -100,6 +100,31 @@ were computed by the trace decomposition tr A^L = Σ_H (copies of H) × (closed 
 computation gives 60 / 72 on the 9-vertex graph and 7,466,580 / 127,127,880 on the 243-vertex graph,
 matching brute force exactly (`scripts/forced/traces.py`, `cyc.cpp`).
 
+**Cycles of every length up to 11 are forced; the prism count P first enters at length 12** [D].
+
+| Length | Number of cycles |
+|---|---|
+| 3 | 231 |
+| 4 | 2,079 |
+| 5 | 41,580 |
+| 6 | 429,660 |
+| 7 | 4,340,952 |
+| 8 | 47,898,081 |
+| 9 | 531,902,448 |
+| 10 | 5,844,933,864 |
+| 11 | 64,288,486,080 |
+| 12 | **707,366,607,948 + 157·P** |
+
+*How these were computed* (`scripts/forced/engine.py`, `engineP.py`):
+- Each count is the number of injective maps of the cycle divided by 2L. That number is a Möbius sum of homomorphism counts.
+- Homomorphism counts are computed exactly inside the algebra span{I, A, J}: series steps are matrix products, parallel steps are entrywise products.
+- When that gets stuck, the engine uses three local laws: no 4 mutually adjacent vertices; the two tips of a "diamond" pattern must map to the same vertex (the triangle rule); and no two vertices share 3 neighbours. Prisms are carried as the unknown P, with inj(prism) = 12P.
+
+*Checks:*
+- On the 9-vertex graph the engine reproduces brute force at every length, including 0 cycles of length 10, 11 and 12.
+- On the 243-vertex graph it reproduces brute force for lengths 3 to 7. The length-8 brute-force check is still running.
+- hom(prism) = 12P + 72 on the 9-vertex graph and 12P + 10,692 on the 243-vertex graph. Both equal brute force (144 and 117,612) at their actual P.
+
 **How the 6-cycles split: everything is fixed by one free number, the prism count P** [D]. Each type was
 derived by hand. In the 243-vertex graph every chord-count bucket matches brute force.
 
