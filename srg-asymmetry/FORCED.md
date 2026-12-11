@@ -106,7 +106,8 @@ counts of all patterns up to 10 vertices are tied together by exact linear equat
 eigenvalue −4 at least m − 55 times. So any 46 vertices already carry the eigenvalue 3. The 60 far
 vertices of any triangle carry 3 at least 15 times and −4 at least 5 times.
 
-**Star complements** [L, Cvetković–Rowlinson–Simić]. There is a set of 45 vertices whose induced subgraph H
+**Star complements** [L, Cvetković–Rowlinson–Simić; already in the record: S011-790, S024-39, S029-37,
+and listed among the earlier dead ends in `state/DEAD_ENDS.md` F3]. There is a set of 45 vertices whose induced subgraph H
 does not have eigenvalue 3, and H determines the whole graph. Each of the other 54 vertices is fixed by
 its 0/1 adjacency vector b into H, and these vectors satisfy:
 - bᵀ(3I − A_H)⁻¹b = 3 for each vertex;
