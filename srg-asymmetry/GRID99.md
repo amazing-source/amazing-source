@@ -82,6 +82,8 @@ believed.
 | full | can a grid exist at all? | CaDiCaL 3.0.0 and Kissat 4.0.4 |
 | q2 | can all 18 matchings map pairs to pairs? (record Q2) | CaDiCaL 3.0.0 |
 | line2 | can two grids share a line? (pair 0 at (0,0) carried around row 0) | CaDiCaL 3.0.0 |
+| line2b | line2 plus the forced two-grid structure of §4 (cells, Z-counts) | CaDiCaL 3.0.0 |
+| anchor | full model with the star at grid point 0 fixed to a given 2-factorization | CaDiCaL 3.0.0 |
 
 Payoff of line2 alone: if no two grids share a line, the 6 lines of each grid are private to it, so
 6G ≤ 231 and G ≤ 38.
@@ -90,6 +92,77 @@ Payoff of line2 alone: if no two grids share a line, the 6 lines of each grid ar
 `interrupt()`. Those runs were stopped. The runs above use conflict budgets of 2·10⁶ per chunk and log
 after each chunk.
 
-## 4. Results
+## 4. More structure, by hand (12 Dec, second session)
 
-Pending.
+**Far structure = 6 transversals, with a duality.**
+- The 18 non-adjacent pairs of grid points split into the 6 transversals {s, t, u} (pairwise non-adjacent
+  triples, one per permutation). Each far 2-regular graph B_st belongs to exactly one transversal.
+- For far s, t: the points y of C_t correspond to the edges e_y of the 2-factor F_{s,t} on C_s (record R2).
+  Then F_{t,s} is the line graph of F_{s,t} under y ↦ e_y. The mate pairs of C_t are pairs of *disjoint*
+  F_{s,t}-edges: mates sharing a neighbour a in C_s would put the edge between them in two triangles.
+
+**Two grids S, S′ sharing a line ℓ (continuing §2).**
+- The partition {ℓ, S∖ℓ, S′∖ℓ, Z, far} is equitable. Its quotient, with S∖ℓ and S′∖ℓ merged, has rows
+  ℓ (2, 4, 8, 0), S∪S′∖ℓ (1, 3, 0, 10), Z (1, 0, 3, 10), far (0, 2, 4, 8).
+- It carries two integral eigenvectors:
+  - g = χ_{S∖ℓ} − χ_{S′∖ℓ}, eigenvalue 3;
+  - ψ = 4 on ℓ, −2 on (S Δ S′) ∪ Z, 1 on the far points, eigenvalue −4.
+- Applied to ψ, the identity ‖Nᵀψ‖² = 3‖ψ‖² (N is the point-line incidence matrix) only reproduces the
+  edge counts. No contradiction.
+
+**Three grids on one line.** No far point is adjacent to the column-j points of all three grids: it would
+have three common neighbours with p_j. Hence exactly 24 of the 60 far points see three different columns.
+No contradiction.
+
+**Q2 (every rook matching maps pairs to pairs).**
+- *Square bound.* Let O be an orbit of length k of the pair holonomy around a grid square. Testing
+  f = χ_O − (k/5)χ_X on the four classes X of the square gives ⟨f,Hf⟩ ≤ 3‖f‖². So O has at most 8k²/5 edges
+  across the two diagonals. A fixed pair (k = 1) has total diagonal contact ≤ 1.
+- *Split 3 + 2.* Let D be the 2-sheeted part and D′ the 3-sheeted part. Let k_x be the number of far
+  neighbours of x ∈ D inside D, and m_y the number of far neighbours of y ∈ D′ inside D. The function
+  φ = 2 − k_x on D, 4 − m_y on D′, 0 on S, is a (−4)-eigenvector of A: it is 7/5 times the (−4)-part of
+  3χ_D − 2χ_{D′}. It vanishes exactly when S ∪ D is tight (36 far edges inside D). So the 3 + 2 split
+  leaves only two cases: a tight 45-set, which needs a T-type argument, or an integral (−4)-eigenvector of
+  this shape. Neither was closed.
+
+## 5. Results of the searches
+
+**Full model.** No verdict.
+- All four runs (full on CaDiCaL and Kissat, q2, line2) ran at about 830 conflicts/s, with about
+  6,600 propagations per conflict.
+- After about an hour, a container restart killed them, as it did the first attempt.
+- The two-grid run with the §4 helper constraints (line2b) was no faster.
+
+**Split by the star at one grid point.** Every grid fixes, at each grid point s, a 2-factorization of CP(5)
+on C_s into the four far classes (R2). Counted exactly (`scripts/grid/cnt.cpp`):
+- 89,000 2-factors of CP(5);
+- 1,962,347,616 unordered 2-factorizations;
+- so at least 511,028 cases up to the 3,840 relabellings of C_s (Burnside lower bound), before the factor 3
+  for which pairs of factors are diagonal.
+
+One case, fixed in the model (`gridsat.py anchor`), ran at about 600 conflicts/s and was unresolved after
+7 minutes. The split is not feasible here.
+
+**Transversal spectral test.**
+- *The test.* H restricted to the three classes of a transversal is 5-regular on 30 points. On functions with
+  zero sum on each class, its eigenvalues must lie in [−4, 3], because this is a compression of H on U.
+- *Measurement* (`scripts/grid/transv2.py`): 60 locally valid random transversals were generated, meaning
+  they satisfy the pair rule, have no 4-cycles, and respect the common-neighbour bounds inside the 30
+  points.
+  - 19 of the 60 pass.
+  - The top eigenvalue has median 3.05 and range [2.78, 3.26].
+- The local rules alone already push the spectrum to the boundary. The test is passable, so it is not a
+  pruning tool.
+
+**Verdict.** The single-grid question is not settled.
+- *Hand side.* Every linear, spectral and tight-set identity tried is consistent (R1–R5, §2, §4). Only
+  sub-configurations were killed: the flipped return (Lemma A), closed layers (T), and pure regime (R5).
+- *Search side.* Any complete search must get past the record's ≥ 1.4·10⁸ inequivalent frames around one
+  grid line (M1). None of the cuts available prunes them strongly:
+  - pair-level Gram (R4);
+  - the transversal test;
+  - tightness of sub-configurations.
+- At the measured rates this is months of CPU time, not hours.
+
+What would reopen the question: a lemma that kills most frames of a grid line, or a forced tight set
+containing the grid, to which the closed-layer argument T applies.

@@ -101,7 +101,7 @@ def require(cond, outs, n):         # cond -> (sum == n); cond is a literal or T
     if n >= 1: need(outs[n], True)
     if n + 1 <= 3: need(outs[n + 1], False)
 
-if MODE in ('class', 'full', 'q2', 'line2'):
+if MODE in ('class', 'full', 'q2', 'line2', 'line2b', 'anchor'):
     for u in range(90):
         for w in range(u + 1, 90):
             same = cl(u) == cl(w)
@@ -119,8 +119,31 @@ if MODE in ('class', 'full', 'q2', 'line2'):
             elif euw is False: require(True, outs, 2 - g - const)
             else:
                 require(euw, outs, 1 - g - const); require(-euw, outs, 2 - g - const)
-if MODE == 'line2':   # a second grid on row 0: pair 0 of class 0 carried around row 0 unflipped (Lemma A)
+if MODE in ('line2', 'line2b'):   # a second grid on row 0: pair 0 of class 0 carried around row 0 unflipped (Lemma A)
     for (u, w) in [(0, 10), (1, 11), (0, 20), (1, 21), (10, 20), (11, 21)]: add([E(u, w)])
+
+if MODE == 'line2b':
+    # Helper constraints for two grids S, S' sharing row 0 (all implied by the model; proved by hand):
+    # S' \ row 0 = points {0,1,10,11,20,21} (a_j = 10j, a'_j = 10j+1); Z_j = points 2..9 of class j.
+    SP = [0, 1, 10, 11, 20, 21]; colb = lambda b: b // 10
+    for x in range(30, 90):                                    # far points: classes 3..8
+        lits = [E(x, b) for b in SP]
+        for c in CardEnc.equals(lits=lits, bound=1, vpool=pool, encoding=EncType.seqcounter).clauses: add(c)
+    for g in range(3, 9):                                      # cell sizes 1 (same column) / 2
+        for b in SP:
+            lits = [E(10*g + i, b) for i in range(10)]
+            k = 1 if g % 3 == colb(b) else 2
+            for c in CardEnc.equals(lits=lits, bound=k, vpool=pool, encoding=EncType.seqcounter).clauses: add(c)
+    for x in range(30, 90):                                    # Z-neighbour counts, given sigma'(x)
+        cx = (x // 10) % 3
+        for j in range(3):
+            outs = counter([E(x, 10*j + i) for i in range(2, 10)])
+            for b in SP:
+                require(E(x, b), outs, 2 - (cx == j) - (colb(b) == j))
+    for j in range(3):                                         # Z points never touch S' off their own p_j
+        for z in range(10*j + 2, 10*j + 10):
+            for b in SP:
+                if colb(b) != j: add([-E(z, b)])
 if MODE == 'q2':
     for s in range(9):
         for t in range(9):
@@ -129,13 +152,28 @@ if MODE == 'q2':
                     for j in range(10):
                         add([-E(10*s + i, 10*t + j), E(10*s + (i ^ 1), 10*t + (j ^ 1))])
 
+
+if MODE == 'anchor':
+    # argv[4] = four 40-bit edge masks (2-factors of CP(5) on C_0) for the far classes 4, 5, 7, 8 (comma-separated)
+    EL = [(a, b) for a in range(10) for b in range(a + 1, 10) if b != (a ^ 1)]
+    masks = [int(x) for x in sys.argv[4].split(',')]
+    for t, m in zip([4, 5, 7, 8], masks):
+        Ft = set(EL[e] for e in range(40) if m >> e & 1)
+        assert len(Ft) == 10
+        for (a, b) in EL:
+            if (a, b) in Ft: continue
+            for i in range(10):
+                add([-E(a, 10*t + i), -E(b, 10*t + i)])
+    BUDGET = 200000
+else:
+    BUDGET = 2000000
 print(f"mode {MODE}: vars {pool.top}, clauses {nclauses}", flush=True)
 t0 = time.time(); res = None
 if SOLVER.startswith('kissat'):
     res = S.solve()                                  # no budgets/stats in PySAT's Kissat: killed externally at the cap
 else:
     while time.time() - t0 < CAP:
-        S.conf_budget(2000000); res = S.solve_limited()
+        S.conf_budget(BUDGET); res = S.solve_limited()
         if res is not None: break
         print(f"mode {MODE} [{SOLVER}]: {time.time()-t0:.0f} s, stats {S.accum_stats()}", flush=True)
 st = S.accum_stats() if not SOLVER.startswith('kissat') else {}
@@ -154,7 +192,7 @@ if res:
     # checks: degrees, and (for full/q2) the srg conditions on the whole 99-vertex graph
     deg = [sum(r) for r in adj]
     bad = 0
-    if MODE in ('full', 'q2', 'line2'):
+    if MODE in ('full', 'q2', 'line2', 'line2b', 'anchor'):
         for a in range(99):
             for b in range(a + 1, 99):
                 cn = sum(adj[a][z] & adj[b][z] for z in range(99))
